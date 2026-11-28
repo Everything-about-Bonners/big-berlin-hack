@@ -9,6 +9,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 16:00 QA: Form wizard pre-fills move-in date, new city and previous city from the question (no retyping).
 - (now) #80 Follow-up questions endpoint uses Gemini and Tavily to answer user queries with official sources.
 - (now) #77 User journey checklist now renders as a connected steps graph with visual distinctions for user vs. system actions and completed steps.
+- (now) #117 Conversational followups handle Kindergeld/Wohngeld specific rules and ask for missing details.
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages

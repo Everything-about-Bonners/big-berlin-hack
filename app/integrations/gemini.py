@@ -180,7 +180,9 @@ def write_checklist(situation: Situation, pages: list[Page],
             "Meldebescheinigung), include that as an early step with the exact id 'register', "
             "citing a registration page. "
             "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
-            "Other items should have short intuitive ids like 'landlord' or 'bring'."
+            "Other items should have short intuitive ids like 'landlord' or 'bring'. "
+            "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
+            "For Wohngeld, say she may be eligible, never name an amount."
         )
         
         user_prompt = (
@@ -299,9 +301,15 @@ def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tu
             pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
             
         system_instruction = (
-            "You are Amtshelfer. Answer the user's follow-up question based ONLY on the provided pages. "
-            "If the answer is not in the provided pages, say so. "
-            "Include the exact URLs of the source pages used for the answer in source_urls."
+            "You are Amtshelfer, a helpful assistant. Answer the user's follow-up question based "
+            "ONLY on the provided pages. "
+            "If the user asks about a service and key details are missing from their situation "
+            "(e.g., number of children or twins for Kindergeld, rent amount for Wohngeld), "
+            "ask them conversationally for this missing information so you can give a precise answer. "
+            "Respond naturally and stay in persona. "
+            "If the answer is not in the provided pages and you don't need more info, say so. "
+            "If providing an answer, include the exact URLs of the source pages used for the answer "
+            "in source_urls."
         )
         
         user_prompt = (
