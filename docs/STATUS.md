@@ -1,4 +1,5 @@
 # Status
+- Sat 18:05 #265 #263: Proof: Finalize 5-minute pitch script (remove TODOs)
 - Sat 18:01 #127 #119: fix(experience): make secure case page reachable and reuse token
 - Sat 18:00 #260 #239: Degrade gracefully on external API failures
 - Sat 17:58 #219 #217: Experience Polish: Show a loading state for the PDF preview iframe
