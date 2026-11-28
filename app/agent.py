@@ -55,6 +55,8 @@ CITY_ALIASES = {
 }
 
 
+ABOUT_ME = "About me:"   # the UI appends follow-up answers under this line (same as gemini.CLARIFY_MARKER)
+
 def city_key(city: str) -> str:
     c = (city or "Berlin").strip().lower()
     return CITY_ALIASES.get(c, c)
@@ -523,10 +525,12 @@ def _ask_live(
 ) -> AskResponse:
     # Speculative search: start the likely Tavily searches from the raw message while Gemini reads it.
     speculative: dict[tuple[str, str], Future] = {}
+    # search on the goal, not the follow-up answers under "About me:"
+    goal_text = req.message.split("\n\n" + ABOUT_ME)[0].strip()
     guessed_service, guessed_city = classify(req.message), guess_city(req.message)
     if guessed_service != "out_of_scope" and not get_city_documents(guessed_city, guessed_service):
         spec_domains = city_domains(guessed_city)
-        for q in search_plan(guessed_service, guessed_city, req.message.strip()[:150]):
+        for q in search_plan(guessed_service, guessed_city, goal_text[:150]):
             speculative[(q, city_key(guessed_city))] = _search_pool.submit(
                 lambda q=q, dom=spec_domains: tavily.search_official(q, domains=dom))
 
@@ -592,7 +596,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
         topic = situation.topic or req.message
         if (situation.service == guessed_service == "other"
                 and city_key(city) == city_key(guessed_city)):
-            topic = req.message.strip()[:150]   # same goal and city: the raw-message search is close enough
+            topic = req.message.split("\n\n" + ABOUT_ME)[0].strip()[:150]
         queries = search_plan(situation.service, city, topic)
         for q in queries:
             step("search", f"Searching official sources: “{q}”")

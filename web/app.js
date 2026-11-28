@@ -623,3 +623,38 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
   window.print();
 });
 
+
+
+// "Any questions on this part?" chat under each step: real answers from the follow-up API (no page reload).
+(function wirePaneChat() {
+  if (typeof document === "undefined") return;
+  const init = () => {
+    const form = document.getElementById("pane-chat-form");
+    if (!form || form.dataset.wired) return;
+    form.dataset.wired = "1";
+    const input = document.getElementById("pane-chat-input");
+    const btn = document.getElementById("pane-chat-btn");
+    const hist = document.getElementById("pane-chat-history");
+    const add = (cls, text) => {
+      const d = document.createElement("div"); d.className = `bc-chat-msg ${cls}`; d.textContent = text;
+      hist.append(d); d.scrollIntoView({ block: "nearest" }); return d;
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q || btn.disabled) return;
+      if (!state.caseId) { add("ai", "Ask your goal first, then I can answer questions about each step."); return; }
+      const step = (document.getElementById("pane-title")?.textContent || "").trim();
+      add("user", q); input.value = ""; btn.disabled = true;
+      const wait = add("ai", "…");
+      try {
+        const r = await api(`/api/cases/${state.caseId}/followup`, { method: "POST",
+          body: JSON.stringify({ message: step ? `About the step "${step}": ${q}` : q }) });
+        wait.textContent = r.answer || "Sorry, I have no answer to that.";
+      } catch (err) {
+        wait.textContent = `Sorry, that did not work: ${err.message || err}`; wait.classList.add("bc-error");
+      } finally { btn.disabled = false; input.focus(); }
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

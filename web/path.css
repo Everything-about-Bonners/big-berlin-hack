@@ -418,3 +418,7 @@ a { color: var(--ink); }
 .bc-chip-btn[aria-pressed="true"]{background:var(--ink, #1c1b19);color:var(--paper, #f6f4ef);border-color:var(--ink, #1c1b19)}
 .bc-clarify-other{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line, #cfc9bb);background:transparent;color:inherit;max-width:360px}
 .bc-clarify .bc-chat-row{justify-content:flex-end;gap:14px}
+
+/* "How I found this": one search per line */
+.bc-queries{display:block;list-style:disc;margin:0 0 16px;padding-inline-start:20px;font:400 15px/1.5 var(--sans)}
+.bc-queries li{display:list-item;margin:2px 0;overflow-wrap:anywhere}

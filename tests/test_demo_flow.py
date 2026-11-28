@@ -752,3 +752,14 @@ def test_clarify_is_empty_when_gemini_fails(client, monkeypatch):
     monkeypatch.setattr(gemini, "_call_gemini", boom)
     assert client.post("/api/clarify", json={"message": "Residence permit?"}).json() == {"questions": []}
     gemini.clarify.cache_clear()
+
+
+def test_searches_use_the_goal_not_the_follow_up_answers(monkeypatch):
+    from app.integrations import gemini, tavily
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    seen = []
+    real = tavily.search_official
+    monkeypatch.setattr(tavily, "search_official", lambda q, *a, **k: (seen.append(q), real(q, *a, **k))[1])
+    agent.ask(AskRequest(message="I moved from Bonn to Berlin. How do I register?\n\nAbout me:\n- Nationality? EU"))
+    assert seen and not any("About me" in q or "Nationality" in q for q in seen)
