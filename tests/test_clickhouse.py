@@ -36,6 +36,14 @@ class FakeClickHouse:
             self.reminders += [json.loads(line) for line in body.splitlines()]
             return httpx.Response(200)
         assert request.url.params["select_sequential_consistency"] == "1"
+        if "FROM reminders FINAL WHERE status = 'scheduled'" in q:
+            param_now = request.url.params["param_now"]
+            cids = []
+            for r in self.reminders:
+                if r.get("status", "scheduled") == "scheduled" and r["send_at"] <= param_now:
+                    cids.append(r["case_id"])
+            lines = [json.dumps({"case_id": cid}) for cid in set(cids)]
+            return httpx.Response(200, text="\n".join(lines) + "\n" if lines else "")
         if "WHERE case_id" in q:
             row = self.cases.get(request.url.params["param_cid"])
             return httpx.Response(200, text=json.dumps({"data": row["data"]}) + "\n" if row else "")
@@ -108,3 +116,33 @@ def test_failures_become_integration_errors_without_row_data(fake, handler):
         clickhouse.create_case({"secure": {"id": "C01X00T47"}}, client=client)
     assert "secret" not in str(e.value) and "C01X00T47" not in str(e.value)
     assert clickhouse._schema_ready is False, "a failed DDL is retried on the next call"
+
+def test_live_get_due_reminders_and_update(fake):
+    client = httpx.Client(transport=httpx.MockTransport(fake))
+    cid = clickhouse.create_case({}, client=client)
+    clickhouse.update_case(cid, client=client, phone="+49000")
+    clickhouse.update_case(cid, client=client, reminders=[
+        {"send_at": "2026-12-01T09:00:00+01:00", "text": "A", "status": "scheduled"},
+        {"send_at": "2026-12-05T09:00:00+01:00", "text": "B", "status": "scheduled"}
+    ])
+    
+    # 2026-12-02 is after the first reminder, before the second
+    now_iso = "2026-12-02T12:00:00Z"
+    
+    due = clickhouse.get_due_reminders(now_iso, client=client)
+    assert len(due) == 1
+    assert due[0]["case_id"] == cid
+    assert due[0]["phone"] == "+49000"
+    assert due[0]["text"] == "A"
+    assert due[0]["reminder_index"] == 0
+    
+    clickhouse.update_reminder_status(cid, due[0]["reminder_index"], "sent", client=client)
+    
+    # verify it was updated
+    case = clickhouse.get_case(cid, client=client)
+    assert case["reminders"][0]["status"] == "sent"
+    assert case["reminders"][1]["status"] == "scheduled"
+    
+    # query again, shouldn't be due
+    due_again = clickhouse.get_due_reminders(now_iso, client=client)
+    assert len(due_again) == 0

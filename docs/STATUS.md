@@ -4,6 +4,7 @@
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.
+- (now) #140 Live ClickHouse client missing methods (get_due_reminders, update_reminder_status) implemented.
 - (now) #142 FastAPI endpoints (/ask, /form, /secure-fields, /followup) are fully wired to store and update cases in ClickHouse instead of the stub.
 - (now) #120 Checklist items now deduplicate and normalise multiple source links pointing to the same `service.berlin.de` page (removing `/de_plain` and `/standort/...` clutter).
 - (now) #81 Every follow-up question and answer is saved to the case in ClickHouse and returned as `history` by GET /api/cases/{id} (the case page does not load saved history on reload yet).

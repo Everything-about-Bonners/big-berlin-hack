@@ -183,35 +183,53 @@ def _parse_ts(value: str) -> datetime | None:
     return ts if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
 
 
-def get_due_reminders(now_iso: str) -> list[dict[str, Any]]:
+def get_due_reminders(now_iso: str, client: httpx.Client | None = None) -> list[dict[str, Any]]:
     """Scheduled reminders with send_at <= now, for cases that have a bound phone.
     Timestamps are compared as datetimes (send_at may carry any UTC offset, e.g. +01:00)."""
-    if _live():
-        raise NotImplementedError  # TODO(core): SELECT FROM reminders WHERE status = 'scheduled' AND send_at <= now()
     now = _parse_ts(now_iso)
     if now is None:
         raise ValueError("now_iso must be an ISO 8601 timestamp")
+
+    if _live():
+        sql = (
+            "SELECT DISTINCT case_id FROM reminders FINAL "
+            "WHERE status = 'scheduled' AND send_at <= {now:DateTime64(3, 'UTC')}"
+        )
+        rows = _select_rows(sql, {"param_now": _ch_dt(now_iso)}, client=client)
+        case_ids = [r["case_id"] for r in rows]
+        cases_to_check = {}
+        for cid in case_ids:
+            c = get_case(cid, client=client)
+            if c:
+                cases_to_check[cid] = c
+    else:
+        with _lock:
+            cases_to_check = {cid: {**c} for cid, c in _cases.items()}
+
     due = []
-    with _lock:
-        for case in _cases.values():
-            phone = case.get("phone")
-            if not phone:
-                continue
-            for i, r in enumerate(case.get("reminders", [])):
-                send_at = _parse_ts(r.get("send_at", ""))
-                if r.get("status") == "scheduled" and send_at is not None and send_at <= now:
-                    due.append({
-                        "case_id": case["case_id"],
-                        "phone": phone,
-                        "text": r["text"],
-                        "reminder_index": i
-                    })
+    for case in cases_to_check.values():
+        phone = case.get("phone")
+        if not phone:
+            continue
+        for i, r in enumerate(case.get("reminders", [])):
+            send_at = _parse_ts(r.get("send_at", ""))
+            if r.get("status") == "scheduled" and send_at is not None and send_at <= now:
+                due.append({
+                    "case_id": case["case_id"],
+                    "phone": phone,
+                    "text": r["text"],
+                    "reminder_index": i
+                })
     return due
 
 
-def update_reminder_status(case_id: str, reminder_index: int, status: str) -> None:
+def update_reminder_status(case_id: str, reminder_index: int, status: str, client: httpx.Client | None = None) -> None:
     if _live():
-        raise NotImplementedError  # TODO(core): UPDATE reminders SET status = status
+        case = get_case(case_id, client=client)
+        if case and 0 <= reminder_index < len(case.get("reminders", [])):
+            case["reminders"][reminder_index]["status"] = status
+            update_case(case_id, client=client, reminders=case["reminders"])
+        return
     with _lock:
         case = _cases.get(case_id)
         if case and 0 <= reminder_index < len(case.get("reminders", [])):
