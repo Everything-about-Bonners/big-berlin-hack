@@ -181,3 +181,40 @@ def test_hand_checked_set_respects_the_live_allowlist(monkeypatch):
         assert "online_service" not in kinds and "booking" in kinds      # gemeinsamonline.de not on that list
     finally:
         domains._settings_cache.clear()
+
+
+def test_caps_prevent_credit_burn(monkeypatch, client):
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("RATE_LIMIT_ENABLED", "0")
+
+    from datetime import date
+
+    from app import citydomains, store
+    citydomains._local.clear()
+    store.clear()
+
+    calls = {"search": 0}
+
+    def mock_search(query, cands):
+        calls["search"] += 1
+        return []
+
+    monkeypatch.setattr(citydomains, "_search", mock_search)
+
+    for i in range(101):
+        chars = "".join(chr(ord('a') + (i // (26**j)) % 26) for j in range(3))
+        city = f"Dorf{chars}"
+        r = client.get("/api/actions", params={"city": city, "service": "anmeldung"})
+        assert r.status_code == 200
+        assert r.json()["mode"] == "live (no official city site)"
+
+    assert calls["search"] == 100
+
+    day = f"actions:new:{date.today().isoformat()}"
+    assert store.get(day) is None
+
+    r = client.get("/api/actions", params={"city": "Zz1", "service": "anmeldung"})
+    assert r.status_code == 200
+    assert r.json()["mode"] == "live (no official city site)"
+

@@ -11,6 +11,7 @@ import re
 import threading
 import time
 import unicodedata
+from datetime import date
 
 import httpx
 
@@ -96,6 +97,10 @@ def discover(city: str) -> list[str]:
     cached = store.get(f"citydom:{key}")
     if cached is None:
         with _lock:
+            day = f"citydom:new:{date.today().isoformat()}"
+            if store.incr(day, 2 * 86400) > 100:
+                log.warning("city domain discovery: daily cap reached")
+                return []
             try:
                 res = _search(f"Stadt {city} Bürgerservice Rathaus offizielle Seite", candidates(city))
             except Exception:  # noqa: BLE001 - discovery is best effort, retried on the next request

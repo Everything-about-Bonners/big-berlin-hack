@@ -204,14 +204,19 @@ def discover(city: str, service: str) -> CityActions:
     if hit is not None:
         return discover(city, service)                   # computed by a parallel request: read it from the cache
     try:
-        day = f"actions:new:{date.today().isoformat()}"
-        if store.incr(day, 2 * 86400) > NEW_LOOKUPS_PER_DAY:
-            log.warning("direct actions: daily lookup cap reached")
-            return CityActions(city=city, service=service, actions=base, mode="failed (daily lookup cap)")
+        if len(city) > 60 or not re.match(r"^[a-zA-ZäöüÄÖÜß\s\-]+$", city):
+            return CityActions(city=city, service=service, actions=base, mode="live (no official city site)")
+
         domains = [d for d in agent.local_domains(city) if is_official(f"https://{d}/")]
         if not domains:
             store.put(cache_key, {"actions": [], "failed": None}, TTL_S)
             return CityActions(city=city, service=service, actions=base, mode="live (no official city site)")
+
+        day = f"actions:new:{date.today().isoformat()}"
+        if store.incr(day, 2 * 86400) > NEW_LOOKUPS_PER_DAY:
+            log.warning("direct actions: daily lookup cap reached")
+            return CityActions(city=city, service=service, actions=base, mode="failed (daily lookup cap)")
+
         try:
             acts = _lookup(city, service, domains)
         except Exception as e:  # noqa: BLE001 - Tavily/Gemini down: the UI shows the steps as before
