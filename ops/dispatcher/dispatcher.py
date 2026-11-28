@@ -597,6 +597,10 @@ def manage_prs(cfg):
             if key in running:
                 continue
         attempts = sum(1 for l in labels if l.startswith("attempt-"))
+        if pr["mergeable"] == "UNKNOWN":      # GitHub computes this lazily; asking per PR triggers it
+            pr["mergeable"] = (gh_json("pr", "view", str(n), "-R", REPO, "--json", "mergeable") or {}).get("mergeable", "UNKNOWN")
+            if pr["mergeable"] == "UNKNOWN":
+                continue
         state = ci_state(pr["headRefOid"])
         problem = None
         if pr["mergeable"] == "CONFLICTING":
