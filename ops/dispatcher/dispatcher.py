@@ -1799,7 +1799,7 @@ def load_owners():
 
 
 def mention(owners, login):
-    did = (owners.get("people", {}).get(login) or {}).get("discord_id")
+    did = (owners.get("people", {}).get(login) or {}).get("notify_id")
     return f"<@{did}>" if did else f"@{login} (GitHub)"
 
 
