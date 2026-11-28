@@ -18,7 +18,7 @@ from app.integrations.tavily import Page
 from app.models import ChecklistItem, Situation, Source
 
 IMPLEMENTED = True
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash"
 FALLBACK_MODEL = "gemini-3.5-flash"     # retried once if the main model is slow or overloaded
 ATTEMPTS = ((MODEL, 40.0), (FALLBACK_MODEL, 25.0))
 
@@ -44,7 +44,7 @@ def mode() -> str:
 
 
 def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = False) -> dict:
-    """Main model then one retry on a faster model, within the given budget. Raises HTTPException(503)."""
+    """Main model then one retry, within the given budget. Raises HTTPException(503)."""
     import time
     start = time.monotonic()
     last: HTTPException | None = None
