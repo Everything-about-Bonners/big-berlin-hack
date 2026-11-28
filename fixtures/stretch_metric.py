@@ -32,9 +32,12 @@ def calculate_metric(persona_path: str, form_id: str = "berlin-anmeldung"):
     print("-" * 50)
     print(f"Total form fields : {total}")
     
+    results = {"total": total}
     for status in ["filled", "secure_link", "signature", "missing"]:
         count = counts[status]
         pct = (count / total) * 100 if total > 0 else 0
+        results[status] = {"count": count, "pct": pct}
+        
         # Map statuses to descriptions
         desc = {
             "filled": "Filled automatically",
@@ -44,6 +47,8 @@ def calculate_metric(persona_path: str, form_id: str = "berlin-anmeldung"):
         }.get(status, status)
         
         print(f"{desc:25}: {count:2d} ({pct:5.1f}%)")
+        
+    return results
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
