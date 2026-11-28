@@ -14,3 +14,5 @@ find . -name requirements.txt -not -path './.git/*' | while read -r req; do
 done
 
 command -v gh >/dev/null || echo "note: gh CLI not installed; agents can't open issues/labels from the shell"
+
+command -v gemini >/dev/null && gemini mcp add aikido npx -y @aikidosec/mcp@latest || echo "note: gemini CLI not installed; skipping Aikido MCP server installation"
