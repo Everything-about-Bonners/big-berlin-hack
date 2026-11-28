@@ -1,4 +1,5 @@
 # Status
+- Sat 17:58 #219 #217: Experience Polish: Show a loading state for the PDF preview iframe
 - Sat 17:55 #231 #229: Create a visual architecture diagram (slide) for the pitch
 - Sat 17:53 #233 #228: Proof: Add e2e test for SMS reminder scheduling (demo step 6)
 - Sat 17:53 #251 #242: Create docs/SOURCES.md to track official sources and agent models
