@@ -567,8 +567,11 @@ def _ask_live(
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
     if not situation.to_city:
-        situation.to_city = "Berlin"
-        situation.city_assumed = True
+        if guessed_city and city_key(guessed_city) != "berlin":
+            situation.to_city = guessed_city
+        else:
+            situation.to_city = "Berlin"
+            situation.city_assumed = True
 
     step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
                        + (f" · {situation.from_city} → {situation.to_city}" if situation.from_city else
