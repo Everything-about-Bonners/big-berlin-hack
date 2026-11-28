@@ -9,6 +9,7 @@ import httpx
 from fastapi import HTTPException
 
 from app.config import TIMEOUT_S, key_mode, require
+from app.forms import load_schema
 from app.integrations import stub_data
 from app.integrations.tavily import Page
 from app.models import ChecklistItem, Situation, Source
@@ -340,3 +341,49 @@ def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tu
     ans = "This is a stub answer to your follow-up question."
     src = _cite(pages, "/dienstleistung/120686")
     return ans, [src] if src else []
+
+
+def map_fields(message: str, form_id: str) -> dict[str, str]:
+    """Map free-text to form fields. Sensitive keys are filtered before calling the LLM."""
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
+    schema = load_schema(form_id)
+    
+    # Filter out sensitive and signature fields
+    safe_fields = [
+        {"key": f.key, "label": f.label, "type": f.type, "options": f.options} 
+        for f in schema.fields if not f.sensitive and not f.signature
+    ]
+
+    if not IMPLEMENTED or not key:
+        return {}
+
+    prompt = (
+        f"Map the following message to the provided form fields.\n\nMessage: {message}\n\n"
+        f"Form fields: {json.dumps(safe_fields)}\n\n"
+        "Return a JSON object with the mapped keys and their values. Dates must be in YYYY-MM-DD. "
+        "Omit any keys that cannot be confidently mapped from the message."
+    )
+    
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+        }
+    }
+    # Key goes in a header, never the URL: httpx error messages include the URL.
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+
+    try:
+        resp = httpx.post(url, json=payload, headers={"x-goog-api-key": key}, timeout=TIMEOUT_S)
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        result = json.loads(text)
+        
+        safe_keys = {f["key"] for f in safe_fields}
+        return {k: str(v) for k, v in result.items() if k in safe_keys and isinstance(v, (str, int, float, bool))}
+    except Exception as e:
+        # Never copy raw exception text (may contain request details); report type + status only.
+        status = getattr(getattr(e, "response", None), "status_code", "")
+        raise RuntimeError(f"Gemini map_fields failed: {type(e).__name__} {status}".strip()) from None
+
