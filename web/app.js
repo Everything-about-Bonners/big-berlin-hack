@@ -650,7 +650,7 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
       const wait = add("ai", "…");
       try {
         const r = await api(`/api/cases/${state.caseId}/followup`, { method: "POST",
-          body: JSON.stringify({ message: step ? `About the step "${step}": ${q}` : q }) });
+          body: JSON.stringify({ message: q, context: step ? `the step "${step}"` : null }) });
         wait.textContent = r.answer || "Sorry, I have no answer to that.";
       } catch (err) {
         wait.textContent = `Sorry, that did not work: ${err.message || err}`; wait.classList.add("bc-error");

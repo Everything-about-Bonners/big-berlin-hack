@@ -635,7 +635,8 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
 
 
 def answer_followup(
-    situation: Situation, message: str, pages: list[Page], timeout: float = 25.0, context: str | None = None
+    situation: Situation, message: str, pages: list[Page], timeout: float = 25.0, context: str | None = None,
+    plan: list[str] | None = None,
 ) -> tuple[str, list[Source]]:
     """Answer a follow-up question based on the official pages."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
@@ -657,8 +658,12 @@ def answer_followup(
             pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
             
         system_instruction = (
-            "You are BureauCat, a helpful assistant. Answer the user's follow-up question based "
-            "ONLY on the provided pages. "
+            "You are BureauCat, a helpful assistant. Answer the user's follow-up question about THEIR goal and plan "
+            "(given below). Questions are often short, vague or misspelled (e.g. 'waht is the cost?'): interpret "
+            "them in the context of the goal and the plan, never ask what procedure they mean when the goal says it. "
+            "Base the answer on the provided pages; if they don't cover it, give the generally known answer for "
+            "this procedure, say it is general information and which office confirms it. "
+            "Answer in the user's language. Keep it short and concrete (fees in euros, deadlines, documents). "
             "If the user asks about a service and key details are missing from their situation "
             "(e.g., number of children or twins for Kindergeld, rent amount for Wohngeld), "
             "ask them conversationally for this missing information so you can give a precise answer. "
@@ -672,14 +677,17 @@ def answer_followup(
         
         user_prompt = (
             f"User situation:\n"
+            f"Goal: {situation.topic or situation.service}\n"
             f"Service: {situation.service}\n"
             f"From: {situation.from_city}\n"
             f"To: {situation.to_city}\n"
             f"People: {situation.people}\n"
             f"Language: {situation.language}\n\n"
         )
+        if plan:
+            user_prompt += "Their plan (checklist steps):\n" + "".join(f"- {t}\n" for t in plan[:12] if t) + "\n"
         if context:
-            user_prompt += f"The user is currently viewing: {context}\n\n"
+            user_prompt += f"The user is viewing {context} (a hint; the question may be about the whole goal)\n\n"
         user_prompt += (
             f"Question: {message}\n\n"
             f"Pages:\n"

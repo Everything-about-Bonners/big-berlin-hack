@@ -761,7 +761,8 @@ def handle_followup(case: dict, message: str, context: str | None = None) -> Fol
     new_checklist_items stays empty for now (contract allows an empty list)."""
     situation = Situation(**case["situation"])
     city = situation.to_city or "Berlin"
-    query = f"{message} {city} {situation.service}"
+    topic = situation.topic or situation.service
+    query = f"{message} {topic} {city}"[:300]   # the goal gives a short or sloppy question its meaning
     domains = city_domains(city)
     raw_pages = tavily.search_official(query, domains=domains)
     pages = []
@@ -769,7 +770,8 @@ def handle_followup(case: dict, message: str, context: str | None = None) -> Fol
         host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
         if any(host == d or host.endswith("." + d) for d in domains):
             pages.append(p)
-    answer, sources = gemini.answer_followup(situation, message, pages, context=context)
+    plan = [i.get("title", "") for i in case.get("checklist") or [] if isinstance(i, dict)]
+    answer, sources = gemini.answer_followup(situation, message, pages, context=context, plan=plan)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
         answer = f"{answer}\n\nSources:\n{cited}"

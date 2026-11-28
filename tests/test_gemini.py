@@ -211,4 +211,4 @@ def test_answer_followup_includes_context(monkeypatch):
 
     gemini.answer_followup(situation, "Hello?", pages, context="checklist pane")
     assert len(captured_prompt) == 1
-    assert "The user is currently viewing: checklist pane" in captured_prompt[0]
+    assert "The user is viewing checklist pane" in captured_prompt[0]
