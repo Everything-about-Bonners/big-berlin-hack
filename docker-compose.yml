@@ -23,17 +23,51 @@ x-app: &app
   stop_grace_period: 60s # uvicorn finishes in-flight answers on SIGTERM
 
 services:
+  # Shared state for all app workers and both blue/green containers: answer + page caches, rate limits,
+  # request coalescing, the reminder lock, metrics. Cache only: no persistence, 256 MB cap with LRU eviction
+  # (every key has a TTL). Not published: only reachable on the compose network. The app falls back to a
+  # per-container SQLite store if it is down.
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb",
+              "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 320m
+    pids_limit: 64
+    security_opt:
+      - no-new-privileges:true
+    user: "999:1000"          # the image's redis user: no root, no capabilities needed
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /data:size=8m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
   app:
     <<: *app
     build: .
+    depends_on:
+      redis:
+        condition: service_started
+        required: false
     environment:
       REMINDERS_ENABLED: "${REMINDERS_ENABLED:-1}"
+      REDIS_URL: "redis://redis:6379/0"
     ports:
       - "127.0.0.1:${BLUE_PORT:-8000}:8000"   # Caddy on the VM proxies https://35-234-86-120.sslip.io -> here
   app-green:
     <<: *app
     profiles: ["green"]
+    depends_on:
+      redis:
+        condition: service_started
+        required: false
     environment:
       REMINDERS_ENABLED: "0"   # temporary container: the blue one sends the SMS reminders
+      REDIS_URL: "redis://redis:6379/0"
     ports:
       - "127.0.0.1:${GREEN_PORT:-8001}:8000"

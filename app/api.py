@@ -1,14 +1,19 @@
 """HTTP API. Every endpoint here is listed in docs/ARCHITECTURE.md "Contracts"."""
 
+import asyncio
+import contextvars
+import json
 import logging
 import os
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import agent, auth, config, forms
+from app import agent, auth, config, forms, metrics, safety
 from app.forms import filler
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, gradium, vonage
@@ -40,7 +45,7 @@ from app.models import SecureFields as SecureFieldsIn
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/"
-CASE_WRITE_RETRIES = 10
+CASE_WRITE_RETRIES = 16       # x 0.5 s: the case is written in the background right after the answer
 DRAIN_FILE = os.environ.get("DRAIN_FILE", "/tmp/bureaucat-draining")
 
 
@@ -75,9 +80,11 @@ def health() -> HealthResponse:
 def ready() -> JSONResponse:
     """Load-balancer readiness (Caddy active health check). 409 while draining for a blue/green deploy,
     so Caddy moves traffic away before the container stops (4xx on purpose: it is expected, not an error)."""
+    streams = metrics.open_streams()       # scripts/deploy.sh waits for 0 before stopping a draining container
     if os.path.exists(DRAIN_FILE):
-        return JSONResponse({"ready": False, "detail": "draining for deploy"}, status_code=409)
-    return JSONResponse({"ready": True})
+        return JSONResponse({"ready": False, "detail": "draining for deploy", "open_streams": streams},
+                            status_code=409)
+    return JSONResponse({"ready": True, "open_streams": streams})
 
 
 @router.get("/metrics/funnel", response_model=FunnelMetrics)
@@ -86,52 +93,101 @@ def funnel_metrics() -> FunnelMetrics:
     return FunnelMetrics(**metrics)
 
 
+# Answers run on a bounded pool per worker (not one raw thread per request, not Starlette's shared pool of 40):
+# a full pool queues the request and the stream tells the user so instead of failing.
+ASK_THREADS = int(os.environ.get("ASK_THREADS", "48"))
+_ask_pool = ThreadPoolExecutor(max_workers=ASK_THREADS, thread_name_prefix="ask")
+_ask_active = 0
+_ask_mu = threading.Lock()
+
+
+def _check_length(req: AskRequest) -> None:
+    if len(req.message) > safety.MAX_MESSAGE_CHARS:
+        raise HTTPException(413, safety.TOO_LONG)
+
+
 @router.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest, background: BackgroundTasks) -> AskResponse:
     # MissingKey -> 503 via the handler in app/main.py. The case is written to ClickHouse after the response.
+    _check_length(req)
     return agent.ask(req, defer=background.add_task)
 
 
 @router.post("/ask/stream")
-def ask_stream(req: AskRequest):
-    """Same as /ask, but streams the agent's steps as server-sent events, then the final result."""
-    import json as _json
-    import queue
-    import threading
+async def ask_stream(req: AskRequest):
+    """Same as /ask, but streams the agent's steps as server-sent events, then the final result.
+    Fully async on the event loop: the agent runs on the ask pool and hands events over an asyncio.Queue."""
+    global _ask_active
+    _check_length(req)
+    loop = asyncio.get_running_loop()
+    q: asyncio.Queue = asyncio.Queue()
 
-    from fastapi.responses import StreamingResponse
-
-    q: queue.Queue = queue.Queue()
+    def put(item) -> None:
+        loop.call_soon_threadsafe(q.put_nowait, item)
 
     deferred: list = []
 
     def run():
+        global _ask_active
         try:
-            res = agent.ask(req, progress=lambda kind, text: q.put({"type": "step", "kind": kind, "text": text}),
-                            on_item=lambda item: q.put({"type": "item", "data": item.model_dump()}),
+            res = agent.ask(req, progress=lambda kind, text: put({"type": "step", "kind": kind, "text": text}),
+                            on_item=lambda item: put({"type": "item", "data": item.model_dump()}),
                             defer=deferred.append)
-            q.put({"type": "result", "data": res.model_dump()})
+            put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
-            q.put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
+            put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
         except Exception as e:  # noqa: BLE001 - surfaced to the UI, logged by the middleware
-            logging.getLogger(__name__).exception("ask stream failed")
-            q.put({"type": "error", "status": 500, "detail": str(e)[:300]})
+            log.exception("ask stream failed")
+            put({"type": "error", "status": 500, "detail": str(e)[:300]})
         finally:
-            q.put(None)
+            put(None)
             for fn in deferred:     # case write after the answer is out (never blocks it)
                 fn()
+            with _ask_mu:
+                _ask_active -= 1
 
-    threading.Thread(target=run, daemon=True).start()
+    with _ask_mu:
+        _ask_active += 1
+        queued = max(0, _ask_active - ASK_THREADS)
+    if queued:
+        metrics.inc("bbh_provider_queued_total", provider="ask_pool")
+        q.put_nowait({"type": "step", "kind": "queue",
+                      "text": f"High demand right now: your answer starts in about {max(2, queued * 4 // 3)} s…"})
+    _ask_pool.submit(contextvars.copy_context().run, run)
+    start = time.perf_counter()
 
-    def events():
-        while True:
-            item = q.get()
-            if item is None:
-                return
-            yield f"data: {_json.dumps(item, ensure_ascii=False)}\n\n"
+    async def events():
+        metrics.stream_opened()
+        content = False
+        try:
+            while True:
+                item = await q.get()
+                if item is None:
+                    return
+                if item["type"] in ("item", "result") and not content:
+                    content = True
+                    metrics.observe("bbh_ask_seconds", time.perf_counter() - start, phase="first_content")
+                if item["type"] == "result":
+                    metrics.observe("bbh_ask_seconds", time.perf_counter() - start, phase="answer")
+                yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
+        finally:
+            metrics.stream_closed()
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@router.get("/metrics", include_in_schema=False)
+def prometheus_metrics() -> PlainTextResponse:
+    """Prometheus text format: latency histograms per route and integration, cache hits, coalesced and
+    rate-limited requests, provider errors. Aggregated over all workers and containers via Redis."""
+    return PlainTextResponse(metrics.prometheus_text(), media_type="text/plain; version=0.0.4")
+
+
+@router.get("/metrics/summary")
+def metrics_summary() -> JSONResponse:
+    """Key numbers as JSON for the brain dashboard (see docs/ARCHITECTURE.md)."""
+    return JSONResponse(metrics.summary(), headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/forms/{form_id}", response_model=FormSchema)

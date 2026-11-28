@@ -84,7 +84,9 @@ Rules:
 ### `POST /api/ask/stream`: same request, server-sent events
 Same request body, limits and final answer as `/api/ask`, streamed as `text/event-stream`; each event is one
 `data: <json>` line followed by a blank line:
-- `{"type": "step", "kind": "understand|understood|search|found|write|done", "text": "..."}`: live progress.
+- `{"type": "step", "kind": "understand|understood|search|found|write|done|queue", "text": "..."}`: live progress.
+  `queue` = high demand: the answer is waiting for a free slot or for an identical question asked a moment
+  earlier ("High demand right now: your answer starts in about N s…"). Show it like any other step.
 - `{"type": "item", "data": <ChecklistItem>}`: one checklist item, sent the moment Gemini has written it
   (already sourced, `due` filled in code). Show it immediately. Items may arrive 0..n times.
 - `{"type": "result", "data": <AskResponse>}`: the complete answer, exactly what `/api/ask` returns. It is
@@ -92,10 +94,31 @@ Same request body, limits and final answer as `/api/ask`, streamed as `text/even
   added or swapped there).
 - `{"type": "error", "status": 503, "detail": "..."}`: the request failed.
 
+Questions longer than 1000 characters (`ASK_MAX_CHARS`) get `413 {"detail": "..."}` on both endpoints.
+Messages that try to override the assistant's instructions ("ignore all previous instructions", "reveal your
+system prompt") get an `out_of_scope`-style answer without any Gemini/Tavily call (`app/safety.py`).
+
 ### `GET /api/ready`
-Load-balancer readiness for Caddy's active health check: `200 {"ready": true}`, or
-`409 {"ready": false}` while the container drains during a blue/green deploy. Not for humans or monitoring
-(use `/api/health`).
+Load-balancer readiness for Caddy's active health check: `200 {"ready": true, "open_streams": 0}`, or
+`409 {"ready": false, "open_streams": N}` while the container drains during a blue/green deploy.
+`open_streams` = `/api/ask/stream` responses still open in this container; `scripts/deploy.sh` waits for 0 (max
+60 s) before stopping a draining container. Not for humans or monitoring (use `/api/health`).
+
+### `GET /api/metrics` (Prometheus text) and `GET /api/metrics/summary` (JSON)
+Counters and histograms aggregated over all workers and both containers through Redis (`# scope: cluster`;
+`scope: process` = Redis down, this worker only). Series: `bbh_http_requests_total{route,method,status}`,
+`bbh_http_request_duration_seconds{route,method}` (time to response start), `bbh_ask_seconds{phase=first_content|answer}`,
+`bbh_integration_duration_seconds{provider,op}`, `bbh_integration_calls_total`, `bbh_integration_errors_total`,
+`bbh_cache_total{cache=answer|situation|tavily|map_fields,result=hit|miss}`, `bbh_coalesced_total{kind}`,
+`bbh_rate_limited_total{scope=ip|global}`, `bbh_provider_queued_total`, `bbh_provider_degraded_total{reason}`,
+`bbh_gemini_tokens_total{model,kind}`, `bbh_blocked_messages_total`, `bbh_open_streams`.
+The summary is the small JSON for the brain dashboard:
+`{"scope", "store": "redis|sqlite", "requests", "error_rate_5xx", "ask": {"streams", "first_content_p50_s",
+"first_content_p95_s", "answer_p50_s", "answer_p95_s", "open_streams_here"}, "cache_hit_rate": {...},
+"coalesced", "rate_limited": {"ip", "global"}, "providers": {"gemini|tavily|clickhouse": {"calls", "errors",
+"p95_s", "queued", "degraded"}}, "gemini_tokens", "quota_today": {"gemini|tavily": {"used", "cap"}},
+"circuits": {"gemini": false, "tavily": false}, "blocked_messages"}`. Totals count since Redis started;
+quantiles are estimated from the histogram buckets. No personal data in either.
 
 ### `GET /api/forms/{form_id}`: demo step 3
 ```json
@@ -231,8 +254,18 @@ offline), `thumbnail.py`. See README "Add a city form".
   image, start `app-green` on :8001, wait for `/api/ready`, smoke test (`POST /api/ask` with the demo question must
   return ≥ 3 sourced steps). On failure green is removed, the old image tag restored, blue keeps serving and the
   script exits 1 (the brain tickets it). On success blue drains (`/api/ready` → 409, Caddy moves traffic to green),
-  stops gracefully (in-flight answers finish), is recreated with the new image, and green is drained and removed.
-  At rest the live container is always `app` on :8000.
+  waits until its open answer streams are done (`open_streams` in `/api/ready`, max 60 s), stops gracefully, is
+  recreated with the new image, and green is drained the same way and removed. At rest the live container is
+  always `app` on :8000.
+- **Redis** (compose service `redis`, not published, no persistence, 256 MB LRU): shared answer cache, Tavily page
+  cache (24 h), map_fields cache, rate limits (per IP + global), request coalescing locks, the reminder lock and
+  metrics, for all workers and both containers, so caches survive deploys. If it is down the app logs a warning
+  and uses a per-container SQLite store on `/tmp` (`app/store.py`); nothing fails.
+- **Scale (see `/srv/bbh/SCALE_REPORT.md` on the VM, `loadtest/`):** answers run on a bounded pool per worker
+  (`ASK_THREADS`); Gemini/Tavily calls go through `app/providers.py` (semaphore per provider, circuit breaker:
+  5 failures in 30 s → 60 s on the fallback path, daily caps → cached / hand-checked pages); identical
+  questions asked at the same time share one Gemini/Tavily run (`app/singleflight.py`). Background jobs (SMS
+  reminders) run once across all workers and containers via a Redis lock with TTL.
 - **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000` with 3 workers
   (`WEB_CONCURRENCY`), `mem_limit: 1g`, graceful shutdown.
 - **Env:** compose reads `env_file: /etc/bbh/app.env` (optional) on the VM.
@@ -261,3 +294,13 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `AGENT_CACHE_TTL_S`, `AGENT_SITUATION_CACHE_TTL_S` | agent.py | exact-message cache (24 h), situation cache (6 h) |
 | `WEB_CONCURRENCY` | Dockerfile | uvicorn worker processes (3) |
 | `REMINDERS_ENABLED` | main.py | `0` on the temporary green container: SMS reminders go out once |
+| `REDIS_URL` | store.py | shared store (`redis://redis:6379/0` in compose); unset = per-container SQLite |
+| `GLOBAL_RATE_LIMIT_PER_MIN` | guard.py | all clients together on `/api/ask*` (600) |
+| `LOADTEST_TOKEN` | guard.py | optional: load tests through Caddy are limited per `X-Loadtest-Client` |
+| `ASK_MAX_CHARS` | safety.py | max question length (1000) |
+| `ASK_THREADS`, `SYNC_THREADS` | api.py, main.py | answer pool (48) and sync-endpoint pool (100) per worker |
+| `GEMINI_MAX_CONCURRENT`, `TAVILY_MAX_CONCURRENT` | providers.py | concurrent calls per worker (12, 4) |
+| `GEMINI_DAILY_CAP`, `TAVILY_DAILY_CAP` | providers.py | live calls per day before falling back (5000, 300) |
+| `BREAKER_FAILURES`, `BREAKER_WINDOW_S`, `BREAKER_OPEN_S` | providers.py | circuit breaker (5, 30, 60) |
+| `TAVILY_CACHE_TTL_S`, `AGENT_COALESCE_WAIT_S` | tavily.py, agent.py | page cache (24 h), max wait for an identical in-flight question (40 s) |
+| `CLICKHOUSE_TIMEOUT_S` | clickhouse.py | read timeout (8 s, connect 3 s) |

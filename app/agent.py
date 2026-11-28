@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
-from app import forms, store
+from app import forms, metrics, providers, safety, singleflight, store
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
@@ -224,6 +224,9 @@ _cache: dict[str, _CacheEntry] = {}
 CACHE_TTL_S = float(os.environ.get("AGENT_CACHE_TTL_S", "86400"))  # 24 hours
 SITUATION_TTL_S = float(os.environ.get("AGENT_SITUATION_CACHE_TTL_S", str(6 * 3600)))  # 6 hours
 MAX_CACHED_MESSAGE = 500
+MAP_FIELDS_TTL_S = 3600.0
+# Identical questions asked at the same moment wait this long for the first one's answer (single-flight).
+COALESCE_WAIT_S = float(os.environ.get("AGENT_COALESCE_WAIT_S", "40"))
 
 
 def clear_cache() -> None:
@@ -386,11 +389,21 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
     """Form fields Gemini can read from the message (sensitive keys are filtered in map_fields)."""
     if not form_id or form_id == "not-supported":
         return {}
+    # Same message + form = same fields: repeated questions (the demo sentence) skip this Gemini call.
+    key = f"mapf:{form_id}:{_cache_key(message)}"
+    cached = store.get(key) if is_cache_enabled() else None
+    if cached is not None:
+        metrics.inc("bbh_cache_total", cache="map_fields", result="hit")
+        return cached
+    metrics.inc("bbh_cache_total", cache="map_fields", result="miss")
     try:
-        return gemini.map_fields(message, form_id)
+        fields = gemini.map_fields(message, form_id)
     except Exception as e:  # noqa: BLE001 - prefill is best effort
         log.warning("map_fields failed: %s", type(e).__name__)
         return {}
+    if isinstance(fields, dict) and fields and is_cache_enabled():
+        store.put(key, fields, MAP_FIELDS_TTL_S)
+    return fields
 
 
 def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer,
@@ -432,12 +445,38 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
         return max(1.0, budget_s - (time.monotonic() - start_time))
 
     today = today or date.today()
+    reason = safety.injection_reason(req.message)
+    if reason:                                   # no provider call, no case
+        metrics.inc("bbh_blocked_messages_total", reason=reason)
+        return AskResponse(case_id="", situation=Situation(service="out_of_scope", topic="blocked"),
+                           answer=safety.BLOCKED_ANSWER, checklist=[], form_id="", mode=integration_modes())
     cacheable_message = is_cache_enabled() and len(req.message.strip()) <= MAX_CACHED_MESSAGE
-    if cacheable_message:
-        entry = _cache_get(_cache_key(req.message), CACHE_TTL_S)
-        if entry:
-            return _cached_response(entry, req, today, step, defer)
+    queue_said = []
 
+    def on_queue(seconds: int) -> None:
+        if not queue_said:
+            queue_said.append(seconds)
+            step("queue", f"High demand right now: your answer starts in about {seconds} s…")
+
+    token = providers.on_queue.set(on_queue)
+    lease = None
+    try:
+        if cacheable_message:
+            ck = _cache_key(req.message)
+            entry, lease = singleflight.lead_or_wait(
+                f"answer:{ck}", lambda: _cache_get(ck, CACHE_TTL_S), wait_s=COALESCE_WAIT_S, kind="answer",
+                on_wait=lambda: step("queue", "Someone just asked the same question: sharing that answer…"))
+            metrics.inc("bbh_cache_total", cache="answer", result="hit" if entry else "miss")
+            if entry:
+                return _cached_response(entry, req, today, step, defer)
+        return _ask_live(req, today, step, on_item, defer, rem, cacheable_message)
+    finally:
+        if lease:
+            lease.release()
+        providers.on_queue.reset(token)
+
+
+def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool) -> AskResponse:
     # Speculative search: start the likely Tavily searches from the raw message while Gemini reads it.
     speculative: dict[tuple[str, str], Future] = {}
     guessed_service, guessed_city = classify(req.message), guess_city(req.message)
@@ -463,11 +502,26 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
     city = situation.to_city or "Berlin"
 
     skey = situation_key(situation) if is_cache_enabled() else None
+    sit_lease = None
     if skey:
-        entry = _cache_get(f"sit:{skey}", SITUATION_TTL_S)
+        entry, sit_lease = singleflight.lead_or_wait(
+            f"sit:{skey}", lambda: _cache_get(f"sit:{skey}", SITUATION_TTL_S), wait_s=COALESCE_WAIT_S,
+            kind="situation",
+            on_wait=lambda: step("queue", "Someone in the same situation just asked: sharing that answer…"))
+        metrics.inc("bbh_cache_total", cache="situation", result="hit" if entry else "miss")
         if entry:
             return _cached_response(entry, req, today, step, defer, situation=situation)
+    try:
+        return _answer(req, today, step, on_item, defer, rem, cacheable_message, situation, city, skey,
+                       guessed_service, guessed_city, speculative)
+    finally:
+        if sit_lease:
+            sit_lease.release()
 
+
+def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool,
+            situation: Situation, city: str, skey: str | None, guessed_service: str, guessed_city: str,
+            speculative: dict) -> AskResponse:
     form_id = determine_form_id(city, situation.service, situation.topic, req.message)
     if form_id == "not-supported" and situation.from_city:
         # Deregistration happens in the city you LEAVE (to_city may be abroad or empty).

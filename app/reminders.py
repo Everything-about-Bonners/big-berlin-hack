@@ -3,6 +3,7 @@ Owner: lane:core."""
 
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 from datetime import datetime, timezone
 
 from app.integrations import clickhouse, vonage
@@ -10,14 +11,18 @@ from app.integrations import clickhouse, vonage
 logger = logging.getLogger(__name__)
 
 
-async def reminder_worker_loop() -> None:
+async def reminder_worker_loop(still_leader: Callable[[], Awaitable[bool]] | None = None) -> None:
     """Background loop that reads due reminders and sends SMS.
+    still_leader() is awaited before every pass; when it returns False (we lost the single-instance lock)
+    the loop returns, so a reminder is never sent by two workers.
 
     The Vonage and ClickHouse calls are blocking, so they run in a worker
     thread; otherwise a slow HTTP call would freeze the FastAPI event loop.
     """
     warned_not_implemented = False
     while True:
+        if still_leader is not None and not await still_leader():
+            return
         try:
             now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
             due_reminders = await asyncio.to_thread(clickhouse.get_due_reminders, now_iso)

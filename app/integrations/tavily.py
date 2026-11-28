@@ -5,27 +5,37 @@ Failure policy (the demo must not break): if the live call fails or returns no o
 we fall back to the hand-checked pages in stub_data (they keep their own as_of date) and mode()
 says so. With AMTSHELFER_ALLOW_STUBS=0 the failure raises IntegrationError instead (HTTP 502)."""
 
+import hashlib
+import json
 import logging
+import os
+import time
 from datetime import date
 
 import httpx
 from pydantic import BaseModel
 
+from app import singleflight
 from app.config import TIMEOUT_S, IntegrationError, allow_stubs, key_mode, require
 from app.domains import OFFICIAL_DOMAINS, is_official, official_domains, settings  # noqa: F401 (re-export)
 from app.integrations import stub_data
+from app.providers import InstrumentedClient
 
 log = logging.getLogger(__name__)
 
 IMPLEMENTED = True
 SEARCH_URL = "https://api.tavily.com/search"
 
-# Live results only, keyed by (query, max_results, day) so as_of never goes stale and the stub
-# is never cached (setting the key later takes effect on the next call).
-_cache: dict[tuple[str, int, str], list["Page"]] = {}
+# Live results only (the stub is never cached), in the shared store (Redis: all workers and containers, kept
+# across deploys) for PAGE_TTL_S. Every page keeps the date it was fetched (as_of). Identical searches running
+# at the same moment share one Tavily call (app/singleflight.py): the free tier has ~1000 credits a month.
+PAGE_TTL_S = float(os.environ.get("TAVILY_CACHE_TTL_S", str(24 * 3600)))
+_cache: dict[str, tuple[float, list["Page"]]] = {}      # per-process copy (L1): key -> (expires, pages)
 _last_fallback: str | None = None
 # One pooled client per process (thread-safe): keep-alive saves the TLS handshake on every search.
-_client = httpx.Client(timeout=TIMEOUT_S, limits=httpx.Limits(max_connections=32, max_keepalive_connections=16))
+# Wrapped: backpressure, circuit breaker, daily cap, metrics (app/providers.py).
+_client = InstrumentedClient("tavily", httpx.Client(
+    timeout=TIMEOUT_S, limits=httpx.Limits(max_connections=32, max_keepalive_connections=16)))
 
 
 class Page(BaseModel):
@@ -75,7 +85,6 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
                     domains: list[str] | None = None) -> list[Page]:
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
-    global _last_fallback
     key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
     if not IMPLEMENTED or key is None:
         return _stub_pages(max_results)
@@ -83,10 +92,43 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
     if domains is not None:
         domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in official_domains())] or None
 
-    cache_key = (query, max_results, date.today().isoformat(), tuple(domains or ()))
-    if cache_key in _cache:
-        return _cache[cache_key]
+    cache_key = hashlib.sha256(json.dumps([query, max_results, sorted(domains or ())]).encode()).hexdigest()
+    cached, lease = singleflight.lead_or_wait(f"tavily:{cache_key}", lambda: _cache_get(cache_key),
+                                              wait_s=15, kind="tavily")
+    if cached is not None:
+        return cached
+    try:
+        return _search_live(key, query, max_results, client, domains, cache_key)
+    finally:
+        lease.release()
 
+
+def _cache_get(cache_key: str) -> list[Page] | None:
+    from app import metrics, store
+    hit = _cache.get(cache_key)
+    if hit and hit[0] > time.time():
+        metrics.inc("bbh_cache_total", cache="tavily", result="hit")
+        return hit[1]
+    raw = store.get(f"tavily:{cache_key}")
+    if raw is not None:
+        pages = [Page(**p) for p in raw]
+        _cache_local(cache_key, pages)
+        metrics.inc("bbh_cache_total", cache="tavily", result="hit")
+        return pages
+    return None
+
+
+def _cache_local(cache_key: str, pages: list[Page]) -> None:
+    if len(_cache) > 500:
+        _cache.clear()
+    _cache[cache_key] = (time.time() + min(PAGE_TTL_S, 600), pages)   # L1 for 10 min, the store holds 24 h
+
+
+def _search_live(key: str, query: str, max_results: int, client: httpx.Client | None,
+                 domains: list[str] | None, cache_key: str) -> list[Page]:
+    global _last_fallback
+    from app import metrics, store
+    metrics.inc("bbh_cache_total", cache="tavily", result="miss")
     try:
         # Official (government) pages first; the open web only fills gaps, labelled as unofficial in the UI.
         pages = [p for p in _live_search(key, query, max_results, client, domains or official_domains())
@@ -106,5 +148,6 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         _last_fallback = str(e)
         return _stub_pages(max_results)
     _last_fallback = None
-    _cache[cache_key] = pages
+    _cache_local(cache_key, pages)
+    store.put(f"tavily:{cache_key}", [p.model_dump() for p in pages], PAGE_TTL_S)
     return pages

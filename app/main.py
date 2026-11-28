@@ -1,22 +1,24 @@
 """App entry point: API under /api, static frontend (web/) at /. Run: uvicorn app.main:app --port 8000"""
 
 import asyncio
-import fcntl
 import hashlib
 import logging
 import os
 import re
+import time
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 
+import anyio.to_thread
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app import metrics, store
 from app.api import router
 from app.config import IntegrationError, MissingKey
 from app.guard import AskGuard
@@ -28,24 +30,26 @@ from app.reminders import reminder_worker_loop
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
-REMINDER_LOCK = os.environ.get("REMINDER_LOCK", "/tmp/bureaucat-reminders.lock")
+REMINDER_LOCK_TTL_S = 150      # > one reminder pass (60 s sleep + work); renewed before every pass
 
 
 async def single_reminder_worker() -> None:
-    """With several uvicorn workers, only the one holding the file lock sends reminders (no duplicate SMS).
-    The others retry every minute, so a crashed holder is replaced."""
+    """Exactly one reminder sender across all workers AND containers: a store lock with a TTL (Redis; per
+    container SQLite if Redis is down). The holder renews it before every pass; if it dies, the lock expires
+    and another worker takes over within REMINDER_LOCK_TTL_S + 60 s. Others retry every minute."""
     while True:
-        fh = open(REMINDER_LOCK, "w")
-        try:
-            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            fh.close()
+        token = await asyncio.to_thread(store.acquire, "reminders", REMINDER_LOCK_TTL_S)
+        if token is None:
             await asyncio.sleep(60)
             continue
+
+        async def still_leader(token: str = token) -> bool:
+            return await asyncio.to_thread(store.renew, "reminders", token, REMINDER_LOCK_TTL_S)
+
         try:
-            await reminder_worker_loop()
+            await reminder_worker_loop(still_leader)
         finally:
-            fh.close()
+            await asyncio.to_thread(store.release, "reminders", token)
 
 
 class _QuietReady(logging.Filter):
@@ -61,6 +65,11 @@ logging.getLogger("uvicorn.access").addFilter(_QuietReady())
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # REMINDERS_ENABLED=0 on the temporary green container (and staging), so SMS reminders go out only once.
+    # Sync endpoints (forms, PDFs, case pages) run on Starlette's thread pool: 40 threads by default is too few for
+    # 100 simultaneous users per worker; streams no longer use it (they run on their own pool, see app/api.py).
+    anyio.to_thread.current_default_thread_limiter().total_tokens = int(os.environ.get("SYNC_THREADS", "100"))
+    if not store.redis_ok() and os.environ.get("REDIS_URL"):
+        logging.getLogger(__name__).warning("redis not reachable at startup: caches and limits are per container")
     enabled = os.environ.get("REMINDERS_ENABLED", "1") != "0"
     task = asyncio.create_task(single_reminder_worker() if enabled else asyncio.sleep(0))
     yield
@@ -104,12 +113,20 @@ async def log_errors(request: Request, call_next):
     
     exc = None
     response = None
+    started = time.perf_counter()
     try:
         response = await call_next(request)
     except Exception as e:
         exc = e
     
     status_code = response.status_code if response else 500
+    route = request.scope.get("route")
+    path = getattr(route, "path", None)
+    label = path if path and path.startswith("/api") else ("static" if path is not None else "unmatched")
+    if label not in ("/api/ready",):
+        metrics.observe("bbh_http_request_duration_seconds", time.perf_counter() - started, route=label,
+                        method=request.method)
+        metrics.inc("bbh_http_requests_total", route=label, method=request.method, status=f"{status_code // 100}xx")
     
     if status_code >= 500 or exc:
         detail = "Internal Server Error"

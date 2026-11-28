@@ -1,19 +1,25 @@
 """Abuse guard for the expensive endpoints (POST /api/ask, /api/ask/stream): per-client-IP rate limit and a
 request body cap. Pure ASGI middleware, so streaming responses are untouched.
 
-Counters live in the shared store (app/store.py): one limit per container, shared by all uvicorn workers.
-Limits: RATE_LIMIT_PER_MIN (default 10) and RATE_LIMIT_PER_DAY (default 100); RATE_LIMIT_ENABLED=0 turns it off.
+Counters live in the shared store (app/store.py): Redis, so the limits hold across all workers and containers
+(per container SQLite if Redis is down). Limits: RATE_LIMIT_PER_MIN (default 10) and RATE_LIMIT_PER_DAY
+(default 100) per client IP, plus GLOBAL_RATE_LIMIT_PER_MIN (default 600) for all clients together: an automated
+flood gets a 429 before it can burn the Gemini/Tavily quota. RATE_LIMIT_ENABLED=0 turns it off.
+Load tests through Caddy: with LOADTEST_TOKEN set on the server, a request carrying the same X-Loadtest-Token
+is limited per X-Loadtest-Client value instead of per IP (each simulated user counts as one visitor).
 Client IP: Caddy is the only way in (the port is bound to 127.0.0.1) and it sets X-Forwarded-For to the real
 remote address, so the last X-Forwarded-For entry is trusted when the direct peer is a private address.
 Requests from inside (private address, with or without X-Forwarded-For: deploy smoke test, health checks,
 tools on the VM) are not limited."""
 
+import hmac
 import ipaddress
 import json
 import os
+import re
 import time
 
-from app import store
+from app import metrics, store
 
 GUARDED_PATHS = ("/api/ask", "/api/ask/stream")
 MAX_BODY = int(os.environ.get("ASK_MAX_BODY_BYTES", str(16 * 1024)))
@@ -43,6 +49,30 @@ def client_ip(scope) -> str | None:
     return None
 
 
+def loadtest_client(scope) -> str | None:
+    """'lt:<client>' when the request carries the server's LOADTEST_TOKEN, else None."""
+    token = os.environ.get("LOADTEST_TOKEN", "")
+    if not token:
+        return None
+    headers = dict(scope.get("headers") or [])
+    sent = headers.get(b"x-loadtest-token", b"").decode("latin-1")
+    if not sent or not hmac.compare_digest(sent, token):
+        return None
+    client = re.sub(r"[^\w.:-]", "", headers.get(b"x-loadtest-client", b"").decode("latin-1"))[:40]
+    return f"lt:{client or 'default'}"
+
+
+def check_global(now: float | None = None) -> int | None:
+    """Count one request against the global per-minute limit. None if allowed, else Retry-After seconds."""
+    now = now or time.time()
+    limit = int(os.environ.get("GLOBAL_RATE_LIMIT_PER_MIN", "600"))
+    if limit <= 0:
+        return None
+    if store.incr(f"rl:global:m:{int(now // 60)}", 120) > limit:
+        return int(60 - now % 60) + 1
+    return None
+
+
 def check_rate(ip: str, now: float | None = None) -> int | None:
     """Count one request for ip. Returns None if allowed, else the seconds to wait (Retry-After)."""
     now = now or time.time()
@@ -51,9 +81,9 @@ def check_rate(ip: str, now: float | None = None) -> int | None:
     kmin, kday = f"rl:{ip}:m:{minute}", f"rl:{ip}:d:{day}"
     if store.count(kday) >= per_day:
         return int(86400 - now % 86400) + 1
-    if store.count(kmin) >= per_min:
+    # incr first, then compare: with Redis this is atomic, so parallel requests cannot all slip through
+    if store.incr(kmin, 120) > per_min:
         return int(60 - now % 60) + 1
-    store.incr(kmin, 120)
     store.incr(kday, 2 * 86400)
     return None
 
@@ -83,10 +113,17 @@ class AskGuard:
             return await _send_json(send, 413, {"detail": "Your message is too long. Please keep it shorter "
                                                           "(a few sentences are enough)."})
 
-        ip = client_ip(scope)
+        ip = loadtest_client(scope) or client_ip(scope)
         if ip and os.environ.get("RATE_LIMIT_ENABLED", "1") != "0":
+            wait = check_global()
+            if wait is not None:
+                metrics.inc("bbh_rate_limited_total", scope="global")
+                return await _send_json(
+                    send, 429, {"detail": "BureauCat is very busy right now. Please try again in a minute."},
+                    headers=[(b"retry-after", str(wait).encode())])
             wait = check_rate(ip)
             if wait is not None:
+                metrics.inc("bbh_rate_limited_total", scope="ip")
                 per_min, per_day = _limits()
                 return await _send_json(
                     send, 429,

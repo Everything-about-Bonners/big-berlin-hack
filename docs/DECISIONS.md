@@ -203,3 +203,31 @@ one step at a time in a side pane. Code: `web/path.js` + `web/path.css`; `app.js
   ID expiry check, "what it unlocks" list, add-to-calendar.
 - Fonts from Google Fonts (Source Serif 4, Geist, Geist Mono), with system fallbacks.
 Rejected: a frontend framework (no build step, see 14:30).
+## 2026-11-28 — Redis as the shared store; single-flight; one reminder sender (scale)
+A `redis` compose service (redis:7.4-alpine, no persistence, 256 MB `allkeys-lru`, not published, non-root,
+read-only) holds the answer/situation caches, the Tavily page cache (24 h, was per process and per day), a
+map_fields cache (1 h), rate-limit counters, single-flight locks, the reminder lock and metrics, for all workers
+and both blue/green containers. Before, every deploy (several per hour today) emptied the caches. `app/store.py`
+keeps its API and falls back to the per-container SQLite store when Redis is unreachable (warning, retry after
+15 s). Identical questions (exact message, then the same situation after `understand`) and identical Tavily
+searches asked at the same time share one run (`app/singleflight.py`); waiters get a `queue` step and the
+leader's cached answer, and compute themselves if the leader produced nothing cacheable. SMS reminders: one
+sender across all workers and containers via a store lock with a 150 s TTL renewed before every pass (replaces
+the per-container file lock). Added dependency: `redis` (redis-py). Rejected: a separate `worker` service
+(one more container to deploy and watch for one loop).
+
+## 2026-11-28 — Backpressure, circuit breakers, daily caps, metrics (scale)
+Every pooled client (Gemini, Tavily, ClickHouse) is wrapped by `app/providers.InstrumentedClient`: semaphore per
+provider and worker (Gemini 12, Tavily 4; a waiting request is told "high demand, about N s"), circuit breaker
+for Gemini/Tavily (5 failures = 5xx/429/network in 30 s → 60 s of skipped calls, shared via the store), daily caps
+(Tavily 300 calls/day for the ~1000/month free tier, Gemini 5000), and latency/error/token metrics. A skipped call
+raises `ProviderSkipped` (an `httpx.TransportError`) so each integration's existing fallback runs unchanged
+(regex parser, deterministic checklist, hand-checked pages). `/api/ask/stream` is async: the agent runs on a
+bounded pool per worker (`ASK_THREADS` 48) and events go through an `asyncio.Queue`, so an open stream no longer
+holds one of Starlette's 40 sync threads. ClickHouse: `async_insert=1`; new cases with
+`wait_for_async_insert=0` (the case endpoints already retry a missing case, now up to 8 s), updates with
+`wait_for_async_insert=1` because the next read-modify-write must see them; 8 s read / 3 s connect timeouts.
+`/api/metrics` (Prometheus) and `/api/metrics/summary` (JSON for the brain) aggregate through Redis.
+Questions > 1000 chars → 413; a narrow prompt-injection pattern list answers without any provider call;
+global limit 600 asks/min on top of the per-IP limit. Deploys wait for open streams (max 60 s) before
+stopping a draining container.

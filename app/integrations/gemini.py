@@ -19,6 +19,7 @@ from app.forms import load_schema
 from app.integrations import stub_data
 from app.integrations.tavily import Page
 from app.models import ChecklistItem, Situation, Source
+from app.providers import InstrumentedClient, record_tokens
 
 IMPLEMENTED = True
 MODEL = "gemini-3.5-flash"
@@ -41,8 +42,9 @@ MAX_PAGES = 4               # pages passed to the checklist prompt
 PAGE_CHARS = 1500           # most relevant characters kept per page
 
 # One pooled client for the whole process (keep-alive saves the TLS handshake on every call). Thread-safe.
-_client = httpx.Client(timeout=TIMEOUT_S,
-                       limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=120))
+# Wrapped: backpressure (semaphore), circuit breaker, daily cap, latency/token metrics (app/providers.py).
+_client = InstrumentedClient("gemini", httpx.Client(
+    timeout=TIMEOUT_S, limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=120)))
 
 _CITY = r"([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)?)"
 
@@ -341,6 +343,8 @@ def _stream_model(key: str, payload: dict, model: str, timeout: float, on_obj: C
                 if not line.startswith("data:"):
                     continue
                 chunk = json.loads(line[5:])
+                if chunk.get("usageMetadata") and (chunk.get("candidates") or [{}])[0].get("finishReason"):
+                    record_tokens(model, chunk["usageMetadata"])
                 for cand in (chunk.get("candidates") or [])[:1]:
                     for part in (cand.get("content") or {}).get("parts") or []:
                         if not part.get("thought"):

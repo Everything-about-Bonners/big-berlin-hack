@@ -8,6 +8,7 @@ so the worker can query due ones. Any ClickHouse failure raises IntegrationError
 we never silently mix live and in-memory storage, because a case would then vanish mid-demo."""
 
 import json
+import os
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -15,7 +16,8 @@ from typing import Any
 
 import httpx
 
-from app.config import TIMEOUT_S, IntegrationError, env, key_mode, require
+from app.config import IntegrationError, env, key_mode, require
+from app.providers import InstrumentedClient
 
 IMPLEMENTED = True
 _lock = threading.Lock()
@@ -23,7 +25,10 @@ _cases: dict[str, dict[str, Any]] = {}
 
 _schema_ready = False
 # One pooled client per process (thread-safe): keep-alive saves the TLS handshake on every query.
-_client = httpx.Client(timeout=TIMEOUT_S, limits=httpx.Limits(max_connections=16, max_keepalive_connections=8))
+# Short timeouts: a slow ClickHouse must not hold request threads. Wrapped for latency/error metrics.
+CH_TIMEOUT = httpx.Timeout(float(os.environ.get("CLICKHOUSE_TIMEOUT_S", "8")), connect=3.0)
+_client = InstrumentedClient("clickhouse", httpx.Client(
+    timeout=CH_TIMEOUT, limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=60)))
 _schema_lock = threading.Lock()
 # Read-your-writes on ClickHouse Cloud (several replicas behind one endpoint).
 _READ_SETTINGS = {"select_sequential_consistency": "1"}
@@ -101,12 +106,19 @@ def _select_rows(sql: str, params: dict[str, str], client: httpx.Client | None =
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
-def _write_case(case: dict[str, Any], client: httpx.Client | None = None) -> None:
+# Async inserts: ClickHouse buffers small inserts server-side and writes them in batches (no "too many parts"
+# under load). New cases don't wait for the flush (the case endpoints retry a missing case for a few seconds);
+# updates do (wait_for_async_insert=1), because the next read-modify-write must see them.
+ASYNC_NOWAIT = {"async_insert": "1", "wait_for_async_insert": "0"}
+ASYNC_WAIT = {"async_insert": "1", "wait_for_async_insert": "1"}
+
+
+def _write_case(case: dict[str, Any], client: httpx.Client | None = None, wait: bool = True) -> None:
     _ensure_schema(client)
     row = {"case_id": case["case_id"], "verify_request": case.get("verify_request") or "",
            "data": json.dumps(case, ensure_ascii=False), "updated_at": _ch_dt(case["updated_at"])}
     _post("INSERT INTO cases FORMAT JSONEachRow", body=json.dumps(row, ensure_ascii=False),
-          client=client)
+          params=ASYNC_WAIT if wait else ASYNC_NOWAIT, client=client)
 
 
 def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
@@ -116,7 +128,7 @@ def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
                         "status": r.get("status", "scheduled"), "updated_at": _ch_dt(updated_at)},
                        ensure_ascii=False) for r in reminders]
     if rows:
-        _post("INSERT INTO reminders FORMAT JSONEachRow", body="\n".join(rows), client=client)
+        _post("INSERT INTO reminders FORMAT JSONEachRow", body="\n".join(rows), params=ASYNC_WAIT, client=client)
 
 
 def create_case(data: dict[str, Any], client: httpx.Client | None = None, case_id: str | None = None) -> str:
@@ -125,7 +137,7 @@ def create_case(data: dict[str, Any], client: httpx.Client | None = None, case_i
     case = {"form": {}, "secure": {}, "reminders": [], "history": [],
             "phone": None, **data, "case_id": case_id, "updated_at": _now()}
     if _live():
-        _write_case(case, client)
+        _write_case(case, client, wait=False)
         return case_id
     with _lock:
         _cases[case_id] = case
