@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- (now) #81 Every follow-up question and answer is saved to the case in ClickHouse and returned as `history` by GET /api/cases/{id} (the case page does not load saved history on reload yet).
 - 16:20 #94 Demo-path PRs #53, #52, #68, #62, #91, #69, #58 rebased on main and green locally; source-check test no longer fails on service.berlin.de rate limits (429).
 - (now) #98 Checklist items are now deterministically sorted so the computed deadline ("register") appears first.
 - 16:00 QA: Form wizard pre-fills move-in date, new city and previous city from the question (no retyping).
@@ -8,7 +9,6 @@ One line per merged PR: what now works end to end. Newest on top.
 - (now) #77 User journey checklist now renders as a connected steps graph with visual distinctions for user vs. system actions and completed steps.
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
-- (now) #81 ClickHouse case store tracks and returns follow-up Q&A history on the case page.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 - 15:45 #83 Form refactored to a step-by-step wizard (auto-saves each section).
 
