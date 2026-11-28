@@ -265,3 +265,19 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   border: 2px solid #0f766e; border-right-color: transparent; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .live-step.running::before { animation: none; } }
+
+.qa-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.inline-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #0f766e;
+  border-right-color: transparent;
+  animation: spin .8s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}

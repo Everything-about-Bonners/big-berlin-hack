@@ -520,7 +520,11 @@ if ($("case-app")) {
 
     const hist = $("case-qa-history");
     const qEl = el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${question}`);
-    const aEl = el("div", { class: "hint", style: "margin-bottom: 1rem;" }, "Asking...");
+    const aEl = el("div", { class: "hint qa-loading", style: "margin-bottom: 1rem;" });
+    const spinner = el("div", { class: "inline-spinner" });
+    const thinking = el("span", {}, "Agent is thinking...");
+    aEl.appendChild(spinner);
+    aEl.appendChild(thinking);
     hist.appendChild(qEl);
     hist.appendChild(aEl);
 
@@ -529,7 +533,7 @@ if ($("case-app")) {
         method: "POST",
         body: JSON.stringify({ message: question }),
       });
-      aEl.classList.remove("hint");
+      aEl.classList.remove("hint", "qa-loading");
       aEl.textContent = `A: ${r.answer}`;
       input.value = ""; // only clear on success so a failed question isn't lost
 
@@ -539,7 +543,7 @@ if ($("case-app")) {
       renderJourneyNodes(items, list.children.length).forEach(node => list.appendChild(node));
     } catch (e) {
       // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
-      aEl.classList.remove("hint");
+      aEl.classList.remove("hint", "qa-loading");
       aEl.textContent = `Error: ${e.message}`;
     } finally {
       btn.disabled = false;
