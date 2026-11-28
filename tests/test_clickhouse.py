@@ -51,6 +51,15 @@ class FakeClickHouse:
             rid = request.url.params["param_rid"]
             hit = next((r for r in self.cases.values() if r["verify_request"] == rid), None)
             return httpx.Response(200, text=json.dumps({"case_id": hit["case_id"]}) + "\n" if hit else "")
+        if "total_cases" in q:
+            total = len(self.cases)
+            forms = sum(1 for c in self.cases.values() if json.loads(c["data"]).get("form"))
+            verified = sum(1 for c in self.cases.values() if json.loads(c["data"]).get("phone") is not None)
+            return httpx.Response(200, text=json.dumps({
+                "total_cases": str(total),
+                "forms_started": str(forms),
+                "verified_users": str(verified)
+            }) + "\n")
         raise AssertionError(f"unexpected query {q}")
 
 
@@ -146,3 +155,18 @@ def test_live_get_due_reminders_and_update(fake):
     # query again, shouldn't be due
     due_again = clickhouse.get_due_reminders(now_iso, client=client)
     assert len(due_again) == 0
+
+
+
+def test_funnel_metrics(fake):
+    client = httpx.Client(transport=httpx.MockTransport(fake))
+    assert clickhouse.get_funnel_metrics(client=client) == {"total_cases": 0, "forms_started": 0, "verified_users": 0}
+
+    _ = clickhouse.create_case({}, client=client)
+    cid2 = clickhouse.create_case({}, client=client)
+    clickhouse.update_case(cid2, client=client, form={"name": "Test"})
+    cid3 = clickhouse.create_case({}, client=client)
+    clickhouse.update_case(cid3, client=client, form={"name": "Test"}, phone="+49000")
+
+    metrics = clickhouse.get_funnel_metrics(client=client)
+    assert metrics == {"total_cases": 3, "forms_started": 2, "verified_users": 1}
