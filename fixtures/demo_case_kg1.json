@@ -1,0 +1,9 @@
+{
+  "_note": "Demo case for Kindergeld (lane:proof owns this file).",
+  "message": "I just had a baby in Berlin, how do I apply for Kindergeld?",
+  "move_in_date": null,
+  "fields": {
+    "family_name": "Koval",
+    "tax_id": "12345678901"
+  }
+}

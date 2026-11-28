@@ -1,0 +1,9 @@
+{
+  "_note": "Demo case for Wohngeld (lane:proof owns this file).",
+  "message": "My rent is too high in Berlin, how can I get Wohngeld?",
+  "move_in_date": null,
+  "fields": {
+    "family_name": "Koval",
+    "bank_details": "DE12345678901234567890"
+  }
+}
