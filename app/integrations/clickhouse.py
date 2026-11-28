@@ -35,12 +35,11 @@ SCHEMA = [
     ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY case_id""",
     """CREATE TABLE IF NOT EXISTS reminders (
         case_id String,
-        id String,
         send_at DateTime64(3, 'UTC'),
         text String,
         status String,
         updated_at DateTime64(3, 'UTC')
-    ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (case_id, id)""",
+    ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (case_id, send_at)""",
 ]
 
 
@@ -114,10 +113,10 @@ def _write_case(case: dict[str, Any], client: httpx.Client | None = None) -> Non
 
 def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
                      client: httpx.Client | None = None) -> None:
-    rows = [json.dumps({"case_id": case_id, "id": r.get("id") or str(i), 
+    rows = [json.dumps({"case_id": case_id,
                         "send_at": _ch_dt(r["send_at"]), "text": r["text"],
                         "status": r.get("status", "scheduled"), "updated_at": _ch_dt(updated_at)},
-                       ensure_ascii=False) for i, r in enumerate(reminders)]
+                       ensure_ascii=False) for r in reminders]
     if rows:
         _post("INSERT INTO reminders FORMAT JSONEachRow", body="\n".join(rows), client=client)
 
