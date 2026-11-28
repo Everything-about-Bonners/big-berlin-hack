@@ -233,6 +233,18 @@ def test_followup_answers_with_sources_and_contract_shape(client):
     assert "https://" in body["answer"], "follow-up answer must cite an official source"
 
 
+def test_followup_with_context_answers_and_matches_contract(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    r = client.post(
+        f"/api/cases/{case_id}/followup",
+        json={"message": "Do I need my rental contract?", "context": "STEP 01 · Anmeldung at Bürgeramt"},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == {"answer", "new_checklist_items"}
+    assert body["answer"]
+
+
 def test_followup_is_stored_in_case_history(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     answer = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"}).json()
