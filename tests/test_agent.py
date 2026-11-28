@@ -365,7 +365,9 @@ def test_ensure_demo_items_ignores_other_services():
 
 
 def test_ensure_demo_items_ignores_other_cities():
-    items = [_gemini_item("x", "Register in Cologne", "Go to the Bürgeramt.")]
+    items = [_gemini_item("x", "Anmeldung München", "Bring your documents.")]
+    assert ensure_demo_items(items, Situation(service="anmeldung", to_city="München"), LIVE) == items
+    assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Leipzig"), LIVE) == items
     assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Köln"), LIVE) == items
     assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Cologne"), LIVE) == items
     assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Munich"), LIVE) == items
@@ -575,6 +577,32 @@ def test_ask_assumes_berlin_if_no_city_specified(mock_get_city_documents, mock_c
     assert resp.situation.to_city == "Berlin"
     assert resp.situation.city_assumed is True
     assert "I assumed Berlin. Tell me your city for local rules." in resp.answer
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_uses_guessed_city_when_gemini_returns_no_city(
+    mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily
+):
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city=None)
+    mock_get_city_documents.return_value = []
+    mock_tavily.search_official.return_value = []
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("You must register...", [])
+    mock_clickhouse.create_case.return_value = "case123"
+    mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
+    mock_tavily.mode.return_value = "stub"
+    mock_clickhouse.mode.return_value = "stub"
+    
+    req = AskRequest(message="How do I register in Cologne?")
+    resp = ask(req, date(2026, 11, 28))
+    
+    assert resp.situation.to_city == "Cologne"
+    assert city_key(resp.situation.to_city) == "köln"
+    assert not resp.situation.city_assumed
 
 
 @patch("app.agent.tavily")
