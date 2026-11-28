@@ -73,7 +73,7 @@ And because we know deadlines matter, Vonage has already scheduled an automatic 
 
 ## 7. Under the Hood (4:00 - 4:45)
 
-**[Slide: Architecture Diagram]**
+**[Slide: Architecture Diagram](./slide_architecture.md)**
 "How does this pipeline work?
 
 - **Gemini** powers the reasoning: understanding the situation in any language and safely mapping details to form fields.
