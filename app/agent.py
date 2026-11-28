@@ -371,14 +371,8 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
     cached_items = apply_deadlines(cached_items, cached_situation, today)
     step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
 
-    form_data = {}
-    if entry.form_id and entry.form_id != "not-supported":
-        try:
-            form_data = gemini.map_fields(req.message, entry.form_id)
-        except Exception as e:
-            log.warning("map_fields failed in cache: %s", type(e).__name__)
-
-    case_id = _create_case(cached_situation, cached_items, entry.form_id, defer, form=form_data)
+    case_id = _create_case(cached_situation, cached_items, entry.form_id, defer,
+                           form_fn=lambda: _prefill_form(req.message, entry.form_id))
     return AskResponse(
         case_id=case_id,
         situation=cached_situation,
@@ -389,20 +383,35 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
     )
 
 
+def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
+    """Form fields Gemini can read from the message (sensitive keys are filtered in map_fields)."""
+    if not form_id or form_id == "not-supported":
+        return {}
+    try:
+        return gemini.map_fields(message, form_id)
+    except Exception as e:  # noqa: BLE001 - prefill is best effort
+        log.warning("map_fields failed: %s", type(e).__name__)
+        return {}
+
+
 def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer,
-                 form: dict[str, Any] | None = None) -> str:
-    """Store the case. With defer (a background-task runner), the ClickHouse write happens after the answer
-    is sent; the case id is generated here so the response does not wait for it."""
+                 form_fn: Callable[[], dict[str, Any]] | None = None) -> str:
+    """Store the case. With defer (a background-task runner), the form prefill (a Gemini call) and the
+    ClickHouse write happen after the answer is sent; the case id is generated here so the response does not
+    wait for them. Without defer, both run inline."""
     data = {"situation": situation.model_dump(), "checklist": [i.model_dump() for i in items], "form_id": form_id}
-    if form:
-        data["form"] = form
+
+    def with_form() -> dict[str, Any]:
+        form = form_fn() if form_fn else {}
+        return {**data, "form": form} if form else data
+
     if defer is None:
-        return clickhouse.create_case(data)
+        return clickhouse.create_case(with_form())
     case_id = uuid.uuid4().hex[:12]
 
     def write() -> None:
         try:
-            clickhouse.create_case(data, case_id=case_id)
+            clickhouse.create_case(with_form(), case_id=case_id)
         except Exception as e:  # noqa: BLE001 - the answer is already out; log for the error watcher
             log.error("background case write failed for %s: %s: %s", case_id, type(e).__name__, str(e)[:200])
 
@@ -581,14 +590,7 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
     items = apply_deadlines(items, situation, today)
     step("done", f"Done: {len(items)} steps, every one linked to its source")
 
-    form_data = {}
-    if form_id and form_id != "not-supported":
-        try:
-            form_data = gemini.map_fields(req.message, form_id)
-        except Exception as e:
-            log.warning("map_fields failed: %s", type(e).__name__)
-
-    case_id = _create_case(situation, items, form_id, defer, form=form_data)
+    case_id = _create_case(situation, items, form_id, defer, form_fn=lambda: _prefill_form(req.message, form_id))
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes())
 

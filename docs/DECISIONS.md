@@ -144,7 +144,7 @@ Pages: at most 4 per prompt, each trimmed to its ~1500 most relevant characters 
 ## 2026-11-28 — Speculative search, deferred case write, broader cache (perf)
 Tavily searches start from the raw message (keyword service guess + city guess) in parallel with `understand` and
 are reused when the understood query is the same; otherwise the refined search runs. The ClickHouse case write
-runs after the answer is sent (case id generated in code; case endpoints wait up to ~3 s for a case still being
+runs after the answer is sent (case id generated in code; case endpoints wait up to ~5 s for a case still being
 written). Answer cache: exact message (24 h, any message ≤ 500 chars, before `understand`) plus situation
 `(service, city, origin de/eu/non_eu, people, language[, topic for "other"])` for 6 h after `understand`; the
 summary prompt avoids user-specific details so a cached answer fits the same situation. Both caches are shared

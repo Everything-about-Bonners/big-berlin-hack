@@ -49,12 +49,15 @@ drain_and_stop() {   # service
   compose rm -f "$1" >/dev/null 2>&1 || true
 }
 
-prev_image=$(docker image inspect -f '{{.Id}}' "$APP_IMAGE" 2>/dev/null || true)
+# Keep the running image under a tag: once the build moves $APP_IMAGE, an untagged image cannot be re-tagged by id.
+PREV_TAG="${APP_IMAGE%:*}:previous"
+have_prev=0
+if docker image inspect "$APP_IMAGE" >/dev/null 2>&1; then docker tag "$APP_IMAGE" "$PREV_TAG" && have_prev=1; fi
 rollback() {
   log "FAILED: $1. Keeping the old container live."
   compose logs --tail 60 app-green >&2 || true
   compose rm -sf app-green >/dev/null 2>&1 || true
-  if [ -n "$prev_image" ]; then docker tag "$prev_image" "$APP_IMAGE"; fi
+  if [ "$have_prev" = 1 ]; then docker tag "$PREV_TAG" "$APP_IMAGE" && log "restored $APP_IMAGE to the previous image"; fi
   exit 1
 }
 

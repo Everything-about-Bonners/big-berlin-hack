@@ -354,3 +354,19 @@ def test_store_counter_expires(tmp_path, monkeypatch):
 @pytest.mark.parametrize("model", ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"])
 def test_every_used_model_has_a_thinking_config(model):
     assert model in gemini.THINKING
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+def test_form_prefill_runs_after_the_answer(mock_ch, mock_gemini, mock_tavily):
+    _mocks(mock_ch, mock_gemini, mock_tavily)
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
+    mock_gemini.write_checklist.return_value = ("S", [_item()])
+    mock_gemini.map_fields.return_value = {"family_name": "Koval"}
+    deferred = []
+    agent.ask(AskRequest(message="I am Olena Koval and moved to Berlin"), defer=deferred.append)
+    assert not mock_gemini.map_fields.called                  # not on the answer path
+    deferred[0]()
+    mock_gemini.map_fields.assert_called_once()
+    assert mock_ch.create_case.call_args.args[0]["form"] == {"family_name": "Koval"}

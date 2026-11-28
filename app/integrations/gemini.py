@@ -669,7 +669,8 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
     url = f"{API_BASE}/{MODEL}:generateContent"
 
     try:
-        resp = _client.post(url, json=payload, headers={"x-goog-api-key": key}, timeout=TIMEOUT_S)
+        resp = _client.post(url, json=_with_thinking(payload, MODEL), headers={"x-goog-api-key": key},
+                            timeout=TIMEOUT_S)
         resp.raise_for_status()
         data = resp.json()
         text = data["candidates"][0]["content"]["parts"][0]["text"]

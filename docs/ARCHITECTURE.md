@@ -79,7 +79,7 @@ Rules:
   413 if the body is over 16 KB; 429 (with `Retry-After` and a plain-language `detail`) over the per-IP rate
   limit (default 10/min, 100/day; see `app/guard.py`).
 - The case is written to ClickHouse right after the response is sent (background task); the `case_id` in the
-  response is final. Case endpoints wait up to ~3 s for a case that is still being written.
+  response is final. Case endpoints wait up to ~5 s for a case that is still being written (form prefill via `gemini.map_fields` also runs in that background step).
 
 ### `POST /api/ask/stream`: same request, server-sent events
 Same request body, limits and final answer as `/api/ask`, streamed as `text/event-stream`; each event is one
