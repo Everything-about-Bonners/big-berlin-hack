@@ -4,7 +4,7 @@ Deadlines are computed here in code (never by the LLM) from the move-in date."""
 import re
 from datetime import date, timedelta
 
-from app.domains import OFFICIAL_DOMAINS
+from app.domains import FEDERAL_DOMAINS, OFFICIAL_DOMAINS
 from app.forms import FORM_FILES
 from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
@@ -35,9 +35,10 @@ def city_key(city: str) -> str:
     return CITY_ALIASES.get(c, c)
 
 
-def city_domains(city: str) -> list[str] | None:
+def city_domains(city: str) -> list[str]:
     """Return official city and federal domains to restrict search to official sources only."""
-    return OFFICIAL_DOMAINS
+    allowed = CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
+    return [d for d in allowed if d in OFFICIAL_DOMAINS]
 
 
 def city_name(city: str) -> str:

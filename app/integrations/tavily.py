@@ -6,14 +6,13 @@ we fall back to the hand-checked pages in stub_data (they keep their own as_of d
 says so. With AMTSHELFER_ALLOW_STUBS=0 the failure raises IntegrationError instead (HTTP 502)."""
 
 import logging
-import re
 from datetime import date
 
 import httpx
 from pydantic import BaseModel
 
 from app.config import TIMEOUT_S, IntegrationError, allow_stubs, key_mode, require
-from app.domains import OFFICIAL_DOMAINS
+from app.domains import OFFICIAL_DOMAINS, is_official
 from app.integrations import stub_data
 
 log = logging.getLogger(__name__)
@@ -49,7 +48,9 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
                  domains: list[str] | None = None) -> list[Page]:
     payload = {"query": query, "max_results": max_results}
     if domains:                       # optional narrowing; by default the whole web is searched
-        payload["include_domains"] = domains
+        allowed = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)]
+        if allowed:
+            payload["include_domains"] = allowed
     headers = {"Authorization": f"Bearer {key}"}
     try:
         if client is None:
@@ -71,11 +72,6 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     return pages[:max_results]
 
 
-def is_official(url: str) -> bool:
-    host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].lower()
-    return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
-
-
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
                     domains: list[str] | None = None) -> list[Page]:
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
@@ -83,6 +79,11 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
     key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
     if not IMPLEMENTED or key is None:
         return _stub_pages(max_results)
+
+    if domains is not None:
+        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)]
+        if not domains:
+            return []
 
     cache_key = (query, max_results, date.today().isoformat(), tuple(domains or ()))
     if cache_key in _cache:
