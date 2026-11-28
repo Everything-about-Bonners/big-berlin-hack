@@ -4,6 +4,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 The demo owner reads this every hour to decide what goes into the demo.
 
+- 15:00 #12 Chat-style progressive loading state is shown while the agent processes the input.
 - #16 Protected `/form` and `/pdf` endpoints with a Verify token once a phone is bound.
 - 14:45 #31 README.md rewritten with Amtshelfer details, architecture diagram, and partner tech descriptions for final submission.
 - 15:00 #13 Frontend checklist items now render with a deadline badge and styled clickable source chips.
