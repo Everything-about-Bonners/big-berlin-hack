@@ -9,6 +9,7 @@ def test_domains_allowlist_loaded():
     assert len(OFFICIAL_DOMAINS) > 20
     assert "verwaltung.bund.de" in OFFICIAL_DOMAINS
     assert "service.berlin.de" in OFFICIAL_DOMAINS
+    assert "auswaertiges-amt.de" in OFFICIAL_DOMAINS
     assert "bafög.de" in OFFICIAL_DOMAINS
     # Punycode version of bafög.de
     assert "xn--bafg-7qa.de" in OFFICIAL_DOMAINS
@@ -19,12 +20,14 @@ def test_domains_fallback_when_docs_missing(tmp_path):
     domains = get_official_domains(missing_path)
     assert domains == DEFAULT_OFFICIAL_DOMAINS
     assert "verwaltung.bund.de" in domains
+    assert "auswaertiges-amt.de" in domains
     assert "xn--bafg-7qa.de" in domains
 
 
 def test_is_official_validation():
     assert is_official("https://service.berlin.de/dienstleistung/120686/")
     assert is_official("https://www.bafög.de/bafoeg/de/antrag-stellen/")
+    assert is_official("https://www.auswaertiges-amt.de/de/sperrkonto/375486")
     assert is_official("https://subdomain.muenchen.de/page")
     assert is_official("https://service.berlin.de:443/dienstleistung/120686/")
     assert not is_official("https://random-scam-site.com/anmeldung")

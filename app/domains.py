@@ -17,6 +17,7 @@ AMTSHELFER_DOC = PROJECT_ROOT / "docs" / "amtshelfer.md"
 FEDERAL_DOMAINS = [
     "bafin.de",
     "bundesbank.de",
+    "auswaertiges-amt.de",
     "verwaltung.bund.de",
     "id.bund.de",
     "fimportal.de",
@@ -43,6 +44,7 @@ STATE_DOMAINS = [
 
 DEFAULT_OFFICIAL_DOMAINS = [
     "arbeitsagentur.de",
+    "auswaertiges-amt.de",
     "bafoeg-digital.de",
     "bafög.de",
     "bafin.de",
