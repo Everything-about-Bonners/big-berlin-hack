@@ -28,6 +28,7 @@ partners (Distil Labs, Qontext, Reonic, F13) count; plan 4 from the list below t
 - Voice webhooks need a public HTTPS URL → needs a deployed backend.
 - 2FA challenge needs: trigger → OTP via Vonage → code check → access granted/denied.
 - Network APIs (SIM swap, location) need operator approval: skip.
+- Verify v2 / Messages want `to` in E.164 **without** `+`/`00` (`vonage._e164` normalises). Verify v2 answers 409 while an earlier request to the same number is still open; we cancel it (`DELETE /v2/verify/{id}`) and retry once.
 - Env: `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH`.
 
 ## Tavily — web search for agents (side prize: Best use of Tavily)

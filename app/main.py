@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api import router
 from app.config import MissingKey
+from app.integrations.vonage import VonageError
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
@@ -19,6 +20,12 @@ app.include_router(router)
 @app.exception_handler(MissingKey)
 async def missing_key(_: Request, exc: MissingKey) -> JSONResponse:
     return JSONResponse({"detail": str(exc)}, status_code=503)
+
+
+@app.exception_handler(VonageError)
+async def vonage_error(_: Request, exc: VonageError) -> JSONResponse:
+    # Message never contains the phone number; the UI shows it on demo step 6.
+    return JSONResponse({"detail": str(exc)}, status_code=exc.status)
 
 
 @app.exception_handler(RequestValidationError)
