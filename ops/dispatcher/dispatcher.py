@@ -701,6 +701,94 @@ def manage_prs(cfg):
             spawn(key, "head", branch, task_review, n, branch, pr["headRefOid"], lane)
 
 
+UNHOLD_LABELS = ("hold", "attempt-1", "attempt-2", "needs-human", "nh:review")
+GH_TIMEOUT = 30                                  # seconds per gh call in the un-hold pass
+_bot_login = []
+
+
+def bot_login():
+    """GitHub login the dispatcher acts as (BOT_LOGIN env, else whoever GH_TOKEN belongs to)."""
+    if not _bot_login:
+        _bot_login.append(os.environ.get("BOT_LOGIN") or
+                          sh("gh", "api", "user", "--jq", ".login", timeout=GH_TIMEOUT).strip())
+    return _bot_login[0]
+
+
+def should_unhold(pr, hold_time, hold_actor, bot):
+    """Pure decision: put a held PR back into the review loop? Returns (yes, reason).
+
+    pr: dict from `gh pr view --json labels,isDraft,mergeable,statusCheckRollup,commits,latestReviews,reviewDecision`.
+    hold_time / hold_actor: when and by whom the newest `hold` label was added (None if unknown).
+    """
+    labels = {l["name"] for l in pr.get("labels") or []}
+    if "hold" not in labels:
+        return False, "not held"
+    if pr.get("isDraft"):
+        return False, "draft"
+    open_q = sorted(l for l in labels if l.startswith("nh:") and l != "nh:review")
+    if open_q:
+        return False, f"open human question ({', '.join(open_q)})"
+    if not hold_time or not hold_actor:
+        return False, "hold event unknown"
+    if hold_actor != bot:
+        return False, f"held by human {hold_actor}"
+    if pr.get("mergeable") != "MERGEABLE":
+        return False, f"mergeable={pr.get('mergeable')}"
+    if checks_state(pr.get("statusCheckRollup")) != "success":
+        return False, "checks not green"
+    if pr.get("reviewDecision") == "CHANGES_REQUESTED" or any(
+            r.get("state") == "CHANGES_REQUESTED" for r in pr.get("latestReviews") or []):
+        return False, "changes requested in review"
+    commits = pr.get("commits") or []
+    pushed = commits[-1].get("committedDate") if commits else None
+    if not pushed or ts(pushed) <= hold_time:
+        return False, "no new commit since hold"
+    return True, "branch updated and green"
+
+
+def last_hold(n):
+    """(time, login): time of the newest `hold` or `needs-human` label event on #n, login of who added
+    the newest `hold`. (None, None) if #n was never held."""
+    rows = [r.split() for r in sh(
+        "gh", "api", "--paginate", f"repos/{REPO}/issues/{n}/events?per_page=100", "--jq",
+        '.[] | select(.event == "labeled" and (.label.name == "hold" or .label.name == "needs-human"))'
+        ' | "\\(.created_at) \\(.actor.login) \\(.label.name)"', timeout=GH_TIMEOUT).splitlines() if r.strip()]
+    holds = [r for r in rows if len(r) == 3 and r[2] == "hold"]
+    if not holds:
+        return None, None
+    return max(ts(r[0]) for r in rows if len(r) == 3), holds[-1][1]
+
+
+def unhold_prs(cfg):
+    """Held PRs fixed outside the follow-up path (rebase issue, human, integrator) go back into review."""
+    prs = gh_json("pr", "list", "-R", REPO, "-l", "hold", "--state", "open", "--json", "number,isDraft",
+                  "--limit", "50") or []
+    for p in prs:
+        n = p["number"]
+        if p["isDraft"]:
+            continue
+        with lock:
+            if f"pr{n}" in running or f"f{n}" in running:
+                continue
+        try:
+            pr = json.loads(sh("gh", "pr", "view", str(n), "-R", REPO, "--json",
+                               "labels,isDraft,mergeable,statusCheckRollup,commits,latestReviews,reviewDecision",
+                               timeout=GH_TIMEOUT) or "null") or {}
+            hold_time, hold_actor = last_hold(n)
+            ok, why = should_unhold(pr, hold_time, hold_actor, bot_login())
+            if not ok:
+                continue
+            args = ["gh", "pr", "edit", str(n), "-R", REPO]
+            for l in UNHOLD_LABELS:
+                args += ["--remove-label", l]
+            sh(*args, timeout=GH_TIMEOUT)
+            sh("gh", "pr", "comment", str(n), "-R", REPO, "-b",
+               f"{BOT} Un-held: branch was updated and is green, back in review.", timeout=GH_TIMEOUT)
+            log(f"PR #{n} un-held ({why})")
+        except Exception as e:
+            log(f"unhold PR #{n} skipped: {e}")
+
+
 def answered(items, since_label_events):
     """Yield items where the newest human comment is newer than the newest bot comment and the flag."""
     for it in items:
@@ -1059,7 +1147,7 @@ def main():
         try:
             ensure_clone()
             cfg = lanes_cfg()
-            for step in (triage_unlabeled, claim_issues, manage_prs, followups, release_epics, autopilot, deploy_if_needed, qa):
+            for step in (triage_unlabeled, claim_issues, unhold_prs, manage_prs, followups, release_epics, autopilot, deploy_if_needed, qa):
                 try:
                     step(cfg)
                 except Exception as e:
