@@ -16,7 +16,7 @@ One line per merged PR: what now works end to end. Newest on top.
 The demo owner reads this every hour to decide what goes into the demo.
 
 - 15:05 #19 UI polish: one Stub/Live badge (names the stubbed integrations, stays correct after asking) and a clear "you submit it yourself" footer.
-- 15:00 #28 Added map_fields to Gemini integration to map free text to form fields (sensitive fields excluded).
+- #28 `gemini.map_fields()` maps free text to non-sensitive form fields (offline-tested; not wired into any endpoint yet).
 - 15:20 #27 Source-check test validates official domains and `as_of` dates for every checklist source, and asserts HTTP 200 per URL where the network reaches it (service.berlin.de verified 200 from the VM; www.gesetze-im-internet.de times out from the VM, so its 200 is not verified).
 - 15:00 #12 Chat-style progressive loading state is shown while the agent processes the input.
 - #16 Protected `/form` and `/pdf` endpoints with a Verify token once a phone is bound.
