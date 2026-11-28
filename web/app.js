@@ -638,6 +638,19 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
 
 
 // "Any questions on this part?" chat under each step: real answers from the follow-up API (no page reload).
+(function wireChatToggles() {
+  if (typeof document === "undefined") return;
+  const init = () => document.querySelectorAll(".bc-chat-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const widget = button.closest(".bc-chat-widget");
+      const closed = widget.classList.toggle("chat-closed");
+      button.setAttribute("aria-expanded", String(!closed));
+      button.textContent = closed ? "Open chat" : "Close chat";
+    });
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
 (function wirePaneChat() {
   if (typeof document === "undefined") return;
   const init = () => {
