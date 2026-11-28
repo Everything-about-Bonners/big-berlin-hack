@@ -614,15 +614,19 @@ if ($("case-app")) {
       }
       
       const form = $("case-secure-form");
-      form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
-        const label = el("label", {}, `${f.label} (${f.label_de})`);
+      const grid = el("div", { class: "bc-grid" });
+      grid.append(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
+        const label = el("label", { class: "bc-field" });
         const input = el("input", { name: f.key, autocomplete: "off" });
         if (c.secure_fields_set.includes(f.key)) {
           input.placeholder = "(already saved, enter to update)";
         }
-        label.appendChild(input);
+        label.append(el("span", {}, `${f.label} · ${f.label_de}`), input);
         return label;
-      }), el("button", { type: "submit" }, "Save securely"));
+      }));
+      const actions = el("div");
+      actions.append(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
+      form.replaceChildren(grid, actions);
     } else {
       $("case-preview").replaceChildren(el("tr", {}, el("td", {colspan: 2}, "Form not started yet.")));
     }
