@@ -30,6 +30,9 @@ FEDERAL_DOMAINS = [
     "bafög.de",
     "bafoeg-digital.de",
     "xn--bafg-7qa.de",
+]
+
+STATE_DOMAINS = [
     "l-bank.de",
     "ms.niedersachsen.de",
     "brandenburg.de",
