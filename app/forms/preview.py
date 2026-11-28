@@ -36,18 +36,58 @@ def render_pdf(form_id: str, fields: list[PreviewField]) -> bytes:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 15)
-    pdf.cell(0, 10, _latin1(schema.title_de), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 9)
-    pdf.set_text_color(180, 0, 0)
-    pdf.cell(0, 6, "DEMO COPY - NOT FOR SUBMISSION. Review, then submit yourself.", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 10, _latin1(schema.title_de), new_x="LMARGIN", new_y="NEXT", align="C")
+    
+    pdf.set_font("Helvetica", "B", 12)
+    pdf.set_text_color(220, 20, 60)
+    pdf.cell(0, 10, "DEMO COPY - NOT FOR SUBMISSION", new_x="LMARGIN", new_y="NEXT", align="C")
+    
     pdf.set_text_color(0, 0, 0)
-    pdf.ln(3)
-    for p in fields:
-        pdf.set_font("Helvetica", "B", 10)
-        pdf.cell(70, 7, _latin1(p.label_de))
-        pdf.set_font("Helvetica", "", 10)
-        pdf.cell(0, 7, _latin1(p.value or "-"), new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(4)
+    pdf.ln(5)
+
+    # Group fields by section
+    sections = {}
+    for f_schema, f_preview in zip(schema.fields, fields, strict=True):
+        sections.setdefault(f_schema.section, []).append((f_schema, f_preview))
+
+    section_titles = {
+        "new_address": "Neue Wohnung",
+        "previous_address": "Bisherige Wohnung",
+        "person_1": "Person 1",
+        "id_document": "Dokumente",
+        "signature": "Unterschrift"
+    }
+
+    for section_id, sec_fields in sections.items():
+        title = section_titles.get(section_id, section_id)
+        
+        pdf.set_font("Helvetica", "B", 12)
+        pdf.set_fill_color(230, 230, 230)
+        pdf.set_text_color(0, 0, 0)
+        pdf.cell(0, 8, _latin1(title), border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+        
+        for _f_schema, f_preview in sec_fields:
+            pdf.set_font("Helvetica", "", 9)
+            pdf.set_text_color(0, 0, 0)
+            pdf.cell(80, 7, _latin1(f_preview.label_de), border=1)
+            
+            if f_preview.status == "filled":
+                pdf.set_text_color(0, 128, 0)
+            elif f_preview.status == "missing":
+                pdf.set_text_color(220, 20, 60)
+            elif f_preview.status == "secure_link":
+                pdf.set_text_color(0, 0, 200)
+            elif f_preview.status == "signature":
+                pdf.set_text_color(200, 100, 0)
+            else:
+                pdf.set_text_color(0, 0, 0)
+                
+            pdf.set_font("Helvetica", "B", 9)
+            pdf.cell(0, 7, _latin1(f_preview.value or "-"), border=1, new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(4)
+
     pdf.set_font("Helvetica", "", 8)
-    pdf.cell(0, 5, _latin1(f"Source: {schema.source_url} (as of {schema.as_of})"))
+    pdf.set_text_color(100, 100, 100)
+    pdf.cell(0, 5, _latin1(f"Source: {schema.source_url} (as of {schema.as_of})"), new_x="LMARGIN", new_y="NEXT")
+    
     return bytes(pdf.output())
