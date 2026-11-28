@@ -100,3 +100,4 @@ The demo owner reads this every hour to decide what goes into the demo.
 - #124 Dispatcher un-holds `hold` PRs that were updated after the hold and are now mergeable + green (bot-added holds only), and puts them back into review.
 - #123 Backlog triaged: multi-service (#106) accepted below demo-path in DECISIONS.md and BRIEF; duplicates #105, #111–#113, #74 and fixed #88, #89, #101 closed.
 <!-- - 13:40 #14 Vonage Verify flow sends + checks OTP (tested by human on real phone) -->
+- #107 Live checklist always has register, appointment, bring (passport/ID), landlord: missing ones come from the hand-checked items (real source + its own as_of), overlapping Gemini extras are dropped; landlord shares the register deadline.
