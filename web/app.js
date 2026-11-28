@@ -570,3 +570,28 @@ $("print-checklist-btn")?.addEventListener("click", () => {
 $("case-print-checklist-btn")?.addEventListener("click", () => {
   window.print();
 });
+
+$("start-over-btn")?.addEventListener("click", () => {
+  state.caseId = null;
+  state.formId = null;
+  state.schema = null;
+  state.requestId = null;
+  state.token = null;
+  state.formValues = null;
+
+  if ($("message")) {
+    $("message").value = "I moved from Bonn to Berlin. How do I register?";
+    $("message").disabled = false;
+  }
+  if ($("move-in")) {
+    $("move-in").value = "";
+    $("move-in").disabled = false;
+  }
+  if ($("ask-btn")) {
+    $("ask-btn").disabled = false;
+  }
+
+  ["step-loading", "step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => {
+    if ($(id)) $(id).classList.add("hidden");
+  });
+});
