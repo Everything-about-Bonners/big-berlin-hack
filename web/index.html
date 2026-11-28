@@ -17,14 +17,20 @@
     <section id="step-ask" class="card">
       <h2>1. Describe your situation</h2>
       <form id="ask-form">
-        <textarea id="message" rows="3">I moved from Bonn to Berlin. How do I register?</textarea>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <textarea id="message" rows="3" style="margin-bottom: 0;">I moved from Bonn to Berlin. How do I register?</textarea>
+          <button type="button" id="voice-input-btn" class="secondary-btn" title="Speak your situation">🎤</button>
+        </div>
         <label>Move-in date (optional) <input type="date" id="move-in"></label>
         <button type="submit">Ask</button>
       </form>
     </section>
 
     <section id="step-checklist" class="card hidden">
-      <h2>2. Your checklist</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>2. Your checklist</h2>
+        <button type="button" id="voice-read-btn" class="secondary-btn">🔊 Read Aloud</button>
+      </div>
       <p id="answer"></p>
       <ol id="checklist"></ol>
     </section>
@@ -51,6 +57,7 @@
     </section>
   </main>
   <footer>Amtshelfer never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
+  <script src="voice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

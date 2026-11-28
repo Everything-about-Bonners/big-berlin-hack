@@ -13,6 +13,7 @@ Run locally: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev
 - **Vonage**: Verify SMS code unlocks the personal case page where sensitive numbers go, plus reminder SMS (`app/integrations/vonage.py`; stub in the skeleton).
 - **ClickHouse**: case store and the reminder queue over the HTTP interface (`app/integrations/clickhouse.py`; tables `cases` and `reminders`, in-memory stub when `CLICKHOUSE_HOST` is unset).
 - **Aikido**: security scan of this repo (planned, lane:proof).
+- **Gradium** (stretch): Voice input (STT) for the situation and read-aloud (TTS) for the checklist (`app/integrations/gradium.py`).
 
 ---
 

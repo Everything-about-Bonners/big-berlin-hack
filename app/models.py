@@ -136,3 +136,11 @@ class CasePage(BaseModel):
     secure_fields_set: list[str]
     reminders: list[Reminder]
     updated_at: str
+
+
+class VoiceTTSRequest(BaseModel):
+    text: str
+
+
+class VoiceSTTResponse(BaseModel):
+    text: str
