@@ -179,3 +179,41 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .badge.status-scheduled { background: #e0e7ff; color: #4338ca; }
 .badge.status-sent { background: #dcfce3; color: #166534; }
 .badge.status-failed { background: #fee2e2; color: #991b1b; }
+
+@media print {
+  header, footer, button, .demo-actions {
+    display: none !important;
+  }
+  body {
+    background: transparent !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* index.html */
+  #step-ask, #step-loading, #step-form, #step-secure {
+    display: none !important;
+  }
+  #step-preview h2, 
+  #step-preview .legend, 
+  #step-preview table, 
+  #step-preview p, 
+  #step-preview .pane-pdf {
+    display: none !important;
+  }
+  #step-preview .split-view {
+    display: block !important;
+  }
+
+  /* case.html */
+  #case-lock {
+    display: none !important;
+  }
+  #case-checklist ~ * {
+    display: none !important;
+  }
+}
