@@ -1,4 +1,5 @@
 # Status
+- Sat 18:22 #278 #277: Experience Polish: Add preset prompt pills above the chat input for live demo
 - Sat 18:18 #257 #240: Optimize Gemini model response time
 - Sat 18:16 #270 #269: Experience Polish: Add a 'Start Over' button for smooth on-stage demo resets
 - Sat 18:15 #266 #262: Proof: Add e2e test for the official PDF download stretch goal
