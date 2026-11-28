@@ -389,6 +389,10 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
 
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
+    if not situation.to_city:
+        situation.to_city = "Berlin"
+        situation.city_assumed = True
+
     step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
                        + (f" · {situation.from_city} → {situation.to_city}" if situation.from_city else
                           (f" · {situation.to_city}" if situation.to_city else "")))
@@ -463,6 +467,9 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
 
     if form_id == "not-supported" and situation.service == "anmeldung" and city.lower() != "berlin":
         summary += f"\n\nNote: Only the Berlin form is supported yet. Please follow the sourced steps for {city}."
+    
+    if situation.city_assumed:
+        summary += "\n\nI assumed Berlin. Tell me your city for local rules."
     items = [i for i in items if i.sources]  # no source, no claim
     items = ensure_demo_items(items, situation, pages)
     items = dedupe_sources(items)
