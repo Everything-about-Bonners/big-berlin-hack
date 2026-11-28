@@ -78,7 +78,8 @@ def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
         for src in item.sources:
             url = src.url
             if "service.berlin.de" in url:
-                url = re.sub(r'/standort/\d+', '', url.replace('/de_plain', '')).rstrip('/')
+                url = url.replace('/de_plain', '').rstrip('/')
+                url = re.sub(r'/(standort/\d+|en|uk|tr|ru)$', '', url)
             
             if url not in seen:
                 seen.add(url)
