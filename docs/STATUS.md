@@ -1,4 +1,5 @@
 # Status
+- Sat 23:12 #469 Refine language selector arrow
 - Sat 22:53 #467 #466: Bug: Account creation form overflows horizontally on mobile
 - Sat 22:49 #464 #463: Proof: Resolve SSRF vulnerability in quality_probe.py
 - Sat 22:36 #461 #459: Bug: case.html login form is missing username/password fields
