@@ -138,6 +138,22 @@ def test_voice_endpoints_report_503_while_gradium_is_stub(client):
     assert "Gradium" in r.json()["detail"]
     r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
     assert r.status_code == 503
+    assert "Gradium" in r.json()["detail"]
+
+
+def test_voice_endpoints_report_503_on_not_implemented(client, monkeypatch):
+    def _raise_not_implemented(*args, **kwargs):
+        raise NotImplementedError
+
+    monkeypatch.setattr("app.integrations.gradium.stt", _raise_not_implemented)
+    r = client.post("/api/voice/stt", content=b"\x00\x01", headers={"Content-Type": "audio/webm"})
+    assert r.status_code == 503
+    assert "Gradium" in r.json()["detail"]
+
+    monkeypatch.setattr("app.integrations.gradium.tts", _raise_not_implemented)
+    r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
+    assert r.status_code == 503
+    assert "Gradium" in r.json()["detail"]
 
 
 def test_followup_answers_with_sources_and_contract_shape(client):
