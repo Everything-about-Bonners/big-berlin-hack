@@ -83,10 +83,13 @@ const guarded = (fn) => async (ev) => {
 let currentModes = {};
 function renderModes(modes) {
   currentModes = { ...currentModes, ...(modes || {}) };
-  const stubs = Object.entries(currentModes).filter(([, v]) => v !== "live").map(([k]) => k);
+  // "cached" means a live answer served from the cache: still live, not a stub.
+  const stubs = Object.entries(currentModes).filter(([, v]) => v !== "live" && v !== "cached").map(([k]) => k);
   const isStub = stubs.length > 0;
+  const cached = Object.values(currentModes).includes("cached");
   const details = Object.entries(currentModes).map(([k, v]) => `${k}: ${v}`).join("\n");
-  const badge = el("span", { class: isStub ? "badge stub" : "badge live", title: details }, isStub ? "Stub Mode" : "Live Mode");
+  const badge = el("span", { class: isStub ? "badge stub" : "badge live", title: details },
+    isStub ? "Stub Mode" : (cached ? "Live Mode · cached answer" : "Live Mode"));
   const children = [badge];
   if (isStub) children.push(el("span", { class: "stub-list" }, `Stub: ${stubs.join(", ")}`));
   $("modes").replaceChildren(...children);
