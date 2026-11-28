@@ -1,0 +1,142 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Person rows combine name, birth name, marital status code and marriage date/place as the printed column header asks.",
+  "Serial numbers, religion, 'vorwiegend benutzte Wohnung' (only for several flats, decided by the office with you), persons 3-4, relatives not registered and the signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Neue Wohnung Tag des Einzugs",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "Bisherige Wohnung abmelden dort ausgezogen oder",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Bisherige Wohnung Nebenwohnung",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Bisherige Wohnung Hauptwohnung",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Neue Wohnung PLZ Gemeinde",
+   "value": "{new_postcode} {new_city}"
+  },
+  {
+   "pdf": "Bisherige Wohnung PLZ Gemeinde Bundesland Bei Zuzug aus dem Ausland Staat",
+   "value": "{prev_postcode} {prev_city}, {prev_country}"
+  },
+  {
+   "pdf": "Neue Wohnung Gemeindeteil Straße Hausnummer Zusatz Wohnungsnummer",
+   "value": "{new_district}, {new_street} {new_house_no}, {new_addition}"
+  },
+  {
+   "pdf": "Bisherige Wohnung Straße Hausnummer Zusatz Wohnungsnummer",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "Neue Wohnung: Name und Anschrift des Wohnungsgebers bzw. der Wohnungsgeberin. Falls abweichend: zusätzlich Name und Anschrift des Eigentümers, der Eigentümerin",
+   "value": "{landlord_name}, {landlord_street}, {landlord_postcode} {landlord_city}"
+  },
+  {
+   "pdf": "Neue Wohnung: gegebenenfalls: Eigentümer/Eigentümerin",
+   "value": "{owner_name}, {owner_address}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Lfd NrRow1",
+   "value": "1",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Weitere Wohnungen im Bundesgebiet PLZ Gemeinde Straße HausnummerRow1",
+   "value": "{prev_postcode} {prev_city}, {prev_street} {prev_house_no}",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP1",
+   "value": "{persons.0.family_name}, {persons.0.first_names} {persons.0.birth_name|geb}\n{persons.0.marital_status|marital_code} {persons.0.marriage_date|date} {persons.0.marriage_place}",
+   "font_size": 9,
+   "multiline": true
+  },
+  {
+   "pdf": "Geschlecht1",
+   "value": "{persons.0.sex|sex_code}"
+  },
+  {
+   "pdf": "Geburtsdatum Geburtsort1",
+   "value": "{persons.0.birth_date|date}\n{persons.0.birth_place}",
+   "font_size": 7.5,
+   "multiline": true
+  },
+  {
+   "pdf": "Staatsangehörigkeit(en) 1.1",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP2",
+   "value": "{persons.1.family_name}, {persons.1.first_names} {persons.1.birth_name|geb}\n{persons.1.marital_status|marital_code} {persons.1.marriage_date|date} {persons.1.marriage_place}",
+   "font_size": 9,
+   "multiline": true
+  },
+  {
+   "pdf": "Geschlecht2",
+   "value": "{persons.1.sex|sex_code}"
+  },
+  {
+   "pdf": "Geburtsdatum Geburtsort2",
+   "value": "{persons.1.birth_date|date}\n{persons.1.birth_place}",
+   "font_size": 7.5,
+   "multiline": true
+  },
+  {
+   "pdf": "Staatsangehörigkeit(en) 2.1",
+   "value": "{persons.1.citizenship}"
+  },
+  {
+   "pdf": "Person 1 - 1.1 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "value": "{id_type|doc_code}"
+  },
+  {
+   "pdf": "Ausstellungsbehörde1",
+   "value": "{id_authority}"
+  },
+  {
+   "pdf": "Ausstellungs datum1",
+   "value": "{id_issued|date}"
+  },
+  {
+   "pdf": "gültig bis1",
+   "value": "{id_valid_until|date}"
+  }
+ ]
+}

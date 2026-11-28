@@ -1,0 +1,18 @@
+{
+ "form_id": "hamburg-beiblatt",
+ "city": "Hamburg",
+ "city_key": "hamburg",
+ "service": "beiblatt",
+ "title_de": "Beiblatt zur Anmeldung bei mehreren Wohnungen",
+ "title_en": "Supplement: registration with more than one flat",
+ "source_url": "https://fhh1.hamburg.de/Dibis/form/pdf/Formular_Beiblatt_zur_Anmeldung_bei_mehreren_Wohnungen_ab_01.11.2015-barrierefrei_PDF_235_KB_2_Seiten.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": "09.15",
+ "stand_note": "printed form number '76.00/15 ... 09.15'; valid from 01.11.2015",
+ "retrieved": "2026-11-28",
+ "sha256": "a7b0e2bee2b38104c65fb74440068a6b6dfd53c05dc3c824e03ae4ad12840276",
+ "pages": 1,
+ "kind": "acroform",
+ "encrypted": true
+}

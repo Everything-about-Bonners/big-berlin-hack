@@ -14,3 +14,7 @@ scripts
 .claude
 *.md
 !docs/amtshelfer.md
+
+# forms library: build-time review files are not needed at runtime
+app/forms/library/**/fields.json
+app/forms/library/**/mapping.proposed.json

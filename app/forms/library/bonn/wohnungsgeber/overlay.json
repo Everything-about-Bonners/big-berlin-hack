@@ -1,0 +1,94 @@
+{
+ "reviewed": "2026-11-28: coordinates from fields.json text_boxes, verified on the rendered fill",
+ "coordinates": "PDF points, origin bottom-left, y = text baseline",
+ "notes": [
+  "Flat PDF: values are drawn next to the printed labels (positions from pdfplumber text boxes, checked on the rendered page).",
+  "Auszug, further owner, agent ('beauftragte Person'), place/date and signatures stay blank."
+ ],
+ "items": [
+  {
+   "page": 0,
+   "x": 60.5,
+   "y": 725.5,
+   "size": 11,
+   "mark": "X",
+   "when": {
+    "move_in_date": "*"
+   }
+  },
+  {
+   "page": 0,
+   "x": 130,
+   "y": 725,
+   "size": 10,
+   "max_width": 140,
+   "value": "{move_in_date|date}"
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 659.5,
+   "size": 10,
+   "max_width": 495,
+   "value": "{new_postcode} {new_city}, {new_street} {new_house_no}, {new_addition}"
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 609.5,
+   "size": 10,
+   "max_width": 245,
+   "value": "{persons.0.family_name}, {persons.0.first_names}"
+  },
+  {
+   "page": 0,
+   "x": 315,
+   "y": 609.5,
+   "size": 10,
+   "max_width": 245,
+   "value": "{persons.1.family_name}, {persons.1.first_names}"
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 498.5,
+   "size": 10,
+   "max_width": 495,
+   "value": "{landlord_name}"
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 472.5,
+   "size": 10,
+   "max_width": 495,
+   "value": "{landlord_postcode} {landlord_city}, {landlord_street}"
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 392,
+   "size": 10,
+   "max_width": 495,
+   "value": "{owner_name}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "page": 0,
+   "x": 60,
+   "y": 366,
+   "size": 10,
+   "max_width": 495,
+   "value": "{owner_address}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  }
+ ]
+}

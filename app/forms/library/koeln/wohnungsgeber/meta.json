@@ -1,0 +1,18 @@
+{
+ "form_id": "koeln-wohnungsgeber",
+ "city": "Köln",
+ "city_key": "koeln",
+ "service": "wohnungsgeber",
+ "title_de": "Wohnungsgeberbescheinigung",
+ "title_en": "Landlord confirmation",
+ "source_url": "https://www.stadt-koeln.de/service/produkt/wohnungsgeberbescheinigung",
+ "source_verified": false,
+ "source_note": "source page offers only an online form; this PDF could not be re-downloaded for verification",
+ "stand": null,
+ "stand_note": "no version date printed; PDF is a print of the city's online form (no direct PDF download found on stadt-koeln.de)",
+ "retrieved": "2026-11-28",
+ "sha256": "bafe494637453951ddac4867b001265d358631b1c3fbd0d5a4950ec36842c468",
+ "pages": 2,
+ "kind": "flat",
+ "encrypted": false
+}

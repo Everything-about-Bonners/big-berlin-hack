@@ -1,0 +1,18 @@
+{
+ "form_id": "berlin-wohnungsgeber",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "service": "wohnungsgeber",
+ "title_de": "Wohnungsgeberbestätigung",
+ "title_en": "Landlord confirmation",
+ "source_url": "https://www.berlin.de/formularverzeichnis/?formular=/labo/zentrale-einwohnerangelegenheiten/_assets/mdb-f402544-20161102_wohnungsgeberbestaetigung.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": "2016-11-02",
+ "stand_note": "date from the official file name (mdb-f402544-20161102)",
+ "retrieved": "2026-11-28",
+ "sha256": "808edf8f3a7b47f7a2f9c50e25a15656b0c80b9687463e2060706d4aa6b3f411",
+ "pages": 1,
+ "kind": "acroform",
+ "encrypted": false
+}

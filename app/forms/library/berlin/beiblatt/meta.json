@@ -1,0 +1,18 @@
+{
+ "form_id": "berlin-beiblatt",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "service": "beiblatt",
+ "title_de": "Beiblatt zur Anmeldung",
+ "title_en": "Supplement: further residences",
+ "source_url": "https://www.berlin.de/formularverzeichnis/?formular=/labo/zentrale-einwohnerangelegenheiten/_assets/mdb-f402610-beiblatt_zur_anmeldung_blanko.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": null,
+ "stand_note": "no version date printed; file dated 2020-08-24",
+ "retrieved": "2026-11-28",
+ "sha256": "43a028a7af070d629941b0310105d6b4ef58102efd859c215372c6f829f4a4f4",
+ "pages": 1,
+ "kind": "acroform",
+ "encrypted": false
+}

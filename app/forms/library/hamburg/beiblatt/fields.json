@@ -1,0 +1,907 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "Familienname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    77.3,
+    395.3,
+    572.3,
+    412.3
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " 51.90 – 51/00.76 – Z / AE | Familienname  | Beiblatt zur Anmeldung bei mehreren Wohnungen "
+  },
+  {
+   "name": "Anschrift",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    77.3,
+    367.3,
+    575.3,
+    383.3
+   ],
+   "tooltip": "Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift"
+  },
+  {
+   "name": "1 Wohnung",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    524.3,
+    347.3,
+    538.3,
+    359.3
+   ],
+   "tooltip": "1 Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Haupt",
+    "/haupt"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      347.3,
+      538.3,
+      359.3
+     ],
+     "export": "/Haupt"
+    },
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      332.3,
+      538.3,
+      344.3
+     ],
+     "export": "/haupt"
+    }
+   ],
+   "near": "H "
+  },
+  {
+   "name": "2 Wohnung",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    524.3,
+    318.3,
+    538.3,
+    330.3
+   ],
+   "tooltip": "2 Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Haupt",
+    "/Neben"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      318.3,
+      538.3,
+      330.3
+     ],
+     "export": "/Haupt"
+    },
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      304.3,
+      538.3,
+      316.3
+     ],
+     "export": "/Neben"
+    }
+   ],
+   "near": "H  | N  | ▲ "
+  },
+  {
+   "name": "3 Wohnung",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    524.3,
+    289.3,
+    538.3,
+    301.3
+   ],
+   "tooltip": "3 Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/haupt",
+    "/neben"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      289.3,
+      538.3,
+      301.3
+     ],
+     "export": "/haupt"
+    },
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      276.3,
+      538.3,
+      288.3
+     ],
+     "export": "/neben"
+    }
+   ],
+   "near": "H  | N  | ▲ "
+  },
+  {
+   "name": "4 Wohnung",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    524.3,
+    261.3,
+    538.3,
+    273.3
+   ],
+   "tooltip": "4 Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/haupt",
+    "/neben"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      261.3,
+      538.3,
+      273.3
+     ],
+     "export": "/haupt"
+    },
+    {
+     "page": 0,
+     "rect": [
+      524.3,
+      247.3,
+      538.3,
+      259.3
+     ],
+     "export": "/neben"
+    }
+   ],
+   "near": "H  | N  | ▲ "
+  },
+  {
+   "name": "Anschrift Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    148.8,
+    198.3,
+    552.8,
+    214.3
+   ],
+   "tooltip": "Anschrift Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " ▲ | Gemeinde / Straße, Hausnummer und Zusätze, Stockwerk, Wohnungsnummer  | (Bei gemeinsamer Hauptwohnung nur einmal eintragen!) "
+  },
+  {
+   "name": "1 Nummer zu Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    17.8,
+    199.3,
+    29.8,
+    213.3
+   ],
+   "tooltip": "1 Nummer zu Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "2 Nummer zu Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    32.8,
+    199.3,
+    44.8,
+    213.3
+   ],
+   "tooltip": "2 Nummer zu Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "3 Nummer zu Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.8,
+    199.3,
+    58.8,
+    213.3
+   ],
+   "tooltip": "3 Nummer zu Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "4 Nummer zu Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    60.8,
+    199.3,
+    72.8,
+    213.3
+   ],
+   "tooltip": "4 Nummer zu Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Bitte Nummer "
+  },
+  {
+   "name": "1 PLZ Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    75.3,
+    199.3,
+    87.3,
+    213.3
+   ],
+   "tooltip": "1 PLZ Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Die Hauptwohnung ist "
+  },
+  {
+   "name": "2 PLZ Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    89.3,
+    199.3,
+    101.3,
+    213.3
+   ],
+   "tooltip": "2 PLZ Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Die Hauptwohnung ist "
+  },
+  {
+   "name": "3 PLZ Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.1,
+    199.3,
+    114.1,
+    213.3
+   ],
+   "tooltip": "3 PLZ Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Die Hauptwohnung ist "
+  },
+  {
+   "name": "4 PLZ Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    116.1,
+    199.3,
+    128.1,
+    213.3
+   ],
+   "tooltip": "4 PLZ Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Postleitzahl  | Die Hauptwohnung ist "
+  },
+  {
+   "name": "5 PLZ Hauptwohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    130.1,
+    199.3,
+    142.1,
+    213.3
+   ],
+   "tooltip": "5 PLZ Hauptwohnung",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Postleitzahl  | Die Hauptwohnung ist "
+  },
+  {
+   "name": "Anschrift Hauptwohnung 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    148.8,
+    169.3,
+    553.8,
+    185.3
+   ],
+   "tooltip": "Anschrift Hauptwohnung 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " ▲"
+  },
+  {
+   "name": "1 Nummer zu Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    17.3,
+    170.3,
+    29.3,
+    183.3
+   ],
+   "tooltip": "1 Nummer zu Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 Nummer zu Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    33.3,
+    170.3,
+    45.3,
+    183.3
+   ],
+   "tooltip": "2  Nummer zu Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "3 Nummer zu Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.3,
+    170.3,
+    59.3,
+    183.3
+   ],
+   "tooltip": "3 Nummer zu Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "4 Nummer zu Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    61.3,
+    170.3,
+    73.3,
+    183.3
+   ],
+   "tooltip": "4 Nummer zu Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 PLZ Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    76.3,
+    170.3,
+    87.3,
+    183.3
+   ],
+   "tooltip": "1 PLZ Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 PLZ Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    89.3,
+    170.3,
+    101.3,
+    183.3
+   ],
+   "tooltip": "2PLZ Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "3 PLZ Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    103.3,
+    170.3,
+    115.3,
+    183.3
+   ],
+   "tooltip": "3 PLZ Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "4 PLZ Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    118.3,
+    170.3,
+    130.3,
+    183.3
+   ],
+   "tooltip": "4 PLZ Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "5 PLZ Hauptwohnung nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    131.3,
+    170.3,
+    143.3,
+    183.3
+   ],
+   "tooltip": "5 PLZ Hauptwohnung nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 Nummer zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    16.8,
+    121.8,
+    28.8,
+    134.8
+   ],
+   "tooltip": "1 Nummer zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "2 Nummer zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    31.8,
+    121.8,
+    43.8,
+    134.8
+   ],
+   "tooltip": "2 Nummer zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "3 Nummer zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.8,
+    121.8,
+    58.8,
+    134.8
+   ],
+   "tooltip": "3 Nummer zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "eintragen  | Bitte Nummer "
+  },
+  {
+   "name": "1 PLZ zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    75.8,
+    121.8,
+    86.8,
+    134.8
+   ],
+   "tooltip": "1 PLZ zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "2 PLZ zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    88.8,
+    121.8,
+    99.8,
+    134.8
+   ],
+   "tooltip": "2 PLZ zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "3 PLZ zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.8,
+    121.8,
+    113.8,
+    134.8
+   ],
+   "tooltip": "3 PLZ zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "4 PLZ zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    116.8,
+    121.8,
+    127.8,
+    134.8
+   ],
+   "tooltip": "4 PLZ zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Postleitzahl  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "5 PLZ zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    130.8,
+    121.8,
+    141.8,
+    134.8
+   ],
+   "tooltip": "5 PLZ zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Postleitzahl  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "weiter Wohnungen Anschrift 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    148.7,
+    119.8,
+    574.8,
+    134.8
+   ],
+   "tooltip": "weiter Wohnungen Anschrift 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Gemeinde / Straße, Hausnummer und Zusätze, Stockwerk, Wohnungsnummer  | Weitere Wohnungen bestehen in "
+  },
+  {
+   "name": "4 Nummer zu weitere Wohnungen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    60.3,
+    121.7,
+    72.3,
+    134.7
+   ],
+   "tooltip": "4 Nummer zu weitere Wohnungen",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Bitte Nummer "
+  },
+  {
+   "name": "1 Nummer zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    16.8,
+    92.8,
+    28.8,
+    106.8
+   ],
+   "tooltip": "1 Nummer zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 Nummer zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    31.8,
+    92.8,
+    43.8,
+    106.8
+   ],
+   "tooltip": "2 Nummer zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "3 Nummer zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.8,
+    92.8,
+    58.8,
+    106.8
+   ],
+   "tooltip": "3 Nummer zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "4 Nummer zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    60.8,
+    92.8,
+    72.8,
+    106.8
+   ],
+   "tooltip": "4 Nummer zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 PLZ zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    74.8,
+    92.8,
+    86.8,
+    106.8
+   ],
+   "tooltip": "2 PLZ zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 PLZ zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    88.8,
+    92.8,
+    100.8,
+    106.8
+   ],
+   "tooltip": "2 PLZ zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "3 PLZ zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.8,
+    92.8,
+    114.8,
+    106.8
+   ],
+   "tooltip": "3 PLZ zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "4 PLZ zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    116.8,
+    92.8,
+    128.8,
+    106.8
+   ],
+   "tooltip": "4 PLZ zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "5 PLZ zu weitere Wohnungen nächste",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    131.8,
+    92.8,
+    143.8,
+    106.8
+   ],
+   "tooltip": "5 PLZ zu weitere Wohnungen nächste",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "weiter Wohnungen Anschrift 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    148.8,
+    91.8,
+    573.8,
+    106.8
+   ],
+   "tooltip": "weiter Wohnungen Anschrift 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "AktuellDatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    296.8,
+    28.5,
+    367.5,
+    51.2
+   ],
+   "tooltip": "Bitte das aktuelle Datum eintragen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Zurücksetzen",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    431.4,
+    3.3,
+    516.5,
+    23.1
+   ],
+   "tooltip": "Alle Eingaben löschen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Speichern",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    50.1,
+    2.9,
+    135.1,
+    22.8
+   ],
+   "tooltip": "Speichern",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Drucken",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    256.9,
+    2.5,
+    342.0,
+    22.3
+   ],
+   "tooltip": "Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  }
+ ]
+}

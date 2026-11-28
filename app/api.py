@@ -9,6 +9,7 @@ from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
 from app import agent, auth, config, forms
+from app.forms import filler
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, gradium, vonage
 from app.models import (
@@ -24,6 +25,7 @@ from app.models import (
     FunnelMetrics,
     HealthResponse,
     NextStep,
+    OfficialDocument,
     Situation,
     Source,
     VerifyCheck,
@@ -140,30 +142,70 @@ def get_form(form_id: str) -> FormSchema:
         raise HTTPException(404, "unknown form") from e
 
 
+@router.get("/forms/{form_id}/thumbnail.png")
+def form_thumbnail(form_id: str) -> Response:
+    """First page of the blank official form (public document), pre-rendered by scripts/forms/thumbnail.py."""
+    if form_id not in filler.library():
+        raise HTTPException(404, "unknown form")
+    png = filler.get(form_id).path / "thumb.png"
+    if not png.exists():
+        raise HTTPException(404, "no thumbnail")
+    return Response(png.read_bytes(), media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
 def _require_supported_form(case: dict) -> str:
     form_id = case.get("form_id")
-    if not form_id or form_id == "not-supported" or form_id not in forms.FORM_FILES:
+    if not forms.is_fillable(form_id):
         raise HTTPException(404, "no form for this case")
     return form_id
+
+
+def _documents(case: dict, form_id: str) -> list[OfficialDocument]:
+    out = []
+    for fid in forms.documents_for(form_id, case["form"]):
+        meta = filler.get(fid).meta
+        url = f"/api/cases/{case['case_id']}/pdf" + ("" if fid == form_id else f"?doc={fid}")
+        out.append(OfficialDocument(
+            form_id=fid, title=f"{meta['title_en']} ({meta['city']})", title_de=meta["title_de"],
+            audience="landlord" if meta["service"] == "wohnungsgeber" else "you", pdf_url=url,
+            source_url=meta["source_url"], source_domain=forms.source_domain(fid), stand=meta.get("stand"),
+            label=forms.official_label(fid), thumbnail_url=f"/api/forms/{fid}/thumbnail.png"))
+    return out
+
+
+def _appointment(form_id: str) -> str:
+    """Berlin has a central booking page; other cities get their official portal (no invented deep links)."""
+    if form_id not in filler.library() or filler.get(form_id).meta["city_key"] == "berlin":
+        return APPOINTMENT_URL
+    domains = agent.CITY_DOMAINS.get(agent.city_key(filler.get(form_id).meta["city"]), [])
+    return f"https://{domains[0]}/" if domains else filler.get(form_id).meta["source_url"]
 
 
 def _preview(case: dict) -> FormPreview:
     form_id = _require_supported_form(case)
     fields = fp.build_fields(form_id, case["form"], set(case["secure"]))
     as_of = forms.load_schema(form_id).as_of
-    src = Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
+    appointment_url = _appointment(form_id)
+    src = (Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
+           if appointment_url == APPOINTMENT_URL else Source(title="Official city portal", url=appointment_url,
+                                                              as_of=as_of))
+    documents = _documents(case, form_id)
     steps = [
         NextStep(title="Review the form", detail="Check every field. We never submit anything for you."),
         NextStep(title="Enter passport/ID number on the secure page",
                  detail="Unlocked by an SMS code; this number never goes to the AI."),
-        NextStep(title="Book a Bürgeramt appointment", detail="Or call 115.", url=APPOINTMENT_URL, source=src),
+        NextStep(title="Book a Bürgeramt appointment", detail="Or call 115.", url=appointment_url, source=src),
         NextStep(title="Bring passport/ID, the signed form and the landlord confirmation",
-                 detail="Sign the form by hand."),
+                 detail="Sign the form by hand. ID numbers and religion stay blank in the PDF: write them in by hand."),
     ]
+    if any(d.audience == "landlord" for d in documents):
+        steps.insert(1, NextStep(title="Give the landlord confirmation to your landlord",
+                                 detail="We pre-filled the official form; your landlord checks, completes "
+                                        "and signs it."))
     return FormPreview(case_id=case["case_id"], form_id=form_id, fields=fields,
                        missing=fp.missing_required(form_id, fields),
-                       pdf_url=f"/api/cases/{case['case_id']}/pdf", appointment_url=APPOINTMENT_URL,
-                       next_steps=steps)
+                       pdf_url=f"/api/cases/{case['case_id']}/pdf", appointment_url=appointment_url,
+                       next_steps=steps, documents=documents)
 
 
 @router.post("/cases/{case_id}/form", response_model=FormPreview)
@@ -182,12 +224,21 @@ def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Head
 
 
 @router.get("/cases/{case_id}/pdf")
-def pdf(case_id: str, authorization: str | None = Header(None)) -> Response:
+def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
+    """The case's official PDF, filled. `doc` picks a second document of the case (e.g. the landlord confirmation)."""
     case = _case(case_id)
     if case.get("phone") and not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
     form_id = _require_supported_form(case)
-    data = fp.render_pdf(form_id, _preview(case).fields)
+    if doc and doc != form_id:
+        if doc not in forms.documents_for(form_id, case["form"]):
+            raise HTTPException(404, "no such document for this case")
+        form_id = doc
+    try:
+        data = fp.render_pdf(form_id, case["form"])
+    except filler.FormIntegrityError as e:
+        log.error("official form integrity check failed: %s", e)
+        raise HTTPException(503, "the official form file failed its integrity check; please try again later") from e
     return Response(data, media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="{form_id}-{case_id}.pdf"'})
 
@@ -234,7 +285,7 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
         raise HTTPException(401, "verify by SMS code first")
     case = _case(case_id)
     form_id = case.get("form_id")
-    has_form = bool(form_id and form_id != "not-supported" and form_id in forms.FORM_FILES)
+    has_form = forms.is_fillable(form_id)
     return CasePage(case_id=case_id, situation=Situation(**case["situation"]),
                     checklist=[ChecklistItem(**i) for i in case["checklist"]],
                     preview=_preview(case) if (has_form and case["form"]) else None,

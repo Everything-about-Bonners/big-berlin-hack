@@ -1,0 +1,1613 @@
+{
+ "file": "form.pdf",
+ "pages": 3,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Neue Wohnung Tag des Einzugs",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    84.2,
+    742.8,
+    172.6,
+    764.9
+   ],
+   "tooltip": "Neue Wohnung Tag des Einzugs",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Neue Wohnung  | § 24 Abs. 1 Satz 1 Bundesmeldegesetz (BMG) vom 3.Mai 2013 (BGBl. I S. 1084) in der jeweils geltenden Fassung. Zuwiderhandlungen sind bußgeldbewehrt nach § 54 Abs. 2 Nr. 1 BMG. | Rechtsgrundlage für die Erhebung der nachfolgend aufgeführten Daten zu § 3 Abs. 1 Nummer 1 bis 18 und Abs. 2 Nummer 2 Buchstabe a bis c, 5, 6 und 10 Bundesmeldegesetz ist § 23 Abs. 1 in Verbindung mit "
+  },
+  {
+   "name": "Bisherige Wohnung abmelden dort ausgezogen oder",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    308.9,
+    754.0,
+    317.8,
+    762.7
+   ],
+   "tooltip": "abmelden (dort ausgezogen) oder",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "08212000  | Bisherige Wohnung  | § 24 Abs. 1 Satz 1 Bundesmeldegesetz (BMG) vom 3.Mai 2013 (BGBl. I S. 1084) in der jeweils geltenden Fassung. Zuwiderhandlungen sind bußgeldbewehrt nach § 54 Abs. 2 Nr. 1 BMG."
+  },
+  {
+   "name": "Bisherige Wohnung Nebenwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    377.0,
+    743.6,
+    385.8,
+    752.4
+   ],
+   "tooltip": "Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "beibehalten als    |  abmelden (dort ausgezogen) oder  | Bisherige Wohnung "
+  },
+  {
+   "name": "Bisherige Wohnung Hauptwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    463.0,
+    743.6,
+    471.7,
+    752.4
+   ],
+   "tooltip": "Bisherige Wohnung: Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Nebenwohnung     | beibehalten als    |  abmelden (dort ausgezogen) oder "
+  },
+  {
+   "name": "Neue Wohnung PLZ Gemeinde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    22.8,
+    717.0,
+    304.4,
+    733.1
+   ],
+   "tooltip": "Neue Wohnung: PLZ, Gemeinde",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ, Gemeinde  | Tag des Einzugs  | 08212000 "
+  },
+  {
+   "name": "Bisherige Wohnung PLZ Gemeinde Bundesland Bei Zuzug aus dem Ausland Staat",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    717.0,
+    566.9,
+    733.1
+   ],
+   "tooltip": "Bisherige Wohnung: PLZ, Gemeinde, Bundesland (Bei Zuzug aus dem Ausland: Staat)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ, Gemeinde, Bundesland (Bei Zuzug aus dem Ausland: Staat)  |  Nebenwohnung     | beibehalten als   "
+  },
+  {
+   "name": "Neue Wohnung Gemeindeteil Straße Hausnummer Zusatz Wohnungsnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    23.0,
+    682.0,
+    304.4,
+    707.2
+   ],
+   "tooltip": "Neue Wohnung: Gemeindeteil, Straße, Hausnummer, -Zusatz, Wohnungsnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Gemeindeteil, Straße, Hausnummer, -Zusatz, Wohnungsnummer "
+  },
+  {
+   "name": "Bisherige Wohnung Straße Hausnummer Zusatz Wohnungsnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    682.0,
+    566.9,
+    707.2
+   ],
+   "tooltip": "Bisherige Wohnung: Straße, Hausnummer, -Zusatz, Wohnungsnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, -Zusatz, Wohnungsnummer "
+  },
+  {
+   "name": "Bei Zuzug aus dem Ausland letzte Anschrift im Inland",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    656.3,
+    566.9,
+    672.4
+   ],
+   "tooltip": "Vorwiegend benutzte Wohnung für alle übrigen Personen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bei Zuzug aus dem Ausland, letzte Anschrift im Inland  | abweichend: zusätzlich Name und Anschrift des Eigentümers/der Eigentümerin  | Name und Anschrift des Wohnungsgebers/der Wohnungsgeberin. Falls "
+  },
+  {
+   "name": "Neue Wohnung: Name und Anschrift des Wohnungsgebers bzw. der Wohnungsgeberin. Falls abweichend: zusätzlich Name und Anschrift des Eigentümers, der Eigentümerin",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    24.3,
+    622.8,
+    303.3,
+    659.3
+   ],
+   "tooltip": "Neue Wohnung: Name und Anschrift des Wohnungsgebers bzw. der Wohnungsgeberin. Falls abweichend: zusätzlich Name und Anschrift des Eigentümers, der Eigentümerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "abweichend: zusätzlich Name und Anschrift des Eigentümers/der Eigentümerin  | Name und Anschrift des Wohnungsgebers/der Wohnungsgeberin. Falls "
+  },
+  {
+   "name": "Neue Wohnung: gegebenenfalls: Eigentümer/Eigentümerin",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    622.8,
+    566.9,
+    638.9
+   ],
+   "tooltip": "Neue Wohnung: gegebenenfalls: Eigentümer/Eigentümerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Gegebenenfalls Eigentümer/Eigentümerin: "
+  },
+  {
+   "name": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartner - künftig",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    326.0,
+    596.7,
+    566.9,
+    612.8
+   ],
+   "tooltip": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartner - künftig",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartners "
+  },
+  {
+   "name": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartner - bisher",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    595.7,
+    297.6,
+    611.7
+   ],
+   "tooltip": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartner - bisher",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorwiegend benutzte Wohnung der Familie bzw. der Ehe-/Lebenspartners "
+  },
+  {
+   "name": "Vorwiegend benutzte Wohnung für alle übrigen Personen - künftig",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    326.0,
+    570.6,
+    566.9,
+    586.6
+   ],
+   "tooltip": "Vorwiegend benutzte Wohnung für alle übrigen Personen - künftig",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorwiegend benutzte Wohnung für alle übrigen Personen  | künftig: "
+  },
+  {
+   "name": "Vorwiegend benutzte Wohnung für alle übrigen Personen - bisher",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    570.2,
+    297.6,
+    586.3
+   ],
+   "tooltip": "Vorwiegend benutzte Wohnung für alle übrigen Personen - bisher",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorwiegend benutzte Wohnung für alle übrigen Personen  | bisher:  . "
+  },
+  {
+   "name": "Lfd NrRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    22.7,
+    532.0,
+    49.6,
+    545.3
+   ],
+   "tooltip": "Lfd. Nr. Zeile 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Nr.  | Lfd. "
+  },
+  {
+   "name": "Weitere Wohnungen im Bundesgebiet PLZ Gemeinde Straße HausnummerRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    532.0,
+    566.9,
+    545.3
+   ],
+   "tooltip": "Weitere Wohnungen im Bundesgebiet (PLZ, Gemeinde, Straße, Hausnummer) Zeile1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Weitere Wohnungen im Bundesgebiet (PLZ, Gemeinde, Straße, Hausnummer) "
+  },
+  {
+   "name": "Lfd NrRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    22.7,
+    517.7,
+    49.6,
+    531.0
+   ],
+   "tooltip": "Lfd. Nr._Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Nr. "
+  },
+  {
+   "name": "Weitere Wohnungen im Bundesgebiet PLZ Gemeinde Straße HausnummerRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    517.7,
+    566.9,
+    531.0
+   ],
+   "tooltip": "Weitere Wohnungen im Bundesgebiet (PLZ, Gemeinde, Straße, Hausnummer) Zeile 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    443.5,
+    389.4,
+    470.3
+   ],
+   "tooltip": "Die Anmeldung bezieht sich auf folgende Personen: Familienname, Vorname (ggf. auch abweichender Geburtsname) Familienstand | Datum | Ort der Eheschließung/Begründung der Lebenspartnerschaft ledig=LD / verheiratet=VH / verwitwet=VW / geschieden=GS / Lebenspartnerschaft=LP - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ledig=LD / verheiratet=VH / verwitwet=VW / geschieden=GS / Lebenspartnerschaft=LP  | Familienstand | Datum | Ort der Eheschließung/Begründung der Lebenspartnerschaft "
+  },
+  {
+   "name": "Geschlecht1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    391.7,
+    443.5,
+    439.1,
+    470.3
+   ],
+   "tooltip": "Geschlecht - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geburtsdatum Geburtsort1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    441.4,
+    443.5,
+    532.4,
+    470.3
+   ],
+   "tooltip": "Geburtsdatum Geburtsort - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort "
+  },
+  {
+   "name": "Reli gion1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    534.7,
+    443.5,
+    566.9,
+    470.3
+   ],
+   "tooltip": "Religion - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gion "
+  },
+  {
+   "name": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    415.1,
+    389.4,
+    441.8
+   ],
+   "tooltip": "Die Anmeldung bezieht sich auf folgende Personen: Familienname, Vorname (ggf. auch abweichender Geburtsname) Familienstand | Datum | Ort der Eheschließung/Begründung der Lebenspartnerschaft ledig=LD / verheiratet=VH / verwitwet=VW / geschieden=GS / Lebenspartnerschaft=LP - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geschlecht2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    391.7,
+    415.1,
+    439.1,
+    441.8
+   ],
+   "tooltip": "Geschlecht_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geburtsdatum Geburtsort2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    441.4,
+    415.1,
+    532.4,
+    441.8
+   ],
+   "tooltip": "Geburtsdatum Geburtsort - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Reli gion2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    534.7,
+    415.1,
+    566.9,
+    441.8
+   ],
+   "tooltip": "Reli- gion - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    386.6,
+    389.4,
+    413.4
+   ],
+   "tooltip": "Die Anmeldung bezieht sich auf folgende Personen: Familienname, Vorname (ggf. auch abweichender Geburtsname) Familienstand | Datum | Ort der Eheschließung/Begründung der Lebenspartnerschaft ledig=LD / verheiratet=VH / verwitwet=VW / geschieden=GS / Lebenspartnerschaft=LP - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geschlecht3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    391.7,
+    386.6,
+    439.1,
+    413.4
+   ],
+   "tooltip": "Geschlecht - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geburtsdatum Geburtsort3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    441.4,
+    386.6,
+    532.4,
+    413.4
+   ],
+   "tooltip": "Geburtsdatum Geburtsort - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Reli gion3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    534.7,
+    386.6,
+    566.9,
+    413.4
+   ],
+   "tooltip": "Reli- gion_3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Die Anmeldung bezieht sich auf folgende Personen Familienname Vorname ggf auch abweichender Geburtsname Familienstand  Datum  Ort der EheschließungBegründung der Lebenspartnerschaft ledigLD  verheiratetVH  verwitwetVW  geschiedenGS  LebenspartnerschaftLP4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    358.3,
+    390.1,
+    385.1
+   ],
+   "tooltip": "Die Anmeldung bezieht sich auf folgende Personen: Familienname, Vorname (ggf. auch abweichender Geburtsname) Familienstand | Datum | Ort der Eheschließung/Begründung der Lebenspartnerschaft ledig=LD / verheiratet=VH / verwitwet=VW / geschieden=GS / Lebenspartnerschaft=LP - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geschlecht4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    391.7,
+    358.3,
+    439.1,
+    385.1
+   ],
+   "tooltip": "Geschlecht - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Geburtsdatum Geburtsort4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    441.4,
+    358.3,
+    532.4,
+    385.1
+   ],
+   "tooltip": "Geburtsdatum Geburtsort - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Reli gion4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    534.7,
+    358.3,
+    566.9,
+    385.1
+   ],
+   "tooltip": "Reli- gion_4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 1 - 1.1 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    304.0,
+    80.5,
+    321.6
+   ],
+   "tooltip": "Person 1: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "Seriennummer1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    304.0,
+    162.8,
+    321.6
+   ],
+   "tooltip": "Seriennummer_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Ausstellungsbehörde1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    304.0,
+    354.4,
+    321.6
+   ],
+   "tooltip": "Ausstellungsbehörde_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde "
+  },
+  {
+   "name": "Ausstellungs datum1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    304.0,
+    424.9,
+    321.6
+   ],
+   "tooltip": "Ausstellungs- datum_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "datum  | Ausstellungs-"
+  },
+  {
+   "name": "gültig bis1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    304.0,
+    503.2,
+    321.6
+   ],
+   "tooltip": "gültig bis 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 1.1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    304.0,
+    567.8,
+    321.6
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 1.1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "rigkeit(en)  | Staatsangehö-"
+  },
+  {
+   "name": "Person 1: 1.2 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    285.1,
+    80.5,
+    302.8
+   ],
+   "tooltip": "Person 1: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1 "
+  },
+  {
+   "name": "Seriennummer1_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    285.1,
+    162.8,
+    302.8
+   ],
+   "tooltip": "Seriennummer_1.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1 "
+  },
+  {
+   "name": "Ausstellungsbehörde1_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    285.1,
+    354.4,
+    302.8
+   ],
+   "tooltip": "Ausstellungsbehörde_1.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1 "
+  },
+  {
+   "name": "Ausstellungs datum1_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    285.1,
+    424.9,
+    302.8
+   ],
+   "tooltip": "Ausstellungs- datum_1.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis1_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    285.1,
+    503.2,
+    302.8
+   ],
+   "tooltip": "gültig bis_1.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 1.2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    285.1,
+    567.8,
+    302.8
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 1.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 2: 2.1 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    266.2,
+    80.5,
+    283.8
+   ],
+   "tooltip": "Person 2: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Seriennummer2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    266.2,
+    162.8,
+    283.8
+   ],
+   "tooltip": "Seriennummer_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungsbehörde2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    266.2,
+    354.4,
+    283.8
+   ],
+   "tooltip": "Ausstellungsbehörde_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungs datum2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    266.0,
+    424.9,
+    283.8
+   ],
+   "tooltip": "Ausstellungs- datum_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    266.2,
+    503.2,
+    283.8
+   ],
+   "tooltip": "gültig bis_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 2.1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    266.2,
+    567.8,
+    283.8
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 2.1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 2: 2.2 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.7,
+    247.3,
+    81.2,
+    265.0
+   ],
+   "tooltip": "Person 2: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 "
+  },
+  {
+   "name": "Seriennummer2_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    247.3,
+    162.8,
+    265.0
+   ],
+   "tooltip": "Seriennummer_2.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 "
+  },
+  {
+   "name": "Ausstellungsbehörde2_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    247.3,
+    354.4,
+    265.0
+   ],
+   "tooltip": "Ausstellungsbehörde_2.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 "
+  },
+  {
+   "name": "Ausstellungs datum2_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    247.3,
+    424.9,
+    265.0
+   ],
+   "tooltip": "Ausstellungs- datum_2.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis2_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    247.3,
+    503.2,
+    265.0
+   ],
+   "tooltip": "gültig bis_2.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 2.2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.6,
+    247.3,
+    566.9,
+    265.0
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 2.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 3: 3.1 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    233.0,
+    80.5,
+    246.2
+   ],
+   "tooltip": "Person 3: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Seriennummer3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    233.0,
+    162.8,
+    246.2
+   ],
+   "tooltip": "Seriennummer_3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungsbehörde3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    233.0,
+    354.4,
+    246.2
+   ],
+   "tooltip": "Ausstellungsbehörde_3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungs datum3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    233.0,
+    424.9,
+    246.2
+   ],
+   "tooltip": "Ausstellungs- datum_3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    233.0,
+    503.1,
+    246.2
+   ],
+   "tooltip": "gültig bis_3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 3.1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    233.0,
+    567.8,
+    246.2
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 3.1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 3: 3.2 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    218.8,
+    80.5,
+    232.0
+   ],
+   "tooltip": "Person 3: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 "
+  },
+  {
+   "name": "Seriennummer3_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    218.8,
+    162.8,
+    232.0
+   ],
+   "tooltip": "Seriennummer_3.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 "
+  },
+  {
+   "name": "Ausstellungsbehörde3_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    218.8,
+    354.4,
+    232.0
+   ],
+   "tooltip": "Ausstellungsbehörde_3.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 "
+  },
+  {
+   "name": "Ausstellungs datum3_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    218.8,
+    424.9,
+    232.0
+   ],
+   "tooltip": "Ausstellungs- datum_3.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis3_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    218.8,
+    503.1,
+    232.0
+   ],
+   "tooltip": "gültig bis_3.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 3.2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    218.8,
+    567.8,
+    232.0
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 3.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4: 4.1 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    204.4,
+    80.5,
+    217.6
+   ],
+   "tooltip": "Person 4: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Seriennummer4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    204.4,
+    162.8,
+    217.6
+   ],
+   "tooltip": "Seriennummer_4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungsbehörde4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    204.4,
+    354.4,
+    217.6
+   ],
+   "tooltip": "Ausstellungsbehörde_4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ausstellungs datum4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    204.4,
+    424.9,
+    217.6
+   ],
+   "tooltip": "Ausstellungs- datum_4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    204.4,
+    503.1,
+    217.6
+   ],
+   "tooltip": "gültig bis_4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 4.1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    204.3,
+    567.8,
+    217.6
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 4.1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4: 4.2 Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    190.1,
+    80.5,
+    203.3
+   ],
+   "tooltip": "Person 4: Personalausweis / Pass Art (PA = Personalausweis / VP = vorläufiger Personalausweis / RP = Reisepass / KRP = Kinderreisepass)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 "
+  },
+  {
+   "name": "Ausstellungsbehörde4_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    190.1,
+    354.4,
+    203.3
+   ],
+   "tooltip": "Ausstellungsbehörde_4.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 "
+  },
+  {
+   "name": "Ausstellungs datum4_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.0,
+    190.1,
+    424.9,
+    203.3
+   ],
+   "tooltip": "Ausstellungs- datum_4.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "gültig bis4_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    427.0,
+    190.1,
+    503.3,
+    203.3
+   ],
+   "tooltip": "gültig bis_4.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Staatsangehörigkeit(en) 4.2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    505.4,
+    190.1,
+    567.8,
+    203.3
+   ],
+   "tooltip": "Staatsangehörigkeit(en) 4.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Seriennummer4_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    82.2,
+    189.4,
+    162.8,
+    202.6
+   ],
+   "tooltip": "Seriennummer_4.2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 "
+  },
+  {
+   "name": "Art - Person 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    140.3,
+    93.5,
+    153.5
+   ],
+   "tooltip": "Art - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art  | nicht oder auf einem gesonderten Meldeschein gemeldet werden "
+  },
+  {
+   "name": "GeburtsdatumRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    140.3,
+    378.5,
+    153.5
+   ],
+   "tooltip": "Geburtsdatum - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum "
+  },
+  {
+   "name": "Straße, Hausnummer, PLZ, Gemeinde - Person 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.7,
+    140.3,
+    566.1,
+    153.5
+   ],
+   "tooltip": "Straße, Hausnummer, PLZ, Gemeinde - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, PLZ, Gemeinde "
+  },
+  {
+   "name": "Familienname VornameRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    96.1,
+    139.3,
+    304.8,
+    152.5
+   ],
+   "tooltip": "Familienname, Vorname - Person 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname  | nicht oder auf einem gesonderten Meldeschein gemeldet werden "
+  },
+  {
+   "name": "Art - Person 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    126.1,
+    93.5,
+    139.4
+   ],
+   "tooltip": "Art - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "Familienname VornameRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    96.1,
+    126.1,
+    304.8,
+    139.3
+   ],
+   "tooltip": "Familienname, Vorname - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname "
+  },
+  {
+   "name": "GeburtsdatumRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    126.1,
+    378.5,
+    139.3
+   ],
+   "tooltip": "Geburtsdatum Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum "
+  },
+  {
+   "name": "Straße, Hausnummer, PLZ, Gemeinde - Person 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.7,
+    126.1,
+    566.1,
+    139.3
+   ],
+   "tooltip": "Straße, Hausnummer, PLZ, Gemeinde - Person 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, PLZ, Gemeinde "
+  },
+  {
+   "name": "Art - Person 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    112.3,
+    93.5,
+    125.5
+   ],
+   "tooltip": "Art - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Familienname VornameRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    96.1,
+    112.3,
+    304.8,
+    125.5
+   ],
+   "tooltip": "Familienname, Vorname - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "GeburtsdatumRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    112.3,
+    378.5,
+    125.5
+   ],
+   "tooltip": "Geburtsdatum Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Straße, Hausnummer, PLZ, Gemeinde - Person 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.7,
+    112.3,
+    566.1,
+    125.5
+   ],
+   "tooltip": "Straße, Hausnummer, PLZ, Gemeinde - Person 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Art - Person 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.0,
+    97.8,
+    93.5,
+    111.0
+   ],
+   "tooltip": "Art - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Familienname VornameRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    96.1,
+    97.8,
+    304.8,
+    111.0
+   ],
+   "tooltip": "Familienname, Vorname - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "GeburtsdatumRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.1,
+    97.8,
+    378.5,
+    111.0
+   ],
+   "tooltip": "Geburtsdatum Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Straße, Hausnummer, PLZ, Gemeinde - Person 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.7,
+    97.8,
+    566.1,
+    111.0
+   ],
+   "tooltip": "Straße, Hausnummer, PLZ, Gemeinde - Person 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.0,
+    70.9,
+    153.1,
+    85.0
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort und Datum "
+  }
+ ]
+}

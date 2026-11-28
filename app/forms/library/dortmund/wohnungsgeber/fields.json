@@ -1,0 +1,341 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Einzug in bzw",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    158.3,
+    740.8,
+    170.3,
+    752.8
+   ],
+   "tooltip": "Einzug in bzw",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Hiermit wird ein "
+  },
+  {
+   "name": "Auszug aus folgender Wohnung bestätigt",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    249.6,
+    740.8,
+    261.6,
+    752.8
+   ],
+   "tooltip": "Auszug aus folgender Wohnung bestätigt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Einzug in bzw.  | Hiermit wird ein "
+  },
+  {
+   "name": "Postleitzahl Ort Straße Hausnummer mit Zusatz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    724.9,
+    524.0,
+    740.2
+   ],
+   "tooltip": "Postleitzahl, Ort, Straße, Hausnummer mit Zusatz",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Auszug aus folgender Wohnung bestätigt: |  Einzug in bzw.  | Hiermit wird ein "
+  },
+  {
+   "name": "Stockwerk Wohnungsnummer bzw Lagebeschreibung der Wohnung im Haus",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    699.8,
+    524.0,
+    715.1
+   ],
+   "tooltip": "Stockwerk, Wohnungsnummer bzw. Lagebeschreibung der Wohnung im Haus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Ort, Straße, Hausnummer mit Zusatz "
+  },
+  {
+   "name": "folgende Personen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.3,
+    669.4,
+    392.4,
+    684.6
+   ],
+   "tooltip": "folgende Person/en",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "In die vorher genannte Wohnung ist/sind am  | Stockwerk, Wohnungsnummer bzw. Lagebeschreibung der Wohnung im Haus "
+  },
+  {
+   "name": "eingezogen bzw",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    213.1,
+    646.6,
+    225.1,
+    658.6
+   ],
+   "tooltip": "eingezogen bzw",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "In die vorher genannte Wohnung ist/sind am "
+  },
+  {
+   "name": "ausgezogen",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    313.9,
+    646.6,
+    325.9,
+    658.6
+   ],
+   "tooltip": "ausgezogen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " eingezogen bzw.  | In die vorher genannte Wohnung ist/sind am "
+  },
+  {
+   "name": "1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.4,
+    609.6,
+    524.5,
+    624.8
+   ],
+   "tooltip": "1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1. "
+  },
+  {
+   "name": "2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.4,
+    592.1,
+    524.5,
+    607.3
+   ],
+   "tooltip": "2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2. "
+  },
+  {
+   "name": "3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.4,
+    574.6,
+    524.5,
+    589.8
+   ],
+   "tooltip": "3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3.  | 2. "
+  },
+  {
+   "name": "4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.4,
+    557.0,
+    524.5,
+    572.3
+   ],
+   "tooltip": "4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4.  | 3. "
+  },
+  {
+   "name": "weitere Personen siehe Rückseite",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    96.6,
+    536.0,
+    108.6,
+    548.0
+   ],
+   "tooltip": "weitere Personen siehe Rückseite",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "5. "
+  },
+  {
+   "name": "Name des Wohnungsgebers",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    481.7,
+    524.5,
+    496.9
+   ],
+   "tooltip": "Name des Wohnungsgebers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name und Anschrift des Wohnungsgebers lauten:"
+  },
+  {
+   "name": "Postleitzahl Ort Straße und Hausnummer des Wohnungsgebers",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    456.5,
+    524.5,
+    471.7
+   ],
+   "tooltip": "Postleitzahl, Ort, Straße und Hausnummer, des Wohnungsgebers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des Wohnungsgebers "
+  },
+  {
+   "name": "Ggf Name der durch den Wohnungsgeber beauftragten Person",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    431.4,
+    524.5,
+    446.6
+   ],
+   "tooltip": "Ggf. Name der durch den Wohnungsgeber beauftragten Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Ort, Straße und Hausnummer, des Wohnungsgebers "
+  },
+  {
+   "name": "Kontrollkästchen1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    87.9,
+    379.8,
+    99.9,
+    391.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    87.9,
+    351.5,
+    99.9,
+    363.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Name des Eigentümers der Wohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    307.2,
+    524.5,
+    322.4
+   ],
+   "tooltip": "Name des Eigentümers der Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name und Anschrift des Eigentümers lauten: "
+  },
+  {
+   "name": "Postleitzahl Ort Straße und Hausnummer des Eigentümers der Wohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    70.1,
+    282.1,
+    524.5,
+    297.4
+   ],
+   "tooltip": "Postleitzahl, Ort, Straße und Hausnummer, des Eigentümers der Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des Eigentümers der Wohnung "
+  },
+  {
+   "name": "Ort Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    81.1,
+    103.6,
+    283.9,
+    118.8
+   ],
+   "tooltip": "Ort, Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  }
+ ]
+}

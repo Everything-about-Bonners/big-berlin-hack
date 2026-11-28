@@ -1,0 +1,83 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "'folgende Personen' is the move-in date box ('ist/sind am ___'), checked on the rendered page.",
+  "Agent ('beauftragte Person'), place/date and signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Einzug in bzw",
+   "when": {
+    "move_in_date": "*"
+   }
+  },
+  {
+   "pdf": "Postleitzahl Ort Straße Hausnummer mit Zusatz",
+   "value": "{new_postcode} {new_city}, {new_street} {new_house_no}"
+  },
+  {
+   "pdf": "Stockwerk Wohnungsnummer bzw Lagebeschreibung der Wohnung im Haus",
+   "value": "{new_addition}"
+  },
+  {
+   "pdf": "folgende Personen",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "eingezogen bzw",
+   "when": {
+    "move_in_date": "*"
+   }
+  },
+  {
+   "pdf": "1",
+   "value": "{persons.0.family_name}, {persons.0.first_names}"
+  },
+  {
+   "pdf": "2",
+   "value": "{persons.1.family_name}, {persons.1.first_names}"
+  },
+  {
+   "pdf": "Name des Wohnungsgebers",
+   "value": "{landlord_name}"
+  },
+  {
+   "pdf": "Postleitzahl Ort Straße und Hausnummer des Wohnungsgebers",
+   "value": "{landlord_postcode} {landlord_city}, {landlord_street}"
+  },
+  {
+   "pdf": "Kontrollkästchen1",
+   "when": {
+    "landlord_is_owner": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen2",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Name des Eigentümers der Wohnung",
+   "value": "{owner_name}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Postleitzahl Ort Straße und Hausnummer des Eigentümers der Wohnung",
+   "value": "{owner_address}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,885 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Neue Wohnung Gemeindekennzahl",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    168.6,
+    750.2,
+    301.4,
+    767.3
+   ],
+   "tooltip": "Gemeindekennzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Neue Wohnung  "
+  },
+  {
+   "name": "Bisherige Wohnung Gemeindekennzahl",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    436.1,
+    750.2,
+    571.7,
+    767.3
+   ],
+   "tooltip": "Gemeindekennzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Bisherige Wohnung  "
+  },
+  {
+   "name": "Die neue Wohnung ist alleinige Wohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    133.3,
+    735.6,
+    143.6,
+    745.2
+   ],
+   "tooltip": "alleinige Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die neue  Wohnung ist   | Gemeindekennzahl       "
+  },
+  {
+   "name": "Die neue Wohnung ist Hauptwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    192.2,
+    735.6,
+    202.6,
+    745.2
+   ],
+   "tooltip": "Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die neue  Wohnung ist   | alleinige   |  "
+  },
+  {
+   "name": "Die neue Wohnung ist Nebenwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    247.3,
+    735.6,
+    257.6,
+    745.2
+   ],
+   "tooltip": "Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die neue  Wohnung ist   | Haupt-  | alleinige  "
+  },
+  {
+   "name": "Die (letzte) bisherige Wohnung (im Inland) war alleinige Wohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    413.6,
+    735.6,
+    423.4,
+    745.2
+   ],
+   "tooltip": "alleinige Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die (letzte)  bisherige Wohnung   | Haupt-  | Neben- "
+  },
+  {
+   "name": "Die (letzte) bisherige Wohnung (im Inland) war Hauptwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    463.4,
+    735.6,
+    473.3,
+    745.2
+   ],
+   "tooltip": "Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die (letzte)  bisherige Wohnung   | Neben-  | alleinige  "
+  },
+  {
+   "name": "Die (letzte) bisherige Wohnung (im Inland) war Nebenwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    515.5,
+    735.6,
+    526.6,
+    745.2
+   ],
+   "tooltip": "Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Die (letzte)  bisherige Wohnung   | Haupt-  | alleinige  "
+  },
+  {
+   "name": "Neue Wohnung Tag des Einzugs",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.3,
+    694.2,
+    97.6,
+    716.8
+   ],
+   "tooltip": "Tag des Einzugs",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag des Einzugs   |   | Die neue  Wohnung ist  "
+  },
+  {
+   "name": "Neue Wohnung des Einzugs Postleitzahl Gemeinde Ortsteil",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    99.6,
+    694.2,
+    302.0,
+    716.8
+   ],
+   "tooltip": "Postleitzahl, Gemeinde, Ortsteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Gemeinde,  Ortsteil   |   | Tag des Einzugs  "
+  },
+  {
+   "name": "Bisherige Wohnung Tag des Auszugs",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.2,
+    694.2,
+    367.6,
+    716.8
+   ],
+   "tooltip": "Tag des Auszugs",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag des Auszugs   |   | Postleitzahl, Gemeinde,  Ortsteil  "
+  },
+  {
+   "name": "Bisherige Wohnung Postleitzahl Gemeinde Kreis Land",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    369.6,
+    694.2,
+    572.3,
+    716.8
+   ],
+   "tooltip": "Postleitzahl, Gemeinde/Kreis/Land",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Gemeinde/Kreis/Land   |   | Postleitzahl, Gemeinde,  Ortsteil  "
+  },
+  {
+   "name": "Neue Wohnung Straße Hausnummer Zusätze",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.0,
+    669.2,
+    302.4,
+    684.1
+   ],
+   "tooltip": "Straße, Hausnummer, Zusätze",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, Zusätze   |   |  "
+  },
+  {
+   "name": "Bisherige Wohnung Straße Hausnummer Zusätze",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    303.8,
+    669.2,
+    572.6,
+    684.1
+   ],
+   "tooltip": "Straße, Hausnummer, Zusätze",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, Zusätze   | Straße, Hausnummer, Zusätze   |  "
+  },
+  {
+   "name": "Bei Zuzug aus dem Ausland Staat",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    423.5,
+    641.5,
+    572.1,
+    659.0
+   ],
+   "tooltip": "Bei Zuzug aus dem Ausland Staat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bei Zuzug aus  dem Ausland Staat  "
+  },
+  {
+   "name": "Wird die bisherige Wohnung beibehalten? Nein",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    206.2,
+    628.9,
+    216.6,
+    638.5
+   ],
+   "tooltip": "Nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Wird die  bisherige Wohnung  beibehalten?   |   |  "
+  },
+  {
+   "name": "Wird die bisherige Wohnung beibehalten? Ja und zwar als",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    240.2,
+    628.9,
+    250.6,
+    638.5
+   ],
+   "tooltip": "Ja, und zwar als",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  | Nein   | Wird die  bisherige Wohnung  beibehalten?  "
+  },
+  {
+   "name": "Wird die bisherige Wohnung beibehalten? Ja und zwar als Hauptwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    339.8,
+    628.9,
+    350.2,
+    638.5
+   ],
+   "tooltip": "Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   | Ja, und zwar als  "
+  },
+  {
+   "name": "Wird die bisherige Wohnung beibehalten? Ja und zwar als Nebenwohnung",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    446.5,
+    628.9,
+    456.1,
+    638.5
+   ],
+   "tooltip": "Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   | Hauptwohnung  "
+  },
+  {
+   "name": "Haben [.] noch weitere Wohnungen Nein",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    339.8,
+    613.9,
+    350.2,
+    623.5
+   ],
+   "tooltip": "Nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Haben  die  unten aufgeführten Personen  noch  weitere Wohnungen in Deutschland?   |  "
+  },
+  {
+   "name": "Haben [.] noch weitere Wohnungen Ja",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    391.2,
+    613.9,
+    400.9,
+    623.5
+   ],
+   "tooltip": "Ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  | Haben  die  unten aufgeführten Personen  noch  weitere Wohnungen in Deutschland?   | Nein  "
+  },
+  {
+   "name": "Person 1 Familienname ggf Doktorgrad Passname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.6,
+    566.9,
+    571.1,
+    603.8
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname,    |   |  "
+  },
+  {
+   "name": "Person 1 Vornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.8,
+    538.1,
+    571.7,
+    565.0
+   ],
+   "tooltip": "Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen   |   |  "
+  },
+  {
+   "name": "Person 1 Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    523.4,
+    572.2,
+    536.6
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname   |  "
+  },
+  {
+   "name": "Person 1 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    509.3,
+    572.2,
+    522.4
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht   |  "
+  },
+  {
+   "name": "Person 1 Tag Ort Land der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    495.0,
+    572.2,
+    508.2
+   ],
+   "tooltip": "Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der  Geburt   |   |  "
+  },
+  {
+   "name": "Person 1 Religionsgesellschaft",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    480.7,
+    572.2,
+    493.9
+   ],
+   "tooltip": "Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft   | Tag, Ort, Land der  Geburt   |  "
+  },
+  {
+   "name": "Person 1 Staatsangehörigkeiten",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    466.4,
+    572.2,
+    479.6
+   ],
+   "tooltip": "Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten   |   | Tag, Ort, Land der  Geburt  "
+  },
+  {
+   "name": "Person 1 Ordens- Künstlername",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    452.3,
+    572.2,
+    465.4
+   ],
+   "tooltip": "Ordens- Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername   |   |  "
+  },
+  {
+   "name": "Person 2 Familienname ggf Doktorgrad Passname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.8,
+    411.0,
+    571.7,
+    437.9
+   ],
+   "tooltip": "Familienmitglied ist: Familienname, ggf. Doktorgrad Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienmitglied ist:    | ggf. Doktorgrad   |  "
+  },
+  {
+   "name": "Person 2 Vornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.8,
+    382.4,
+    571.7,
+    409.4
+   ],
+   "tooltip": "Familienmitglied ist: Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen   |   |  "
+  },
+  {
+   "name": "Person 2 Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    368.3,
+    572.2,
+    381.4
+   ],
+   "tooltip": "Familienmitglied ist: Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname   |  "
+  },
+  {
+   "name": "Person 2 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    139.9,
+    354.0,
+    571.8,
+    367.2
+   ],
+   "tooltip": "Familienmitglied ist: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht   |  "
+  },
+  {
+   "name": "Person 2 Tag Ort Land der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    339.7,
+    572.2,
+    352.9
+   ],
+   "tooltip": "Familienmitglied ist: Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der  Geburt   |   |  "
+  },
+  {
+   "name": "Person 2 Religionsgesellschaft",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    325.6,
+    572.2,
+    338.6
+   ],
+   "tooltip": "Familienmitglied ist: Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft   | Tag, Ort, Land der  Geburt   |  "
+  },
+  {
+   "name": "Person 2 Staatsangehörigkeiten",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    311.3,
+    572.2,
+    324.5
+   ],
+   "tooltip": "Familienmitglied ist: Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten   |   | Tag, Ort, Land der  Geburt  "
+  },
+  {
+   "name": "Person 2 Ordens- Künstlername",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    297.0,
+    572.2,
+    310.2
+   ],
+   "tooltip": "Familienmitglied ist: Ordens- Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername   |   |  "
+  },
+  {
+   "name": "Familienstand 1oder 1 und 2Row1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.3,
+    267.0,
+    139.2,
+    280.2
+   ],
+   "tooltip": "Familienstand (1oder 1 und 2)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand (1oder 1 und 2)   | Ordens- Künstlername  "
+  },
+  {
+   "name": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land AZ",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    140.3,
+    267.0,
+    467.3,
+    280.2
+   ],
+   "tooltip": "Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort, Land AZ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      140.3,
+      267.0,
+      467.3,
+      280.2
+     ],
+     "export": null
+    },
+    {
+     "page": 0,
+     "rect": [
+      468.6,
+      267.0,
+      572.2,
+      280.2
+     ],
+     "export": null
+    }
+   ],
+   "near": "  | Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort,  Land AZ)   |  "
+  },
+  {
+   "name": "Dokument 1 Name, Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    109.9,
+    227.0,
+    573.0,
+    240.0
+   ],
+   "tooltip": "Name, Vorname:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Dokumentenarten:  PA = Personalausweise,  RP = Reisepässe, KP = Kinderreisepass  "
+  },
+  {
+   "name": "Dokument 1 Art",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.4,
+    178.8,
+    56.9,
+    209.2
+   ],
+   "tooltip": "Art",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Art   | Name, Vorname:   "
+  },
+  {
+   "name": "Dokument 1 Ausstellungsbehörde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.2,
+    178.8,
+    318.0,
+    209.2
+   ],
+   "tooltip": "Ausstellungsbehörde",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Ausstellungsbehörde  "
+  },
+  {
+   "name": "Dokument 1 Seriennummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    178.8,
+    438.5,
+    209.2
+   ],
+   "tooltip": "Seriennummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Seriennummer  "
+  },
+  {
+   "name": "Dokument 1 Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.8,
+    178.8,
+    504.1,
+    209.2
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Datum  "
+  },
+  {
+   "name": "Dokumente 1 gültig bis",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    506.0,
+    178.8,
+    571.8,
+    209.2
+   ],
+   "tooltip": "gültig bis",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Dokument 2 Name Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    109.7,
+    161.5,
+    573.2,
+    172.6
+   ],
+   "tooltip": "Name, Vorname:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Dokumen 2 Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.8,
+    113.7,
+    504.1,
+    144.1
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Datum  "
+  },
+  {
+   "name": "Dokument 2 Art",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.4,
+    112.9,
+    56.9,
+    143.3
+   ],
+   "tooltip": "Art",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Art   | Name, Vorname:   "
+  },
+  {
+   "name": "Dokument 2 Ausstellungsbehörde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.2,
+    112.9,
+    318.0,
+    143.3
+   ],
+   "tooltip": "Ausstellungsbehörde",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Ausstellungsbehörde  "
+  },
+  {
+   "name": "Dokument 2 Seriennummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    112.9,
+    438.5,
+    143.3
+   ],
+   "tooltip": "Seriennummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Seriennummer  "
+  },
+  {
+   "name": "Dokument 2 gültig bis",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    506.4,
+    112.9,
+    572.2,
+    143.3
+   ],
+   "tooltip": "gültig bis",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Datum, Unterschrift [.]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    322.9,
+    41.8,
+    572.2,
+    52.9
+   ],
+   "tooltip": "Datum, Unterschrift eines/einer der Meldepflichtigen oder einer Person mit Betreuungsvollmacht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  }
+ ]
+}

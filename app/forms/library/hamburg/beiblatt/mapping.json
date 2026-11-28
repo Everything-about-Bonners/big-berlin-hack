@@ -1,0 +1,309 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "'Nummer' boxes = the person numbers (1, 2) from the Meldeschein; PLZ = one digit per box.",
+  "Radio export values differ per row in the original PDF (row 1: /Haupt and /haupt); rules use the exact values.",
+  "Persons 3-4, second address lines, place/date and signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Familienname",
+   "value": "{persons.0.family_name}, {persons.0.first_names}"
+  },
+  {
+   "pdf": "Anschrift",
+   "value": "{new_street} {new_house_no}, {new_addition}, {new_postcode} {new_city}"
+  },
+  {
+   "pdf": "1 Wohnung",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   },
+   "export": "/Haupt"
+  },
+  {
+   "pdf": "1 Wohnung",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   },
+   "export": "/haupt"
+  },
+  {
+   "pdf": "2 Wohnung",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ],
+    "persons.1.family_name": "*"
+   },
+   "export": "/Haupt"
+  },
+  {
+   "pdf": "2 Wohnung",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "persons.1.family_name": "*"
+   },
+   "export": "/Neben"
+  },
+  {
+   "pdf": "1 Nummer zu Hauptwohnung",
+   "value": "1",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 Nummer zu Hauptwohnung",
+   "value": "2",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ],
+    "persons.1.family_name": "*"
+   }
+  },
+  {
+   "pdf": "Anschrift Hauptwohnung",
+   "value": "{new_city}, {new_street} {new_house_no}, {new_addition}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1 Nummer zu Hauptwohnung",
+   "value": "1",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 Nummer zu Hauptwohnung",
+   "value": "2",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ],
+    "persons.1.family_name": "*"
+   }
+  },
+  {
+   "pdf": "Anschrift Hauptwohnung",
+   "value": "{prev_city}, {prev_street} {prev_house_no}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1 Nummer zu weitere Wohnungen",
+   "value": "1",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 Nummer zu weitere Wohnungen",
+   "value": "2",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ],
+    "persons.1.family_name": "*"
+   }
+  },
+  {
+   "pdf": "weiter Wohnungen Anschrift 1",
+   "value": "{prev_city}, {prev_street} {prev_house_no}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1 PLZ Hauptwohnung",
+   "value": "{new_postcode|char:0}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1 PLZ Hauptwohnung",
+   "value": "{prev_postcode|char:0}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1 PLZ zu weitere Wohnungen",
+   "value": "{prev_postcode|char:0}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 PLZ Hauptwohnung",
+   "value": "{new_postcode|char:1}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 PLZ Hauptwohnung",
+   "value": "{prev_postcode|char:1}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "2 PLZ zu weitere Wohnungen",
+   "value": "{prev_postcode|char:1}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "3 PLZ Hauptwohnung",
+   "value": "{new_postcode|char:2}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "3 PLZ Hauptwohnung",
+   "value": "{prev_postcode|char:2}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "3 PLZ zu weitere Wohnungen",
+   "value": "{prev_postcode|char:2}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "4 PLZ Hauptwohnung",
+   "value": "{new_postcode|char:3}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "4 PLZ Hauptwohnung",
+   "value": "{prev_postcode|char:3}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "4 PLZ zu weitere Wohnungen",
+   "value": "{prev_postcode|char:3}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "5 PLZ Hauptwohnung",
+   "value": "{new_postcode|char:4}",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "5 PLZ Hauptwohnung",
+   "value": "{prev_postcode|char:4}",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ],
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "5 PLZ zu weitere Wohnungen",
+   "value": "{prev_postcode|char:4}",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  }
+ ]
+}

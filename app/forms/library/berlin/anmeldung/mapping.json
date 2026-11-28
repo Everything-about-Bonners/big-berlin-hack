@@ -1,0 +1,214 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Seriennummer (sensitive), Religionsgesellschaft (sensitive), Gemeindekennzahl (office use), Ordens-/Künstlername and the signature stay blank.",
+  "Dokument 2 (second person's ID) is not collected: the user writes it by hand."
+ ],
+ "rules": [
+  {
+   "pdf": "Die neue Wohnung ist alleinige Wohnung",
+   "when": {
+    "dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die neue Wohnung ist Hauptwohnung",
+   "when": {
+    "dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die neue Wohnung ist Nebenwohnung",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die (letzte) bisherige Wohnung (im Inland) war alleinige Wohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die (letzte) bisherige Wohnung (im Inland) war Hauptwohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Die (letzte) bisherige Wohnung (im Inland) war Nebenwohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Neue Wohnung Tag des Einzugs",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "Neue Wohnung des Einzugs Postleitzahl Gemeinde Ortsteil",
+   "value": "{new_postcode} {new_city}, {new_district}"
+  },
+  {
+   "pdf": "Bisherige Wohnung Tag des Auszugs",
+   "value": "{move_out_date|date}"
+  },
+  {
+   "pdf": "Bisherige Wohnung Postleitzahl Gemeinde Kreis Land",
+   "value": "{prev_postcode} {prev_city}"
+  },
+  {
+   "pdf": "Neue Wohnung Straße Hausnummer Zusätze",
+   "value": "{new_street} {new_house_no}, {new_addition}"
+  },
+  {
+   "pdf": "Bisherige Wohnung Straße Hausnummer Zusätze",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "Bei Zuzug aus dem Ausland Staat",
+   "value": "{prev_country}"
+  },
+  {
+   "pdf": "Wird die bisherige Wohnung beibehalten? Nein",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Wird die bisherige Wohnung beibehalten? Ja und zwar als",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Wird die bisherige Wohnung beibehalten? Ja und zwar als Hauptwohnung",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Wird die bisherige Wohnung beibehalten? Ja und zwar als Nebenwohnung",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Haben [.] noch weitere Wohnungen Nein",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Haben [.] noch weitere Wohnungen Ja",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Person 1 Familienname ggf Doktorgrad Passname",
+   "value": "{persons.0.family_name}, {persons.0.doctoral_degree}"
+  },
+  {
+   "pdf": "Person 1 Vornamen Rufnamen unterstreichen",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "Person 1 Geburtsname",
+   "value": "{persons.0.birth_name}"
+  },
+  {
+   "pdf": "Person 1 Geschlecht",
+   "value": "{persons.0.sex|sex_de}"
+  },
+  {
+   "pdf": "Person 1 Tag Ort Land der Geburt",
+   "value": "{persons.0.birth_date|date}, {persons.0.birth_place}"
+  },
+  {
+   "pdf": "Person 1 Staatsangehörigkeiten",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "Person 2 Familienname ggf Doktorgrad Passname",
+   "value": "{persons.1.family_name}, {persons.1.doctoral_degree}"
+  },
+  {
+   "pdf": "Person 2 Vornamen Rufnamen unterstreichen",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "Person 2 Geburtsname",
+   "value": "{persons.1.birth_name}"
+  },
+  {
+   "pdf": "Person 2 Geschlecht",
+   "value": "{persons.1.sex|sex_de}"
+  },
+  {
+   "pdf": "Person 2 Tag Ort Land der Geburt",
+   "value": "{persons.1.birth_date|date}, {persons.1.birth_place}"
+  },
+  {
+   "pdf": "Person 2 Staatsangehörigkeiten",
+   "value": "{persons.1.citizenship}"
+  },
+  {
+   "pdf": "Familienstand 1oder 1 und 2Row1",
+   "value": "{persons.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land AZ",
+   "value": "{persons.0.marriage_date|date}, {persons.0.marriage_place}"
+  },
+  {
+   "pdf": "Dokument 1 Name, Vorname",
+   "value": "{persons.0.family_name}, {persons.0.first_names}",
+   "when": {
+    "id_type": "*"
+   }
+  },
+  {
+   "pdf": "Dokument 1 Art",
+   "value": "{id_type|doc_code}"
+  },
+  {
+   "pdf": "Dokument 1 Ausstellungsbehörde",
+   "value": "{id_authority}"
+  },
+  {
+   "pdf": "Dokument 1 Datum",
+   "value": "{id_issued|date}"
+  },
+  {
+   "pdf": "Dokumente 1 gültig bis",
+   "value": "{id_valid_until|date}"
+  }
+ ]
+}

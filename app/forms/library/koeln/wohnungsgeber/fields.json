@@ -1,0 +1,400 @@
+{
+ "file": "form.pdf",
+ "pages": 2,
+ "encrypted": false,
+ "fields": [],
+ "text_boxes": [
+  {
+   "page": 0,
+   "text": "Stadt Köln",
+   "x0": 74.4,
+   "x1": 131.2,
+   "top": 54.6,
+   "y_pdf": 775.9
+  },
+  {
+   "page": 0,
+   "text": "Wohnungsgeberbescheinigung",
+   "x0": 368.6,
+   "x1": 538.3,
+   "top": 53.2,
+   "y_pdf": 777.4
+  },
+  {
+   "page": 0,
+   "text": "Der Oberbürgermeister",
+   "x0": 74.4,
+   "x1": 191.3,
+   "top": 68.9,
+   "y_pdf": 761.7
+  },
+  {
+   "page": 0,
+   "text": "nach § 19 des Bundesmeldegesetzes",
+   "x0": 338.0,
+   "x1": 538.3,
+   "top": 65.9,
+   "y_pdf": 764.7
+  },
+  {
+   "page": 0,
+   "text": "Angaben zur Wohnung",
+   "x0": 76.1,
+   "x1": 200.3,
+   "top": 90.6,
+   "y_pdf": 740.0
+  },
+  {
+   "page": 0,
+   "text": "Hiermit wird ein Einzug in folgende Wohnung bestätigt:",
+   "x0": 74.3,
+   "x1": 350.2,
+   "top": 116.0,
+   "y_pdf": 714.5
+  },
+  {
+   "page": 0,
+   "text": "Straße und Hausnummer (mit Zusatz)",
+   "x0": 74.3,
+   "x1": 265.1,
+   "top": 133.2,
+   "y_pdf": 697.3
+  },
+  {
+   "page": 0,
+   "text": "Postleitzahl",
+   "x0": 311.9,
+   "x1": 370.0,
+   "top": 133.2,
+   "y_pdf": 697.3
+  },
+  {
+   "page": 0,
+   "text": "Wohnort",
+   "x0": 396.8,
+   "x1": 439.5,
+   "top": 133.2,
+   "y_pdf": 697.3
+  },
+  {
+   "page": 0,
+   "text": "Köln",
+   "x0": 399.0,
+   "x1": 423.0,
+   "top": 147.7,
+   "y_pdf": 682.2
+  },
+  {
+   "page": 0,
+   "text": "Datum des Einzuges",
+   "x0": 74.3,
+   "x1": 179.2,
+   "top": 166.9,
+   "y_pdf": 663.6
+  },
+  {
+   "page": 0,
+   "text": "Stockwerk",
+   "x0": 198.8,
+   "x1": 251.2,
+   "top": 166.2,
+   "y_pdf": 664.4
+  },
+  {
+   "page": 0,
+   "text": "Wohnungsnummer",
+   "x0": 294.9,
+   "x1": 390.8,
+   "top": 166.2,
+   "y_pdf": 664.4
+  },
+  {
+   "page": 0,
+   "text": "Wohnungs-ID",
+   "x0": 402.4,
+   "x1": 471.7,
+   "top": 166.9,
+   "y_pdf": 663.6
+  },
+  {
+   "page": 0,
+   "text": "Folgende Personen sind eingezogen:",
+   "x0": 76.1,
+   "x1": 277.5,
+   "top": 209.6,
+   "y_pdf": 621.0
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 74.3,
+   "x1": 216.5,
+   "top": 235.0,
+   "y_pdf": 595.5
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 311.9,
+   "x1": 454.1,
+   "top": 235.0,
+   "y_pdf": 595.5
+  },
+  {
+   "page": 0,
+   "text": "weitere Personen",
+   "x0": 93.0,
+   "x1": 181.5,
+   "top": 272.4,
+   "y_pdf": 558.1
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 74.4,
+   "x1": 216.6,
+   "top": 298.6,
+   "y_pdf": 531.9
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 312.0,
+   "x1": 454.2,
+   "top": 298.6,
+   "y_pdf": 531.9
+  },
+  {
+   "page": 0,
+   "text": "weitere Personen",
+   "x0": 93.1,
+   "x1": 181.6,
+   "top": 328.6,
+   "y_pdf": 502.0
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 74.4,
+   "x1": 216.6,
+   "top": 354.8,
+   "y_pdf": 475.8
+  },
+  {
+   "page": 0,
+   "text": "Familienname und Vorname",
+   "x0": 312.0,
+   "x1": 454.2,
+   "top": 354.8,
+   "y_pdf": 475.8
+  },
+  {
+   "page": 0,
+   "text": "Selbsterklärung des*der Eigentümer*in",
+   "x0": 76.1,
+   "x1": 287.1,
+   "top": 403.4,
+   "y_pdf": 427.1
+  },
+  {
+   "page": 0,
+   "text": "Ich bin Eigentümer*in der Immobilie. Sie wird von mir und den oben genannten Personen zu",
+   "x0": 74.3,
+   "x1": 537.4,
+   "top": 431.8,
+   "y_pdf": 398.7
+  },
+  {
+   "page": 0,
+   "text": "eigenen Wohnzwecken genutzt.",
+   "x0": 74.3,
+   "x1": 235.2,
+   "top": 444.6,
+   "y_pdf": 386.0
+  },
+  {
+   "page": 0,
+   "text": "ja",
+   "x0": 93.0,
+   "x1": 101.9,
+   "top": 460.3,
+   "y_pdf": 370.3
+  },
+  {
+   "page": 0,
+   "text": "nein",
+   "x0": 149.6,
+   "x1": 171.1,
+   "top": 460.3,
+   "y_pdf": 370.3
+  },
+  {
+   "page": 0,
+   "text": "Name und Anschrift des*der Wohnungsgeber*in",
+   "x0": 76.1,
+   "x1": 335.6,
+   "top": 488.0,
+   "y_pdf": 342.6
+  },
+  {
+   "page": 0,
+   "text": "Familienname",
+   "x0": 74.3,
+   "x1": 145.7,
+   "top": 519.4,
+   "y_pdf": 311.1
+  },
+  {
+   "page": 0,
+   "text": "Vorname",
+   "x0": 311.9,
+   "x1": 357.4,
+   "top": 519.4,
+   "y_pdf": 311.1
+  },
+  {
+   "page": 0,
+   "text": "Straße und Hausnummer",
+   "x0": 74.3,
+   "x1": 201.9,
+   "top": 559.1,
+   "y_pdf": 271.5
+  },
+  {
+   "page": 0,
+   "text": "Postleitzahl",
+   "x0": 311.9,
+   "x1": 370.0,
+   "top": 559.1,
+   "y_pdf": 271.5
+  },
+  {
+   "page": 0,
+   "text": "Wohnort",
+   "x0": 391.1,
+   "x1": 433.9,
+   "top": 559.1,
+   "y_pdf": 271.5
+  },
+  {
+   "page": 0,
+   "text": "Wohnungsgeber*in gleichzeitig Eigentümer*in der Wohnung:",
+   "x0": 74.3,
+   "x1": 379.1,
+   "top": 598.7,
+   "y_pdf": 231.8
+  },
+  {
+   "page": 0,
+   "text": "ja",
+   "x0": 93.0,
+   "x1": 101.9,
+   "top": 624.2,
+   "y_pdf": 206.4
+  },
+  {
+   "page": 0,
+   "text": "nein",
+   "x0": 149.6,
+   "x1": 171.1,
+   "top": 624.2,
+   "y_pdf": 206.4
+  },
+  {
+   "page": 0,
+   "text": "Name und Anschrift des*der Eigentümer*in",
+   "x0": 76.1,
+   "x1": 308.7,
+   "top": 647.4,
+   "y_pdf": 183.2
+  },
+  {
+   "page": 0,
+   "text": "Familienname",
+   "x0": 74.3,
+   "x1": 145.7,
+   "top": 678.8,
+   "y_pdf": 151.7
+  },
+  {
+   "page": 0,
+   "text": "Vorname",
+   "x0": 311.9,
+   "x1": 357.4,
+   "top": 678.8,
+   "y_pdf": 151.7
+  },
+  {
+   "page": 0,
+   "text": "Straße und Hausnummer",
+   "x0": 74.3,
+   "x1": 201.9,
+   "top": 718.5,
+   "y_pdf": 112.1
+  },
+  {
+   "page": 0,
+   "text": "Postleitzahl",
+   "x0": 311.9,
+   "x1": 370.0,
+   "top": 718.5,
+   "y_pdf": 112.1
+  },
+  {
+   "page": 0,
+   "text": "Wohnort",
+   "x0": 391.1,
+   "x1": 433.9,
+   "top": 723.7,
+   "y_pdf": 106.8
+  },
+  {
+   "page": 0,
+   "text": "Ort und Datum",
+   "x0": 68.7,
+   "x1": 143.3,
+   "top": 780.6,
+   "y_pdf": 49.9
+  },
+  {
+   "page": 0,
+   "text": "Unterschrift des*der Wohnungsgebenden oder der",
+   "x0": 289.4,
+   "x1": 543.2,
+   "top": 778.4,
+   "y_pdf": 52.2
+  },
+  {
+   "page": 0,
+   "text": "beauftragten Person - Wohnungsgeber*in",
+   "x0": 289.4,
+   "x1": 499.0,
+   "top": 791.1,
+   "y_pdf": 39.5
+  },
+  {
+   "page": 0,
+   "text": "Beachten Sie bitte die für dieses Verfahren geltenden Hinweise zum Datenschutz nach den",
+   "x0": 74.7,
+   "x1": 533.4,
+   "top": 818.0,
+   "y_pdf": 12.5
+  },
+  {
+   "page": 1,
+   "text": "Artikeln 13, 14 DSGVO (Datenschutzgrundverordnung).",
+   "x0": 74.7,
+   "x1": 355.2,
+   "top": 0.8,
+   "y_pdf": 829.8
+  },
+  {
+   "page": 1,
+   "text": "Hinweis zum Datenschutz",
+   "x0": 74.7,
+   "x1": 194.4,
+   "top": 8.3,
+   "y_pdf": 823.2
+  }
+ ]
+}

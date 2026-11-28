@@ -1,0 +1,18 @@
+{
+ "form_id": "karlsruhe-abmeldung",
+ "city": "Karlsruhe",
+ "city_key": "karlsruhe",
+ "service": "abmeldung",
+ "title_de": "Abmeldung",
+ "title_en": "Deregistration",
+ "source_url": "https://web1.karlsruhe.de/service/Formulare/ordnungsamt/Wohnsitz_Abmeldung.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": "Mai 2026",
+ "stand_note": "printed: 'Stand: Mai 2026'",
+ "retrieved": "2026-11-28",
+ "sha256": "14181941280cb33b10d1eeb327081b1e4c8365dd1c9ae40c15c6f56c0fe7da43",
+ "pages": 3,
+ "kind": "acroform",
+ "encrypted": false
+}

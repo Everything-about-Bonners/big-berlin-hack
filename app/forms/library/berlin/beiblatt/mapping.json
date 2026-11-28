@@ -1,0 +1,74 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Only the kept previous flat is listed (row 1). Relatives not registered with you, 'Anschrift am 1. September 1939' and 'Besondere Daten nach Landesrecht' stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Familienname Vorname einer der gemeldeten Personen",
+   "value": "{persons.0.family_name}, {persons.0.first_names}"
+  },
+  {
+   "pdf": "Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis Zeile 1",
+   "value": "{prev_street} {prev_house_no}, {prev_postcode} {prev_city}",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Diese Wohnung war alleinige Wohnung Zeile 1",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Diese Wohnung war Hauptwohnung Zeile 1",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Diese Wohnung war Nebenwohnung Zeile 1",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Wohnung ist künftig Hauptwohnung Zeile 1",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Wohnung ist künftig Nebenwohnung Zeile 1",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "form_id": "dortmund-anmeldung",
+ "city": "Dortmund",
+ "city_key": "dortmund",
+ "service": "anmeldung",
+ "title_de": "Anmeldung bei der Meldebehörde (Meldeschein)",
+ "title_en": "Registration with the registration office",
+ "source_url": "https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/amt-fuer-migration/downloads/freizuegigkeitsangelegenheiten/meldeschein.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": null,
+ "stand_note": "no version date printed; file dated 2026-08-04",
+ "retrieved": "2026-11-28",
+ "sha256": "e2b900d6bb43045fb681ad9ae1f6c3bfb6d8dda25f174f077fc710555455eda4",
+ "pages": 3,
+ "kind": "acroform",
+ "encrypted": false
+}

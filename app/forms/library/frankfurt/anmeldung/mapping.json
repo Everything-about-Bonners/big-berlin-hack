@@ -1,0 +1,261 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Field names are anonymous (Text3, Check Box19 ...): each was identified by its box on the rendered page (scripts/forms/render_review.py).",
+  "Sex 'diverse'/'not specified' has no box on this form (only w/m): left blank for the user.",
+  "Religion, ID serial numbers, block 15 (Übermittlungssperren), persons 3-5, the page-4 questions and the signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Check Box1",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box2",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Text6",
+   "value": "{new_postcode} {new_district}"
+  },
+  {
+   "pdf": "Text7",
+   "value": "{new_street} {new_house_no}, {new_addition}"
+  },
+  {
+   "pdf": "Text3",
+   "value": "{move_in_date|day}"
+  },
+  {
+   "pdf": "Text4",
+   "value": "{move_in_date|month}"
+  },
+  {
+   "pdf": "Text5",
+   "value": "{move_in_date|year}"
+  },
+  {
+   "pdf": "Check Box3",
+   "when": {
+    "dwelling_type": [
+     "sole residence",
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box4",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Bisherige Wohnung Zuzug von bisheriger oder weiter bestehender Wohnung falls Zuzug aus dem Ausland Angabe des Staates sowie letzte frühere Anschrift im Inland",
+   "value": "{prev_postcode} {prev_city}, {prev_country}"
+  },
+  {
+   "pdf": "Bisherige Wohnung Zuzug von bisheriger oder weiter bestehender Wohnung falls Zuzug aus dem Ausland Angabe des Staates sowie letzte frühere Anschrift im Inland_2",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "Check Box5",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box6",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box7",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box8",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "1  Familienname ggf auch abweichende Geburtsnamen Ordensund Künstlernamen Doktorgrad1",
+   "value": "{persons.0.family_name} {persons.0.birth_name|geb}, {persons.0.doctoral_degree}"
+  },
+  {
+   "pdf": "2 Vornamen Rufnamen unterstreichen1",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "Check Box19",
+   "when": {
+    "persons.0.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box20",
+   "when": {
+    "persons.0.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "Text33",
+   "value": "{persons.0.birth_date|day}"
+  },
+  {
+   "pdf": "Text34",
+   "value": "{persons.0.birth_date|month}"
+  },
+  {
+   "pdf": "Text01",
+   "value": "{persons.0.birth_date|year}"
+  },
+  {
+   "pdf": "Text47",
+   "value": "{persons.0.birth_place}"
+  },
+  {
+   "pdf": "Dropdown37",
+   "value": "{persons.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "Text02",
+   "value": "{persons.0.marriage_date|day}"
+  },
+  {
+   "pdf": "Text52",
+   "value": "{persons.0.marriage_date|month}"
+  },
+  {
+   "pdf": "Text53",
+   "value": "{persons.0.marriage_date|year}"
+  },
+  {
+   "pdf": "9 Staatsangehörigkeiten1",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "1  Familienname ggf auch abweichende Geburtsnamen Ordensund Künstlernamen Doktorgrad2",
+   "value": "{persons.1.family_name} {persons.1.birth_name|geb}, {persons.1.doctoral_degree}"
+  },
+  {
+   "pdf": "2 Vornamen Rufnamen unterstreichen2",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "Check Box21",
+   "when": {
+    "persons.1.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "Check Box22",
+   "when": {
+    "persons.1.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "Text35",
+   "value": "{persons.1.birth_date|day}"
+  },
+  {
+   "pdf": "Text36",
+   "value": "{persons.1.birth_date|month}"
+  },
+  {
+   "pdf": "Text37",
+   "value": "{persons.1.birth_date|year}"
+  },
+  {
+   "pdf": "Text48",
+   "value": "{persons.1.birth_place}"
+  },
+  {
+   "pdf": "Dropdown38",
+   "value": "{persons.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "Text54",
+   "value": "{persons.1.marriage_date|day}"
+  },
+  {
+   "pdf": "Text55",
+   "value": "{persons.1.marriage_date|month}"
+  },
+  {
+   "pdf": "Text56",
+   "value": "{persons.1.marriage_date|year}"
+  },
+  {
+   "pdf": "9 Staatsangehörigkeiten2",
+   "value": "{persons.1.citizenship}"
+  },
+  {
+   "pdf": "Text1",
+   "value": "{persons.0.marriage_date|date}, {persons.0.marriage_place}"
+  },
+  {
+   "pdf": "11 Ausstellungsbehörde1",
+   "value": "{id_authority}"
+  },
+  {
+   "pdf": "Dropdown10",
+   "value": "{id_type|doc_code}"
+  },
+  {
+   "pdf": "Text66",
+   "value": "{id_issued|day}"
+  },
+  {
+   "pdf": "Text67",
+   "value": "{id_issued|month}"
+  },
+  {
+   "pdf": "Text68",
+   "value": "{id_issued|year}"
+  },
+  {
+   "pdf": "Text81",
+   "value": "{id_valid_until|day}"
+  },
+  {
+   "pdf": "Text82",
+   "value": "{id_valid_until|month}"
+  },
+  {
+   "pdf": "Text83",
+   "value": "{id_valid_until|year}"
+  }
+ ]
+}

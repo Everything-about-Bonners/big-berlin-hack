@@ -1,0 +1,456 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [],
+ "text_boxes": [
+  {
+   "page": 0,
+   "text": "Bundesstadt Bonn ",
+   "x0": 111.4,
+   "x1": 178.8,
+   "top": 30.2,
+   "y_pdf": 803.7
+  },
+  {
+   "page": 0,
+   "text": "Wohnungsgeberbestätigung ",
+   "x0": 304.3,
+   "x1": 572.8,
+   "top": 33.8,
+   "y_pdf": 787.1
+  },
+  {
+   "page": 0,
+   "text": "Der Oberbürgermeister ",
+   "x0": 111.4,
+   "x1": 195.6,
+   "top": 39.4,
+   "y_pdf": 794.5
+  },
+  {
+   "page": 0,
+   "text": "Bürgeramt Bonn ",
+   "x0": 111.4,
+   "x1": 171.9,
+   "top": 48.6,
+   "y_pdf": 785.2
+  },
+  {
+   "page": 0,
+   "text": "Dienstleistungszentrum ",
+   "x0": 111.4,
+   "x1": 196.7,
+   "top": 57.8,
+   "y_pdf": 776.0
+  },
+  {
+   "page": 0,
+   "text": "§",
+   "x0": 355.6,
+   "x1": 362.2,
+   "top": 60.4,
+   "y_pdf": 769.5
+  },
+  {
+   "page": 0,
+   "text": "19 Abs. 3 Bundesmeldegesetz (BMG)",
+   "x0": 365.6,
+   "x1": 567.0,
+   "top": 60.4,
+   "y_pdf": 769.5
+  },
+  {
+   "page": 0,
+   "text": "Berliner Platz 2, 53111 Bonn ",
+   "x0": 111.4,
+   "x1": 215.6,
+   "top": 67.1,
+   "y_pdf": 766.8
+  },
+  {
+   "page": 0,
+   "text": "  Einzug ",
+   "x0": 70.4,
+   "x1": 119.7,
+   "top": 108.9,
+   "y_pdf": 721.0
+  },
+  {
+   "page": 0,
+   "text": "_____________________ ",
+   "x0": 127.6,
+   "x1": 271.1,
+   "top": 108.3,
+   "y_pdf": 721.6
+  },
+  {
+   "page": 0,
+   "text": "  oder ",
+   "x0": 283.4,
+   "x1": 315.1,
+   "top": 108.3,
+   "y_pdf": 721.0
+  },
+  {
+   "page": 0,
+   "text": "  Auszug ",
+   "x0": 354.0,
+   "x1": 407.4,
+   "top": 108.9,
+   "y_pdf": 721.0
+  },
+  {
+   "page": 0,
+   "text": "_____________________ ",
+   "x0": 411.0,
+   "x1": 554.5,
+   "top": 108.3,
+   "y_pdf": 721.0
+  },
+  {
+   "page": 0,
+   "text": "Tag des Einzugs ",
+   "x0": 127.6,
+   "x1": 181.7,
+   "top": 120.9,
+   "y_pdf": 714.0
+  },
+  {
+   "page": 0,
+   "text": " Tag des Auszugs",
+   "x0": 411.0,
+   "x1": 465.1,
+   "top": 120.9,
+   "y_pdf": 714.0
+  },
+  {
+   "page": 0,
+   "text": "",
+   "x0": 56.6,
+   "x1": 63.4,
+   "top": 142.4,
+   "y_pdf": 690.5
+  },
+  {
+   "page": 0,
+   "text": "Anschrift der Wohnung",
+   "x0": 68.5,
+   "x1": 168.4,
+   "top": 143.9,
+   "y_pdf": 689.0
+  },
+  {
+   "page": 0,
+   "text": "  Postleitzahl, Ort, Straße, Hausnummer (Zusatzangaben, z.B. Stockwerks- oder Wohnungsnummer) ",
+   "x0": 56.6,
+   "x1": 370.6,
+   "top": 162.1,
+   "y_pdf": 672.9
+  },
+  {
+   "page": 0,
+   "text": "Folgende Person/Personen ist/sind ein- bzw. ausgezogen: ",
+   "x0": 56.6,
+   "x1": 291.8,
+   "top": 195.5,
+   "y_pdf": 637.4
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 56.6,
+   "x1": 113.4,
+   "top": 212.9,
+   "y_pdf": 622.1
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 312.1,
+   "x1": 368.9,
+   "top": 212.9,
+   "y_pdf": 622.1
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 56.6,
+   "x1": 113.4,
+   "top": 238.9,
+   "y_pdf": 596.1
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 312.1,
+   "x1": 368.9,
+   "top": 238.9,
+   "y_pdf": 596.1
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 58.6,
+   "x1": 115.3,
+   "top": 264.9,
+   "y_pdf": 570.0
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname ",
+   "x0": 312.1,
+   "x1": 368.9,
+   "top": 264.9,
+   "y_pdf": 570.0
+  },
+  {
+   "page": 0,
+   "text": "",
+   "x0": 56.6,
+   "x1": 63.4,
+   "top": 304.5,
+   "y_pdf": 528.4
+  },
+  {
+   "page": 0,
+   "text": "Angaben zur Wohnungsgeberin/zum Wohnungsgeber",
+   "x0": 68.5,
+   "x1": 298.4,
+   "top": 306.0,
+   "y_pdf": 526.9
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname (bei einer juristischen Person deren Bezeichnung) ",
+   "x0": 56.6,
+   "x1": 270.3,
+   "top": 324.1,
+   "y_pdf": 510.9
+  },
+  {
+   "page": 0,
+   "text": "  Anschrift (Postleitzahl, Ort, Straße, Hausnummer; einschließlich Adressierungszusätze) ",
+   "x0": 56.6,
+   "x1": 333.3,
+   "top": 350.1,
+   "y_pdf": 484.8
+  },
+  {
+   "page": 0,
+   "text": "",
+   "x0": 56.6,
+   "x1": 63.4,
+   "top": 389.7,
+   "y_pdf": 443.2
+  },
+  {
+   "page": 0,
+   "text": "Angaben zur Eigentümerin/zum Eigentümer der Wohnung",
+   "x0": 68.5,
+   "x1": 315.9,
+   "top": 391.2,
+   "y_pdf": 441.7
+  },
+  {
+   "page": 0,
+   "text": "Bitte nur ausfüllen, wenn diese/dieser nicht selbst Wohnungsgeberin/Wohnungsgeber ist (§ 3 Abs. 2 Nr. 10 BMG) oder die Immobilie von der ",
+   "x0": 56.6,
+   "x1": 557.0,
+   "top": 403.9,
+   "y_pdf": 430.0
+  },
+  {
+   "page": 0,
+   "text": "Eigentümerin/dem Eigentümer selbst bezogen wird. ",
+   "x0": 56.6,
+   "x1": 242.1,
+   "top": 413.1,
+   "y_pdf": 420.7
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname (bei einer juristischen Person deren Bezeichnung) ",
+   "x0": 56.6,
+   "x1": 270.3,
+   "top": 430.7,
+   "y_pdf": 404.3
+  },
+  {
+   "page": 0,
+   "text": "  Anschrift (Postleitzahl, Ort, Straße, Hausnummer; einschließlich Adressierungszusätze) ",
+   "x0": 56.6,
+   "x1": 333.3,
+   "top": 456.7,
+   "y_pdf": 378.3
+  },
+  {
+   "page": 0,
+   "text": "Gegebenenfalls weitere Eigentümerin/weiterer Eigentümer: ",
+   "x0": 56.6,
+   "x1": 294.8,
+   "top": 490.2,
+   "y_pdf": 342.7
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname (bei einer juristischen Person deren Bezeichnung) ",
+   "x0": 56.6,
+   "x1": 270.3,
+   "top": 507.6,
+   "y_pdf": 327.4
+  },
+  {
+   "page": 0,
+   "text": "  Anschrift (Postleitzahl, Ort, Straße, Hausnummer; einschließlich Adressierungszusätze) ",
+   "x0": 56.6,
+   "x1": 333.3,
+   "top": 533.6,
+   "y_pdf": 301.3
+  },
+  {
+   "page": 0,
+   "text": "_____________________________ ",
+   "x0": 56.6,
+   "x1": 204.3,
+   "top": 591.2,
+   "y_pdf": 241.7
+  },
+  {
+   "page": 0,
+   "text": "_____________________________________________________ ",
+   "x0": 283.4,
+   "x1": 551.3,
+   "top": 591.2,
+   "y_pdf": 241.7
+  },
+  {
+   "page": 0,
+   "text": "Ort, Datum ",
+   "x0": 56.6,
+   "x1": 92.8,
+   "top": 600.9,
+   "y_pdf": 234.0
+  },
+  {
+   "page": 0,
+   "text": "Unterschrift Wohnungsgeber/in bzw. Wohnungseigentümer/inbei Eigennutzung ",
+   "x0": 282.9,
+   "x1": 530.6,
+   "top": 600.9,
+   "y_pdf": 234.0
+  },
+  {
+   "page": 0,
+   "text": "",
+   "x0": 56.6,
+   "x1": 63.4,
+   "top": 622.5,
+   "y_pdf": 210.4
+  },
+  {
+   "page": 0,
+   "text": "Angaben zu der von der Wohnungsgeberin/dem Wohnungsgeber beauftragten Person",
+   "x0": 68.5,
+   "x1": 437.0,
+   "top": 624.0,
+   "y_pdf": 208.9
+  },
+  {
+   "page": 0,
+   "text": "  Name, Vorname (bei einer juristischen Person deren Bezeichnung) ",
+   "x0": 56.6,
+   "x1": 270.3,
+   "top": 642.2,
+   "y_pdf": 192.7
+  },
+  {
+   "page": 0,
+   "text": "  Anschrift (Postleitzahl, Ort, Straße, Hausnummer; einschließlich Adressierungszusätze) ",
+   "x0": 56.6,
+   "x1": 333.3,
+   "top": 668.3,
+   "y_pdf": 166.7
+  },
+  {
+   "page": 0,
+   "text": "______________________________ ",
+   "x0": 56.6,
+   "x1": 209.3,
+   "top": 725.8,
+   "y_pdf": 107.1
+  },
+  {
+   "page": 0,
+   "text": "_____________________________________________________ ",
+   "x0": 283.4,
+   "x1": 551.3,
+   "top": 725.8,
+   "y_pdf": 107.1
+  },
+  {
+   "page": 0,
+   "text": "Ort, Datum ",
+   "x0": 56.6,
+   "x1": 92.8,
+   "top": 735.6,
+   "y_pdf": 99.4
+  },
+  {
+   "page": 0,
+   "text": "Unterschrift beauftragte Person ",
+   "x0": 283.4,
+   "x1": 382.7,
+   "top": 735.6,
+   "y_pdf": 99.4
+  },
+  {
+   "page": 0,
+   "text": "Es ist verboten, eine Wohnungsanschrift für eine Anmeldung anzubieten oder zur Verfügung zu stellen, wenn ein tatsächlicher ",
+   "x0": 56.6,
+   "x1": 561.8,
+   "top": 754.6,
+   "y_pdf": 78.3
+  },
+  {
+   "page": 0,
+   "text": "Bezug der Wohnung weder stattfindet noch beabsichtigt ist. Ein Verstoß gegen dieses Verbot stellt eine Ordnungswidrigkeit dar ",
+   "x0": 56.6,
+   "x1": 566.6,
+   "top": 764.9,
+   "y_pdf": 68.0
+  },
+  {
+   "page": 0,
+   "text": "und kann mit einer Geldbuße bis zu 50000 Euro geahndet werden. Das Unterlassen einer Bestätigung des Ein- oder Auszugs ",
+   "x0": 56.6,
+   "x1": 559.5,
+   "top": 775.3,
+   "y_pdf": 57.7
+  },
+  {
+   "page": 0,
+   "text": "sowie die falsche oder nicht rechtzeitige Bestätigung des Ein- oder Auszugs können als Ordnungswidrigkeiten mit Geldbußen ",
+   "x0": 56.6,
+   "x1": 562.1,
+   "top": 785.6,
+   "y_pdf": 47.3
+  },
+  {
+   "page": 0,
+   "text": "bis zu 1000 Euro geahndet werden. Bußgeldvorschriften gemäß §54 Bundesmeldegesetz.",
+   "x0": 56.6,
+   "x1": 415.9,
+   "top": 795.9,
+   "y_pdf": 37.0
+  },
+  {
+   "page": 0,
+   "text": "33-4.065/06.26 ",
+   "x0": 523.2,
+   "x1": 565.3,
+   "top": 816.6,
+   "y_pdf": 19.3
+  }
+ ]
+}

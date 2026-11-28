@@ -1,0 +1,18 @@
+{
+ "form_id": "dortmund-wohnungsgeber",
+ "city": "Dortmund",
+ "city_key": "dortmund",
+ "service": "wohnungsgeber",
+ "title_de": "Wohnungsgeberbestätigung nach § 19 BMG",
+ "title_en": "Landlord confirmation",
+ "source_url": "https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/amt-fuer-migration/downloads/freizuegigkeitsangelegenheiten/wohnungsgeberbestaetigung.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": null,
+ "stand_note": "no version date printed; file dated 2026-08-04",
+ "retrieved": "2026-11-28",
+ "sha256": "9f11cc120f673e1d0c44be18da1c78c4f60837626b9e7d8d8dcf91f420c9a654",
+ "pages": 1,
+ "kind": "acroform",
+ "encrypted": false
+}

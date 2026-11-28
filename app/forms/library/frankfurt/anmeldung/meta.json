@@ -1,0 +1,19 @@
+{
+ "form_id": "frankfurt-anmeldung",
+ "city": "Frankfurt am Main",
+ "city_key": "frankfurt",
+ "service": "anmeldung",
+ "title_de": "Anmeldung bei der Meldebehörde",
+ "title_en": "Registration with the registration office",
+ "source_url": "https://frankfurt.de/-/media/frankfurtde/service-und-rathaus/verwaltung/aemter-und-institutionen/buergeramt-statistik-wahlen/buergeraemter/pdf/meldewesen/anmeldeformular_bmg.ashx",
+ "source_verified": false,
+ "source_note": "source host returned 403 to automated download on 2026-11-28; file not re-verified",
+ "stand": "01/2016",
+ "stand_note": "printed on the form margin: '© Bürgeramt Frankfurt am Main, 01/2016'",
+ "retrieved": "2026-11-28",
+ "sha256": "6407db69ee5e0e69887f2d4619a6cff92556acc0beebb590e88bbd78da27e96a",
+ "pages": 5,
+ "kind": "acroform",
+ "encrypted": true,
+ "thumbnail_page": 2
+}

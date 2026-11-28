@@ -101,6 +101,20 @@ class NextStep(BaseModel):
     source: Source | None = None
 
 
+class OfficialDocument(BaseModel):
+    """One official PDF of a case (main form first, then e.g. the landlord confirmation). Additive (forms library)."""
+    form_id: str
+    title: str
+    title_de: str
+    audience: Literal["you", "landlord"] = "you"
+    pdf_url: str
+    source_url: str
+    source_domain: str
+    stand: str | None = Field(None, description="version date printed on the form, if any")
+    label: str = Field(description='e.g. "Official form from berlin.de, version 2016-11-02"')
+    thumbnail_url: str
+
+
 class FormPreview(BaseModel):
     case_id: str
     form_id: str
@@ -109,6 +123,8 @@ class FormPreview(BaseModel):
     pdf_url: str
     appointment_url: str
     next_steps: list[NextStep]
+    documents: list[OfficialDocument] = Field(default_factory=list,
+                                              description="official PDFs to download; empty for demo forms")
 
 
 class VerifyStart(BaseModel):

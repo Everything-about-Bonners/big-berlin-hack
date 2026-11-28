@@ -1,0 +1,615 @@
+{
+ "file": "form.pdf",
+ "pages": 3,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Tag des Aus zugs",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    73.7,
+    640.6,
+    238.1,
+    669.0
+   ],
+   "tooltip": "Tag des Aus- zugs:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag des  | Aus-"
+  },
+  {
+   "name": "bisherige Wohnung_PLZ Gemeinde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.9,
+    600.9,
+    300.5,
+    626.5
+   ],
+   "tooltip": "bisherige Wohnung: PLZ, Gemeinde ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ, Gemeinde  | zugs: "
+  },
+  {
+   "name": "künftige Wohnung PLZ Gemeinde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.8,
+    600.9,
+    568.5,
+    626.5
+   ],
+   "tooltip": "künftige Wohnung: PLZ, Gemeinde ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ, Gemeinde "
+  },
+  {
+   "name": "künftige Wohnung: Straße Hausnummer Zusatz Wohnungsnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.8,
+    563.7,
+    568.5,
+    589.2
+   ],
+   "tooltip": "künftige Wohnung: Straße, Hausnummer, -Zusatz, Wohnungsnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, -Zusatz, Wohnungsnummer "
+  },
+  {
+   "name": "bisherigeWohnung Gemeindeteil Straße Hausnummer Zusatz Straße Hausnummer Zusatz Wohnungsnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.9,
+    562.9,
+    300.5,
+    588.4
+   ],
+   "tooltip": "lfd Nummer2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Gemeindeteil, Straße, Hausnummer, -Zusatz, "
+  },
+  {
+   "name": "Bundesland bei Wegzug ins Ausland Staat angeben",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.8,
+    522.0,
+    568.5,
+    547.5
+   ],
+   "tooltip": "Bundesland (bei Wegzug ins Ausland: Staat angeben)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bundesland (bei Wegzug ins Ausland: Staat angeben) "
+  },
+  {
+   "name": "weitereWohnung PLZ Gemeinde Straße Hausnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    208.6,
+    484.3,
+    568.3,
+    510.0
+   ],
+   "tooltip": "weitere Wohnung: PLZ Gemeinde Straße Hausnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bundesgebiet haben.  | Nur ausfüllen, wenn die unten aufgeführten Personen neben der neuen Wohnung noch weitere Wohnungen im "
+  },
+  {
+   "name": "lfd Nr1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.9,
+    433.7,
+    59.5,
+    453.5
+   ],
+   "tooltip": "lfd Nummer1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Verheiratete/Lebenspartner - Wohnung vorwiegend benutzt - bisher",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.7,
+    433.7,
+    297.6,
+    453.5
+   ],
+   "tooltip": "Verheiratete/Lebenspartner: Wohnung vorwiegend benutzt - bisher",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bisher:  |  Welche Wohnung wird von der Familie bzw. den Ehe-/Lebenspartnern vorwiegend benutzt?  | Für Verheiratete/Lebenspartner, die nicht dauernd getrennt leben: "
+  },
+  {
+   "name": "Verheiratete/Lebenspartner - Wohnung vorwiegend benutzt - künftig",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    331.7,
+    433.7,
+    566.9,
+    453.5
+   ],
+   "tooltip": "Verheiratete/Lebenspartner: Wohnung vorwiegend benutzt - künftig",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "künftig:  |  Welche Wohnung wird von der Familie bzw. den Ehe-/Lebenspartnern vorwiegend benutzt? "
+  },
+  {
+   "name": "lfd Nr2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.9,
+    402.5,
+    59.5,
+    422.4
+   ],
+   "tooltip": "lfd Nummer2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "alle übrigen Personen - Wohnung vorwiegend benutzt - bisher",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.7,
+    402.5,
+    297.6,
+    422.4
+   ],
+   "tooltip": "alle übrigen Personen: Wohnung vorwiegend benutzt - bisher",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Für alle übrigen Personen: Welche Wohnung wird vorwiegend benutzt?  | bisher: "
+  },
+  {
+   "name": "alle übrigen Personen - Wohnung vorwiegend benutzt - künftig",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    331.7,
+    402.5,
+    566.9,
+    422.4
+   ],
+   "tooltip": "alle übrigen Personen: Wohnung vorwiegend benutzt - künftig",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Für alle übrigen Personen: Welche Wohnung wird vorwiegend benutzt?  | künftig: "
+  },
+  {
+   "name": "Person 1 Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    337.3,
+    433.7,
+    357.2
+   ],
+   "tooltip": "Person 1: Familienname, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1  | 1  | Familienname (ggf. auch abweichende Geburtsnamen) und Vornamen (Rufnamen unterstreichen) "
+  },
+  {
+   "name": "Person 1 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    436.5,
+    337.3,
+    493.2,
+    357.2
+   ],
+   "tooltip": "Person 1: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Person 1 Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    496.1,
+    337.3,
+    566.9,
+    357.2
+   ],
+   "tooltip": "Person 1: Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2  | Geburtsdatum "
+  },
+  {
+   "name": "Person 2 Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    313.2,
+    433.7,
+    333.1
+   ],
+   "tooltip": "Person 2: Familienname, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 "
+  },
+  {
+   "name": "Person 2 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    436.5,
+    313.2,
+    493.2,
+    333.1
+   ],
+   "tooltip": "Person 2: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 2 Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    496.1,
+    313.2,
+    566.9,
+    333.1
+   ],
+   "tooltip": "Person 2: Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 3 Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    290.6,
+    433.7,
+    310.4
+   ],
+   "tooltip": "Person 3: Familienname, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 "
+  },
+  {
+   "name": "Person 3 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    436.5,
+    290.6,
+    493.2,
+    310.4
+   ],
+   "tooltip": "Person 3: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 3 Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    496.1,
+    290.6,
+    566.9,
+    310.4
+   ],
+   "tooltip": "Person 3: Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4 Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    266.5,
+    433.7,
+    286.3
+   ],
+   "tooltip": "Person 4: Familienname, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 "
+  },
+  {
+   "name": "Person 4 Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    436.5,
+    266.5,
+    493.2,
+    286.3
+   ],
+   "tooltip": "Person 4: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4 Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    496.1,
+    266.5,
+    566.9,
+    286.3
+   ],
+   "tooltip": "Person 4: Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 1 Geburtsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    211.2,
+    396.9,
+    231.0
+   ],
+   "tooltip": "Person 1: Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1  | 3  | Geburtsort (Gemeinde, Kreis, falls Ausland, auch Staat angeben) "
+  },
+  {
+   "name": "Person 1 Staatsangehörigkeit(en)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    399.7,
+    211.2,
+    530.1,
+    231.0
+   ],
+   "tooltip": "Person 1: Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4  | Staatsangehörigkeit(en) "
+  },
+  {
+   "name": "Person 1 Religion",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    533.5,
+    211.2,
+    569.4,
+    231.0
+   ],
+   "tooltip": "Person 1: Religion",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "5  | Religion "
+  },
+  {
+   "name": "Person 2 Staatsangehörigkeit(en)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    399.7,
+    187.1,
+    530.1,
+    206.9
+   ],
+   "tooltip": "Person 2: Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 2 Religion",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    533.2,
+    187.1,
+    567.1,
+    206.9
+   ],
+   "tooltip": "Person 2: Religion",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 2 Geburtsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    187.0,
+    396.9,
+    206.8
+   ],
+   "tooltip": "Person 2: Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 "
+  },
+  {
+   "name": "Person 3 Geburtsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    164.4,
+    396.9,
+    184.3
+   ],
+   "tooltip": "Person 3: Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 "
+  },
+  {
+   "name": "Person 3 Staatsangehörigkeit(en)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    399.7,
+    164.4,
+    530.1,
+    184.3
+   ],
+   "tooltip": "Person 3: Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 3 Religion",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    533.2,
+    164.4,
+    567.8,
+    184.3
+   ],
+   "tooltip": "Person 3: Religion",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4 Geburtsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    62.4,
+    141.7,
+    396.9,
+    161.6
+   ],
+   "tooltip": "Person 4: Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 "
+  },
+  {
+   "name": "Person 4 Staatsangehörigkeit(en)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    399.7,
+    141.7,
+    530.1,
+    161.6
+   ],
+   "tooltip": "Person 4: Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Person 4 Religion",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    533.5,
+    141.7,
+    567.4,
+    161.6
+   ],
+   "tooltip": "Person 4: Religion",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Ort und Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.9,
+    76.5,
+    299.3,
+    104.9
+   ],
+   "tooltip": "Ort und Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort und Datum "
+  }
+ ]
+}

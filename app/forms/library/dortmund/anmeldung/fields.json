@@ -1,0 +1,2335 @@
+{
+ "file": "form.pdf",
+ "pages": 3,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Kontrollkästchen01",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    117.6,
+    739.8,
+    127.6,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Die neue Wohnung ist  | Gemeindekennzahl "
+  },
+  {
+   "name": "Kontrollkästchen02",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    178.6,
+    739.8,
+    188.5,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "  alleinige  | Die neue Wohnung ist "
+  },
+  {
+   "name": "Kontrollkästchen03",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    239.5,
+    739.8,
+    249.4,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "  alleinige  |  Haupt- | Die neue Wohnung ist "
+  },
+  {
+   "name": "Kontrollkästchen04",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    398.3,
+    739.8,
+    408.2,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": " Die (letzte) bisherige  |  Haupt- |  Neben-"
+  },
+  {
+   "name": "Kontrollkästchen05",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.6,
+    739.8,
+    470.6,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": " Die (letzte) bisherige  |  Neben- |  alleinige "
+  },
+  {
+   "name": "Kontrollkästchen06",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    517.3,
+    739.8,
+    527.2,
+    749.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": " Die (letzte) bisherige  |  Haupt- |  alleinige "
+  },
+  {
+   "name": "Datum2_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.2,
+    698.2,
+    368.2,
+    717.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Tag des Auszugs  |  Wohnung (im Inland) war "
+  },
+  {
+   "name": "Datum1_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.2,
+    697.9,
+    97.5,
+    716.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag des Einzugs  | Die neue Wohnung ist "
+  },
+  {
+   "name": "Postleitzahl Gemeinde OrtsteilRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    98.8,
+    698.2,
+    300.7,
+    716.9
+   ],
+   "tooltip": "Postleitzahl, Gemeinde, Ortsteil_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Gemeinde, Ortsteil  | Wohnung | wohnung"
+  },
+  {
+   "name": "Postleitzahl GemeindeKreisLandRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    369.6,
+    698.2,
+    574.5,
+    716.9
+   ],
+   "tooltip": "Postleitzahl, Gemeinde/Kreis/Land_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl, Gemeinde/Kreis/Land  | Wohnung  | wohnung "
+  },
+  {
+   "name": "Straße Hausnummer ZusätzeRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.2,
+    667.0,
+    301.0,
+    681.7
+   ],
+   "tooltip": "Straße, Hausnummer, Zusätze_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße, Hausnummer, Zusätze "
+  },
+  {
+   "name": "Straße Hausnummer ZusätzeRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.1,
+    667.0,
+    574.5,
+    681.7
+   ],
+   "tooltip": "Straße, Hausnummer, Zusätze_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Straße, Hausnummer, Zusätze "
+  },
+  {
+   "name": "Wohnungsgeber Vorund Familienname AdresseRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.2,
+    640.4,
+    431.5,
+    653.2
+   ],
+   "tooltip": "Wohnungsgeber, Vor-und Familienname, Adresse_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wohnungsgeber*in, Vor- und Familienname, Adresse "
+  },
+  {
+   "name": "Bei Zuzug aus dem Ausland StaatRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    433.0,
+    640.4,
+    574.3,
+    653.2
+   ],
+   "tooltip": "Bei Zuzug aus dem Ausland, Staat_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bei Zuzug aus dem Ausland, Staat "
+  },
+  {
+   "name": "Kontrollkästchen07",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    214.0,
+    627.9,
+    223.9,
+    637.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Wird die bisherige Wohnung beibehalten?  | Wohnungsgeber*in, Vor- und Familienname, Adresse "
+  },
+  {
+   "name": "Kontrollkästchen08",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    256.5,
+    627.9,
+    266.5,
+    637.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Nein | Wird die bisherige Wohnung beibehalten? "
+  },
+  {
+   "name": "Kontrollkästchen09",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    341.6,
+    627.9,
+    351.5,
+    637.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Ja, und zwar als | Nein | Wird die bisherige Wohnung beibehalten? "
+  },
+  {
+   "name": "Kontrollkästchen010",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    440.8,
+    627.9,
+    450.7,
+    637.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Hauptwohnung  | Ja, und zwar als | Nein"
+  },
+  {
+   "name": "Kontrollkästchen011",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    340.2,
+    608.0,
+    350.1,
+    618.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Weitere Wohnungen in Deutschland oder nicht mit angemeldete Angehörige "
+  },
+  {
+   "name": "Kontrollkästchen012",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    391.2,
+    608.0,
+    401.1,
+    618.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Weitere Wohnungen in Deutschland oder nicht mit angemeldete Angehörige  | Nein | Hauptwohnung "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    563.8,
+    573.0,
+    586.1
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname,  | (Ehegatte, minderjährige Kinder) oder gesetzlichen Vertretung / Betreuung  | Ja"
+  },
+  {
+   "name": "Passname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    549.0,
+    573.0,
+    561.8
+   ],
+   "tooltip": "Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | 1"
+  },
+  {
+   "name": "Vornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.1,
+    521.0,
+    573.0,
+    546.8
+   ],
+   "tooltip": "Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    506.3,
+    573.0,
+    519.2
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    491.6,
+    573.0,
+    504.5
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Tag Ort Land der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    477.4,
+    573.0,
+    489.8
+   ],
+   "tooltip": "Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der Geburt "
+  },
+  {
+   "name": "Religionsgesellschaft",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    462.7,
+    573.0,
+    475.6
+   ],
+   "tooltip": "Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft "
+  },
+  {
+   "name": "Staatsangehörigkeiten",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    448.0,
+    573.0,
+    460.9
+   ],
+   "tooltip": "Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten "
+  },
+  {
+   "name": "OrdensKünstlername",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    433.7,
+    573.0,
+    446.2
+   ],
+   "tooltip": "Ordens-Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername "
+  },
+  {
+   "name": "Familienstand",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    419.0,
+    573.0,
+    431.9
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand "
+  },
+  {
+   "name": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    376.0,
+    572.9,
+    416.5
+   ],
+   "tooltip": "Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort, Land, Aktenz.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angaben zur Eheschließung / "
+  },
+  {
+   "name": "Dropdown1",
+   "type": "combo",
+   "page": 0,
+   "rect": [
+    36.5,
+    324.9,
+    56.6,
+    338.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "AusstellungsbehördeRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.0,
+    325.1,
+    318.7,
+    338.0
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "SeriennummerRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    325.1,
+    438.8,
+    338.0
+   ],
+   "tooltip": "Seriennummer_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum3_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.4,
+    325.1,
+    502.8,
+    338.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum4_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.4,
+    325.1,
+    573.0,
+    338.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Dropdown2",
+   "type": "combo",
+   "page": 0,
+   "rect": [
+    36.5,
+    310.1,
+    56.6,
+    323.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "AusstellungsbehördeRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.0,
+    310.4,
+    318.7,
+    323.3
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde "
+  },
+  {
+   "name": "SeriennummerRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    310.4,
+    438.8,
+    323.3
+   ],
+   "tooltip": "Seriennummer_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum5_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.4,
+    310.4,
+    502.8,
+    323.3
+   ],
+   "tooltip": "Datum_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum6_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.4,
+    310.4,
+    573.0,
+    323.3
+   ],
+   "tooltip": "gültig bis_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.4,
+    281.9,
+    573.0,
+    304.3
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, "
+  },
+  {
+   "name": "Passname_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    267.2,
+    573.0,
+    280.0
+   ],
+   "tooltip": "Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | 2"
+  },
+  {
+   "name": "Vornamen Rufnamen unterstreichen_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    238.8,
+    572.8,
+    265.0
+   ],
+   "tooltip": "Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Geburtsname_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    224.0,
+    573.0,
+    237.0
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Geschlecht_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    209.4,
+    573.0,
+    222.2
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Tag Ort Land der Geburt_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    195.1,
+    573.0,
+    207.6
+   ],
+   "tooltip": "Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der Geburt "
+  },
+  {
+   "name": "Religionsgesellschaft_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    180.4,
+    573.0,
+    193.3
+   ],
+   "tooltip": "Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft "
+  },
+  {
+   "name": "Staatsangehörigkeiten_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    165.7,
+    573.0,
+    178.6
+   ],
+   "tooltip": "Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten "
+  },
+  {
+   "name": "OrdensKünstlername_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    151.4,
+    573.0,
+    163.9
+   ],
+   "tooltip": "Ordens-Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername "
+  },
+  {
+   "name": "Familienstand_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.3,
+    136.8,
+    573.0,
+    149.6
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand "
+  },
+  {
+   "name": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz_2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    164.5,
+    96.5,
+    572.9,
+    134.3
+   ],
+   "tooltip": "Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort, Land, Aktenz.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angaben zur Eheschließung / "
+  },
+  {
+   "name": "Dropdown3",
+   "type": "combo",
+   "page": 0,
+   "rect": [
+    36.9,
+    45.7,
+    57.0,
+    58.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "AusstellungsbehördeRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.0,
+    45.7,
+    318.7,
+    58.6
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "SeriennummerRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    45.7,
+    438.8,
+    58.6
+   ],
+   "tooltip": "Seriennummer_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum7_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.4,
+    45.7,
+    502.8,
+    58.6
+   ],
+   "tooltip": "Datum_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum8_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.4,
+    45.7,
+    573.0,
+    58.6
+   ],
+   "tooltip": "gültig bis_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Dropdown4",
+   "type": "combo",
+   "page": 0,
+   "rect": [
+    36.7,
+    32.3,
+    56.8,
+    44.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "AusstellungsbehördeRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.0,
+    32.4,
+    318.7,
+    43.9
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde "
+  },
+  {
+   "name": "SeriennummerRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    32.4,
+    438.8,
+    43.9
+   ],
+   "tooltip": "Seriennummer_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum9_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    440.4,
+    32.4,
+    502.8,
+    43.9
+   ],
+   "tooltip": "Datum_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum10_af_date",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.4,
+    32.4,
+    573.0,
+    43.9
+   ],
+   "tooltip": "gültig bis_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.5,
+    773.5,
+    573.0,
+    796.0
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname,  | - | 2 -"
+  },
+  {
+   "name": "Passname_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    758.9,
+    573.0,
+    771.6
+   ],
+   "tooltip": "Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | 3"
+  },
+  {
+   "name": "Vornamen Rufnamen unterstreichen_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.4,
+    735.1,
+    572.9,
+    756.8
+   ],
+   "tooltip": "Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Geburtsname_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    720.4,
+    573.0,
+    733.3
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Geschlecht_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    705.7,
+    573.0,
+    718.6
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Tag Ort Land der Geburt_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    691.4,
+    573.0,
+    703.9
+   ],
+   "tooltip": "Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der Geburt "
+  },
+  {
+   "name": "Religionsgesellschaft_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    676.8,
+    573.0,
+    689.6
+   ],
+   "tooltip": "Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft "
+  },
+  {
+   "name": "Staatsangehörigkeiten_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    662.0,
+    573.0,
+    675.0
+   ],
+   "tooltip": "Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten "
+  },
+  {
+   "name": "OrdensKünstlername_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    647.9,
+    573.0,
+    660.2
+   ],
+   "tooltip": "Ordens-Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername "
+  },
+  {
+   "name": "Familienstand_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    633.1,
+    573.0,
+    646.1
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand "
+  },
+  {
+   "name": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz_3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    590.0,
+    572.9,
+    630.6
+   ],
+   "tooltip": "Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort, Land, Aktenz.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angaben zur Eheschließung / "
+  },
+  {
+   "name": "Dropdown5",
+   "type": "combo",
+   "page": 1,
+   "rect": [
+    36.7,
+    539.3,
+    56.5,
+    552.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "AusstellungsbehördeRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    58.0,
+    539.3,
+    318.7,
+    552.1
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "SeriennummerRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    539.3,
+    438.8,
+    552.1
+   ],
+   "tooltip": "Seriennummer_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum11_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    440.4,
+    539.2,
+    502.9,
+    552.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum12_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    504.1,
+    539.2,
+    573.0,
+    552.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Dropdown6",
+   "type": "combo",
+   "page": 1,
+   "rect": [
+    36.7,
+    524.5,
+    56.5,
+    537.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "AusstellungsbehördeRow6",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    58.0,
+    524.5,
+    318.7,
+    537.5
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde "
+  },
+  {
+   "name": "SeriennummerRow6",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    524.5,
+    438.8,
+    537.5
+   ],
+   "tooltip": "Seriennummer_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum13_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    440.4,
+    524.5,
+    502.9,
+    537.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum14_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    504.1,
+    524.5,
+    573.0,
+    537.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.5,
+    497.3,
+    573.0,
+    519.6
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, "
+  },
+  {
+   "name": "Passname_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    482.5,
+    573.0,
+    495.4
+   ],
+   "tooltip": "Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | 4 "
+  },
+  {
+   "name": "Vornamen Rufnamen unterstreichen_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.4,
+    459.1,
+    572.9,
+    480.5
+   ],
+   "tooltip": "Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Geburtsname_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    444.5,
+    573.0,
+    457.3
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Geschlecht_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    429.7,
+    573.0,
+    442.7
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Tag Ort Land der Geburt_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    415.4,
+    573.0,
+    427.9
+   ],
+   "tooltip": "Tag, Ort, Land der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag, Ort, Land der Geburt "
+  },
+  {
+   "name": "Religionsgesellschaft_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    400.8,
+    573.0,
+    413.6
+   ],
+   "tooltip": "Religionsgesellschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Religionsgesellschaft "
+  },
+  {
+   "name": "Staatsangehörigkeiten_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    386.0,
+    573.0,
+    399.0
+   ],
+   "tooltip": "Staatsangehörigkeiten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeiten "
+  },
+  {
+   "name": "OrdensKünstlername_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    371.9,
+    573.0,
+    384.2
+   ],
+   "tooltip": "Ordens-Künstlername",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ordens- Künstlername "
+  },
+  {
+   "name": "Familienstand_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    357.1,
+    573.0,
+    370.1
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand "
+  },
+  {
+   "name": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz_4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    164.3,
+    314.0,
+    572.9,
+    354.6
+   ],
+   "tooltip": "Angaben zur Eheschließung / Lebenspartnerschaft (Datum, Ort, Land, Aktenz.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angaben zur Eheschließung / "
+  },
+  {
+   "name": "Dropdown7",
+   "type": "combo",
+   "page": 1,
+   "rect": [
+    36.6,
+    263.0,
+    56.4,
+    276.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "AusstellungsbehördeRow7",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    58.0,
+    263.3,
+    318.7,
+    276.1
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde  | Dokumentenarten:  PA = Personalausweise, RP = Reisepässe, KP = Kinderreisepass "
+  },
+  {
+   "name": "SeriennummerRow7",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    263.3,
+    438.8,
+    276.1
+   ],
+   "tooltip": "Seriennummer_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum15_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    440.4,
+    263.2,
+    502.9,
+    276.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum16_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    504.1,
+    263.2,
+    573.0,
+    276.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Dropdown8",
+   "type": "combo",
+   "page": 1,
+   "rect": [
+    36.7,
+    248.3,
+    56.5,
+    261.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": [
+    "PA",
+    "RP",
+    "KP"
+   ],
+   "export_values": [],
+   "near": "Art "
+  },
+  {
+   "name": "AusstellungsbehördeRow8",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    58.0,
+    248.5,
+    318.7,
+    261.5
+   ],
+   "tooltip": "Ausstellungsbehörde_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsbehörde "
+  },
+  {
+   "name": "SeriennummerRow8",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    248.5,
+    438.8,
+    261.5
+   ],
+   "tooltip": "Seriennummer_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seriennummer "
+  },
+  {
+   "name": "Datum17_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    440.4,
+    248.5,
+    502.9,
+    261.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum "
+  },
+  {
+   "name": "Datum18_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    504.2,
+    248.5,
+    573.0,
+    261.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "gültig bis "
+  },
+  {
+   "name": "Formular leeren",
+   "type": "button",
+   "page": 1,
+   "rect": [
+    44.6,
+    23.3,
+    116.6,
+    43.3
+   ],
+   "tooltip": "Formular leeren",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      44.6,
+      23.3,
+      116.6,
+      43.3
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      44.6,
+      23.3,
+      116.6,
+      43.3
+     ],
+     "export": null
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Drucken",
+   "type": "button",
+   "page": 1,
+   "rect": [
+    117.9,
+    23.3,
+    189.9,
+    43.3
+   ],
+   "tooltip": "Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      117.9,
+      23.3,
+      189.9,
+      43.3
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      117.9,
+      23.3,
+      189.9,
+      43.3
+     ],
+     "export": null
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Familienname Vorname einer der gemeldeten PersonenRow1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    46.1,
+    585.8,
+    566.6,
+    602.5
+   ],
+   "tooltip": "Familienname, Vorname einer der gemeldeten Personen_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname einer der gemeldeten Personen "
+  },
+  {
+   "name": "Weitere Wohnungen in Deutschland",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    213.6,
+    525.8,
+    566.6,
+    538.2
+   ],
+   "tooltip": "Weitere Wohnungen (in Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Weitere Wohnungen (in Deutschland) "
+  },
+  {
+   "name": "Anschrift  Straße Hausnummer Postleitzahl Gemeinde KreisRow1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    46.2,
+    466.8,
+    383.9,
+    489.1
+   ],
+   "tooltip": "Anschrift  (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)_Row_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis) "
+  },
+  {
+   "name": "Kontrollkästchen13",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    396.7,
+    472.4,
+    409.1,
+    484.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "Wohnung | alleinige "
+  },
+  {
+   "name": "Kontrollkästchen14",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    434.1,
+    472.3,
+    446.5,
+    484.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "wohnung  | Haupt- "
+  },
+  {
+   "name": "Kontrollkästchen15",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    471.5,
+    472.3,
+    483.9,
+    484.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "wohnung  | Neben- "
+  },
+  {
+   "name": "Kontrollkästchen16",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    508.0,
+    472.3,
+    520.4,
+    484.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "wohnung  | Haupt- "
+  },
+  {
+   "name": "Kontrollkästchen17",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    543.7,
+    472.3,
+    556.1,
+    484.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": "wohnung  | Neben- "
+  },
+  {
+   "name": "Anschrift  Straße Hausnummer Postleitzahl Gemeinde KreisRow2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    46.2,
+    442.8,
+    383.9,
+    464.8
+   ],
+   "tooltip": "Anschrift  (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)_Row_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen20",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    471.5,
+    448.1,
+    483.9,
+    460.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen21",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    507.9,
+    448.1,
+    520.4,
+    460.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen22",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    543.7,
+    448.1,
+    556.1,
+    460.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen18",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    396.8,
+    448.1,
+    409.2,
+    460.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kontrollkästchen19",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    434.2,
+    448.1,
+    446.6,
+    460.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/AW"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    286.1,
+    367.0,
+    566.8,
+    376.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Nicht mit angemeldete Angehörige (Ehegatte, minderjährige Kinder), gesetzlicher Vertretung oder Betreuung  | Beziehungsstatus zur gemeldeten Person:  | Familienname, "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.8,
+    347.9,
+    566.8,
+    365.0
+   ],
+   "tooltip": "Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Beziehungsstatus zur gemeldeten Person:  | ggf. Doktorgrad  | Familienname, "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonPassname_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    333.7,
+    566.8,
+    346.1
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | Beziehungsstatus zur gemeldeten Person: "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonVornamen_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    319.0,
+    566.8,
+    331.9
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Vornamen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten Persondavon Rufname_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    304.3,
+    566.8,
+    317.2
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_davon Rufname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "davon Rufname "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonGeburtsname_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    289.6,
+    566.8,
+    302.5
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonGeschlecht_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    275.3,
+    375.1,
+    287.8
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Datum19_af_date",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    460.3,
+    275.2,
+    566.8,
+    287.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "Anschrift Str Hnr PLZ Ort_5",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    259.7,
+    566.8,
+    273.5
+   ],
+   "tooltip": "Anschrift (Str, Hnr, PLZ, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  | Anschrift (Str, Hnr, PLZ, Ort)"
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    286.1,
+    230.0,
+    566.8,
+    239.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Nicht mit angemeldete Angehörige (Ehegatte, minderjährige Kinder), gesetzliche Vertretung oder Betreuung  | Beziehungsstatus zur gemeldeten Person:  | Familienname, "
+  },
+  {
+   "name": "Familienname ggf Doktorgrad_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.8,
+    210.8,
+    566.8,
+    228.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Beziehungsstatus zur gemeldeten Person:  | ggf. Doktorgrad  | Familienname, "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonPassname_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    196.2,
+    566.8,
+    209.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname  | Beziehungsstatus zur gemeldeten Person: "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonVornamen_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    181.4,
+    566.8,
+    194.4
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Vornamen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten Persondavon Rufname_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    166.8,
+    566.8,
+    179.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_davon Rufname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "davon Rufname "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonGeburtsname_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    152.5,
+    566.8,
+    165.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname "
+  },
+  {
+   "name": "Beziehungsstatus zur gemeldeten PersonGeschlecht_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    137.8,
+    375.1,
+    150.7
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person:_Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht "
+  },
+  {
+   "name": "Datum20_af_date",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    460.3,
+    137.8,
+    566.8,
+    150.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "Anschrift Str Hnr PLZ Ort_6",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    150.7,
+    122.2,
+    566.8,
+    136.0
+   ],
+   "tooltip": "Anschrift (Str, Hnr, PLZ, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  | Anschrift (Str, Hnr, PLZ, Ort) "
+  }
+ ]
+}

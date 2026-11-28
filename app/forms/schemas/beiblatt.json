@@ -1,0 +1,154 @@
+{
+ "service": "beiblatt",
+ "note": "Supplement for people with more than one flat in Germany (Beiblatt zur Anmeldung).",
+ "fields": [
+  {
+   "key": "move_in_date",
+   "required": false
+  },
+  {
+   "key": "new_street",
+   "required": true
+  },
+  {
+   "key": "new_house_no",
+   "required": false
+  },
+  {
+   "key": "new_addition",
+   "required": false
+  },
+  {
+   "key": "new_postcode",
+   "required": true
+  },
+  {
+   "key": "new_city",
+   "required": true
+  },
+  {
+   "key": "dwelling_type",
+   "required": true
+  },
+  {
+   "key": "prev_street",
+   "required": true
+  },
+  {
+   "key": "prev_house_no",
+   "required": false
+  },
+  {
+   "key": "prev_postcode",
+   "required": true
+  },
+  {
+   "key": "prev_city",
+   "required": true
+  },
+  {
+   "key": "prev_dwelling_type",
+   "required": false
+  },
+  {
+   "key": "prev_kept",
+   "required": true
+  },
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "doctoral_degree",
+   "required": false
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": false
+  },
+  {
+   "key": "birth_place",
+   "required": false
+  },
+  {
+   "key": "religion",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": false
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "marriage_date",
+   "required": false
+  },
+  {
+   "key": "marriage_place",
+   "required": false
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_birth_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "p2_sex",
+   "required": false
+  },
+  {
+   "key": "p2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_birth_place",
+   "required": false
+  },
+  {
+   "key": "p2_religion",
+   "required": false
+  },
+  {
+   "key": "p2_citizenship",
+   "required": false
+  },
+  {
+   "key": "p2_marital_status",
+   "required": false
+  },
+  {
+   "key": "p2_marriage_date",
+   "required": false
+  },
+  {
+   "key": "p2_marriage_place",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

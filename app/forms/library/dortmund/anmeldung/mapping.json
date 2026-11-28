@@ -1,0 +1,291 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Checkboxes use export value /AW (handled automatically).",
+  "Serial numbers, religion, Passname, Ordens-/Künstlername, persons 3-4, relatives not registered and the signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Kontrollkästchen01",
+   "when": {
+    "dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen02",
+   "when": {
+    "dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen03",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen04",
+   "when": {
+    "prev_dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen05",
+   "when": {
+    "prev_dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen06",
+   "when": {
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Datum1_af_date",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "Datum2_af_date",
+   "value": "{move_out_date|date}"
+  },
+  {
+   "pdf": "Postleitzahl Gemeinde OrtsteilRow1",
+   "value": "{new_postcode} {new_city}, {new_district}"
+  },
+  {
+   "pdf": "Postleitzahl GemeindeKreisLandRow2",
+   "value": "{prev_postcode} {prev_city}"
+  },
+  {
+   "pdf": "Straße Hausnummer ZusätzeRow1",
+   "value": "{new_street} {new_house_no}, {new_addition}"
+  },
+  {
+   "pdf": "Straße Hausnummer ZusätzeRow2",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "Wohnungsgeber Vorund Familienname AdresseRow1",
+   "value": "{landlord_name}, {landlord_street}, {landlord_postcode} {landlord_city}"
+  },
+  {
+   "pdf": "Bei Zuzug aus dem Ausland StaatRow1",
+   "value": "{prev_country}"
+  },
+  {
+   "pdf": "Kontrollkästchen07",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen08",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen09",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen010",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen011",
+   "when": {
+    "prev_kept": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen012",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Familienname ggf Doktorgrad",
+   "value": "{persons.0.family_name}, {persons.0.doctoral_degree}"
+  },
+  {
+   "pdf": "Vornamen Rufnamen unterstreichen",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "Geburtsname",
+   "value": "{persons.0.birth_name}"
+  },
+  {
+   "pdf": "Geschlecht",
+   "value": "{persons.0.sex|sex_de}"
+  },
+  {
+   "pdf": "Tag Ort Land der Geburt",
+   "value": "{persons.0.birth_date|date}, {persons.0.birth_place}"
+  },
+  {
+   "pdf": "Staatsangehörigkeiten",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "Familienstand",
+   "value": "{persons.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz",
+   "value": "{persons.0.marriage_date|date}, {persons.0.marriage_place}"
+  },
+  {
+   "pdf": "Familienname ggf Doktorgrad_2",
+   "value": "{persons.1.family_name}, {persons.1.doctoral_degree}"
+  },
+  {
+   "pdf": "Vornamen Rufnamen unterstreichen_2",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "Geburtsname_2",
+   "value": "{persons.1.birth_name}"
+  },
+  {
+   "pdf": "Geschlecht_2",
+   "value": "{persons.1.sex|sex_de}"
+  },
+  {
+   "pdf": "Tag Ort Land der Geburt_2",
+   "value": "{persons.1.birth_date|date}, {persons.1.birth_place}"
+  },
+  {
+   "pdf": "Staatsangehörigkeiten_2",
+   "value": "{persons.1.citizenship}"
+  },
+  {
+   "pdf": "Familienstand_2",
+   "value": "{persons.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "Angaben zur Eheschließung  Lebenspartnerschaft Datum Ort Land Aktenz_2",
+   "value": "{persons.1.marriage_date|date}, {persons.1.marriage_place}"
+  },
+  {
+   "pdf": "Dropdown1",
+   "value": "{id_type|doc_code}"
+  },
+  {
+   "pdf": "AusstellungsbehördeRow1",
+   "value": "{id_authority}"
+  },
+  {
+   "pdf": "Datum3_af_date",
+   "value": "{id_issued|date}"
+  },
+  {
+   "pdf": "Datum4_af_date",
+   "value": "{id_valid_until|date}"
+  },
+  {
+   "pdf": "Familienname Vorname einer der gemeldeten PersonenRow1",
+   "value": "{persons.0.family_name}, {persons.0.first_names}",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Anschrift  Straße Hausnummer Postleitzahl Gemeinde KreisRow1",
+   "value": "{prev_street} {prev_house_no}, {prev_postcode} {prev_city}",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen13",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen14",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen15",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence",
+     "yes, as secondary residence"
+    ],
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen16",
+   "when": {
+    "prev_kept": [
+     "yes, as main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Kontrollkästchen17",
+   "when": {
+    "prev_kept": [
+     "yes, as secondary residence"
+    ]
+   }
+  }
+ ]
+}

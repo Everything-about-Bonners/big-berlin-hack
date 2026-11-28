@@ -1,0 +1,69 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Rows 3-10 (more people) and the landlord's date/signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Familienname1",
+   "value": "{landlord_name}"
+  },
+  {
+   "pdf": "Straße1",
+   "value": "{landlord_street}"
+  },
+  {
+   "pdf": "Postleitzahl1",
+   "value": "{landlord_postcode}"
+  },
+  {
+   "pdf": "Ort1",
+   "value": "{landlord_city}"
+  },
+  {
+   "pdf": "Wohnungseigentümer1",
+   "value": "{owner_name}, {owner_address}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Einzugsdatum1",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "Straße2",
+   "value": "{new_street} {new_house_no}"
+  },
+  {
+   "pdf": "Zusatzangaben1",
+   "value": "{new_addition}"
+  },
+  {
+   "pdf": "Postleitzahl2",
+   "value": "{new_postcode}"
+  },
+  {
+   "pdf": "Ort2",
+   "value": "{new_city}"
+  },
+  {
+   "pdf": "FamiliennameRow1",
+   "value": "{persons.0.family_name}"
+  },
+  {
+   "pdf": "VornameRow1",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "FamiliennameRow2",
+   "value": "{persons.1.family_name}"
+  },
+  {
+   "pdf": "VornameRow2",
+   "value": "{persons.1.first_names}"
+  }
+ ]
+}

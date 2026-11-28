@@ -1,0 +1,72 @@
+{
+ "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
+ "notes": [
+  "Religion, further flats, 'vorwiegend benutzte Wohnung', persons 3-4 and the signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "Tag des Aus zugs",
+   "value": "{move_out_date|date}"
+  },
+  {
+   "pdf": "bisherige Wohnung_PLZ Gemeinde",
+   "value": "{prev_postcode} {prev_city}"
+  },
+  {
+   "pdf": "bisherigeWohnung Gemeindeteil Straße Hausnummer Zusatz Straße Hausnummer Zusatz Wohnungsnummer",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "künftige Wohnung PLZ Gemeinde",
+   "value": "{new_postcode} {new_city}"
+  },
+  {
+   "pdf": "künftige Wohnung: Straße Hausnummer Zusatz Wohnungsnummer",
+   "value": "{new_street} {new_house_no}"
+  },
+  {
+   "pdf": "Bundesland bei Wegzug ins Ausland Staat angeben",
+   "value": "{new_country}"
+  },
+  {
+   "pdf": "Person 1 Name",
+   "value": "{persons.0.family_name}, {persons.0.first_names} {persons.0.birth_name|geb}"
+  },
+  {
+   "pdf": "Person 1 Geschlecht",
+   "value": "{persons.0.sex|sex_code}"
+  },
+  {
+   "pdf": "Person 1 Geburtsdatum",
+   "value": "{persons.0.birth_date|date}"
+  },
+  {
+   "pdf": "Person 1 Geburtsort",
+   "value": "{persons.0.birth_place}"
+  },
+  {
+   "pdf": "Person 1 Staatsangehörigkeit(en)",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "Person 2 Name",
+   "value": "{persons.1.family_name}, {persons.1.first_names} {persons.1.birth_name|geb}"
+  },
+  {
+   "pdf": "Person 2 Geschlecht",
+   "value": "{persons.1.sex|sex_code}"
+  },
+  {
+   "pdf": "Person 2 Geburtsdatum",
+   "value": "{persons.1.birth_date|date}"
+  },
+  {
+   "pdf": "Person 2 Geburtsort",
+   "value": "{persons.1.birth_place}"
+  },
+  {
+   "pdf": "Person 2 Staatsangehörigkeit(en)",
+   "value": "{persons.1.citizenship}"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "service": "anmeldung",
+ "note": "Registration of a new residence (Anmeldung). Person 2 is optional (spouse, partner or child moving in with you).",
+ "fields": [
+  {
+   "key": "move_in_date",
+   "required": true
+  },
+  {
+   "key": "new_street",
+   "required": true
+  },
+  {
+   "key": "new_house_no",
+   "required": false
+  },
+  {
+   "key": "new_addition",
+   "required": false
+  },
+  {
+   "key": "new_postcode",
+   "required": true
+  },
+  {
+   "key": "new_city",
+   "required": true
+  },
+  {
+   "key": "new_district",
+   "required": false
+  },
+  {
+   "key": "dwelling_type",
+   "required": true
+  },
+  {
+   "key": "prev_street",
+   "required": true
+  },
+  {
+   "key": "prev_house_no",
+   "required": false
+  },
+  {
+   "key": "prev_postcode",
+   "required": true
+  },
+  {
+   "key": "prev_city",
+   "required": true
+  },
+  {
+   "key": "prev_country",
+   "required": false
+  },
+  {
+   "key": "move_out_date",
+   "required": false
+  },
+  {
+   "key": "prev_dwelling_type",
+   "required": false
+  },
+  {
+   "key": "prev_kept",
+   "required": false
+  },
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "doctoral_degree",
+   "required": false
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "sex",
+   "required": true
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": true
+  },
+  {
+   "key": "religion",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": true
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "marriage_date",
+   "required": false
+  },
+  {
+   "key": "marriage_place",
+   "required": false
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_birth_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "p2_sex",
+   "required": false
+  },
+  {
+   "key": "p2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_birth_place",
+   "required": false
+  },
+  {
+   "key": "p2_religion",
+   "required": false
+  },
+  {
+   "key": "p2_citizenship",
+   "required": false
+  },
+  {
+   "key": "p2_marital_status",
+   "required": false
+  },
+  {
+   "key": "p2_marriage_date",
+   "required": false
+  },
+  {
+   "key": "p2_marriage_place",
+   "required": false
+  },
+  {
+   "key": "id_type",
+   "required": true
+  },
+  {
+   "key": "id_authority",
+   "required": false
+  },
+  {
+   "key": "id_number",
+   "required": true
+  },
+  {
+   "key": "id_issued",
+   "required": false
+  },
+  {
+   "key": "id_valid_until",
+   "required": false
+  },
+  {
+   "key": "landlord_name",
+   "required": false
+  },
+  {
+   "key": "landlord_street",
+   "required": false
+  },
+  {
+   "key": "landlord_postcode",
+   "required": false
+  },
+  {
+   "key": "landlord_city",
+   "required": false
+  },
+  {
+   "key": "landlord_is_owner",
+   "required": false
+  },
+  {
+   "key": "owner_name",
+   "required": false
+  },
+  {
+   "key": "owner_address",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

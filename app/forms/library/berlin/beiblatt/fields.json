@@ -1,0 +1,619 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Familienname Vorname einer der gemeldeten Personen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    287.2,
+    746.7,
+    579.6,
+    772.8
+   ],
+   "tooltip": "Familienname, Vorname einer der gemeldeten Personen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | zur Anmeldung   "
+  },
+  {
+   "name": "ggf Anschrift am 1 September 1939",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    334.5,
+    729.1,
+    579.6,
+    741.5
+   ],
+   "tooltip": "ggf. Anschrift am 1. September 1939:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Weitere Wohnungen (in Deutschland)  "
+  },
+  {
+   "name": "Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis Zeile 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.4,
+    682.2,
+    399.4,
+    702.0
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift    (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)  "
+  },
+  {
+   "name": "Diese Wohnung war alleinige Wohnung Zeile 1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    410.9,
+    685.8,
+    425.2,
+    700.2
+   ],
+   "tooltip": "Diese Wohnung war alleinige Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  | Wohnung   |  "
+  },
+  {
+   "name": "Diese Wohnung war Hauptwohnung Zeile 1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    446.3,
+    685.8,
+    460.6,
+    700.2
+   ],
+   "tooltip": "Diese Wohnung war Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   | wohnung  "
+  },
+  {
+   "name": "Diese Wohnung war Nebenwohnung Zeile 1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    483.1,
+    685.8,
+    497.5,
+    700.2
+   ],
+   "tooltip": "Diese Wohnung war Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Wohnung ist künftig Hauptwohnung Zeile 1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    521.4,
+    685.8,
+    535.7,
+    700.2
+   ],
+   "tooltip": "Wohnung ist künftig Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Wohnung ist künftig Nebenwohnung Zeile 1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    556.8,
+    685.8,
+    571.2,
+    700.2
+   ],
+   "tooltip": "Wohnung ist künftig Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis Zeile 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.4,
+    661.2,
+    399.4,
+    681.0
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Diese Wohnung war alleinige Wohnung Zeile 2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    410.9,
+    663.1,
+    425.2,
+    677.5
+   ],
+   "tooltip": "Diese Wohnung war alleinige Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Diese Wohnung war Hauptwohnung Zeile 2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    446.3,
+    663.1,
+    460.6,
+    677.5
+   ],
+   "tooltip": "Diese Wohnung war Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Diese Wohnung war Nebenwohnung Zeile 2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    483.1,
+    663.1,
+    497.5,
+    677.5
+   ],
+   "tooltip": "Diese Wohnung war Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Wohnung ist künftig Hauptwohnung Zeile 2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    521.4,
+    663.1,
+    535.7,
+    677.5
+   ],
+   "tooltip": "Wohnung ist künftig Hauptwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Wohnung ist künftig Nebenwohnung Zeile 2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    556.8,
+    663.1,
+    571.2,
+    677.5
+   ],
+   "tooltip": "Wohnung ist künftig Nebenwohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Person 1 Beziehungsstatus zur gemeldeten PersonFamilienname ggf Doktorgrad",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    615.6,
+    579.6,
+    628.9
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Beziehungsstatus  zur gemeldeten Person:    | ggf. Doktorgrad   | Familienname,   "
+  },
+  {
+   "name": "Person 1 Beziehungsstatus zur gemeldeten PersonPassname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    601.3,
+    579.6,
+    614.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname   |   | Beziehungsstatus  zur gemeldeten Person:   "
+  },
+  {
+   "name": "Person 1 Beziehungsstatus zur gemeldeten PersonVornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    151.3,
+    572.9,
+    579.1,
+    599.9
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen   |   |  "
+  },
+  {
+   "name": "Person 1 Beziehungsstatus zur gemeldeten Person Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    558.6,
+    579.6,
+    571.9
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname   |  "
+  },
+  {
+   "name": "Person 1 Beziehungsstatus zur gemeldeten Person Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    544.3,
+    367.2,
+    557.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht   |  "
+  },
+  {
+   "name": "Person 1 Tag der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    453.6,
+    544.3,
+    579.6,
+    557.6
+   ],
+   "tooltip": "Tag der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  "
+  },
+  {
+   "name": "Person 1 Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    530.1,
+    579.4,
+    543.7
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Anschrift  (Str, Hnr, PLZ, Ort) |  "
+  },
+  {
+   "name": "Person 2 Beziehungsstatus zur gemeldeten Person Familienname ggf Doktorgrad",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    486.4,
+    579.6,
+    499.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Beziehungsstatus  zur gemeldeten Person:    | ggf. Doktorgrad   | Familienname,   "
+  },
+  {
+   "name": "Person 2 Beziehungsstatus zur gemeldeten Person Passname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    472.5,
+    579.6,
+    485.8
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname   |   | Beziehungsstatus  zur gemeldeten Person:   "
+  },
+  {
+   "name": "Person 2 Beziehungsstatus zur gemeldeten Person Vornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    151.3,
+    443.5,
+    579.1,
+    470.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen   |   |  "
+  },
+  {
+   "name": "Person 2 Beziehungsstatus zur gemeldeten Person Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    429.4,
+    579.6,
+    442.6
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname   |  "
+  },
+  {
+   "name": "Person 2 Beziehungsstatus zur gemeldeten Person Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    415.5,
+    367.2,
+    428.8
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht   |  "
+  },
+  {
+   "name": "Person 2 Tag der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    453.6,
+    415.1,
+    579.6,
+    428.4
+   ],
+   "tooltip": "Tag der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  "
+  },
+  {
+   "name": "Person 2 Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    400.5,
+    579.4,
+    414.1
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Anschrift  (Str, Hnr, PLZ, Ort) |  "
+  },
+  {
+   "name": "Person 3 Beziehungsstatus zur gemeldeten Person Familienname ggf Doktorgrad",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    357.0,
+    579.6,
+    370.3
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Familienname, ggf. Doktorgrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Beziehungsstatus  zur gemeldeten Person:    | ggf. Doktorgrad   | Familienname,   "
+  },
+  {
+   "name": "Person 3 Beziehungsstatus zur gemeldeten Person Passname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    342.7,
+    579.6,
+    356.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Passname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Passname   |   | Beziehungsstatus  zur gemeldeten Person:   "
+  },
+  {
+   "name": "Person 3 Beziehungsstatus zur gemeldeten Person Vornamen Rufnamen unterstreichen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    151.3,
+    314.3,
+    579.1,
+    341.3
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Vornamen (Rufnamen unterstreichen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen   |   |  "
+  },
+  {
+   "name": "Person 3 Beziehungsstatus zur gemeldeten Person Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    300.0,
+    579.6,
+    313.3
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname   |  "
+  },
+  {
+   "name": "Person 3 Beziehungsstatus zur gemeldeten Person Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    285.7,
+    367.2,
+    299.0
+   ],
+   "tooltip": "Beziehungsstatus zur gemeldeten Person: Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht   |  "
+  },
+  {
+   "name": "Person 3 Tag der Geburt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    453.6,
+    285.7,
+    579.6,
+    299.0
+   ],
+   "tooltip": "Tag der Geburt",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  "
+  },
+  {
+   "name": "Person 3 Anschrift Straße Hausnummer Postleitzahl Gemeinde Kreis",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    150.8,
+    271.6,
+    579.4,
+    285.2
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, Postleitzahl, Gemeinde, Kreis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Anschrift  (Str, Hnr, PLZ, Ort) |  "
+  },
+  {
+   "name": "Besondere Daten nach Landesrecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    46.2,
+    125.3,
+    579.8,
+    247.8
+   ],
+   "tooltip": "Besondere Daten nach Landesrecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Besondere Daten nach  Landesrecht   |   | ] "
+  },
+  {
+   "name": "Datum Unterschrift  einereines der Meldepflichtigen oder einer Person mit Betreuungsvollmacht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    226.2,
+    65.0,
+    578.9,
+    79.2
+   ],
+   "tooltip": "Datum, Unterschrift  einer/eines der Meldepflichtigen oder einer Person mit Betreuungsvollmacht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  }
+ ]
+}

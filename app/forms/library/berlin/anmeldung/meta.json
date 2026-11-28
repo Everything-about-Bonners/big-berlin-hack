@@ -1,0 +1,18 @@
+{
+ "form_id": "berlin-anmeldung",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "service": "anmeldung",
+ "title_de": "Anmeldung bei der Meldebehörde",
+ "title_en": "Registration with the registration office",
+ "source_url": "https://www.berlin.de/formularverzeichnis/?formular=/labo/zentrale-einwohnerangelegenheiten/_assets/anmeldung_bei_der_meldebehoerde.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": null,
+ "stand_note": "no version date printed; file dated 2020-08-24",
+ "retrieved": "2026-11-28",
+ "sha256": "a67b61d47f2451591793e2b8d4a851ead5882200c1e9fc20ebbee56c72370b85",
+ "pages": 1,
+ "kind": "acroform",
+ "encrypted": false
+}

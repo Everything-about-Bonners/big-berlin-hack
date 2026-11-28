@@ -1,0 +1,78 @@
+{
+ "service": "wohnungsgeber",
+ "note": "Landlord confirmation (Wohnungsgeberbestätigung, § 19 BMG). Your landlord checks, completes and signs it.",
+ "fields": [
+  {
+   "key": "move_in_date",
+   "required": true
+  },
+  {
+   "key": "new_street",
+   "required": true
+  },
+  {
+   "key": "new_house_no",
+   "required": false
+  },
+  {
+   "key": "new_addition",
+   "required": false
+  },
+  {
+   "key": "new_postcode",
+   "required": true
+  },
+  {
+   "key": "new_city",
+   "required": true
+  },
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "landlord_name",
+   "required": true
+  },
+  {
+   "key": "landlord_street",
+   "required": false
+  },
+  {
+   "key": "landlord_postcode",
+   "required": false
+  },
+  {
+   "key": "landlord_city",
+   "required": false
+  },
+  {
+   "key": "landlord_is_owner",
+   "required": false
+  },
+  {
+   "key": "owner_name",
+   "required": false
+  },
+  {
+   "key": "owner_address",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

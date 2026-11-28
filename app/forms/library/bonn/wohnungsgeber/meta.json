@@ -1,0 +1,18 @@
+{
+ "form_id": "bonn-wohnungsgeber",
+ "city": "Bonn",
+ "city_key": "bonn",
+ "service": "wohnungsgeber",
+ "title_de": "Wohnungsgeberbestätigung",
+ "title_en": "Landlord confirmation",
+ "source_url": "https://www.bonn.de/medien-global/amt-33/Wohnungsgeberbestaetigung.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": "06.26",
+ "stand_note": "printed form number '33-4.065/06.26'",
+ "retrieved": "2026-11-28",
+ "sha256": "f7ab12ccfa23bf5f0480603e450ecfa41d30abb4a81df709c778a3524a96a971",
+ "pages": 1,
+ "kind": "flat",
+ "encrypted": false
+}

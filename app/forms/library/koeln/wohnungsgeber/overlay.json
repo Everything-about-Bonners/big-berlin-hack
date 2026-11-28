@@ -1,0 +1,140 @@
+{
+ "reviewed": "2026-11-28: coordinates from fields.json text_boxes, verified on the rendered fill",
+ "coordinates": "PDF points, origin bottom-left, y = text baseline",
+ "notes": [
+  "Flat PDF (a print of the city's online form): values go on the line under each printed label.",
+  "'Köln' is pre-printed. Wohnungsnummer/Wohnungs-ID, the owner-occupier self-declaration, owner first name, place/date and signature stay blank."
+ ],
+ "items": [
+  {
+   "page": 0,
+   "x": 76,
+   "y": 682,
+   "size": 10,
+   "max_width": 225,
+   "value": "{new_street} {new_house_no}"
+  },
+  {
+   "page": 0,
+   "x": 314,
+   "y": 682,
+   "size": 10,
+   "max_width": 70,
+   "value": "{new_postcode}"
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 648.5,
+   "size": 10,
+   "max_width": 95,
+   "value": "{move_in_date|date}"
+  },
+  {
+   "page": 0,
+   "x": 200,
+   "y": 648.5,
+   "size": 10,
+   "max_width": 185,
+   "value": "{new_addition}"
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 580.5,
+   "size": 10,
+   "max_width": 225,
+   "value": "{persons.0.family_name}, {persons.0.first_names}"
+  },
+  {
+   "page": 0,
+   "x": 314,
+   "y": 580.5,
+   "size": 10,
+   "max_width": 225,
+   "value": "{persons.1.family_name}, {persons.1.first_names}"
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 296,
+   "size": 10,
+   "max_width": 225,
+   "value": "{landlord_name}"
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 256.5,
+   "size": 10,
+   "max_width": 225,
+   "value": "{landlord_street}"
+  },
+  {
+   "page": 0,
+   "x": 314,
+   "y": 256.5,
+   "size": 10,
+   "max_width": 70,
+   "value": "{landlord_postcode}"
+  },
+  {
+   "page": 0,
+   "x": 393,
+   "y": 256.5,
+   "size": 10,
+   "max_width": 140,
+   "value": "{landlord_city}"
+  },
+  {
+   "page": 0,
+   "x": 77.5,
+   "y": 206.5,
+   "size": 10,
+   "mark": "X",
+   "when": {
+    "landlord_is_owner": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "page": 0,
+   "x": 135.5,
+   "y": 206.5,
+   "size": 10,
+   "mark": "X",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 136.5,
+   "size": 10,
+   "max_width": 225,
+   "value": "{owner_name}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  },
+  {
+   "page": 0,
+   "x": 76,
+   "y": 97,
+   "size": 10,
+   "max_width": 225,
+   "value": "{owner_address}",
+   "when": {
+    "landlord_is_owner": [
+     "no"
+    ]
+   }
+  }
+ ]
+}

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
-from app import store
+from app import forms, store
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
@@ -184,13 +184,12 @@ def integration_modes() -> dict[str, str]:
 
 
 def determine_form_id(city: str, service: str, topic: str | None = None, message: str = "") -> str:
-    city_lower = city.lower()
+    """Official library form for the city (forms.determine_form_id), else a federal demo form, else not-supported."""
     service_lower = service.lower()
-    
-    form_id_candidate = f"{city_lower}-{service_lower}"
-    if form_id_candidate in FORM_FILES:
-        return form_id_candidate
-        
+    official = forms.determine_form_id(city, service_lower, f"{topic or ''} {message}")
+    if official:
+        return official
+
     if service_lower in FORM_FILES:
         return service_lower
 
@@ -555,8 +554,7 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
     else:
         summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
 
-    if form_id == "not-supported" and situation.service == "anmeldung" and city.lower() != "berlin":
-        summary += f"\n\nNote: Only the Berlin form is supported yet. Please follow the sourced steps for {city}."
+    summary += forms.coverage_note(city_name(city), situation.service, form_id, CITY_DOMAINS.get(city_key(city), []))
     
     if situation.city_assumed:
         summary += "\n\nI assumed Berlin. Tell me your city for local rules."

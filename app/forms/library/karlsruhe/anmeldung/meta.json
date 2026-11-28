@@ -1,0 +1,18 @@
+{
+ "form_id": "karlsruhe-anmeldung",
+ "city": "Karlsruhe",
+ "city_key": "karlsruhe",
+ "service": "anmeldung",
+ "title_de": "Anmeldung (Meldeschein)",
+ "title_en": "Registration with the registration office",
+ "source_url": "https://web1.karlsruhe.de/service/Formulare/ordnungsamt/Wohnsitz_anmelden-Meldeschein.pdf",
+ "source_verified": true,
+ "source_note": "sha256 identical to the file downloaded from source_url on 2026-11-28",
+ "stand": "Mai 2026",
+ "stand_note": "printed: 'Stand: Mai 2026'",
+ "retrieved": "2026-11-28",
+ "sha256": "c2e51ddc6395a9fc3a6b99a8f43c5344f2cec45c7edceeef7258cb8d51783ae9",
+ "pages": 3,
+ "kind": "acroform",
+ "encrypted": false
+}

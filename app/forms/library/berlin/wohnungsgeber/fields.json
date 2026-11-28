@@ -1,0 +1,503 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Familienname1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    706.3,
+    536.6,
+    720.4
+   ],
+   "tooltip": "Familienname, Vorname bzw. Bezeichnung der juristischen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Straße1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    681.4,
+    536.6,
+    695.6
+   ],
+   "tooltip": "Straße, Haus-Nr.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Straße, Haus-Nr. "
+  },
+  {
+   "name": "Postleitzahl1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    656.5,
+    151.1,
+    670.7
+   ],
+   "tooltip": "Postleitzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ "
+  },
+  {
+   "name": "Ort1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    153.9,
+    656.5,
+    536.6,
+    670.7
+   ],
+   "tooltip": "Ort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | PLZ "
+  },
+  {
+   "name": "Wohnungseigentümer1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    583.9,
+    536.6,
+    598.1
+   ],
+   "tooltip": "Familienname, Vorname bzw. Bezeichnung der juristischen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Einzugsdatum1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    342.7,
+    546.5,
+    439.1,
+    560.7
+   ],
+   "tooltip": "Einzugsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Straße2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    491.0,
+    536.6,
+    505.1
+   ],
+   "tooltip": "Straße, Haus-Nr.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Straße, Haus-Nr.  |  "
+  },
+  {
+   "name": "Zusatzangaben1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    466.3,
+    536.6,
+    480.5
+   ],
+   "tooltip": "Zusatzangaben (z.B. Wohnungsnummer, Wohnungs-ID)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Postleitzahl2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    68.9,
+    441.6,
+    151.1,
+    455.8
+   ],
+   "tooltip": "Postleitzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ "
+  },
+  {
+   "name": "Ort2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    153.9,
+    441.6,
+    536.6,
+    455.8
+   ],
+   "tooltip": "Ort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | PLZ "
+  },
+  {
+   "name": "FamiliennameRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    365.6,
+    303.0,
+    382.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Familienname "
+  },
+  {
+   "name": "VornameRow1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    365.6,
+    538.7,
+    382.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Vorname "
+  },
+  {
+   "name": "FamiliennameRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    347.6,
+    303.0,
+    364.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Familienname "
+  },
+  {
+   "name": "VornameRow2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    347.6,
+    538.7,
+    364.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Vorname "
+  },
+  {
+   "name": "FamiliennameRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    329.6,
+    303.0,
+    346.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    329.1,
+    538.7,
+    346.3
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    311.6,
+    303.0,
+    328.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    311.1,
+    538.7,
+    328.3
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    293.6,
+    303.0,
+    310.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    293.1,
+    538.7,
+    310.3
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow6",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    275.6,
+    303.0,
+    292.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow6",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    275.6,
+    538.7,
+    292.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow7",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    257.6,
+    303.0,
+    274.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow7",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    257.6,
+    538.7,
+    274.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow8",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    239.6,
+    303.0,
+    256.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow8",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    239.3,
+    538.7,
+    256.4
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow9",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    221.6,
+    303.0,
+    238.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow9",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    221.6,
+    538.7,
+    238.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "FamiliennameRow10",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.1,
+    203.5,
+    303.0,
+    220.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "VornameRow10",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    305.0,
+    203.5,
+    538.7,
+    220.8
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Datum Unterschrift Wohnungsgeber bzw Wohnungseigentümer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.3,
+    156.5,
+    324.6,
+    170.7
+   ],
+   "tooltip": "Datum, Unterschrift Wohnungsgeber bzw. Wohnungseigentümer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  }
+ ]
+}

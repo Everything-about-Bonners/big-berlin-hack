@@ -10,3 +10,6 @@ dist/
 build/
 .DS_Store
 .claude/settings.local.json
+
+# forms library: unreviewed Gemini proposals are never committed (scripts/forms/propose_mapping.py)
+mapping.proposed.json
