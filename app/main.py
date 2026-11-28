@@ -1,18 +1,25 @@
 """App entry point: API under /api, static frontend (web/) at /. Run: uvicorn app.main:app --port 8000"""
 
 import asyncio
+import fcntl
+import hashlib
+import logging
+import os
+import re
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import router
 from app.config import IntegrationError, MissingKey
+from app.guard import AskGuard
 from app.integrations import gradium
 from app.integrations.vonage import VonageError
 from app.log import RequestContext, log_structured, set_request_context
@@ -21,9 +28,41 @@ from app.reminders import reminder_worker_loop
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
+REMINDER_LOCK = os.environ.get("REMINDER_LOCK", "/tmp/bureaucat-reminders.lock")
+
+
+async def single_reminder_worker() -> None:
+    """With several uvicorn workers, only the one holding the file lock sends reminders (no duplicate SMS).
+    The others retry every minute, so a crashed holder is replaced."""
+    while True:
+        fh = open(REMINDER_LOCK, "w")
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            fh.close()
+            await asyncio.sleep(60)
+            continue
+        try:
+            await reminder_worker_loop()
+        finally:
+            fh.close()
+
+
+class _QuietReady(logging.Filter):
+    """Caddy polls /api/ready every few seconds: keep those lines out of the access log."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return "/api/ready" not in record.getMessage()
+
+
+logging.getLogger("uvicorn.access").addFilter(_QuietReady())
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    task = asyncio.create_task(reminder_worker_loop())
+    # REMINDERS_ENABLED=0 on the temporary green container (and staging), so SMS reminders go out only once.
+    enabled = os.environ.get("REMINDERS_ENABLED", "1") != "0"
+    task = asyncio.create_task(single_reminder_worker() if enabled else asyncio.sleep(0))
     yield
     task.cancel()
     try:
@@ -135,6 +174,38 @@ async def invalid_body(_: Request, exc: RequestValidationError) -> JSONResponse:
     # Never echo submitted values (phone numbers, ID numbers) back in error bodies.
     errors = [{"loc": e.get("loc"), "msg": e.get("msg")} for e in exc.errors()]
     return JSONResponse({"detail": errors}, status_code=422)
+
+
+app.add_middleware(AskGuard)   # outermost: rate-limited requests never reach the app
+
+ASSET_RE = re.compile(r'(href|src)="([\w.-]+\.(?:js|css|svg))"')
+
+
+@lru_cache(maxsize=8)
+def _versioned_html(name: str) -> str:
+    """HTML with ?v=<content hash> on local assets, so Caddy can cache them for a year (immutable) and every
+    deploy that changes a file changes its URL."""
+    html = (WEB_DIR / name).read_text(encoding="utf-8")
+
+    def sub(m: re.Match) -> str:
+        path = WEB_DIR / m.group(2)
+        if not path.is_file():
+            return m.group(0)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        return f'{m.group(1)}="{m.group(2)}?v={digest}"'
+
+    return ASSET_RE.sub(sub, html)
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/index.html", include_in_schema=False)
+def index_page() -> HTMLResponse:
+    return HTMLResponse(_versioned_html("index.html"), headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/case.html", include_in_schema=False)
+def case_page_html() -> HTMLResponse:
+    return HTMLResponse(_versioned_html("case.html"), headers={"Cache-Control": "no-cache"})
 
 
 app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

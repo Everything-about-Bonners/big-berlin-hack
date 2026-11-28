@@ -24,6 +24,8 @@ SEARCH_URL = "https://api.tavily.com/search"
 # is never cached (setting the key later takes effect on the next call).
 _cache: dict[tuple[str, int, str], list["Page"]] = {}
 _last_fallback: str | None = None
+# One pooled client per process (thread-safe): keep-alive saves the TLS handshake on every search.
+_client = httpx.Client(timeout=TIMEOUT_S, limits=httpx.Limits(max_connections=32, max_keepalive_connections=16))
 
 
 class Page(BaseModel):
@@ -53,11 +55,7 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
             payload["include_domains"] = allowed
     headers = {"Authorization": f"Bearer {key}"}
     try:
-        if client is None:
-            with httpx.Client(timeout=TIMEOUT_S) as c:
-                response = c.post(SEARCH_URL, headers=headers, json=payload)
-        else:
-            response = client.post(SEARCH_URL, headers=headers, json=payload)
+        response = (client or _client).post(SEARCH_URL, headers=headers, json=payload)
         response.raise_for_status()
         data = response.json()
     except (httpx.HTTPError, ValueError) as e:

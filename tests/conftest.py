@@ -30,6 +30,14 @@ def no_live_vonage(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def clear_agent_cache():
+def isolated_store(monkeypatch, tmp_path):
+    """Fresh shared store (rate limits, answer cache) per test; the shared answer cache is off by default
+    so tests that age in-memory cache entries stay meaningful (tests that need it turn it on)."""
+    monkeypatch.setenv("BUREAUCAT_STORE", str(tmp_path / "store.sqlite3"))
+    monkeypatch.setenv("AGENT_SHARED_CACHE", "0")
+
+
+@pytest.fixture(autouse=True)
+def clear_agent_cache(isolated_store):
     """Ensure in-memory agent cache is cleared for each test."""
     clear_cache()

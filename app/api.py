@@ -1,10 +1,12 @@
 """HTTP API. Every endpoint here is listed in docs/ARCHITECTURE.md "Contracts"."""
 
 import logging
+import os
+import time
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Header, HTTPException, Request
-from fastapi.responses import Response
+from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
+from fastapi.responses import JSONResponse, Response
 
 from app import agent, auth, config, forms
 from app.forms import preview as fp
@@ -36,10 +38,18 @@ from app.models import SecureFields as SecureFieldsIn
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/"
+CASE_WRITE_RETRIES = 6
+DRAIN_FILE = os.environ.get("DRAIN_FILE", "/tmp/bureaucat-draining")
 
 
 def _case(case_id: str) -> dict:
     case = clickhouse.get_case(case_id)
+    # The case is written right after the answer is sent: if the next click is faster, wait for it briefly.
+    for _ in range(CASE_WRITE_RETRIES if case is None and clickhouse.mode() == "live" else 0):
+        time.sleep(0.5)
+        case = clickhouse.get_case(case_id)
+        if case is not None:
+            break
     if case is None:
         raise HTTPException(404, "case not found")
     return case
@@ -59,6 +69,15 @@ def health() -> HealthResponse:
     )
 
 
+@router.get("/ready")
+def ready() -> JSONResponse:
+    """Load-balancer readiness (Caddy active health check). 409 while draining for a blue/green deploy,
+    so Caddy moves traffic away before the container stops (4xx on purpose: it is expected, not an error)."""
+    if os.path.exists(DRAIN_FILE):
+        return JSONResponse({"ready": False, "detail": "draining for deploy"}, status_code=409)
+    return JSONResponse({"ready": True})
+
+
 @router.get("/metrics/funnel", response_model=FunnelMetrics)
 def funnel_metrics() -> FunnelMetrics:
     metrics = clickhouse.get_funnel_metrics()
@@ -66,8 +85,9 @@ def funnel_metrics() -> FunnelMetrics:
 
 
 @router.post("/ask", response_model=AskResponse)
-def ask(req: AskRequest) -> AskResponse:
-    return agent.ask(req)  # MissingKey -> 503 via the handler in app/main.py
+def ask(req: AskRequest, background: BackgroundTasks) -> AskResponse:
+    # MissingKey -> 503 via the handler in app/main.py. The case is written to ClickHouse after the response.
+    return agent.ask(req, defer=background.add_task)
 
 
 @router.post("/ask/stream")
@@ -81,9 +101,13 @@ def ask_stream(req: AskRequest):
 
     q: queue.Queue = queue.Queue()
 
+    deferred: list = []
+
     def run():
         try:
-            res = agent.ask(req, progress=lambda kind, text: q.put({"type": "step", "kind": kind, "text": text}))
+            res = agent.ask(req, progress=lambda kind, text: q.put({"type": "step", "kind": kind, "text": text}),
+                            on_item=lambda item: q.put({"type": "item", "data": item.model_dump()}),
+                            defer=deferred.append)
             q.put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
             q.put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
@@ -92,6 +116,8 @@ def ask_stream(req: AskRequest):
             q.put({"type": "error", "status": 500, "detail": str(e)[:300]})
         finally:
             q.put(None)
+            for fn in deferred:     # case write after the answer is out (never blocks it)
+                fn()
 
     threading.Thread(target=run, daemon=True).start()
 

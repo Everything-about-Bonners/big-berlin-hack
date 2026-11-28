@@ -3,7 +3,22 @@ const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
 
 // Streams the agent's steps into the loading card (like a chat that shows its work), then returns the result.
+// Checklist items arrive one by one ("item" events) and are shown immediately; the final "result" replaces them
+// with the complete, authoritative checklist.
 async function askStreaming(body) {
+  const streamed = [];
+  const showItem = (item) => {
+    streamed.push(item);
+    const list = $("checklist");
+    if (!list) return;
+    if (streamed.length === 1) {
+      $("answer").textContent = "Writing your checklist… every step links to its official source.";
+      list.classList.add("journey-graph");
+      list.replaceChildren();
+      show("step-checklist");
+    }
+    renderJourneyNodes([item], streamed.length - 1).forEach((node) => list.appendChild(node));
+  };
   const list = $("live-steps");
   const add = (text, cls = "running") => {
     if (!list) return;
@@ -15,6 +30,7 @@ async function askStreaming(body) {
   try {
     res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   } catch (_) { res = null; }
+  if (res && (res.status === 429 || res.status === 413)) throw new Error(await friendlyError(res));
   if (!res || !res.ok || !res.body) return api("/api/ask", { method: "POST", body: JSON.stringify(body) });
   const reader = res.body.getReader(), dec = new TextDecoder();
   let buf = "";
@@ -28,11 +44,18 @@ async function askStreaming(body) {
       if (!line.trim()) continue;
       const ev = JSON.parse(line);
       if (ev.type === "step") add(ev.text, ev.kind === "done" ? "done" : "running");
+      else if (ev.type === "item") showItem(ev.data);
       else if (ev.type === "result") { add("Showing your checklist", "done"); return ev.data; }
       else if (ev.type === "error") throw new Error(`${ev.status}: ${ev.detail}`);
     }
   }
   throw new Error("The connection closed before the answer arrived. Please try again.");
+}
+
+// 429 (rate limit) / 413 (too long): show the server's plain-language detail, not raw JSON.
+async function friendlyError(res) {
+  try { const j = await res.json(); if (typeof j.detail === "string") return j.detail; } catch (_) { /* not JSON */ }
+  return res.status === 429 ? "Too many questions right now. Please wait a minute and try again." : `Error ${res.status}`;
 }
 
 async function api(path, opts = {}) {
@@ -42,6 +65,7 @@ async function api(path, opts = {}) {
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
   const res = await fetch(path, { ...opts, headers }).finally(() => clearTimeout(timer));
+  if (res.status === 429 || res.status === 413) throw new Error(await friendlyError(res));
   if (!res.ok) {
     const errorId = res.headers.get("x-request-id");
     const errorIdText = errorId ? ` (Error id: ${errorId})` : "";

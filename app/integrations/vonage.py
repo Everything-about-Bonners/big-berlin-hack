@@ -3,6 +3,7 @@ Trial accounts only reach verified numbers (see docs/partners). Never log phone 
 
 import logging
 import secrets
+from contextlib import nullcontext
 
 import httpx
 
@@ -40,10 +41,18 @@ def _live() -> bool:
     return IMPLEMENTED and bool(key and secret)
 
 
+_pool: dict[tuple[str, str], httpx.Client] = {}
+
+
 def _client() -> httpx.Client:
-    """One place to build the HTTP client, so tests can swap in an httpx.MockTransport."""
+    """One place to get the HTTP client, so tests can swap in an httpx.MockTransport. One pooled client per
+    process (per key pair), reused across calls: keep-alive saves the TLS handshake. Never closed per call."""
     key, secret = _keys()
-    return httpx.Client(base_url=BASE_URL, timeout=TIMEOUT_S, auth=(key or "", secret or ""))
+    creds = (key or "", secret or "")
+    client = _pool.get(creds)
+    if client is None:
+        client = _pool[creds] = httpx.Client(base_url=BASE_URL, timeout=TIMEOUT_S, auth=creds)
+    return client
 
 
 def _e164(phone: str) -> str:
@@ -82,7 +91,7 @@ def start_verify(phone: str) -> str:
         return request_id
 
     to = _e164(phone)
-    with _client() as client:
+    with nullcontext(_client()) as client:
         try:
             response = _start(client, to)
             if response.status_code == 409:
@@ -122,7 +131,7 @@ def check_verify(request_id: str, code: str) -> bool:
     if not _live() or request_id.startswith("stub-"):
         return request_id in _stub_requests and code == STUB_CODE
 
-    with _client() as client:
+    with nullcontext(_client()) as client:
         response = _request(client, "POST", f"/v2/verify/{request_id}", json={"code": code})
     if response.status_code == 200:
         return True
@@ -149,7 +158,7 @@ def send_sms(phone: str, text: str) -> bool:
         "text": text,
     }
     try:
-        with _client() as client:
+        with nullcontext(_client()) as client:
             response = _request(client, "POST", "/v1/messages", json=payload)
     except VonageError as exc:
         log.warning("SMS not sent: %s", exc)

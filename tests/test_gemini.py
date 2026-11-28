@@ -48,11 +48,11 @@ def test_map_fields_filters_sensitive_keys(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test_key")
     calls = []
 
-    def mock_post(url, *args, **kwargs):
+    def mock_post(self, url, *args, **kwargs):
         calls.append((url, kwargs))
         return _mock_reply('{"family_name": "Koval", "id_number": "12345"}')
 
-    monkeypatch.setattr(httpx, "post", mock_post)
+    monkeypatch.setattr(httpx.Client, "post", mock_post)
 
     result = gemini.map_fields("my son Mark", "berlin-anmeldung")
     assert "family_name" in result
@@ -70,12 +70,12 @@ def test_map_fields_error_does_not_leak_key(monkeypatch):
     monkeypatch.setattr(gemini, "IMPLEMENTED", True)
     monkeypatch.setenv("GEMINI_API_KEY", "secret_test_key")
 
-    def mock_post(url, *args, **kwargs):
+    def mock_post(self, url, *args, **kwargs):
         req = httpx.Request("POST", url + "?key=secret_test_key")
         resp = httpx.Response(429, request=req)
         resp.raise_for_status()
 
-    monkeypatch.setattr(httpx, "post", mock_post)
+    monkeypatch.setattr(httpx.Client, "post", mock_post)
 
     result = gemini.map_fields("hello", "berlin-anmeldung")
     assert result == {}

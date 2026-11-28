@@ -2,22 +2,27 @@
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
 import hashlib
+import logging
 import os
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor
+import uuid
+from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from app import store
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
 from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
-from app.integrations.gemini import demo_checklist
+from app.integrations.gemini import classify, demo_checklist
 from app.integrations.tavily import Page
 from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
 
+log = logging.getLogger(__name__)
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
 ANMELDUNG_QUERY = "Anmeldung Wohnung {city} Bürgeramt Unterlagen Frist offizielle Seite"
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
@@ -171,19 +176,30 @@ class _CacheEntry:
     created_at: float
 
 
-# Dynamic cache for repeated simple questions, keyed by query hash with TTL.
-# Live results only; stubs and fallback responses are never cached.
+# Answer caches (live results only; stubs and fallback responses are never cached):
+# 1. exact message (normalised) -> answer, checked BEFORE understand (no Gemini call at all), CACHE_TTL_S;
+# 2. situation (service, city, origin type, people, language[, topic]) -> answer, checked right AFTER
+#    understand, so a differently worded question about the same situation skips search + checklist, SITUATION_TTL_S.
+# Each worker keeps an in-memory copy; the shared SQLite store (app/store.py) makes hits work across workers.
 _cache: dict[str, _CacheEntry] = {}
 CACHE_TTL_S = float(os.environ.get("AGENT_CACHE_TTL_S", "86400"))  # 24 hours
+SITUATION_TTL_S = float(os.environ.get("AGENT_SITUATION_CACHE_TTL_S", str(6 * 3600)))  # 6 hours
+MAX_CACHED_MESSAGE = 500
 
 
 def clear_cache() -> None:
-    """Clear the in-memory cache (used in tests)."""
+    """Clear the in-memory and shared answer caches (used in tests)."""
     _cache.clear()
+    if _shared_cache():
+        store.clear("answer:")
 
 
 def is_cache_enabled() -> bool:
     return os.environ.get("AGENT_CACHE_ENABLED", "1") != "0"
+
+
+def _shared_cache() -> bool:
+    return os.environ.get("AGENT_SHARED_CACHE", "1") != "0"
 
 
 SIMPLE_QUESTION_PATTERNS = [
@@ -212,44 +228,164 @@ def _cache_key(message: str) -> str:
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
-def ask(req: AskRequest, today: date | None = None, progress=None) -> AskResponse:
-    """progress(kind, text) is called with live steps (understand/search/found/write/done) for the streaming UI."""
+EU_COUNTRIES = {
+    "austria", "belgium", "bulgaria", "croatia", "cyprus", "czechia", "czech republic", "denmark", "estonia",
+    "finland", "france", "greece", "hungary", "ireland", "italy", "latvia", "lithuania", "luxembourg", "malta",
+    "netherlands", "poland", "portugal", "romania", "slovakia", "slovenia", "spain", "sweden",
+    # EEA + Switzerland: same freedom of movement for registration purposes
+    "iceland", "liechtenstein", "norway", "switzerland",
+    "österreich", "belgien", "frankreich", "italien", "niederlande", "polen", "spanien", "schweden", "schweiz",
+}
+GERMANY = {"germany", "deutschland", "de", "brd"}
+
+
+def origin_type(situation: Situation) -> str:
+    """'de' (moved within Germany / unknown origin), 'eu' (EU/EEA/CH) or 'non_eu'."""
+    country = (situation.from_country or "").strip().lower()
+    if country:
+        if country in GERMANY:
+            return "de"
+        return "eu" if country in EU_COUNTRIES else "non_eu"
+    origin = (situation.from_city or "").strip().lower()
+    if origin in EU_COUNTRIES:
+        return "eu"
+    return "de"   # a bare city with no country: understand() infers from_country for foreign cities
+
+
+def situation_key(situation: Situation) -> str | None:
+    """Cache key for 'the same situation'. Topic is part of it only for 'other' (free-form goals)."""
+    if situation.service == "out_of_scope":
+        return None
+    parts = [situation.service, city_key(situation.to_city or "Berlin"), origin_type(situation),
+             str(situation.people or 1), (situation.language or "en").lower()[:2]]
+    if situation.service == "other":
+        parts.append(re.sub(r"\W+", " ", (situation.topic or "").lower()).strip())
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
+
+
+def _cache_get(key: str, ttl_s: float) -> _CacheEntry | None:
+    entry = _cache.get(key)
+    if entry and time.monotonic() - entry.created_at < ttl_s:
+        return entry
+    if entry is None and _shared_cache():
+        raw = store.get(f"answer:{key}")
+        if raw and time.time() - raw["created_wall"] < ttl_s:
+            entry = _CacheEntry(situation=Situation(**raw["situation"]), summary=raw["summary"],
+                                items=[ChecklistItem(**i) for i in raw["items"]], form_id=raw["form_id"],
+                                created_at=time.monotonic() - (time.time() - raw["created_wall"]))
+            _cache[key] = entry
+            return entry
+    return None
+
+
+def _cache_put(key: str, entry: _CacheEntry, ttl_s: float) -> None:
+    _cache[key] = entry
+    if _shared_cache():
+        store.put(f"answer:{key}", {"situation": entry.situation.model_dump(), "summary": entry.summary,
+                                    "items": [i.model_dump() for i in entry.items], "form_id": entry.form_id,
+                                    "created_wall": time.time()}, ttl_s)
+
+
+# Searches run on a shared pool so a speculative search can outlive the request that started it.
+_search_pool = ThreadPoolExecutor(max_workers=16, thread_name_prefix="search")
+_CITY_HINT = re.compile(r"\b(?:to|in|nach|into)\s+([A-ZÄÖÜ][\wäöüß-]+(?:\s+am\s+Main)?)")
+
+
+def guess_city(message: str) -> str:
+    """Cheap city guess for the speculative search: 'to/in <City>' first, else any known city named, else Berlin."""
+    known = set(CITY_DOMAINS) | set(CITY_ALIASES) | {"berlin"}
+    for m in _CITY_HINT.finditer(message):
+        if city_key(m.group(1)) in known:
+            return m.group(1)
+    low = message.lower()
+    hits = [(low.rfind(c), c) for c in known if re.search(rf"\b{re.escape(c)}\b", low)]
+    return max(hits)[1].title() if hits else "Berlin"
+
+
+def search_plan(service: str, city: str, topic: str) -> list[str]:
+    reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
+    query = SERVICE_QUERIES.get(service) or f"{topic} {city_name(city)} Unterlagen Frist"
+    return [reg_query] if service == "anmeldung" else [query, reg_query]
+
+
+def _merge_pages(*groups: list[Page], limit: int = 4) -> list[Page]:
+    seen, out = set(), []
+    for group in groups:
+        for p in group:
+            if p.url not in seen and len(out) < limit:
+                seen.add(p.url)
+                out.append(p)
+    return out
+
+
+def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, defer,
+                     situation: Situation | None = None) -> AskResponse:
+    """situation: the freshly understood one (situation-cache hit); the cached one is used for exact hits."""
+    if not allow_stubs():
+        require("GEMINI_API_KEY", "Gemini", gemini.IMPLEMENTED)
+        require("TAVILY_API_KEY", "Tavily", tavily.IMPLEMENTED)
+    cached_situation = (situation or entry.situation).model_copy(deep=True)
+    if req.move_in_date:
+        cached_situation.move_in_date = req.move_in_date
+    cached_items = [i.model_copy(deep=True) for i in entry.items]
+    cached_items = apply_deadlines(cached_items, cached_situation, today)
+    step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
+    case_id = _create_case(cached_situation, cached_items, entry.form_id, defer)
+    return AskResponse(
+        case_id=case_id,
+        situation=cached_situation,
+        answer=entry.summary,
+        checklist=cached_items,
+        form_id=entry.form_id,
+        mode={"gemini": "cached", "tavily": "cached", "clickhouse": clickhouse.mode()},
+    )
+
+
+def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer) -> str:
+    """Store the case. With defer (a background-task runner), the ClickHouse write happens after the answer
+    is sent; the case id is generated here so the response does not wait for it."""
+    data = {"situation": situation.model_dump(), "checklist": [i.model_dump() for i in items], "form_id": form_id}
+    if defer is None:
+        return clickhouse.create_case(data)
+    case_id = uuid.uuid4().hex[:12]
+
+    def write() -> None:
+        try:
+            clickhouse.create_case(data, case_id=case_id)
+        except Exception as e:  # noqa: BLE001 - the answer is already out; log for the error watcher
+            log.error("background case write failed for %s: %s: %s", case_id, type(e).__name__, str(e)[:200])
+
+    defer(write)
+    return case_id
+
+
+def ask(req: AskRequest, today: date | None = None, progress=None,
+        on_item: Callable[[ChecklistItem], None] | None = None, defer=None) -> AskResponse:
+    """progress(kind, text) is called with live steps (understand/search/found/write/done) for the streaming UI.
+    on_item(item) receives each checklist item as soon as Gemini has written it (streamed; already sourced and
+    with its deadline). The returned AskResponse stays the authoritative, complete answer.
+    defer(fn) runs fn after the response is sent (case write); without it, the case is written inline."""
     step = progress or (lambda kind, text: None)
     start_time = time.monotonic()
     budget_s = float(os.environ.get("ASK_BUDGET_S", "60"))  # Gemini needs ~10-20 s for the checklist
-    
+
     def rem() -> float:
         return max(1.0, budget_s - (time.monotonic() - start_time))
 
     today = today or date.today()
+    cacheable_message = is_cache_enabled() and len(req.message.strip()) <= MAX_CACHED_MESSAGE
+    if cacheable_message:
+        entry = _cache_get(_cache_key(req.message), CACHE_TTL_S)
+        if entry:
+            return _cached_response(entry, req, today, step, defer)
 
-    if is_cache_enabled() and is_simple_question(req.message):
-        key = _cache_key(req.message)
-        entry = _cache.get(key)
-        if entry and (time.monotonic() - entry.created_at < CACHE_TTL_S):
-            if not allow_stubs():
-                require("GEMINI_API_KEY", "Gemini", gemini.IMPLEMENTED)
-                require("TAVILY_API_KEY", "Tavily", tavily.IMPLEMENTED)
-
-            cached_situation = entry.situation.model_copy(deep=True)
-            if req.move_in_date:
-                cached_situation.move_in_date = req.move_in_date
-            cached_items = [i.model_copy(deep=True) for i in entry.items]
-            cached_items = apply_deadlines(cached_items, cached_situation, today)
-            step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
-            case_id = clickhouse.create_case({
-                "situation": cached_situation.model_dump(),
-                "checklist": [i.model_dump() for i in cached_items],
-                "form_id": entry.form_id,
-            })
-            return AskResponse(
-                case_id=case_id,
-                situation=cached_situation,
-                answer=entry.summary,
-                checklist=cached_items,
-                form_id=entry.form_id,
-                mode={"gemini": "cached", "tavily": "cached", "clickhouse": clickhouse.mode()},
-            )
+    # Speculative search: start the likely Tavily searches from the raw message while Gemini reads it.
+    speculative: dict[tuple[str, str], Future] = {}
+    guessed_service, guessed_city = classify(req.message), guess_city(req.message)
+    if guessed_service != "out_of_scope" and not get_city_documents(guessed_city, guessed_service):
+        for q in search_plan(guessed_service, guessed_city, req.message.strip()[:150]):
+            speculative[(q, city_key(guessed_city))] = _search_pool.submit(
+                lambda q=q, c=guessed_city: tavily.search_official(q, domains=city_domains(c)))
 
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
@@ -262,48 +398,69 @@ def ask(req: AskRequest, today: date | None = None, progress=None) -> AskRespons
     if req.move_in_date:
         situation.move_in_date = req.move_in_date
     city = situation.to_city or "Berlin"
-    
+
+    skey = situation_key(situation) if is_cache_enabled() else None
+    if skey:
+        entry = _cache_get(f"sit:{skey}", SITUATION_TTL_S)
+        if entry:
+            return _cached_response(entry, req, today, step, defer, situation=situation)
+
     form_id = determine_form_id(city, situation.service, situation.topic, req.message)
-    
+
     pages = get_city_documents(city, situation.service)
     if not pages:
         domains = city_domains(city)
-        reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
         topic = situation.topic or req.message
-        query = SERVICE_QUERIES.get(situation.service) or f"{topic} {city_name(city)} Unterlagen Frist"
-        queries = [reg_query] if situation.service == "anmeldung" else [query, reg_query]
+        if (situation.service == guessed_service == "other"
+                and city_key(city) == city_key(guessed_city)):
+            topic = req.message.strip()[:150]   # same goal and city: the raw-message search is close enough
+        queries = search_plan(situation.service, city, topic)
         for q in queries:
             step("search", f"Searching official sources: “{q}”")
-        with ThreadPoolExecutor(max_workers=2) as pool:   # both searches at once
-            results = list(pool.map(lambda q: tavily.search_official(q, domains=domains), queries))
+        futures = [speculative.get((q, city_key(city)))
+                   or _search_pool.submit(tavily.search_official, q, domains=domains) for q in queries]
+        results = [f.result() for f in futures]
         registration = results[-1]
         topic_pages = results[0]
         found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
         step("found", f"Found {sum(len(r) for r in results)} pages on {', '.join(sorted(found)[:5])}")
         if situation.service == "anmeldung":
-            pages = registration
+            pages = registration[:gemini.MAX_PAGES]
         else:
-            seen, pages = set(), []
-            for p in topic_pages + registration[:2]:
-                if p.url not in seen:
-                    seen.add(p.url)
-                    pages.append(p)
+            pages = _merge_pages(topic_pages[:3], registration[:1], topic_pages[3:], registration[1:2],
+                                 limit=gemini.MAX_PAGES)
     elif situation.service != "anmeldung":
         # If we got local docs for non-anmeldung, also append local anmeldung docs as prerequisite
         reg_pages = get_city_documents(city, "anmeldung")
         if not reg_pages:
             domains = city_domains(city)
             reg_pages = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
-        seen, combined = set(), []
-        for p in pages + reg_pages[:2]:
-            if p.url not in seen:
-                seen.add(p.url)
-                combined.append(p)
-        pages = combined
+        pages = _merge_pages(pages, reg_pages[:2], limit=len(pages) + 2)
 
     step("write", "Reading the pages and writing your checklist…")
-    summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
-    
+    stream_cb = None
+    if on_item is not None:
+        checked_bring: list[ChecklistItem] = []
+
+        def stream_cb(item: ChecklistItem) -> None:
+            # Same rules as the final list: no source -> no item, deadlines from code, checked "bring" step.
+            if not item.sources:
+                return
+            shown = item.model_copy(deep=True)
+            if situation.service == "anmeldung" and shown.id == "bring":
+                text = f"{shown.title} {shown.detail}".lower()
+                if "passport" not in text and "id card" not in text and "ausweis" not in text:
+                    checked_bring[:] = checked_bring or [i for i in demo_checklist(pages) if i.id == "bring"]
+                    shown = checked_bring[0].model_copy(deep=True)
+            [shown] = apply_deadlines(dedupe_sources([shown]), situation, today)
+            on_item(shown)
+
+    if stream_cb is not None:
+        summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem(),
+                                                on_item=stream_cb)
+    else:
+        summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
+
     if form_id == "not-supported" and situation.service == "anmeldung" and city.lower() != "berlin":
         summary += f"\n\nNote: Only the Berlin form is supported yet. Please follow the sourced steps for {city}."
     items = [i for i in items if i.sources]  # no source, no claim
@@ -316,28 +473,26 @@ def ask(req: AskRequest, today: date | None = None, progress=None) -> AskRespons
     )
     if (
         is_cache_enabled()
-        and is_simple_question(req.message)
         and situation.service != "out_of_scope"
         and gemini.mode() == "live"
         and tavily.mode().startswith("live")
+        and "fell back" not in tavily.mode()
         and not is_fallback
     ):
         cache_situation = situation.model_copy(deep=True)
         if req.move_in_date:
             cache_situation.move_in_date = None
-        key = _cache_key(req.message)
-        _cache[key] = _CacheEntry(
-            situation=cache_situation,
-            summary=summary,
-            items=[i.model_copy(deep=True) for i in items],
-            form_id=form_id,
-            created_at=time.monotonic(),
-        )
+        entry = _CacheEntry(situation=cache_situation, summary=summary,
+                            items=[i.model_copy(deep=True) for i in items], form_id=form_id,
+                            created_at=time.monotonic())
+        if cacheable_message:
+            _cache_put(_cache_key(req.message), entry, CACHE_TTL_S)
+        if skey:
+            _cache_put(f"sit:{skey}", entry, SITUATION_TTL_S)
 
     items = apply_deadlines(items, situation, today)
     step("done", f"Done: {len(items)} steps, every one linked to its source")
-    case_id = clickhouse.create_case({"situation": situation.model_dump(),
-                                      "checklist": [i.model_dump() for i in items], "form_id": form_id})
+    case_id = _create_case(situation, items, form_id, defer)
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes())
 

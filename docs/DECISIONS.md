@@ -129,3 +129,31 @@ Switched `MODEL` from `gemini-3.8-flash` to `gemini-3.5-flash` (with `FALLBACK_M
 Benchmarking showed a consistent speedup (map_fields latency down from ~9s to ~3s). The fast path for short
 follow-up questions in `_call_gemini` routes directly to `MODEL` (`gemini-3.5-flash`).
 
+## 2026-11-28 — Answer speed: thinking off, lite model for understand, streamed NDJSON checklist (perf)
+Measured on the live app (p50 over 5 new questions): full answer 17.9 s before. Gemini "thinking" was most of it:
+`understand` takes 4.3 s on gemini-3.5-flash with thinking and 0.6 s on gemini-3.5-flash-lite with
+`thinkingLevel: minimal`; the checklist call uses gemini-3.5-flash with `thinkingBudget: 0` (per-model config in
+`gemini.THINKING`, because 3.5-flash-lite rejects `thinkingBudget: 0` and 3.8-flash rejects `minimal`; a 400 about
+thinking retries without it). `/api/ask/stream` streams the checklist: `streamGenerateContent` (SSE) with the model
+writing one JSON object per line (NDJSON) and the summary last; each sourced item is sent as an `item` event and
+rendered at once. The `result` event stays authoritative. `/api/ask` keeps the single JSON-schema response.
+Without thinking the model wrote shorter lists (2 steps), so the prompt asks for "usually 3 to 6 steps ... as far
+as the pages support it". All rules stay in code: unsourced items dropped, deadlines computed, out_of_scope.
+Pages: at most 4 per prompt, each trimmed to its ~1500 most relevant characters (sentences ranked by query terms).
+
+## 2026-11-28 — Speculative search, deferred case write, broader cache (perf)
+Tavily searches start from the raw message (keyword service guess + city guess) in parallel with `understand` and
+are reused when the understood query is the same; otherwise the refined search runs. The ClickHouse case write
+runs after the answer is sent (case id generated in code; case endpoints wait up to ~3 s for a case still being
+written). Answer cache: exact message (24 h, any message ≤ 500 chars, before `understand`) plus situation
+`(service, city, origin de/eu/non_eu, people, language[, topic for "other"])` for 6 h after `understand`; the
+summary prompt avoids user-specific details so a cached answer fits the same situation. Both caches are shared
+by all workers of a container through SQLite on `/tmp` (`app/store.py`); only live, non-fallback answers are cached.
+
+## 2026-11-28 — Production hardening: 3 workers, rate limit, body cap (infra)
+uvicorn runs 3 workers (`WEB_CONCURRENCY`), container `mem_limit: 1g`, graceful shutdown 50 s. Only one worker
+sends SMS reminders (file lock). `/api/ask` and `/api/ask/stream` are limited per client IP (10/min, 100/day,
+friendly 429 with `Retry-After`; counters in the shared SQLite store, so per container) and bodies over 16 KB get
+413. Client IP = last `X-Forwarded-For` entry when the peer is private (Caddy is the only way in; it overwrites
+the header); internal requests without it (deploy smoke test) are not limited.
+

@@ -4,7 +4,10 @@ PRIVACY RULE: never pass a field marked sensitive in the form schema to any func
 
 import functools
 import json
+import os
 import re
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
@@ -21,6 +24,25 @@ IMPLEMENTED = True
 MODEL = "gemini-3.5-flash"
 FALLBACK_MODEL = "gemini-3.8-flash"     # retried once if the main model is slow or overloaded
 ATTEMPTS = ((MODEL, 40.0), (FALLBACK_MODEL, 25.0))
+# understand() is a small extraction task: the lite model answers in ~0.6 s (3.5-flash with thinking: ~4.5 s).
+UNDERSTAND_MODEL = os.environ.get("GEMINI_UNDERSTAND_MODEL", "gemini-3.5-flash-lite")
+# Thinking off (or as low as the model allows). Measured on the VM for understand(): 3.5-flash 4.3 s -> 1.0 s,
+# 3.8-flash 7.1 s -> 2.0 s. 3.5-flash-lite rejects thinkingBudget=0 but accepts thinkingLevel=minimal;
+# 3.8-flash rejects "minimal". Unknown models get no thinkingConfig. A 400 about thinking retries without it.
+THINKING: dict[str, dict] = {
+    "gemini-3.5-flash": {"thinkingBudget": 0},
+    "gemini-3.8-flash": {"thinkingBudget": 0},
+    "gemini-3.5-flash-lite": {"thinkingLevel": "minimal"},
+    "gemini-3.1-flash-lite": {"thinkingBudget": 0},
+    "gemini-2.5-flash": {"thinkingBudget": 0},
+}
+API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+MAX_PAGES = 4               # pages passed to the checklist prompt
+PAGE_CHARS = 1500           # most relevant characters kept per page
+
+# One pooled client for the whole process (keep-alive saves the TLS handshake on every call). Thread-safe.
+_client = httpx.Client(timeout=TIMEOUT_S,
+                       limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=120))
 
 _CITY = r"([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)?)"
 
@@ -43,13 +65,16 @@ def mode() -> str:
     return key_mode(IMPLEMENTED, "GEMINI_API_KEY")
 
 
-def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = False) -> dict:
-    """Main model then one retry on a fallback model, within the given budget. Raises HTTPException(503)."""
-    import time
+def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = False,
+                 models: tuple[str, ...] | None = None) -> dict:
+    """Main model then one retry on a fallback model, within the given budget. Raises HTTPException(503).
+    models overrides the (main, fallback) pair, e.g. (UNDERSTAND_MODEL, MODEL)."""
     start = time.monotonic()
     last: HTTPException | None = None
-    
-    if fast:
+
+    if models:
+        attempts = [(m, budget * 0.6 if i < len(models) - 1 else budget) for i, m in enumerate(models)]
+    elif fast:
         attempts = [
             (MODEL, budget)
         ]
@@ -71,18 +96,35 @@ def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = Fal
     raise last or HTTPException(status_code=503, detail="Gemini API timeout")
 
 
+def _with_thinking(payload: dict, model: str) -> dict:
+    """Copy of payload with this model's thinkingConfig (thinking off / minimal)."""
+    tc = THINKING.get(model)
+    if not tc:
+        return payload
+    return {**payload, "generationConfig": {**payload.get("generationConfig", {}), "thinkingConfig": tc}}
+
+
+def _post_model(key: str, payload: dict, model: str, timeout: float) -> httpx.Response:
+    # Key goes in a header, never the URL: httpx error messages include the URL.
+    url = f"{API_BASE}/{model}:generateContent"
+    headers = {"x-goog-api-key": key}
+    resp = _client.post(url, json=_with_thinking(payload, model), headers=headers, timeout=timeout)
+    if resp.status_code == 400 and "thinking" in resp.text.lower() and model in THINKING:
+        resp = _client.post(url, json=payload, headers=headers, timeout=timeout)  # model rejects the config
+    return resp
+
+
 def _call_model(key: str, payload: dict, model: str, timeout: float) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     try:
-        with httpx.Client(timeout=timeout) as client:
-            resp = client.post(url, json=payload)
-            if resp.status_code != 200:
-                raise HTTPException(status_code=503, detail=f"Gemini API error: {resp.status_code} {resp.text}")
-            data = resp.json()
-            if "candidates" not in data or not data["candidates"]:
-                raise HTTPException(status_code=503, detail="Gemini API returned no candidates")
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(text)
+        resp = _post_model(key, payload, model, timeout)
+        if resp.status_code != 200:
+            raise HTTPException(status_code=503, detail=f"Gemini API error: {resp.status_code} {resp.text[:500]}")
+        data = resp.json()
+        if "candidates" not in data or not data["candidates"]:
+            raise HTTPException(status_code=503, detail="Gemini API returned no candidates")
+        parts = data["candidates"][0]["content"]["parts"]
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        return json.loads(text)
     except httpx.RequestError as e:
         raise HTTPException(status_code=503, detail=f"Gemini API request failed: {e}") from e
     except json.JSONDecodeError as e:
@@ -102,7 +144,9 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                                        "other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True},
-                "from_country": {"type": "STRING", "nullable": True},
+                "from_country": {"type": "STRING", "nullable": True,
+                                 "description": "Country the user comes from, in English (e.g. Germany, "
+                                                "Ukraine); infer it from a foreign city"},
                 "to_city": {"type": "STRING", "nullable": True},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
@@ -137,7 +181,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             }
         }
         try:
-            return Situation(**_call_gemini(key, payload, budget=timeout))
+            return Situation(**_call_gemini(key, payload, budget=timeout, models=(UNDERSTAND_MODEL, MODEL)))
         except HTTPException as e:
             from app.log import log_structured
             log_structured("warn", 200, f"fallback to regex parser: {e.detail}", "gemini")
@@ -202,69 +246,204 @@ def demo_checklist(pages: list[Page]) -> list[ChecklistItem]:
     return items
 
 
-def write_checklist(situation: Situation, pages: list[Page],
-                    question: str | None = None, timeout: float = 25.0) -> tuple[str, list[ChecklistItem]]:
+_STOP = {"what", "with", "from", "have", "this", "that", "your", "where", "when", "which", "there", "does",
+         "need", "want", "about", "into", "just", "would", "could", "should", "will", "und", "oder", "eine",
+         "einen", "der", "die", "das", "mit", "für", "wie"}
+
+
+def _terms(*texts: str | None) -> set[str]:
+    words = re.findall(r"[a-zäöüß]{4,}", " ".join(t for t in texts if t).lower())
+    return {w[:7] for w in words if w not in _STOP}    # 7-char stems match German inflections
+
+
+def relevant_excerpt(content: str, terms: set[str], limit: int = PAGE_CHARS) -> str:
+    """The most relevant ~limit characters of a page: sentences ranked by query-term hits, kept in page order."""
+    content = re.sub(r"[ \t]+", " ", content or "").strip()
+    if len(content) <= limit:
+        return content
+    chunks = [c.strip() for c in re.split(r"(?<=[.!?:])\s+|\n+", content) if c.strip()]
+    ranked = sorted(range(len(chunks)),
+                    key=lambda i: (-sum(t in chunks[i].lower() for t in terms), i))
+    keep, used = set(), 0
+    for i in ranked:
+        piece = chunks[i][:limit]
+        if used + len(piece) > limit and keep:
+            continue
+        keep.add(i)
+        used += len(piece) + 1
+        if used >= limit:
+            break
+    return " ".join(chunks[i][:limit] for i in sorted(keep))[:limit]
+
+
+def prompt_pages(pages: list[Page], situation: Situation, question: str | None) -> list[Page]:
+    """At most MAX_PAGES pages, each trimmed to its most relevant PAGE_CHARS characters (less prompt = faster)."""
+    terms = _terms(question, situation.topic, situation.service.replace("_", " "), situation.to_city)
+    return [p.model_copy(update={"content": relevant_excerpt(p.content, terms)}) for p in pages[:MAX_PAGES]]
+
+
+class NDJSONParser:
+    """Incremental parser for a stream of JSON objects (one per line, but tolerant of pretty-printing,
+    code fences and junk between objects). Calls on_obj(dict) as soon as each object is complete."""
+
+    def __init__(self, on_obj: Callable[[dict], None]):
+        self.buf = ""
+        self.on_obj = on_obj
+        self.count = 0
+        self._dec = json.JSONDecoder()
+
+    def feed(self, text: str) -> None:
+        self.buf += text
+        self._drain(final=False)
+
+    def close(self) -> None:
+        self._drain(final=True)
+        self.buf = ""
+
+    def _drain(self, final: bool) -> None:
+        start = 0
+        while True:
+            start = self.buf.find("{", start)
+            if start < 0:
+                self.buf = ""
+                return
+            try:
+                obj, end = self._dec.raw_decode(self.buf, start)
+            except json.JSONDecodeError:
+                if final:               # broken object at the end: skip to the next one
+                    start += 1
+                    continue
+                self.buf = self.buf[start:]   # incomplete: wait for more text
+                return
+            self.buf = self.buf[end:]
+            start = 0
+            if isinstance(obj, dict):
+                self.count += 1
+                self.on_obj(obj)
+
+
+def _stream_model(key: str, payload: dict, model: str, timeout: float, on_obj: Callable[[dict], None]) -> int:
+    """streamGenerateContent (SSE): feed the model's text into an NDJSON parser as it arrives.
+    Returns the number of objects parsed. Raises HTTPException(503) on HTTP errors or when over budget."""
+    url = f"{API_BASE}/{model}:streamGenerateContent"
+    deadline = time.monotonic() + timeout
+    parser = NDJSONParser(on_obj)
+    try:
+        with _client.stream("POST", url, params={"alt": "sse"}, json=_with_thinking(payload, model),
+                            headers={"x-goog-api-key": key},
+                            timeout=httpx.Timeout(timeout, connect=min(5.0, timeout))) as resp:
+            if resp.status_code != 200:
+                resp.read()
+                raise HTTPException(status_code=503,
+                                    detail=f"Gemini API error: {resp.status_code} {resp.text[:500]}")
+            for line in resp.iter_lines():
+                if time.monotonic() > deadline:
+                    raise HTTPException(status_code=503, detail="Gemini stream exceeded its time budget")
+                if not line.startswith("data:"):
+                    continue
+                chunk = json.loads(line[5:])
+                for cand in (chunk.get("candidates") or [])[:1]:
+                    for part in (cand.get("content") or {}).get("parts") or []:
+                        if not part.get("thought"):
+                            parser.feed(part.get("text", ""))
+    except httpx.HTTPError as e:
+        raise HTTPException(status_code=503, detail=f"Gemini stream failed: {type(e).__name__}") from e
+    except json.JSONDecodeError as e:
+        raise HTTPException(status_code=503, detail=f"Gemini stream returned invalid JSON: {e}") from e
+    parser.close()
+    return parser.count
+
+
+def _to_item(item_data: dict, by_url: dict[str, Source]) -> ChecklistItem | None:
+    """Gemini item -> ChecklistItem; None when it cites no given page (no source, no claim) or is malformed."""
+    sources = [by_url[u] for u in item_data.get("source_urls") or [] if isinstance(u, str) and u in by_url]
+    if not sources or not item_data.get("id") or not item_data.get("title"):
+        return None
+    return ChecklistItem(id=str(item_data["id"]), title=str(item_data["title"]),
+                         detail=str(item_data.get("detail") or ""), due_label=str(item_data.get("due_label") or ""),
+                         sources=sources)
+
+
+_CHECKLIST_RULES = (
+    "You are BureauCat. Write a personalized checklist for the user based ONLY on the provided pages. "
+    "Each checklist item must cite at least one of the provided page URLs in source_urls. "
+    "If an item cannot be sourced from the provided pages, omit it. "
+    "Do NOT compute the exact 'due' date; only provide a qualitative "
+    "'due_label' like 'within 14 days' or 'now'. "
+    "Answer EXACTLY the user's question, never a different one. "
+    "Give a complete checklist, usually 3 to 6 steps: what to prepare (documents, prerequisites), "
+    "the application or appointment itself, and what comes after (deadlines, waiting for the decision), "
+    "as far as the pages support it. "
+    "List the steps in the exact order the user must do them: every prerequisite comes before the step that "
+    "needs it (e.g. get the landlord confirmation BEFORE registering, prepare documents BEFORE applying). "
+    "Be specific to the user's city when the pages allow it. Prefer official pages as sources. "
+    "Do not claim something is required unless a page says so; say 'usually' or 'often' when pages are vague. "
+    "If the goal needs a registered address first (e.g. opening a bank account often needs the "
+    "Meldebescheinigung), include that as an early step with the exact id 'register', "
+    "citing a registration page. "
+    "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
+    "Other items should have short intuitive ids like 'landlord' or 'bring'. "
+    "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
+    "For Wohngeld, say she may be eligible, never name an amount. "
+    "The summary must fit anyone in the same situation (service, city, number of people): do not repeat "
+    "dates, names or the city the user moved from.\n\n"
+)
+
+_NDJSON_FORMAT = (
+    "OUTPUT FORMAT (strict): NDJSON. One compact JSON object per line, no markdown, no code fences, no array. "
+    "First one line per checklist item, in order: "
+    '{"id": "...", "title": "...", "detail": "...", "due_label": "...", "source_urls": ["<exact page URL>"]}. '
+    'Then as the LAST line: {"summary": "<short plain-language summary shown above the checklist>"}.\n\n'
+)
+
+_CHECKLIST_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "summary": {
+            "type": "STRING",
+            "description": "Short plain-language summary shown above the checklist"
+        },
+        "items": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "id": {"type": "STRING", "description": "Short unique ID like 'register' or 'landlord'"},
+                    "title": {"type": "STRING"},
+                    "detail": {"type": "STRING"},
+                    "due_label": {
+                        "type": "STRING",
+                        "description": "Human label: 'within 14 days', 'now', 'on the day', etc."
+                    },
+                    "source_urls": {
+                        "type": "ARRAY",
+                        "items": {"type": "STRING", "description": "The exact URL of the source page"}
+                    }
+                },
+                "required": ["id", "title", "detail", "due_label", "source_urls"]
+            }
+        }
+    },
+    "required": ["summary", "items"]
+}
+
+PARTIAL_SUMMARY = "Here is what to do, with the official source for each step."
+
+
+def write_checklist(situation: Situation, pages: list[Page], question: str | None = None,
+                    timeout: float = 25.0,
+                    on_item: Callable[[ChecklistItem], None] | None = None) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
-    Deadlines are NOT computed here: the agent fills `due` deterministically afterwards."""
+    Deadlines are NOT computed here: the agent fills `due` deterministically afterwards.
+    With on_item, the checklist is streamed (NDJSON over streamGenerateContent) and on_item(item) is called
+    for every sourced item the moment it is complete; without it, one JSON response (unchanged /api/ask path)."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
-        schema = {
-            "type": "OBJECT",
-            "properties": {
-                "summary": {
-                    "type": "STRING",
-                    "description": "Short plain-language summary shown above the checklist"
-                },
-                "items": {
-                    "type": "ARRAY",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "id": {"type": "STRING", "description": "Short unique ID like 'register' or 'landlord'"},
-                            "title": {"type": "STRING"},
-                            "detail": {"type": "STRING"},
-                            "due_label": {
-                                "type": "STRING", 
-                                "description": "Human label: 'within 14 days', 'now', 'on the day', etc."
-                            },
-                            "source_urls": {
-                                "type": "ARRAY",
-                                "items": {"type": "STRING", "description": "The exact URL of the source page"}
-                            }
-                        },
-                        "required": ["id", "title", "detail", "due_label", "source_urls"]
-                    }
-                }
-            },
-            "required": ["summary", "items"]
-        }
-        
-        pages_context = []
-        for p in pages:
-            pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
-            
-        system_instruction = (
-            "You are BureauCat. Write a personalized checklist for the user based ONLY on the provided pages. "
-            "Each checklist item must cite at least one of the provided page URLs in source_urls. "
-            "If an item cannot be sourced from the provided pages, omit it. "
-            "Do NOT compute the exact 'due' date; only provide a qualitative "
-            "'due_label' like 'within 14 days' or 'now'. "
-            "Answer EXACTLY the user's question, never a different one. "
-            "List the steps in the exact order the user must do them: every prerequisite comes before the step that "
-            "needs it (e.g. get the landlord confirmation BEFORE registering, prepare documents BEFORE applying). "
-            "Be specific to the user's city when the pages allow it. Prefer official pages as sources. "
-            "Do not claim something is required unless a page says so; say 'usually' or 'often' when pages are vague. "
-            "If the goal needs a registered address first (e.g. opening a bank account often needs the "
-            "Meldebescheinigung), include that as an early step with the exact id 'register', "
-            "citing a registration page. "
-            "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
-            "Other items should have short intuitive ids like 'landlord' or 'bring'. "
-            "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
-            "For Wohngeld, say she may be eligible, never name an amount.\n\n"
-            "ADDITIONAL RULES FROM AMTSHELFER.MD:\n"
-            f"{_get_amtshelfer_rules()}"
-        )
-        
+        start = time.monotonic()
+        pages = prompt_pages(pages, situation, question)
+        pages_context = [f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---"
+                         for p in pages]
+        rules = f"ADDITIONAL RULES FROM AMTSHELFER.MD:\n{_get_amtshelfer_rules()}"
         user_prompt = (
             f"User question: {question or situation.topic or ''}\n"
             f"User situation:\n"
@@ -276,54 +455,62 @@ def write_checklist(situation: Situation, pages: list[Page],
             f"Pages:\n"
             f"{''.join(pages_context)}\n"
         )
-        
+        by_url = {p.url: _src(p) for p in pages}
+
+        if on_item is not None:
+            streamed: list[ChecklistItem] = []
+            summary: list[str] = []
+
+            def on_obj(obj: dict) -> None:
+                if "summary" in obj and "title" not in obj:
+                    summary.append(str(obj["summary"]))
+                    return
+                item = _to_item(obj, by_url)
+                if item is not None:
+                    streamed.append(item)
+                    on_item(item)
+
+            payload = {
+                "contents": [{"parts": [{"text": user_prompt}]}],
+                "generationConfig": {"responseMimeType": "text/plain"},
+                "systemInstruction": {"parts": [{"text": _CHECKLIST_RULES + _NDJSON_FORMAT + rules}]},
+            }
+            try:
+                _stream_model(key, payload, MODEL, timeout * 0.6, on_obj)
+            except HTTPException as e:
+                from app.log import log_structured
+                log_structured("warn", 200, f"checklist stream failed after {len(streamed)} items: {e.detail}",
+                               "gemini")
+            if streamed:
+                return (summary[-1] if summary else PARTIAL_SUMMARY), streamed
+            # Nothing usable streamed: one non-streaming attempt on the fallback model, then the deterministic list.
+            fallback_models: tuple[str, ...] | None = (FALLBACK_MODEL,)
+        else:
+            fallback_models = None
+
         payload = {
             "contents": [{"parts": [{"text": user_prompt}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
-                "responseSchema": schema
+                "responseSchema": _CHECKLIST_SCHEMA
             },
-            "systemInstruction": {
-                "parts": [{"text": system_instruction}]
-            }
+            "systemInstruction": {"parts": [{"text": _CHECKLIST_RULES + rules}]}
         }
-        
         try:
-            data = _call_gemini(key, payload, budget=timeout)
+            data = _call_gemini(key, payload, budget=max(1.0, timeout - (time.monotonic() - start)),
+                                models=fallback_models)
         except HTTPException as e:
             from app.log import log_structured
             log_structured("warn", 200, f"fallback to deterministic checklist: {e.detail}", "gemini")
             data = None       # Gemini unavailable: use the deterministic sourced checklist below
         if data is not None:
-        
-            by_url = {p.url: _src(p) for p in pages}
-        
-            checklist = []
-            for item_data in data.get("items", []):
-                sources = []
-                for url in item_data.get("source_urls", []):
-                    if url in by_url:
-                        sources.append(by_url[url])
-            
-                if not sources:
-                    continue
-                
-                checklist.append(
-                    ChecklistItem(
-                        id=item_data["id"],
-                        title=item_data["title"],
-                        detail=item_data["detail"],
-                        due_label=item_data["due_label"],
-                        sources=sources
-                    )
-                )
-            
+            checklist = [i for i in (_to_item(d, by_url) for d in data.get("items", [])) if i is not None]
             return data.get("summary", ""), checklist
 
     if situation.service != "anmeldung":
         return _generic_checklist(situation, pages)
     items = demo_checklist(pages)
-    from_loc = situation.from_country or situation.from_city
+    from_loc = situation.from_city or situation.from_country
     origin = f" from {from_loc}" if from_loc else ""
     summary = (f"You moved{origin} to {situation.to_city or 'Berlin'}. You must register your new address "
                "within 14 days. Here is what to do, with the official source for each step.")
@@ -464,10 +651,10 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
         }
     }
     # Key goes in a header, never the URL: httpx error messages include the URL.
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    url = f"{API_BASE}/{MODEL}:generateContent"
 
     try:
-        resp = httpx.post(url, json=payload, headers={"x-goog-api-key": key}, timeout=TIMEOUT_S)
+        resp = _client.post(url, json=payload, headers={"x-goog-api-key": key}, timeout=TIMEOUT_S)
         resp.raise_for_status()
         data = resp.json()
         text = data["candidates"][0]["content"]["parts"][0]["text"]

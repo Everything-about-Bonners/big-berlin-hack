@@ -75,7 +75,27 @@ Response:
 Rules:
 - An item without a source is dropped.
 - `due` for `register` is move-in + 14 days. Without a move-in date, it counts from today.
-- Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid.
+- Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid;
+  413 if the body is over 16 KB; 429 (with `Retry-After` and a plain-language `detail`) over the per-IP rate
+  limit (default 10/min, 100/day; see `app/guard.py`).
+- The case is written to ClickHouse right after the response is sent (background task); the `case_id` in the
+  response is final. Case endpoints wait up to ~3 s for a case that is still being written.
+
+### `POST /api/ask/stream`: same request, server-sent events
+Same request body, limits and final answer as `/api/ask`, streamed as `text/event-stream`; each event is one
+`data: <json>` line followed by a blank line:
+- `{"type": "step", "kind": "understand|understood|search|found|write|done", "text": "..."}`: live progress.
+- `{"type": "item", "data": <ChecklistItem>}`: one checklist item, sent the moment Gemini has written it
+  (already sourced, `due` filled in code). Show it immediately. Items may arrive 0..n times.
+- `{"type": "result", "data": <AskResponse>}`: the complete answer, exactly what `/api/ask` returns. It is
+  authoritative: the UI replaces the streamed items with `data.checklist` (hand-checked demo items may be
+  added or swapped there).
+- `{"type": "error", "status": 503, "detail": "..."}`: the request failed.
+
+### `GET /api/ready`
+Load-balancer readiness for Caddy's active health check: `200 {"ready": true}`, or
+`409 {"ready": false}` while the container drains during a blue/green deploy. Not for humans or monitoring
+(use `/api/health`).
 
 ### `GET /api/forms/{form_id}`: demo step 3
 ```json
@@ -139,11 +159,13 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
 - `gemini.understand(message) -> Situation`
-- `gemini.write_checklist(situation, pages) -> (summary, list[ChecklistItem])`
+- `gemini.write_checklist(situation, pages, question=None, timeout=25, on_item=None) -> (summary, list[ChecklistItem])`
+  (with `on_item`, the checklist is streamed as NDJSON via `streamGenerateContent` and `on_item(item)` is called
+  per sourced item; at most `gemini.MAX_PAGES` = 4 pages, each trimmed to its most relevant ~1500 characters)
 - `vonage.start_verify(phone) -> request_id`
 - `vonage.check_verify(request_id, code) -> bool`
 - `vonage.send_sms(phone, text) -> bool`
-- `clickhouse.create_case(dict) -> case_id`
+- `clickhouse.create_case(dict, case_id=None) -> case_id` (`case_id` pre-generated for the background write)
 - `clickhouse.get_case(id)`
 - `clickhouse.update_case(id, **changes)` (special key `append_history=[...]` extends `history` instead of replacing it)
 - `clickhouse.find_by_verify_request(request_id)`
@@ -187,3 +209,8 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `AMTSHELFER_ALLOW_STUBS` | config.py | `1` (default) = stubs on a missing key; `0` = fail loudly |
 | `HTTP_TIMEOUT_S` | all integrations | default 15 |
 | `GRADIUM_API_KEY` | stretch voice | |
+| `GEMINI_UNDERSTAND_MODEL` | gemini.py | model for `understand` (default `gemini-3.5-flash-lite`) |
+| `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`, `RATE_LIMIT_ENABLED` | guard.py | per-IP limit on `/api/ask*` (10, 100, `1`) |
+| `AGENT_CACHE_TTL_S`, `AGENT_SITUATION_CACHE_TTL_S` | agent.py | exact-message cache (24 h), situation cache (6 h) |
+| `WEB_CONCURRENCY` | Dockerfile | uvicorn worker processes (3) |
+| `REMINDERS_ENABLED` | main.py | `0` on the temporary green container: SMS reminders go out once |
