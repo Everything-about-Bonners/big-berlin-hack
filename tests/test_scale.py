@@ -229,7 +229,11 @@ def test_identical_questions_at_the_same_time_share_one_gemini_call(mock_ch, moc
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
 
     def slow_write(*a, **kw):
-        time.sleep(0.4)
+        for _ in range(50):
+            data, _ = metrics.snapshot()
+            if metrics.total(data, "bbh_coalesced_total") >= 5:
+                break
+            time.sleep(0.02)
         return "S", [_item()]
 
     mock_gemini.write_checklist.side_effect = slow_write
