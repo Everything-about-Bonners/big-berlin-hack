@@ -224,3 +224,16 @@ def test_api_serves_landlord_form_as_second_document(client):
     fields = PdfReader(io.BytesIO(pdf.content)).get_fields()
     assert str(fields["Name des Wohnungsgebers"]["/V"]) == "Wohnbau GmbH"
     assert client.get(f"/api/cases/{case_id}/pdf?doc=frankfurt-anmeldung").status_code == 404
+
+
+def test_abmeldung_uses_the_city_you_leave(monkeypatch):
+    from datetime import date
+
+    from app import agent
+    from app.models import AskRequest, Situation
+
+    monkeypatch.setattr(agent.gemini, "understand", lambda *a, **k: Situation(
+        service="other", topic="deregister residence", from_city="Karlsruhe", to_city="Paris"))
+    resp = agent.ask(AskRequest(message="I am leaving Karlsruhe for France. How do I deregister?"),
+                     today=date(2026, 11, 28))
+    assert resp.form_id == "karlsruhe-abmeldung"

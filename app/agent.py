@@ -469,6 +469,12 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
             return _cached_response(entry, req, today, step, defer, situation=situation)
 
     form_id = determine_form_id(city, situation.service, situation.topic, req.message)
+    if form_id == "not-supported" and situation.from_city:
+        # Deregistration happens in the city you LEAVE (to_city may be abroad or empty).
+        leaving = forms.determine_form_id(situation.from_city, situation.service,
+                                          f"{situation.topic or ''} {req.message}")
+        if leaving and leaving.endswith("-abmeldung"):
+            form_id = leaving
 
     pages = get_city_documents(city, situation.service)
     if not pages:
