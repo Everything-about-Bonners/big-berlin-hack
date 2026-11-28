@@ -186,8 +186,8 @@ def check_segment(text: str, code: str | None) -> bool:
     if len(letters) < 4:
         return True
     if c in _SCRIPT:
-        target = len(re.findall(_SCRIPT[c], s))
-        return target / len(letters) >= 0.5
+        target = len(re.findall(_SCRIPT[c], s))   # German office names (Jobcenter, Bürgergeld) may stay Latin
+        return target / len(letters) >= 0.3
     # Latin-script target: text mostly in Cyrillic/Arabic is wrong.
     if len(re.findall(r"[Ѐ-ӿ؀-ۿ]", s)) / len(letters) > 0.3:
         return False

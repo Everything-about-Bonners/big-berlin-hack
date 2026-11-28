@@ -2,6 +2,7 @@
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
 import hashlib
+import html
 import logging
 import os
 import re
@@ -343,17 +344,38 @@ def is_leaving(situation: Situation, message: str = "") -> bool:
     return bool(LEAVING.search(f"{situation.topic or ''} {' '.join(situation.parts)} {message}"))
 
 
-_GARBLED = {"(a)": "ä", "(o)": "ö", "(u)": "ü", "(e)": "ä", "(A)": "Ä", "(O)": "Ö", "(U)": "Ü", "&": "§"}
+_GARBLED = {"(a)": "ä", "(o)": "ö", "(u)": "ü", "(e)": "ä", "(A)": "Ä", "(O)": "Ö", "(U)": "Ü"}
+
+
+def _unglitch(text: str) -> str:
+    text = html.unescape(text)
+    for a, b in _GARBLED.items():
+        text = text.replace(a, b)
+    return re.sub(r"\s+", " ", re.sub(r"&\s?(?=\d)", "§ ", text)).strip()
 
 
 def clean_queries(situation: Situation) -> None:
-    """The lite model sometimes writes 'Ausl(a)nderbeh(o)rde' or '&24': restore umlauts and § for the search."""
-    out = []
-    for q in situation.search_queries:
-        for a, b in _GARBLED.items():
-            q = q.replace(a, b)
-        out.append(re.sub(r"\s+", " ", q).strip())
-    situation.search_queries = [q for q in out if q]
+    """The lite model sometimes writes 'Ausl(a)nderbeh(o)rde', 'Ausl&auml;nder' or '&24': restore umlauts and §."""
+    situation.search_queries = [q for q in map(_unglitch, situation.search_queries) if q]
+    situation.parts = [p for p in map(_unglitch, situation.parts) if p]
+
+
+# Topics with nationwide rules (no city default) and single procedures that never need a registered address
+# first; understand decides, these keep a wobbly answer from adding "I assumed Berlin" or a registration step.
+NATIONWIDE = re.compile(r"citizenship|einbürgerung|naturali[sz]|health insurance|krankenvers|krankenkasse|"
+                        r"rundfunk|beitragsservice|broadcast|tax id|steuer-?id|steueridentifikation|"
+                        r"elterngeld rules|visa requirements", re.IGNORECASE)
+LOCAL = re.compile(r"anmeld|address registration|register (an |your )?address|ausländerbehörde|residence permit|"
+                   r"aufenthalt|führerschein|driving|gewerbe|trade licen|standesamt|marri|jobcenter|bürgeramt",
+                   re.IGNORECASE)
+NO_REGISTRATION = re.compile(r"health insurance|krankenvers|krankenkasse|rundfunk|beitragsservice|broadcast|"
+                             r"marri|heirat|eheschlie|wedding|elterngeld|parental allowance|citizenship|"
+                             r"einbürgerung|naturali[sz]|driving|führerschein|gewerbe|trade licen|business "
+                             r"registration", re.IGNORECASE)
+
+
+def _goal(situation: Situation) -> str:
+    return f"{situation.topic or ''} {' '.join(situation.parts)}"
 
 
 def resolve_city(situation: Situation, message: str = "", guessed_city: str | None = None) -> None:
@@ -365,6 +387,8 @@ def resolve_city(situation: Situation, message: str = "", guessed_city: str | No
         named = situation.current_city
     if not named and guessed_city and city_key(guessed_city) != "berlin":
         named = guessed_city   # the message names a known city that understand missed
+    if NATIONWIDE.search(_goal(situation)) and not LOCAL.search(_goal(situation)):
+        situation.needs_city = False
     if named:
         situation.to_city = named
     elif situation.needs_city:
@@ -379,6 +403,12 @@ def registration_needed(situation: Situation, leaving: bool) -> bool:
         return False
     if situation.service in ("anmeldung", "bank_account"):
         return True
+    moving = bool(situation.from_city or situation.from_country or situation.move_in_date)
+    goal = _goal(situation)
+    if re.search(r"address registration|\banmeldung\b|register (an |your )?address", goal, re.I):
+        return True
+    if not moving and NO_REGISTRATION.search(goal):
+        return False
     if situation.needs_registration is not None:
         return situation.needs_registration
     return bool(situation.from_city or situation.from_country or situation.move_in_date) \
@@ -905,6 +935,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     if live:
         summary, items = postcheck.run(summary, items, pages, situation.language)
         items = gate_registration(items, situation, reg_needed, reg_pages)
+    items = prefer_sources(items, pages)
     if situation.city_assumed:
         summary += "\n\n" + i18n.t("assumed_berlin", situation.language)
 
@@ -942,6 +973,27 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     )
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
+
+
+PREFERRED = [  # step title pattern -> domains a step about it should cite when such a page was found
+    (re.compile(r"\bvisa\b|\bvisum|einreise|entry permit|віз|виз|تأشيرة|vize", re.IGNORECASE), VISA_DOMAINS),
+    (re.compile(r"blue card|blaue karte", re.IGNORECASE), ["make-it-in-germany.com"] + VISA_DOMAINS),
+]
+
+
+def prefer_sources(items: list[ChecklistItem], pages: list[Page]) -> list[ChecklistItem]:
+    """A visa step cites a visa source (Auswärtiges Amt, consulate portal, Make it in Germany) when we have one."""
+    for item in items:
+        for pat, doms in PREFERRED:
+            if not pat.search(item.title):
+                continue
+            if any(_in_domains(Page(title="", url=s.url, content="", as_of=""), doms) for s in item.sources):
+                break
+            best = next((p for d in doms for p in pages if _in_domains(p, [d])), None)
+            if best is not None:
+                item.sources = [_src(best)] + item.sources[:1]
+            break
+    return items
 
 
 def _broader_pages(situation: Situation, city: str | None, goal_text: str,

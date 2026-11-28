@@ -179,12 +179,16 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                          "security number'; Ukrainian refugee under §24: 'residence permit §24 at "
                                          "Ausländerbehörde', 'address registration', 'Bürgergeld at Jobcenter', "
                                          "'integration course'; freelancer: 'tax registration at Finanzamt "
-                                         "(ELSTER)', 'health insurance', 'trade licence if commercial')"},
+                                         "(ELSTER)', 'health insurance', 'trade licence if commercial'; non-EU "
+                                         "skilled worker with a job offer: 'work visa or EU Blue Card', 'address "
+                                         "registration', 'residence permit at Ausländerbehörde')"},
                 "search_queries": {"type": "ARRAY", "items": {"type": "STRING"},
                                    "description": "1-3 short German web search queries with official terms, one per "
                                                   "part except address registration (e.g. 'Aufenthaltserlaubnis "
                                                   "§ 24 AufenthG Ausländerbehörde Leipzig', 'Bürgergeld beantragen "
-                                                  "Jobcenter Leipzig', 'Integrationskurs BAMF'; leaving Germany: "
+                                                  "Jobcenter Leipzig', 'Integrationskurs BAMF'; job offer from "
+                                                  "outside the EU: 'Blaue Karte EU Voraussetzungen Gehalt', 'Visum "
+                                                  "Erwerbstätigkeit Fachkräfte'; leaving Germany: "
                                                   "'Abmeldung Wohnsitz Ausland Frankfurt'). Use the city when the "
                                                   "office is local."},
                 "needs_registration": {"type": "BOOLEAN",
@@ -466,7 +470,10 @@ _CHECKLIST_RULES = (
     "user situation, never in English unless that is the answer language. Official German terms (Anmeldung, "
     "Ausländerbehörde, Jobcenter) may stay in German, ideally with a short explanation. "
     "PARTS: when the user situation lists parts, cover every part with at least one step, as far as the pages "
-    "support it. LEAVING GERMANY: split it into the steps the pages support: the deregistration form or "
+    "support it; with three or more parts write 5 to 8 steps (the main parts often need a preparation and an "
+    "application step). Name the exact permit or benefit (e.g. 'EU Blue Card', 'Aufenthaltserlaubnis nach § 24', "
+    "'Bürgergeld') when the pages do. "
+    "LEAVING GERMANY: split it into the steps the pages support: the deregistration form or "
     "appointment at the registration office of the city they live in, the deregistration (Abmeldung) itself with "
     "its time limit, keeping the deregistration certificate (Abmeldebestätigung) as proof, and cancelling the "
     "Rundfunkbeitrag; health insurance, pension or tax office only when a page covers them. "
@@ -553,7 +560,9 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
             f"City: {situation.to_city or 'none (nationwide topic: no city-specific steps)'}\n"
             + ("Leaving Germany: yes\n" if leaving else "")
             + f"Registration step: {reg_line}\n"
-            f"People: {situation.people}\n"
+            + (f"Steps: write at least {min(8, len(situation.parts) + 1)} steps, at least one per part (split "
+               "preparation and application where the pages support it)\n" if len(situation.parts) >= 3 else "")
+            + f"People: {situation.people}\n"
             f"Answer language: {i18n.language_name(lang_code)} ({lang_code})\n\n"
             f"Pages:\n"
             f"{''.join(pages_context)}\n"

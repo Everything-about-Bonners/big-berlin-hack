@@ -106,3 +106,17 @@ def test_city_site_discovery_only_accepts_the_city_own_domain():
     ]
     assert citydomains.verify("Leipzig", results) == ["leipzig.de"]
     assert citydomains.verify("Leipzig", results[:1]) == []
+
+
+def test_guards_keep_nationwide_topics_free_of_city_and_registration():
+    from app.agent import registration_needed
+    s = Situation(service="other", topic="German citizenship naturalization", needs_city=True)
+    resolve_city(s)
+    assert s.to_city is None and not s.city_assumed
+    marry = Situation(service="other", topic="marriage in Berlin", to_city="Berlin", needs_registration=True)
+    assert registration_needed(marry, False) is False
+    moved = Situation(service="other", topic="health insurance", from_country="Poland", needs_registration=True)
+    assert registration_needed(moved, False) is True
+    s = Situation(service="other", topic="driving licence exchange")
+    resolve_city(s)
+    assert s.to_city == "Berlin" and s.city_assumed
