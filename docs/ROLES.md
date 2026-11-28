@@ -35,6 +35,7 @@ its PRs. When your lane has no open issues, pick any `todo` issue from another l
 3. Answer `needs-human` items in your lane by commenting; the brain continues from your answer.
 4. Optional: drive your own agent (Codex, Claude, Jules…) on your lane's issues; it opens PRs and the brain
    reviews and merges them like any other. Open PRs as **draft** while your agent is still working.
+   Push your branch to **this repo** (you are an org owner), not to a fork; fork PRs get copied over by the brain.
 
 ## Prompt for your agent (paste once per session, then give it issue numbers)
 > You work on the `lane:<your lane>` lane of this repo. Read AGENTS.md, docs/BRIEF.md,
