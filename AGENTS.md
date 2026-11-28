@@ -64,6 +64,9 @@ parts you CAN do (behind a clearly named stub or feature flag).
 A GitHub Action posts every `needs-human` flag to the team Discord.
 
 ## 5. Secrets and public repo
+- ALL partner keys (Gemini, Tavily, ClickHouse, Vonage, F13) are already configured on the VM and live.
+  Check https://35-234-86-120.sslip.io/api/health before assuming anything is missing. NEVER ask a human for keys
+  that health reports as live. You do not get the keys locally by design: test integrations against the live app.
 - The repo is public. Never commit keys, tokens, phone numbers, or personal data.
 - Read keys only from environment variables; names are listed in `.env.example`.
 - If a key is missing, fail with a clear error message that names the variable.
