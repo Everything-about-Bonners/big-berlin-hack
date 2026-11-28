@@ -239,3 +239,9 @@ PDF costs ~0.2 s CPU (pypdf parse + clone) and the UI asks for the same PDF seve
 Tavily 3; answer pool 32), filled PDFs are cached for 5 min in the store by (form id, values) hash (sensitive
 fields are never in them), and an empty `map_fields` result is cached for 10 min (before, every repeat of a
 question without personal details cost one Gemini call: ~500 of 700 Gemini calls in one load test).
+
+## 2026-11-28 — Per-IP limit 30/min, 300/day (was 10/100) (scale)
+At a live demo the audience shares one venue Wi-Fi, i.e. one public IP: 10 questions a minute for everyone
+together would turn most of them away. Abuse is now also capped by the global limit (600 asks/min across all
+clients, Redis), the answer cache + coalescing (repeats cost nothing) and the providers' daily caps and circuit
+breakers, so the per-IP limit can be looser. Still env-configurable (`RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`).

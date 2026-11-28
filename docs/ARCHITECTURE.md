@@ -77,7 +77,7 @@ Rules:
 - `due` for `register` is move-in + 14 days. Without a move-in date, it counts from today.
 - Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid;
   413 if the body is over 16 KB; 429 (with `Retry-After` and a plain-language `detail`) over the per-IP rate
-  limit (default 10/min, 100/day; see `app/guard.py`).
+  limit (default 30/min, 300/day per IP, 600/min for everyone together; see `app/guard.py`).
 - The case is written to ClickHouse right after the response is sent (background task); the `case_id` in the
   response is final. Case endpoints wait up to ~5 s for a case that is still being written (form prefill via `gemini.map_fields` also runs in that background step).
 
@@ -290,7 +290,7 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `HTTP_TIMEOUT_S` | all integrations | default 15 |
 | `GRADIUM_API_KEY` | stretch voice | |
 | `GEMINI_UNDERSTAND_MODEL` | gemini.py | model for `understand` (default `gemini-3.5-flash-lite`) |
-| `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`, `RATE_LIMIT_ENABLED` | guard.py | per-IP limit on `/api/ask*` (10, 100, `1`) |
+| `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`, `RATE_LIMIT_ENABLED` | guard.py | per-IP limit on `/api/ask*` (30, 300, `1`) |
 | `AGENT_CACHE_TTL_S`, `AGENT_SITUATION_CACHE_TTL_S` | agent.py | exact-message cache (24 h), situation cache (6 h) |
 | `WEB_CONCURRENCY` | Dockerfile | uvicorn worker processes (5) |
 | `REMINDERS_ENABLED` | main.py | `0` on the temporary green container: SMS reminders go out once |

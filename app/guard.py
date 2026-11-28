@@ -2,9 +2,10 @@
 request body cap. Pure ASGI middleware, so streaming responses are untouched.
 
 Counters live in the shared store (app/store.py): Redis, so the limits hold across all workers and containers
-(per container SQLite if Redis is down). Limits: RATE_LIMIT_PER_MIN (default 10) and RATE_LIMIT_PER_DAY
-(default 100) per client IP, plus GLOBAL_RATE_LIMIT_PER_MIN (default 600) for all clients together: an automated
-flood gets a 429 before it can burn the Gemini/Tavily quota. RATE_LIMIT_ENABLED=0 turns it off.
+(per container SQLite if Redis is down). Limits: RATE_LIMIT_PER_MIN (default 30) and RATE_LIMIT_PER_DAY
+(default 300) per client IP (an audience behind one venue Wi-Fi shares an IP), plus GLOBAL_RATE_LIMIT_PER_MIN
+(default 600) for all clients together: an automated flood gets a 429 before it can burn the Gemini/Tavily
+quota. RATE_LIMIT_ENABLED=0 turns it off.
 Load tests through Caddy: with LOADTEST_TOKEN set on the server, a request carrying the same X-Loadtest-Token
 is limited per X-Loadtest-Client value instead of per IP (each simulated user counts as one visitor).
 Client IP: Caddy is the only way in (the port is bound to 127.0.0.1) and it sets X-Forwarded-For to the real
@@ -26,7 +27,7 @@ MAX_BODY = int(os.environ.get("ASK_MAX_BODY_BYTES", str(16 * 1024)))
 
 
 def _limits() -> tuple[int, int]:
-    return int(os.environ.get("RATE_LIMIT_PER_MIN", "10")), int(os.environ.get("RATE_LIMIT_PER_DAY", "100"))
+    return int(os.environ.get("RATE_LIMIT_PER_MIN", "30")), int(os.environ.get("RATE_LIMIT_PER_DAY", "300"))
 
 
 def _is_private(host: str) -> bool:
