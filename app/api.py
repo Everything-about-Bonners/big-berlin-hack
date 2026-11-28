@@ -236,8 +236,9 @@ async def voice_stt(request: Request) -> VoiceSTTResponse:
     audio = await request.body()
     try:
         text = gradium.stt(audio)
-    except (gradium.GradiumUnavailable, NotImplementedError) as e:
-        raise HTTPException(503, str(e) or "Gradium STT is not implemented yet") from e
+    except Exception as e:
+        msg = f"Gradium STT is not available: {e}" if str(e) else "Gradium STT is not available"
+        raise HTTPException(503, msg) from e
     return VoiceSTTResponse(text=text)
 
 
@@ -245,6 +246,7 @@ async def voice_stt(request: Request) -> VoiceSTTResponse:
 def voice_tts(body: VoiceTTSRequest) -> Response:
     try:
         audio = gradium.tts(body.text)
-    except (gradium.GradiumUnavailable, NotImplementedError) as e:
-        raise HTTPException(503, str(e) or "Gradium TTS is not implemented yet") from e
+    except Exception as e:
+        msg = f"Gradium TTS is not available: {e}" if str(e) else "Gradium TTS is not available"
+        raise HTTPException(503, msg) from e
     return Response(audio, media_type="audio/wav")
