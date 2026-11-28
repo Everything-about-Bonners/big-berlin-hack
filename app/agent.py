@@ -492,9 +492,10 @@ def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable
     speculative: dict[tuple[str, str], Future] = {}
     guessed_service, guessed_city = classify(req.message), guess_city(req.message)
     if guessed_service != "out_of_scope" and not get_city_documents(guessed_city, guessed_service):
+        spec_domains = city_domains(guessed_city)
         for q in search_plan(guessed_service, guessed_city, req.message.strip()[:150]):
             speculative[(q, city_key(guessed_city))] = _search_pool.submit(
-                lambda q=q, c=guessed_city: tavily.search_official(q, domains=city_domains(c)))
+                lambda q=q, dom=spec_domains: tavily.search_official(q, domains=dom))
 
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())

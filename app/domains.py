@@ -148,4 +148,5 @@ def official_domains() -> list[str]:
 def is_official(url: str) -> bool:
     """Return True if the URL host matches an official government domain."""
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].split(":")[0].lower()
-    return any(host == d or host.endswith("." + d) for d in official_domains())
+    doms = official_domains()
+    return any(host == d or host.endswith("." + d) for d in doms)
