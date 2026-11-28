@@ -70,7 +70,7 @@ def _request(client: httpx.Client, method: str, url: str, **kwargs) -> httpx.Res
 
 
 def _start(client: httpx.Client, to: str) -> httpx.Response:
-    payload = {"brand": env("VONAGE_SMS_FROM") or "Amtshelfer", "workflow": [{"channel": "sms", "to": to}]}
+    payload = {"brand": env("VONAGE_SMS_FROM") or "BureauCat", "workflow": [{"channel": "sms", "to": to}]}
     return _request(client, "POST", "/v2/verify", json=payload)
 
 
@@ -131,7 +131,7 @@ def send_sms(phone: str, text: str) -> bool:
         "message_type": "text",
         "channel": "sms",
         "to": _e164(phone),
-        "from": env("VONAGE_SMS_FROM") or "Amtshelfer",
+        "from": env("VONAGE_SMS_FROM") or "BureauCat",
         "text": text,
     }
     try:

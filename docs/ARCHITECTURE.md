@@ -1,4 +1,4 @@
-# Architecture: Amtshelfer
+# Architecture: BureauCat
 
 The stack is **FastAPI (Python 3.12)** with a **static HTML/JS frontend** that FastAPI serves itself.
 It is one Docker container on port 8000, with no build step for the frontend.
@@ -172,7 +172,7 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `TAVILY_API_KEY` | tavily.py | live official-source search |
 | `VONAGE_API_KEY`, `VONAGE_API_SECRET` | vonage.py | Verify + SMS |
 | `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH` | vonage.py | only if we use JWT auth (Messages/Voice) |
-| `VONAGE_SMS_FROM` | vonage.py | sender name for SMS (default `Amtshelfer`) |
+| `VONAGE_SMS_FROM` | vonage.py | sender name for SMS (default `BureauCat`) |
 | `CLICKHOUSE_HOST`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` | clickhouse.py | persistent cases + reminders |
 | `APP_SECRET` | auth.py | signing case tokens. If unset, a random value is used and tokens die on restart |
 | `PUBLIC_BASE_URL` | SMS links | `https://35-234-86-120.sslip.io` |

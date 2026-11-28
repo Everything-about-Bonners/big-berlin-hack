@@ -1,4 +1,4 @@
-"""The Amtshelfer agent: message -> situation -> official sources -> sourced checklist.
+"""The BureauCat agent: message -> situation -> official sources -> sourced checklist.
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
 import re
