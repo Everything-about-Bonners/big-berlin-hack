@@ -94,3 +94,40 @@ def test_agree_continue_button_wiring_in_path_js():
     assert "hasAgreedToTerms()" in path_js
     assert 'const agreeStep = $("step-agree");' in path_js
 
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_agreement_storage_helpers():
+    path_js = json.dumps(str(ROOT / "web" / "path.js"))
+    script = (
+        f"const pathMod = require({path_js});\n"
+        "const { hasAgreed, setAgreed, resetAgreed, hasAgreedToTerms, setAgreedToTerms } = pathMod;\n"
+        "const store = {};\n"
+        "const mockStorage = {\n"
+        "  getItem: (k) => store[k] ?? null,\n"
+        "  setItem: (k, v) => { store[k] = String(v); },\n"
+        "  removeItem: (k) => { delete store[k]; },\n"
+        "};\n"
+        "const initial = hasAgreed(mockStorage);\n"
+        "setAgreed(mockStorage);\n"
+        "const afterSet = hasAgreed(mockStorage);\n"
+        "resetAgreed(mockStorage);\n"
+        "const afterReset = hasAgreed(mockStorage);\n"
+        "const brokenStorage = { getItem: () => { throw new Error('storage disabled'); } };\n"
+        "const safeOnDisabled = hasAgreed(brokenStorage);\n"
+        "setAgreedToTerms(true, mockStorage);\n"
+        "const afterSetToTerms = hasAgreedToTerms(mockStorage);\n"
+        "setAgreedToTerms(false, mockStorage);\n"
+        "const afterUnsetToTerms = hasAgreedToTerms(mockStorage);\n"
+        "const payload = { initial, afterSet, afterReset, safeOnDisabled, afterSetToTerms, afterUnsetToTerms };\n"
+        "process.stdout.write(JSON.stringify(payload));\n"
+    )
+    result = json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert result == {
+        "initial": False,
+        "afterSet": True,
+        "afterReset": False,
+        "safeOnDisabled": False,
+        "afterSetToTerms": True,
+        "afterUnsetToTerms": False,
+    }
+
