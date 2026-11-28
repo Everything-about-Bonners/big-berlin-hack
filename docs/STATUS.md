@@ -1,4 +1,5 @@
 # Status
+- Sat 20:35 #377 #344: Experience: Render 'How I found this' search transparency box
 - Sat 20:34 #373 #350: Proof: Update demo cases for twins Hamburg and Munich bank account
 - Sat 20:32 #379 #358: Proof: Create Sunday rehearsal checklist
 - Sat 20:32 #367 #348: Proof: Write LLM grading script for QA answers
