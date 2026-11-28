@@ -1,4 +1,5 @@
 # Status
+- Sat 16:49 #184 #168: Core: Enforce strict government domain allowlist for searches
 - Sat 16:48 #178 #156: Add loading state to form wizard and secure buttons
 - Sat 16:48 #183 #167: Core: Save Amtshelfer MD and restrict Gemini to allowed topics
 - Sat 16:44 #179 #165: Add Aikido security rule to agent skills
