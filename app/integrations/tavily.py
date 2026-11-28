@@ -86,6 +86,8 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         if not allow_stubs():
             raise
         log.warning("%s; falling back to hand-checked official pages", e)
+        from app.log import log_structured
+        log_structured("warn", 200, f"fallback to checked pages: {e}", "tavily")
         _last_fallback = str(e)
         return _stub_pages(max_results)
 

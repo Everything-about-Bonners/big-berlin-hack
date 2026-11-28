@@ -1,4 +1,5 @@
 # Status
+- (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.
 - 16:20 #94 Demo-path PRs #53, #52, #68, #62, #91, #69, #58 rebased on main and green locally; source-check test no longer fails on service.berlin.de rate limits (429).

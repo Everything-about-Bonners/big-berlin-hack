@@ -89,7 +89,9 @@ def understand(message: str) -> Situation:
         }
         try:
             return Situation(**_call_gemini(key, payload))
-        except HTTPException:
+        except HTTPException as e:
+            from app.log import log_structured
+            log_structured("warn", 200, f"fallback to regex parser: {e.detail}", "gemini")
             pass                      # Gemini unavailable: the regex parser below keeps the demo working
 
     m = re.search(rf"from {_CITY} to {_CITY}", message)
@@ -180,7 +182,9 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
         
         try:
             data = _call_gemini(key, payload)
-        except HTTPException:
+        except HTTPException as e:
+            from app.log import log_structured
+            log_structured("warn", 200, f"fallback to deterministic checklist: {e.detail}", "gemini")
             data = None       # Gemini unavailable: use the deterministic sourced checklist below
         if data is not None:
         
