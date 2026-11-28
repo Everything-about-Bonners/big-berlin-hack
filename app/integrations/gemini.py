@@ -194,19 +194,27 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
     from_loc = m.group(1) if m else None
     to_loc = m.group(2) if m else None
     if not to_loc:
-        m_to = re.search(rf"\b(?:to|in|nach|into)\s+{_CITY}", message, re.IGNORECASE)
+        m_to = re.search(rf"\b(?i:to|in|nach|into)\s+{_CITY}", message)
         if m_to:
             to_loc = m_to.group(1)
     if not to_loc:
         known_cities = [
             "berlin", "münchen", "munich", "hamburg", "köln", "cologne", "frankfurt",
             "bonn", "dortmund", "karlsruhe", "münster", "dresden", "bremen", "bielefeld", "düsseldorf",
+            "leipzig",
         ]
         low = message.lower()
         for c in known_cities:
             if re.search(rf"\b{re.escape(c)}\b", low):
                 to_loc = c.title()
                 break
+    if to_loc:
+        to_loc = re.sub(
+            r"\s+(?:and|und|or|oder|with|mit|for|für|but|aber|because|weil)\b.*$",
+            "",
+            to_loc,
+            flags=re.IGNORECASE,
+        )
     return Situation(service=classify(message), topic=message[:120],
                      from_city=from_loc, to_city=to_loc)
 

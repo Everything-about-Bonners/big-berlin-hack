@@ -684,3 +684,46 @@ def test_search_plan_includes_city():
     assert any("Frankfurt" in q for q in plan_bank)
 
 
+def test_search_plan():
+    # anmeldung
+    q = search_plan("anmeldung", "Berlin", "I moved")
+    assert q == ["Anmeldung Wohnung Berlin Bürgeramt Unterlagen Frist offizielle Seite"]
+
+    # bank_account (regular)
+    q = search_plan("bank_account", "Berlin", "I want to open a bank account")
+    assert "Basiskonto" in q[0]
+    assert len(q) == 2
+
+    # bank_account (blocked account)
+    q = search_plan("bank_account", "Leipzig", "I need a blocked account")
+    assert "Sperrkonto" in q[0]
+    assert "Leipzig" not in q[0] # it uses the fixed query for sperrkonto
+    assert len(q) == 2
+
+    q = search_plan("bank_account", "Leipzig", "I need to open a blocked bank account")
+    assert "Sperrkonto" in q[0]
+
+    q = search_plan("bank_account", "Berlin", "Sperrkonto eröffnen")
+    assert "Sperrkonto" in q[0]
+
+
+def test_ask_leipzig_blocked_bank_account():
+    msg = "I am a student in Leipzig and I need to open a blocked bank account. Where can I do that?"
+    req = AskRequest(message=msg)
+    resp = ask(req, date(2026, 11, 28))
+
+    assert resp.situation.service == "bank_account"
+    assert resp.situation.to_city == "Leipzig"
+    assert any("auswaertiges-amt.de" in s.url for item in resp.checklist for s in item.sources)
+    assert any(s.official for item in resp.checklist for s in item.sources if "auswaertiges-amt.de" in s.url)
+    assert any("sperrkonto" in item.title.lower() or "blocked account" in item.title.lower() for item in resp.checklist)
+    assert resp.search_transparency is not None
+    assert any("Sperrkonto" in t.query for t in resp.search_transparency)
+    assert any(
+        "auswaertiges-amt.de" in p.url
+        for t in resp.search_transparency
+        for p in t.pages
+    )
+
+
+

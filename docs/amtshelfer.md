@@ -156,7 +156,7 @@ The fee is paid per household (Wohnung), not per person. If a flatmate already p
 ## Domain allowlist for the agent
 
 ```
-bafin.de, bundesbank.de,
+bafin.de, bundesbank.de, auswaertiges-amt.de,
 verwaltung.bund.de, id.bund.de, fimportal.de, gesetze-im-internet.de,
 arbeitsagentur.de, familienportal.de, bmfsfj.de, bzst.de, elster.de,
 rundfunkbeitrag.de, bafög.de, bafoeg-digital.de,

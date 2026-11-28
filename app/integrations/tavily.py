@@ -52,8 +52,62 @@ def mode() -> str:
     return base
 
 
-def _stub_pages(max_results: int) -> list[Page]:
-    return [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES][:max_results]
+def _stub_pages(max_results: int = 5, query: str = "", domains: list[str] | None = None) -> list[Page]:
+    pages = [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES]
+    q_low = query.lower()
+
+    if q_low:
+        def score(p: Page) -> int:
+            s = 0
+            t_low = p.title.lower()
+            u_low = p.url.lower()
+            c_low = p.content.lower()
+
+            if (("sperrkonto" in q_low or ("blocked" in q_low and "account" in q_low))
+                    and ("sperrkonto" in u_low or "sperrkonto" in t_low)):
+                s += 100
+            if "basiskonto" in q_low and "basiskonto" in u_low:
+                s += 100
+            if "kindergeld" in q_low and "kindergeld" in u_low:
+                s += 100
+            if "wohngeld" in q_low and "wohngeld" in u_low:
+                s += 100
+            if "rundfunk" in q_low and "rundfunk" in u_low:
+                s += 100
+            if "gewerbe" in q_low and "gewa" in u_low:
+                s += 100
+            if ("anmeldung" in q_low or "wohnung" in q_low) and ("anmeld" in u_low or "dienstleistung/120686" in u_low):
+                s += 50
+            if ("bmg" in q_low or "meldegesetz" in q_low) and "bmg" in u_low:
+                s += 50
+
+            for token in q_low.split():
+                if len(token) > 3:
+                    if token in u_low:
+                        s += 10
+                    if token in t_low:
+                        s += 5
+                    if token in c_low:
+                        s += 1
+            return s
+
+        scored = [(score(p), p) for p in pages]
+        if any(s > 0 for s, _ in scored):
+            scored.sort(key=lambda x: x[0], reverse=True)
+            pages = [p for _, p in scored]
+
+    if domains:
+        matching = []
+        other = []
+        for p in pages:
+            host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+            if any(host == d or host.endswith("." + d) for d in domains):
+                matching.append(p)
+            else:
+                other.append(p)
+        pages = matching + other
+
+    return pages[:max_results]
 
 
 def _live_search(key: str, query: str, max_results: int, client: httpx.Client | None = None,
@@ -88,7 +142,7 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
     key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
     if not IMPLEMENTED or key is None:
-        return _stub_pages(max_results)
+        return _stub_pages(max_results, query=query, domains=domains)
 
     if domains is not None:
         od_list = official_domains()
@@ -148,7 +202,7 @@ def _search_live(key: str, query: str, max_results: int, client: httpx.Client | 
         from app.log import log_structured
         log_structured("warn", 200, f"fallback to checked pages: {e}", "tavily")
         _last_fallback = str(e)
-        return _stub_pages(max_results)
+        return _stub_pages(max_results, query=query, domains=domains)
     _last_fallback = None
     _cache_local(cache_key, pages)
     store.put(f"tavily:{cache_key}", [p.model_dump() for p in pages], PAGE_TTL_S)

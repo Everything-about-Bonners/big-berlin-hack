@@ -52,6 +52,8 @@ CITY_ALIASES = {
     "hamburg": "hamburg", "гамбург": "hamburg", "гамбурга": "hamburg",
     "берлін": "berlin", "берліна": "berlin", "берліні": "berlin",
     "берлин": "berlin", "берлина": "berlin", "берлине": "berlin",
+    "leipzig": "leipzig",
+    "лейпциг": "leipzig", "лейпцига": "leipzig", "лейпциге": "leipzig",
 }
 
 
@@ -369,6 +371,10 @@ def search_plan(service: str, city: str, topic: str) -> list[str]:
     reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
     raw_query = SERVICE_QUERIES.get(service)
     query = raw_query.format(city=city_name(city)) if raw_query else f"{topic} {city_name(city)} Unterlagen Frist"
+    if service == "bank_account":
+        low = topic.lower()
+        if "sperrkonto" in low or ("blocked" in low and "account" in low):
+            query = "Sperrkonto eröffnen als Student Voraussetzungen Unterlagen"
     return [reg_query] if service == "anmeldung" else [query, reg_query]
 
 

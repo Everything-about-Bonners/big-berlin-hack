@@ -105,3 +105,11 @@ def test_ask_returns_502_when_stubs_disallowed(client, monkeypatch):
     r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin"})
     assert r.status_code == 502
     assert "Tavily" in r.json()["detail"]
+
+
+def test_stub_pages_sperrkonto():
+    pages = tavily._stub_pages(max_results=5, query="Sperrkonto eröffnen als Student Voraussetzungen Unterlagen")
+    assert pages
+    assert pages[0].url == "https://www.auswaertiges-amt.de/de/sperrkonto/375486"
+    assert "Sperrkonto" in pages[0].title
+

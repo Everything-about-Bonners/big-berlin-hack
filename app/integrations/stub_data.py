@@ -57,4 +57,13 @@ OFFICIAL_PAGES = [
             "die Meldebescheinigung vom Bürgeramt."
         ),
     },
+    {
+        "title": "Sperrkonto (Blocked Account) - Auswärtiges Amt",
+        "url": "https://www.auswaertiges-amt.de/de/sperrkonto/375486",
+        "content": (
+            "Ein Sperrkonto (Blocked Account) dient internationalen Studierenden als Nachweis der "
+            "finanziellen Mittel (Finanzierungsnachweis) für das Visum. Ein reguläres Basiskonto "
+            "reicht hierfür nicht aus."
+        ),
+    },
 ]
