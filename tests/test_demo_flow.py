@@ -200,6 +200,8 @@ def test_classify_keywords():
 
     assert classify("How do I open a bank account?") == "bank_account"
     assert classify("I moved to Berlin, how do I register?") == "anmeldung"
+    assert classify("I have a new baby, how do I get kindergeld?") == "kindergeld"
+    assert classify("I need help with rent") == "wohngeld"
     assert classify("Where do I get a library card?") == "other"
 
 

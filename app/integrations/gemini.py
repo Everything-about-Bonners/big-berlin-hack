@@ -95,7 +95,7 @@ def understand(message: str) -> Situation:
                                    "'wohngeld' = housing benefit (e.g. rent, pension, low income), "
                                    "'other' = anything else. Never force a question into 'anmeldung'. "
                                    "Extract the city (e.g., Bonn, Hamburg, Munich) from the user's message "
-                                   "for from_city or to_city. from_city may also be a country. "
+                                   "for from_city and to_city. from_city may also be a country. "
                                    "Set to_city to Berlin if not specified but they are registering in Berlin. "
                                    "Extract the move_in_date if present. Determine the user's language. "
                                    "If people is not specified, default to 1."}]

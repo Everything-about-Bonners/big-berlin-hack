@@ -41,7 +41,11 @@ def city_name(city: str) -> str:
     """German spelling for search queries (Munich -> München)."""
     k = city_key(city)
     return k.title() if k in CITY_DOMAINS else (city or "Berlin")
-SERVICE_QUERIES = {"bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen"}
+SERVICE_QUERIES = {
+    "bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen",
+    "kindergeld": "Kindergeld beantragen Neugeborene Geburt Familienkasse Voraussetzungen",
+    "wohngeld": "Wohngeld beantragen Mietzuschuss Voraussetzungen Unterlagen"
+}
 FORM_ID = "berlin-anmeldung"
 OUT_OF_SCOPE = ("I only help with German bureaucracy: registering an address, residence permits, bank accounts, "
                 "taxes, child benefit, housing benefit, insurance and other official procedures. "
