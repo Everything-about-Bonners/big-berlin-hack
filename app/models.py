@@ -215,3 +215,18 @@ class InsightsMetrics(BaseModel):
     questions_per_city: dict[str, int]
     median_answer_time_ms: int
     top_missing_documents: dict[str, int]
+
+
+class ClarifyRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    language: str | None = Field(None, max_length=5)
+
+
+class ClarifyQuestion(BaseModel):
+    id: str
+    question: str
+    options: list[str] = []
+
+
+class ClarifyResponse(BaseModel):
+    questions: list[ClarifyQuestion] = []

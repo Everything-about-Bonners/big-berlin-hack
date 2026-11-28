@@ -177,8 +177,70 @@ if (typeof document !== "undefined" && $("stage")) {
     n.hidden = !text; n.textContent = text || ""; n.classList.toggle("bc-error", Boolean(isError));
   };
 
-  async function ask(goal) {
+  // ---------- Follow-up questions before answering (nationality, length of stay…) ----------
+  async function fetchClarify(goal) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000); // never hold up the answer for long
+    try {
+      const res = await fetch("/api/clarify", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: goal, language: window.bcLang ? window.bcLang() : null }), signal: ctrl.signal });
+      return res.ok ? ((await res.json()).questions || []) : [];
+    } catch (_) { return []; } finally { clearTimeout(timer); }
+  }
+
+  function showClarify(goal, qs) {
+    $("clarify")?.remove();
+    const card = document.createElement("div");
+    card.id = "clarify"; card.className = "bc-clarify"; card.setAttribute("aria-live", "polite");
+    const head = document.createElement("div"); head.className = "bc-clarify-head";
+    const img = document.createElement("img"); img.src = "logo.svg"; img.alt = ""; img.width = 28; img.height = 28;
+    const t = document.createElement("span"); t.textContent = "A few quick questions so your answer fits you";
+    head.append(img, t); card.append(head);
+    const answers = qs.map((q) => {
+      const box = document.createElement("div"); box.className = "bc-clarify-q";
+      const label = document.createElement("div"); label.className = "bc-clarify-label"; label.textContent = q.question;
+      label.dataset.noI18n = "1";
+      const chips = document.createElement("div"); chips.className = "bc-clarify-chips";
+      const other = document.createElement("input"); other.type = "text"; other.maxLength = 120;
+      other.className = "bc-clarify-other"; other.placeholder = "Or type your own answer";
+      const a = { q: q.question, value: "" };
+      for (const opt of q.options || []) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "bc-chip-btn"; b.textContent = opt;
+        b.dataset.noI18n = "1"; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", () => {
+          const on = b.getAttribute("aria-pressed") !== "true";
+          chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", String(on)); a.value = on ? opt : ""; if (on) other.value = "";
+        });
+        chips.append(b);
+      }
+      other.addEventListener("input", () => {
+        a.value = other.value.trim();
+        chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      });
+      box.append(label, chips, other); card.append(box);
+      return a;
+    });
+    const row = document.createElement("div"); row.className = "bc-chat-row";
+    const skip = document.createElement("button"); skip.type = "button"; skip.className = "bc-link"; skip.textContent = "Skip";
+    const go = document.createElement("button"); go.type = "button"; go.className = "bc-pill"; go.textContent = "Get my answer";
+    row.append(skip, go); card.append(row);
+    const done = (extra) => { card.remove(); ask(goal, { extra }); };
+    skip.addEventListener("click", () => done(""));
+    go.addEventListener("click", () => done(answers.filter((a) => a.value).map((a) => `- ${a.q} ${a.value}`).join("\n")));
+    $("ask-form").after(card);
+    card.querySelector("button")?.focus();
+  }
+
+  async function ask(goal, clarified) {
     if (P.phase !== "intro") return; // double click / Enter+click would create two cases
+    if (!clarified) {
+      P.phase = "clarify"; $("ask-btn").disabled = true; $("clarify")?.remove();
+      const qs = await fetchClarify(goal);
+      P.phase = "intro"; syncAsk();
+      if (qs.length) { showClarify(goal, qs); return; }
+    }
+    const message = clarified?.extra ? `${goal}\n\nAbout me:\n${clarified.extra}` : goal;
     P.phase = "loading"; $("ask-btn").disabled = true;
     P.goal = goal; showNote("");
     const intro = $("intro");
@@ -192,7 +254,7 @@ if (typeof document !== "undefined" && $("stage")) {
     const bar = $("thinking-bar"); bar.style.transition = "none"; bar.style.width = "0";
     requestAnimationFrame(() => { bar.style.transition = "width 12s cubic-bezier(.1,.6,.3,1)"; bar.style.width = "88%"; });
     try {
-      const [r] = await Promise.all([askStreaming({ message: goal, move_in_date: null, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
+      const [r] = await Promise.all([askStreaming({ message, move_in_date: null, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
       if (!r.checklist?.length) { // out of scope: the answer is all there is
         think.classList.add("hidden"); backToIntro(goal); showNote(r.answer); return;
       }

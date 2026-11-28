@@ -24,6 +24,9 @@ from app.models import (
     AskResponse,
     CasePage,
     ChecklistItem,
+    ClarifyQuestion,
+    ClarifyRequest,
+    ClarifyResponse,
     FollowUpRequest,
     FollowUpResponse,
     FormPreview,
@@ -113,6 +116,21 @@ def ask(req: AskRequest, background: BackgroundTasks) -> AskResponse:
     # MissingKey -> 503 via the handler in app/main.py. The case is written to ClickHouse after the response.
     _check_length(req)
     return agent.ask(req, defer=background.add_task)
+
+
+LANG_NAMES = {"en": "English", "de": "German", "uk": "Ukrainian", "ar": "Arabic", "ru": "Russian", "tr": "Turkish",
+              "es": "Spanish", "fr": "French"}
+
+
+@router.post("/clarify", response_model=ClarifyResponse)
+def clarify(req: ClarifyRequest) -> ClarifyResponse:
+    """Up to 3 follow-up questions when the goal misses facts that change the answer (nationality, length of stay…).
+    Empty list = answer right away. Never fails: on any problem the UI just asks /ask directly."""
+    if len(req.message) > safety.MAX_MESSAGE_CHARS:
+        raise HTTPException(413, safety.TOO_LONG)
+    lang = LANG_NAMES.get((req.language or "").lower()[:2], "the language of the user's message")
+    qs = gemini.clarify(req.message.strip(), lang)
+    return ClarifyResponse(questions=[ClarifyQuestion(id=i, question=q, options=list(o)) for i, q, o in qs])
 
 
 @router.post("/ask/stream")

@@ -718,3 +718,36 @@ def test_i18n_dictionaries_cover_the_same_keys():
     sets = {f.stem: set(json.loads(f.read_text(encoding="utf-8"))) for f in d.glob("*.json")}
     assert {"de", "uk", "ar", "ru", "tr", "es", "fr"} <= set(sets)
     assert "Enter your goal." in sets["ar"]
+
+
+def test_clarify_returns_questions_and_never_asks_twice(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    gemini.clarify.cache_clear()
+    monkeypatch.setattr(gemini, "_call_gemini", lambda *a, **k: {"questions": [
+        {"id": "nationality", "question": "What is your nationality?", "options": ["EU", "Non-EU", ""]}]})
+    r = client.post("/api/clarify", json={"message": "I want to work in Germany", "language": "en"})
+    assert r.status_code == 200
+    assert r.json()["questions"] == [{"id": "nationality", "question": "What is your nationality?",
+                                      "options": ["EU", "Non-EU"]}]
+    r = client.post("/api/clarify", json={"message": "I want to work in Germany\n\nAbout me:\n- Nationality? EU"})
+    assert r.json()["questions"] == []
+    gemini.clarify.cache_clear()
+
+
+def test_clarify_is_empty_when_gemini_fails(client, monkeypatch):
+    from fastapi import HTTPException
+
+    from app.integrations import gemini
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    gemini.clarify.cache_clear()
+
+    def boom(*a, **k):
+        raise HTTPException(503, "down")
+    monkeypatch.setattr(gemini, "_call_gemini", boom)
+    assert client.post("/api/clarify", json={"message": "Residence permit?"}).json() == {"questions": []}
+    gemini.clarify.cache_clear()

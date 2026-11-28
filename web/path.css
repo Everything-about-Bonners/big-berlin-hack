@@ -405,3 +405,14 @@ a { color: var(--ink); }
   border-color: var(--ink);
   background: var(--surface);
 }
+
+/* follow-up questions before answering */
+.bc-clarify{margin-top:18px;padding:20px 22px;border:1px solid var(--line, #d8d3c7);border-radius:18px;background:var(--card, #fff);display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.bc-clarify-head{display:flex;align-items:center;gap:10px;font:600 16px/1.35 var(--sans)}
+.bc-clarify-q{display:flex;flex-direction:column;gap:8px}
+.bc-clarify-label{font:500 15px/1.4 var(--sans)}
+.bc-clarify-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bc-chip-btn{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line, #cfc9bb);background:transparent;color:inherit;cursor:pointer}
+.bc-chip-btn[aria-pressed="true"]{background:var(--ink, #1c1b19);color:var(--paper, #f6f4ef);border-color:var(--ink, #1c1b19)}
+.bc-clarify-other{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line, #cfc9bb);background:transparent;color:inherit;max-width:360px}
+.bc-clarify .bc-chat-row{justify-content:flex-end;gap:14px}

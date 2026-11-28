@@ -708,3 +708,50 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
         status = getattr(getattr(e, "response", None), "status_code", "")
         log_structured("warn", 200, f"fallback: map_fields failed: {type(e).__name__} {status}".strip(), "gemini")
         return {}
+
+
+CLARIFY_MARKER = "About me:"   # the UI appends the user's answers under this line; then we never ask again
+CLARIFY_RULES = (
+    "You help newcomers with German bureaucracy. Decide whether the user's question is missing facts that would "
+    "CHANGE the official answer (which procedure, office, documents, deadlines or eligibility apply). "
+    "Typical examples: "
+    "nationality (EU/EEA/Swiss vs. non-EU) for residence, work or benefits; length of stay (under/over 3 months) for "
+    "registration; employment status, income, children or marital status for benefits and taxes; the city when the "
+    "procedure differs by city and no city is named. Ask 0 to 3 short questions, only the ones that really matter. "
+    "Ask NOTHING (empty list) when the message already gives enough, when a general answer works for everyone, "
+    "or when the topic is not German bureaucracy. A move between two German cities needs no questions. "
+    "Never ask for names, ID or passport numbers, addresses, phone numbers or other identifying data. "
+    "Each question gets 2 to 5 short tap-to-answer options (a few words each). "
+    "Write questions and options in this language: {lang}."
+)
+
+
+@functools.lru_cache(maxsize=512)
+def clarify(message: str, language: str = "the language of the user's message", timeout: float = 8.0) -> tuple:
+    """Follow-up questions to ask BEFORE answering, as tuples (id, question, options). Empty when nothing important
+    is missing, when Gemini is unavailable or slow (the answer must never wait on this)."""
+    if CLARIFY_MARKER in message:
+        return ()
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED) if IMPLEMENTED else None
+    if not key:
+        return ()
+    schema = {"type": "OBJECT", "properties": {"questions": {"type": "ARRAY", "items": {
+        "type": "OBJECT", "properties": {
+            "id": {"type": "STRING", "description": "short snake_case topic, e.g. nationality, length_of_stay"},
+            "question": {"type": "STRING"},
+            "options": {"type": "ARRAY", "items": {"type": "STRING"}}},
+        "required": ["id", "question", "options"]}}}, "required": ["questions"]}
+    payload = {"contents": [{"parts": [{"text": message}]}],
+               "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema},
+               "systemInstruction": {"parts": [{"text": CLARIFY_RULES.format(lang=language)}]}}
+    try:
+        out = _call_gemini(key, payload, budget=timeout, models=(UNDERSTAND_MODEL,))
+    except HTTPException:
+        return ()
+    qs = []
+    for q in (out.get("questions") or [])[:3]:
+        text = str(q.get("question") or "").strip()
+        opts = tuple(str(o).strip()[:60] for o in (q.get("options") or []) if str(o).strip())[:5]
+        if text:
+            qs.append((str(q.get("id") or f"q{len(qs) + 1}")[:40], text[:200], opts))
+    return tuple(qs)
