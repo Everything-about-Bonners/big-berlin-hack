@@ -1,4 +1,5 @@
 # Status
+- Sat 21:15 #436 feat: replace SMS screen with account creation (still 2FA)
 - Sat 21:14 #444 Bigger BureauCat logos; question-box cat grows on expand
 - Sat 21:13 #442 #439: Proof: Resolve LFI vulnerability in root test scripts
 - Sat 21:07 #409 #394: Experience: Skip agreement step if previously accepted
