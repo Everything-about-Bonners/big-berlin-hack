@@ -150,12 +150,17 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
 @router.post("/voice/stt", response_model=VoiceSTTResponse)
 async def voice_stt(request: Request) -> VoiceSTTResponse:
     audio = await request.body()
-    text = gradium.stt(audio)
+    try:
+        text = gradium.stt(audio)
+    except gradium.GradiumUnavailable as e:
+        raise HTTPException(503, str(e)) from e
     return VoiceSTTResponse(text=text)
 
 
 @router.post("/voice/tts")
 def voice_tts(body: VoiceTTSRequest) -> Response:
-    audio = gradium.tts(body.text)
+    try:
+        audio = gradium.tts(body.text)
+    except gradium.GradiumUnavailable as e:
+        raise HTTPException(503, str(e)) from e
     return Response(audio, media_type="audio/wav")
-

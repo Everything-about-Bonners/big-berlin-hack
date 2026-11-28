@@ -40,9 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (data.text) {
                                 messageArea.value = data.text;
                             }
+                        } else if (response.status === 503) {
+                            alert('Voice input is not live yet (Gradium not connected). Please type instead.');
                         } else {
-                            console.error('STT failed');
-                            alert('Voice recognition failed.');
+                            console.error('STT failed', response.status);
+                            alert('Voice recognition failed. Please type instead.');
                         }
                     } catch (err) {
                         console.error('Error during STT request', err);
@@ -64,9 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (readBtn) {
         readBtn.addEventListener('click', async () => {
-            let textToRead = document.getElementById('step-checklist').innerText;
-            textToRead = textToRead.replace('🔊 Read Aloud', '').trim();
-            textToRead = textToRead.replace('2. Your checklist', '').trim();
+            const answer = document.getElementById('answer');
+            const checklist = document.getElementById('checklist');
+            const textToRead = [answer && answer.innerText, checklist && checklist.innerText]
+                .filter(Boolean).join('\n').trim();
+            if (!textToRead) return;
 
             readBtn.disabled = true;
             readBtn.textContent = '⏳';
@@ -99,8 +103,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         readBtn.textContent = '🔊 Read Aloud';
                     });
                     readBtn.textContent = '🔊 Playing...';
+                } else if (response.status === 503 && 'speechSynthesis' in window) {
+                    // Gradium not live: fall back to the browser's built-in voice (not Gradium).
+                    console.warn('Gradium TTS unavailable, using browser speechSynthesis');
+                    const utterance = new SpeechSynthesisUtterance(textToRead);
+                    utterance.onend = utterance.onerror = () => {
+                        readBtn.disabled = false;
+                        readBtn.textContent = '🔊 Read Aloud';
+                    };
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(utterance);
+                    readBtn.textContent = '🔊 Playing...';
                 } else {
-                    console.error('TTS failed');
+                    console.error('TTS failed', response.status);
                     readBtn.disabled = false;
                     readBtn.textContent = '🔊 Read Aloud';
                 }

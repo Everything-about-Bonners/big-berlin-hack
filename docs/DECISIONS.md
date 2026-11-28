@@ -47,3 +47,6 @@ two updates in the same second still order correctly), read with `FINAL` and
 JSON string in `data`. Reminders are also written to `reminders` for the worker. If ClickHouse
 fails we raise `IntegrationError` (HTTP 502) instead of falling back to memory: mixing stores
 would make a case vanish mid-flow. Errors never include row data.
+
+## 2026-11-28 — Voice endpoints answer 503 while Gradium is a stub (#21)
+Why: no silent mocks. `POST /api/voice/stt` (raw audio body → `{text}`) and `POST /api/voice/tts` (`{text}` → audio/wav) return 503 while Gradium is a stub, instead of a canned transcript. The read-aloud button then falls back to the browser's `speechSynthesis` (not Gradium, not counted as partner tech). `/api/health` is unchanged (no `gradium` key) to avoid a silent contract change; adding it and listing the voice endpoints in ARCHITECTURE.md is a separate contract PR.

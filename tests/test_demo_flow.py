@@ -130,3 +130,11 @@ def test_form_is_partial_update_and_phone_is_bound(client):
 def test_validation_errors_do_not_echo_input(client):
     r = client.post("/api/verify/start", json={"case_id": "x", "phone": "+49123456789012345678901"})
     assert r.status_code == 422 and "+49123456789012345678901" not in r.text
+
+
+def test_voice_endpoints_report_503_while_gradium_is_stub(client):
+    r = client.post("/api/voice/stt", content=b"\x00\x01", headers={"Content-Type": "audio/webm"})
+    assert r.status_code == 503
+    assert "Gradium" in r.json()["detail"]
+    r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
+    assert r.status_code == 503

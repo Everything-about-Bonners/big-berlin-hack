@@ -7,7 +7,7 @@ The demo owner reads this every hour to decide what goes into the demo.
 - 14:40 #20 Tavily live search on official domains (include_domains, per-day cache, falls back to hand-checked pages on error/empty).
 - 14:19 #26 PDF generation for Berlin Anmeldung using official layout with status colours works.
 - (now) #37 `GET /api/health` now reports `APP_SECRET` and `PUBLIC_BASE_URL` readiness.
-- 14:18 #21 Voice input (STT) and read-aloud checklist (TTS) buttons added with stub Gradium backend.
+- 14:18 #21 Voice buttons in the UI (🎤 situation input, 🔊 read checklist). Gradium backend is a stub: /api/voice/* answer 503; read-aloud falls back to the browser voice.
 - 14:07 #36 Form field share per persona metric calculation (stretch metric) script works in fixtures/.
 - 14:09 #24 Vonage Verify v2 and Messages API SMS implemented (pending live human test).
 - 14:30 #3 Kickoff skeleton: FastAPI + static UI on :8000. The whole demo slice (ask → sourced checklist → form → PDF preview → stub SMS code → secure fields) runs end to end on stubs; no partner API is live yet.
