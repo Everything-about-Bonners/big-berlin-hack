@@ -42,4 +42,5 @@ The demo owner reads this every hour to decide what goes into the demo.
 - #23 `scripts/smoke.sh <url>` checks the demo flow end to end (ask → form → PDF → verify). Curl calls time out after 30s. The verify step is skipped when Vonage is live unless `SMOKE_VERIFY_PHONE` is set.
 - #93 Deps: fastapi 0.165.0 + starlette 1.10.0 (pinned) fix Aikido #88/#89; check.sh and smoke.sh pass on the new versions.
 - #124 Dispatcher un-holds `hold` PRs that were updated after the hold and are now mergeable + green (bot-added holds only), and puts them back into review.
+- #123 Backlog triaged: multi-service (#106) accepted below demo-path in DECISIONS.md and BRIEF; duplicates #105, #111–#113, #74 and fixed #88, #89, #101 closed.
 <!-- - 13:40 #14 Vonage Verify flow sends + checks OTP (tested by human on real phone) -->

@@ -98,3 +98,16 @@ pin to `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78
 
 ## 2026-11-28 #117 Conversational followups for missing info
 `write_checklist` system prompt handles Kindergeld (warns that benefit is paid back only 6 months before the application) and Wohngeld (says she may be eligible, never names an amount). `gemini.answer_followup` prompt updated to ask the user for missing details specific to the service (like twins/children for kindergeld, rent for wohngeld) if they are not present in the situation.
+
+## 2026-11-28 #123 Multi-service chatbot (#106) accepted, below the demo path
+#106 (general chatbot: Kindergeld, Wohngeld, other cities, a `data/` folder of city documents) is
+accepted because the head owner requested it. Rules:
+- It ranks below every `demo-path` issue. Agents pick demo-path work first.
+- It must not change the Anmeldung output for the demo sentence in BRIEF step 2 ("I moved from Bonn
+  to Berlin. How do I register?"): same checklist and `form_id: "berlin-anmeldung"`.
+- Berlin stays the demo city. Other cities get sourced steps and a clear "only the Berlin form is
+  supported yet" notice, never the Berlin form (folded from #74 into #116).
+- Form ids: `berlin-anmeldung` (unchanged), `kg1`, `wohngeld`.
+Backlog: #105 closed as duplicate of #106. Of the two splits, #114–#117 (from #106) are kept, plus
+#110, which was already `in-progress`. #111–#113 were folded into #116/#117 and closed. #114 is on hold
+(no `agent-ready`) until #110 merges. BRIEF "Out of scope" was updated to match.
