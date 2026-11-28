@@ -13,6 +13,8 @@ for everyone 24/7, with shared API keys.
 That's it. You can now work.
 
 ## How you work
+You own one lane (docs/ROLES.md): Core, Experience or Proof. Filter issues by your `lane:*` label,
+review PRs in your lane, and take other lanes' `todo` issues when yours is empty.
 - **Get something built:** open an issue (what should work when done, which module) and add the label
   `agent-ready`. The dispatcher picks it up within a minute, an agent implements it and opens a PR.
 - **Get something planned:** for a big chunk ("Fusion engine"), add `agent-plan` instead. An agent splits it

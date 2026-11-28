@@ -5,13 +5,11 @@ merge conflicts. Define module boundaries and the contracts between them FIRST,
 commit stubs that satisfy the contracts, then build behind them.
 
 ## Modules and owners
-| Module | Path | Human owner | Usual agent tool | Notes |
-|---|---|---|---|---|
-| frontend |  |  |  |  |
-| backend/api |  |  |  |  |
-| voice/telephony |  |  |  |  |
-| ml/model |  |  |  |  |
-| data/analytics |  |  |  |  |
+| Module | Path | Lane (docs/ROLES.md) | Notes |
+|---|---|---|---|
+|  |  | lane:core |  |
+|  |  | lane:experience |  |
+|  |  | lane:proof |  |
 
 ## Contracts
 <!-- HTTP endpoints, event payloads, function signatures between modules.

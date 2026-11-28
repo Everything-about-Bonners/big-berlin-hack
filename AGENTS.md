@@ -10,6 +10,8 @@ and `docs/ARCHITECTURE.md` (modules, owners, API contracts) before any work.
 If they contradict your task, stop and ask in the issue. Do not guess.
 
 ## 2. Unit of work = one GitHub issue
+Every issue has exactly one lane label (`lane:head`, `lane:core`, `lane:experience`, `lane:proof`);
+see docs/ROLES.md. Stay in the modules of your issue's lane. The lane owner reviews the PR.
 Two ways an issue gets worked on:
 - A human claims it and drives their own agent (labels `in-progress` + `agent:<tool>`).
 - Anyone with write access adds `agent-ready` (implement) or `agent-plan` (split into

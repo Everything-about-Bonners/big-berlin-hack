@@ -21,11 +21,9 @@ between vendors, so we don't try to.
 | Shared memory | `docs/STATUS.md`, `docs/DECISIONS.md` | updated in every PR |
 | Human alerts | `needs-human` label → Discord | whole team |
 
-## Roles (humans)
-- **Merge captain** (1 person): owns `main`, merges PRs, runs the `integrator` agent, keeps the demo working.
-- **Module owners** (everyone): one module each from ARCHITECTURE.md; you review PRs touching it.
-- **Demo/pitch owner**: owns BRIEF.md demo script, video, README, pitch. Starts writing Sunday 09:00 at the latest.
-- **Phone holder(s)**: whoever's number is verified in Vonage/test tools; does the needs-human tests for telephony.
+## Roles
+Fixed lanes, fluid tasks: see **docs/ROLES.md**. Head/brain (Ricards + Claude dispatcher on the VM),
+Core, Experience, Proof. Lanes dissolve Sunday 09:00 into a demo-path swarm.
 
 ## The loop (same for every tool)
 1. Pick a `todo` issue → assign yourself → label `in-progress` + `agent:<tool>`.

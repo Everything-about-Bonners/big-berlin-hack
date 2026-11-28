@@ -126,6 +126,7 @@ Issue body:
 Read AGENTS.md, docs/BRIEF.md and docs/ARCHITECTURE.md first. For each sub-issue run
 `gh issue create -R {repo}` with: a title, the body format of .github/ISSUE_TEMPLATE/task.md
 (goal, module, acceptance criteria, contracts touched), "Part of #{n}" at the end, label `todo`,
+exactly one lane label (`lane:core`, `lane:experience`, `lane:proof` or `lane:head`, see docs/ROLES.md),
 plus label `agent-ready` ONLY if it needs no human (no real phone, no secrets, no design decision).
 Order them so contracts/stubs come first. Do not write code. Do not edit files.
 Finish by printing the list of created issues with one line each."""
