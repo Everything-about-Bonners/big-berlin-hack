@@ -1,4 +1,5 @@
 # Status
+- Sat 23:55 #510 Fix: Proof: /api/actions lookup caps can be burned with made-up city names
 - Sat 23:54 #507 #503: Bug: case.html uses old markup and bypasses the new industrial styling
 - Sat 23:53 #476 #471: Proof: Run Aikido security scan in CI
 - Sat 23:43 #501 #470: Resolve SSRF and LFI vulnerabilities in admin/server.py and test keys
