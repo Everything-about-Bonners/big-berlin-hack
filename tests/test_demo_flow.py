@@ -138,3 +138,18 @@ def test_voice_endpoints_report_503_while_gradium_is_stub(client):
     assert "Gradium" in r.json()["detail"]
     r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
     assert r.status_code == 503
+
+
+def test_followup_answers_with_sources_and_contract_shape(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    r = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == {"answer", "new_checklist_items"}
+    assert body["answer"]
+    assert "https://" in body["answer"], "follow-up answer must cite an official source"
+
+
+def test_followup_unknown_case_is_404(client):
+    r = client.post("/api/cases/does-not-exist/followup", json={"message": "hi"})
+    assert r.status_code == 404

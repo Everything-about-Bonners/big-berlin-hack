@@ -155,11 +155,7 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
 
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
 def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
-    _case(case_id)
-    return FollowUpResponse(
-        answer="stub answer",
-        new_checklist_items=[]
-    )
+    return agent.handle_followup(_case(case_id), body.message)
 
 
 @router.post("/voice/stt", response_model=VoiceSTTResponse)

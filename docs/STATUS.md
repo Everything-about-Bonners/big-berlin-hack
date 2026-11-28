@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- (now) #80 Follow-up questions endpoint uses Gemini and Tavily to answer user queries with official sources.
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages

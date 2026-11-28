@@ -208,3 +208,67 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
     summary = (f"You moved{origin} to {situation.to_city or 'Berlin'}. You must register your new address "
                "within 14 days. Here is what to do, with the official source for each step.")
     return summary, items
+
+def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tuple[str, list[Source]]:
+    """Answer a follow-up question based on the official pages."""
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
+    if IMPLEMENTED and key:
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "answer": {"type": "STRING"},
+                "source_urls": {
+                    "type": "ARRAY",
+                    "items": {"type": "STRING"}
+                }
+            },
+            "required": ["answer", "source_urls"]
+        }
+        
+        pages_context = []
+        for p in pages:
+            pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
+            
+        system_instruction = (
+            "You are Amtshelfer. Answer the user's follow-up question based ONLY on the provided pages. "
+            "If the answer is not in the provided pages, say so. "
+            "Include the exact URLs of the source pages used for the answer in source_urls."
+        )
+        
+        user_prompt = (
+            f"User situation:\n"
+            f"Service: {situation.service}\n"
+            f"From: {situation.from_city}\n"
+            f"To: {situation.to_city}\n"
+            f"People: {situation.people}\n"
+            f"Language: {situation.language}\n\n"
+            f"Question: {message}\n\n"
+            f"Pages:\n"
+            f"{''.join(pages_context)}\n"
+        )
+        
+        payload = {
+            "contents": [{"parts": [{"text": user_prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseSchema": schema
+            },
+            "systemInstruction": {
+                "parts": [{"text": system_instruction}]
+            }
+        }
+        
+        data = _call_gemini(key, payload)
+        
+        by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
+        sources = []
+        for url in data.get("source_urls", []):
+            if url in by_url:
+                sources.append(by_url[url])
+                
+        return data.get("answer", ""), sources
+
+    # Stub mode
+    ans = "This is a stub answer to your follow-up question."
+    src = _cite(pages, "/dienstleistung/120686")
+    return ans, [src] if src else []
