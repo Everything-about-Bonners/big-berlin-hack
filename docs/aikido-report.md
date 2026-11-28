@@ -10,7 +10,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
   - Static Application Security Testing (SAST), IaC, and Secrets across 60+ repository files (`.py`, `.js`, `.html`, `.css`, `.yml`, `.sh`, `Dockerfile`)
 - **Posture**:
   - **Total Findings Detected**: 15 findings across 8 distinct categories
-  - **Fixed / Triaged**: 15 findings resolved or triaged (All 3 SCA dependencies resolved: Starlette CVEs and FastAPI upgraded in #93, fpdf2 upgraded in #210; 3rd party Actions SHA pinning triaged in #95 / `docs/DECISIONS.md`; DOM XSS in the team inbox tool (since moved out of this repo) resolved in #214/#215; jQuery sinks in web/app.js resolved in #202; all remaining SAST/IaC/Secrets findings resolved in #198, #199, #200, #205)
+  - **Fixed / Triaged**: 15 findings resolved or triaged (All 3 SCA dependencies resolved: Starlette CVEs and FastAPI upgraded in #93, fpdf2 upgraded in #210; 3rd party Actions SHA pinning triaged in #95 / `docs/DECISIONS.md`; DOM XSS in the team inbox tool (since moved out of this repo) resolved in #214/#215; jQuery sinks in web/app.js resolved in #202; all remaining SAST/IaC/Secrets findings resolved in #198, #199, #200, #205, #470)
   - **Tracked in Issues**: 0 active categories tracked in open GitHub issues
 
 ---
@@ -64,12 +64,23 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Affected Files**:
      - `ops/dispatcher/dispatcher.py:909` (team tooling, moved out of this repo)
      - `ops/dispatcher/dispatcher.py:912`
+     - `admin/server.py:100`
+     - `admin/server.py:114`
    - **Risk**: Unsanitized paths passed into `open()` could allow local file inclusion.
    - **Remediation**: Sanitize paths and restrict reads to allowed subdirectories.
-   - **Status**: **Fixed** (#200; `fixtures/stretch_metric.py` path traversal sanitized)
+   - **Status**: **Fixed** (#200 for dispatcher; #470 for admin/server)
+
+5. **Potential user input in HTTP request may allow SSRF attack**
+   - **Rule ID**: `AIK_python_B310`
+   - **Severity**: High (60)
+   - **Affected Files**:
+     - `admin/server.py:133`
+   - **Risk**: User-controllable URL could lead to SSRF.
+   - **Remediation**: Allowlist requests only to known safe base URLs.
+   - **Status**: **Fixed** (#470)
 
 ### C. Web Frontend & Admin UI Security (lane:experience / lane:head)
-5. **Using document write methods can lead to XSS attacks in ops/inbox** (team tooling, moved out of this repo)
+6. **Using document write methods can lead to XSS attacks in ops/inbox** (team tooling, moved out of this repo)
    - **Rule ID**: `AIK_html_insecure-document-method`
    - **Severity**: High (80)
    - **Affected Files**:
@@ -79,7 +90,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Remediation**: Ensure all interpolated data uses `esc()` or safe DOM construction.
    - **Status**: **Fixed** (#201, #214, #215)
 
-6. **DOM Cross-Site Scripting (XSS) via jQuery Execution Sinks**
+7. **DOM Cross-Site Scripting (XSS) via jQuery Execution Sinks**
    - **Rule ID**: `AIK_jquery-insecure-method`
    - **Severity**: High (65)
    - **Affected Files**:
@@ -90,13 +101,23 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Status**: **Fixed** (#202)
 
 ### D. Secrets & Configuration (lane:proof)
-7. **Identified Discord Client ID in documentation**
+8. **Identified Discord Client ID in documentation**
    - **Rule ID**: `discord-client-id`
    - **Severity**: Low (27)
    - **Affected File**: `docs/owners.json:23`
    - **Risk**: Exposed client application identifier.
    - **Remediation**: Review if Discord bot application ID should be moved to env configuration.
    - **Status**: **Fixed** (#205)
+
+9. **Detected Generic API Key in tests**
+   - **Rule ID**: `generic-api-key` and `generic-api-key-sensitive`
+   - **Severity**: Low (27)
+   - **Affected Files**:
+     - `tests/test_admin.py:165`
+     - `tests/test_admin.py:179`
+   - **Risk**: Hardcoded keys could potentially expose access.
+   - **Remediation**: Redact or use dummy values for generic API keys.
+   - **Status**: **Fixed** (#470)
 
 ---
 

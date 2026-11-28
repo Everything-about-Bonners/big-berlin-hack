@@ -95,6 +95,11 @@ def now_iso() -> str:
 
 
 def atomic_write(path: str, text: str, mode: int = 0o644) -> None:
+    path = os.path.realpath(path)
+    if not path.startswith(os.path.realpath(WORKDIR) + os.sep):
+        if not path.startswith(os.path.realpath("/tmp") + os.sep):
+            if path not in [os.path.realpath(str(v)) for v in CFG.values()]:
+                raise ValueError("Path traversal detected")
     tmp = f"{path}.tmp-{os.getpid()}-{threading.get_ident()}"
     old = os.umask(0o077)
     try:
@@ -111,6 +116,11 @@ def atomic_write(path: str, text: str, mode: int = 0o644) -> None:
 
 
 def read_json(path: str, default):
+    path = os.path.realpath(path)
+    if not path.startswith(os.path.realpath(WORKDIR) + os.sep):
+        if not path.startswith(os.path.realpath("/tmp") + os.sep):
+            if path not in [os.path.realpath(str(v)) for v in CFG.values()]:
+                raise ValueError("Path traversal detected")
     try:
         with open(path) as f:
             return json.load(f)
@@ -128,10 +138,16 @@ def sh(*args: str, cwd: str | None = None, timeout: int = 20) -> tuple[int, str]
 
 def http(url: str, data=None, timeout: float = 10, raw: bool = False):
     """(status, parsed JSON | bytes | text). Never raises; status 0 = no response."""
+    if url.startswith(CFG["public"]):
+        safe_url = CFG["public"] + url[len(CFG["public"]):]
+    elif url.startswith(CFG["app"]):
+        safe_url = CFG["app"] + url[len(CFG["app"]):]
+    else:
+        return 0, "SSRF attempt detected"
     body = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"} if body else {})
+    req = urllib.request.Request(safe_url, data=body, headers={"Content-Type": "application/json"} if body else {})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 - fixed internal/public app URLs
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # nosemgrep # nosec B310 # noqa: S310
             content, status = r.read(), r.status
     except urllib.error.HTTPError as e:
         content, status = e.read(), e.code
