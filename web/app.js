@@ -240,6 +240,52 @@ if ($("case-app")) {
     await loadCaseDetails();
   }));
 
+  $("case-qa-form").addEventListener("submit", guarded(async (ev) => {
+    const input = $("case-qa-input");
+    const question = input.value.trim();
+    if (!question) return;
+    const btn = $("case-qa-btn");
+    btn.disabled = true;
+
+    const hist = $("case-qa-history");
+    const qEl = el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${question}`);
+    const aEl = el("div", { class: "hint", style: "margin-bottom: 1rem;" }, "Asking...");
+    hist.append(qEl, aEl);
+
+    try {
+      const r = await api(`/api/cases/${state.caseId}/followup`, {
+        method: "POST",
+        body: JSON.stringify({ message: question }),
+      });
+      aEl.classList.remove("hint");
+      aEl.textContent = `A: ${r.answer}`;
+      input.value = ""; // only clear on success so a failed question isn't lost
+
+      const items = r.new_checklist_items || [];
+      const list = $("case-checklist");
+      items.forEach((item) => {
+        const li = el("li");
+        li.append(el("span", { class: "due" }, item.due_label || ""), el("strong", {}, item.title), el("div", {}, item.detail));
+        if (item.sources && item.sources.length > 0) {
+          const src = el("div", { class: "source-chips" });
+          item.sources.forEach((s) => {
+            const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
+            chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+            src.append(chip);
+          });
+          li.append(src);
+        }
+        list.append(li);
+      });
+    } catch (e) {
+      // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
+      aEl.classList.remove("hint");
+      aEl.textContent = `Error: ${e.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }));
+
   async function loadCaseDetails() {
     const c = await api(`/api/cases/${state.caseId}`);
     const sit = c.situation;
