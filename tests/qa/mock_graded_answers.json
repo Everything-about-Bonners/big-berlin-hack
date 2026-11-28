@@ -1,0 +1,17 @@
+[
+  {
+    "id": "q1",
+    "question": "How do I register?",
+    "passed": true,
+    "lane": "core",
+    "feedback": "Perfect answer."
+  },
+  {
+    "id": "q2",
+    "question": "Can I bring my dog?",
+    "passed": false,
+    "lane": "core",
+    "feedback": "Failed to mention dog registration.",
+    "error": "Missing dog keyword"
+  }
+]
