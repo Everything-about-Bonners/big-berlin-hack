@@ -135,6 +135,11 @@ if ($("ask-form")) {
       const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
       $("step-loading").classList.add("hidden");
       state.caseId = r.case_id; state.formId = r.form_id;
+      // Carry what the user already told us into the form so they don't type it twice.
+      const sit = r.situation || {};
+      state.formValues = state.formValues || {};
+      [["move_in_date", sit.move_in_date], ["new_city", sit.to_city], ["prev_city", sit.from_city]]
+        .forEach(([k, v]) => { if (v && !state.formValues[k]) state.formValues[k] = v; });
       renderModes(r.mode);
       $("answer").textContent = r.answer;
       $("checklist").replaceChildren(...r.checklist.map((item) => {
