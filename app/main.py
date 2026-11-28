@@ -175,6 +175,10 @@ async def vonage_error(request: Request, exc: VonageError) -> JSONResponse:
 @app.exception_handler(IntegrationError)
 async def integration_failed(request: Request, exc: IntegrationError) -> JSONResponse:
     _set_error_state(request, str(exc))
+    msg = str(exc)
+    if "ClickHouse" in msg:
+        detail = "the case database is currently unreachable; please try again later"
+        return JSONResponse({"detail": detail}, status_code=503)
     return JSONResponse({"detail": str(exc)}, status_code=502)
 
 

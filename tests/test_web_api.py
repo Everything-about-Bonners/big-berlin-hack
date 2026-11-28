@@ -99,3 +99,9 @@ def test_get_insights_endpoint(monkeypatch):
     assert data["median_answer_time_ms"] == 1420
     assert data["top_missing_documents"] == {"passport": 3}
 
+
+def test_pdf_graceful_degrade():
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert "async function checkPdfRes(res)" in app_js
+    assert "const data = await res.json();" in app_js
+    assert "if (data && data.detail) msg = data.detail;" in app_js

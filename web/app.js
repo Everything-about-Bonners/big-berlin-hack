@@ -61,6 +61,17 @@ async function api(path, opts = {}) {
   }
   return res.json();
 }
+
+async function checkPdfRes(res) {
+  if (res.ok) return;
+  let msg = `${res.status}`;
+  try {
+    const data = await res.json();
+    if (data && data.detail) msg = data.detail;
+  } catch (e) {}
+  throw new Error(`PDF failed: ${msg}`);
+}
+
 const el = (tag, attrs = {}, text = "") => {
   const e = document.createElement(tag);
   Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
@@ -184,7 +195,7 @@ function protectDownloadBtn(id) {
       const headers = {};
       if (state.token) headers.Authorization = `Bearer ${state.token}`;
       const res = await fetch(url, { headers, signal: ctrl.signal });
-      if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+      await checkPdfRes(res);
       const blob = await res.blob();
       const objUrl = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -207,7 +218,7 @@ async function downloadPdf(url, filename, btn) {
   try {
     const headers = state.token ? { Authorization: `Bearer ${state.token}` } : {};
     const res = await fetch(url, { headers, signal: ctrl.signal });
-    if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+    await checkPdfRes(res);
     const objUrl = URL.createObjectURL(await res.blob());
     const a = el("a", { href: objUrl, download: filename });
     document.body.appendChild(a); a.click(); a.remove();
@@ -296,7 +307,7 @@ function protectPdfLink(id) {
     const timer = setTimeout(() => ctrl.abort(), 30000);
     try {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
-      if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+      await checkPdfRes(res);
       win.location = URL.createObjectURL(await res.blob());
     } catch (e) { win?.close(); showError(e.message, link.closest('.card, .bc-p')); } finally { clearTimeout(timer); }
   });
@@ -336,7 +347,7 @@ async function loadPdfFrame(url) {
   const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
-    if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+    await checkPdfRes(res);
     frame.src = URL.createObjectURL(await res.blob());
     hideLoading();
   } catch (e) {
