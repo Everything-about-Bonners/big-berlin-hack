@@ -1,4 +1,5 @@
 # Status
+- Sat 20:21 #370 #343: Add search transparency data to AskResponse (Tavily)
 - Sat 20:20 #378 #357: Proof: Verify security headers and add SECURITY.md
 - Sat 20:20 #376 #356: Proof: Create judge Q&A cheat sheet
 - Sat 20:17 #359 #73: Core: create reminders for a case so the reminder worker has something to send
