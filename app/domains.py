@@ -5,7 +5,10 @@ Provides OFFICIAL_DOMAINS and FEDERAL_DOMAINS allowlists. In production / Docker
 environments where docs/ is omitted from the image, safe fallbacks are used.
 """
 
+import json
+import os
 import re
+import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -99,10 +102,39 @@ def get_official_domains(doc_path: Path = AMTSHELFER_DOC) -> list[str]:
     return list(DEFAULT_OFFICIAL_DOMAINS)
 
 
-OFFICIAL_DOMAINS = get_official_domains()
+OFFICIAL_DOMAINS = get_official_domains()   # defaults from docs/amtshelfer.md
+
+# Live settings, edited in the team app's admin section; mounted read-only into the container.
+SETTINGS_PATH = Path(os.environ.get("APP_SETTINGS_PATH", "/srv/app/config/settings.json"))
+DEFAULT_SETTINGS = {"official_domains": None, "web_fallback": True, "min_official": 3}
+_settings_cache: dict = {"t": 0.0, "data": dict(DEFAULT_SETTINGS)}
+
+
+def settings() -> dict:
+    """Current settings (re-read every 15 s, so admin changes apply without a deploy)."""
+    if time.monotonic() - _settings_cache["t"] > 15:
+        data = dict(DEFAULT_SETTINGS)
+        try:
+            if SETTINGS_PATH.is_file():
+                data.update(json.loads(SETTINGS_PATH.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+        _settings_cache.update(t=time.monotonic(), data=data)
+    return _settings_cache["data"]
+
+
+def official_domains() -> list[str]:
+    doms = settings().get("official_domains") or OFFICIAL_DOMAINS
+    out = set(d.strip().lower() for d in doms if d.strip())
+    for d in list(out):
+        try:
+            out.add(d.encode("idna").decode("ascii"))
+        except Exception:
+            pass
+    return sorted(out)
 
 
 def is_official(url: str) -> bool:
     """Return True if the URL host matches an official government domain."""
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].split(":")[0].lower()
-    return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
+    return any(host == d or host.endswith("." + d) for d in official_domains())

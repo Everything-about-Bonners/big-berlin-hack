@@ -17,5 +17,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=64m
+    volumes:
+      - /srv/bbh/appconfig:/srv/app/config:ro   # live settings from the team app admin section
     mem_limit: 512m
     pids_limit: 256

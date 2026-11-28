@@ -80,3 +80,20 @@ def test_tavily_never_narrows_to_unauthorized_domains(monkeypatch):
     # Unauthorized narrowing is ignored: the official search uses the allowlist, the gap-filler is the open web.
     assert sent[0] and "malicious-scam.com" not in sent[0]
     assert all(d is None or "fake.gov" not in d for d in sent)
+
+
+def test_settings_file_overrides_allowlist(tmp_path, monkeypatch):
+    import json as _json
+
+    from app import domains
+
+    f = tmp_path / "settings.json"
+    f.write_text(_json.dumps({"official_domains": ["example.gov.de"], "web_fallback": False, "min_official": 1}))
+    monkeypatch.setattr(domains, "SETTINGS_PATH", f)
+    domains._settings_cache["t"] = 0
+    assert domains.is_official("https://www.example.gov.de/x")
+    assert not domains.is_official("https://service.berlin.de/x")
+    assert domains.settings()["web_fallback"] is False
+    domains._settings_cache["t"] = 0
+    monkeypatch.setattr(domains, "SETTINGS_PATH", tmp_path / "missing.json")
+    assert domains.is_official("https://service.berlin.de/x")

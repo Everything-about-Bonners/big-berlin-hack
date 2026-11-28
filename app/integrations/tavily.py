@@ -12,7 +12,7 @@ import httpx
 from pydantic import BaseModel
 
 from app.config import TIMEOUT_S, IntegrationError, allow_stubs, key_mode, require
-from app.domains import OFFICIAL_DOMAINS, is_official
+from app.domains import OFFICIAL_DOMAINS, is_official, official_domains, settings  # noqa: F401 (re-export)
 from app.integrations import stub_data
 
 log = logging.getLogger(__name__)
@@ -48,7 +48,7 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
                  domains: list[str] | None = None) -> list[Page]:
     payload = {"query": query, "max_results": max_results}
     if domains:                       # optional narrowing; by default the whole web is searched
-        allowed = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)]
+        allowed = [d for d in domains if any(d == od or d.endswith("." + od) for od in official_domains())]
         if allowed:
             payload["include_domains"] = allowed
     headers = {"Authorization": f"Bearer {key}"}
@@ -72,7 +72,6 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     return pages[:max_results]
 
 
-MIN_OFFICIAL = 3   # fewer official pages than this -> also search the open web
 
 
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
@@ -84,7 +83,7 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         return _stub_pages(max_results)
 
     if domains is not None:
-        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)] or None
+        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in official_domains())] or None
 
     cache_key = (query, max_results, date.today().isoformat(), tuple(domains or ()))
     if cache_key in _cache:
@@ -92,9 +91,9 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
 
     try:
         # Official (government) pages first; the open web only fills gaps, labelled as unofficial in the UI.
-        pages = [p for p in _live_search(key, query, max_results, client, domains or OFFICIAL_DOMAINS)
+        pages = [p for p in _live_search(key, query, max_results, client, domains or official_domains())
                  if is_official(p.url)]
-        if len(pages) < MIN_OFFICIAL:
+        if settings().get("web_fallback", True) and len(pages) < int(settings().get("min_official", 3)):
             seen = {p.url for p in pages}
             extra = [p for p in _live_search(key, query, max_results, client, None) if p.url not in seen]
             pages = (pages + extra)[:max_results]

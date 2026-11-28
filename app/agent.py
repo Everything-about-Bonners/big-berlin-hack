@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from app.config import allow_stubs, require
-from app.domains import FEDERAL_DOMAINS, OFFICIAL_DOMAINS
+from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
 from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
@@ -46,7 +46,7 @@ def city_key(city: str) -> str:
 def city_domains(city: str) -> list[str]:
     """Return official city and federal domains to restrict search to official sources only."""
     allowed = CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
-    return [d for d in allowed if d in OFFICIAL_DOMAINS]
+    return [d for d in allowed if d in official_domains()]
 
 
 def city_name(city: str) -> str:
