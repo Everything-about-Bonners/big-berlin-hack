@@ -80,11 +80,13 @@ NOT_REG = re.compile(r"rundfunk|beitrag|broadcast|gewerbe|business|deregist|abme
 
 
 def ask(base: str, i: int, msg: str) -> tuple[dict | None, float, str]:
+    if not re.match(r"^https?://[a-zA-Z0-9.\-:]+$", base):
+        return None, 0.0, "invalid base url"
     req = urllib.request.Request(f"{base}/api/ask", data=json.dumps({"message": msg}).encode(),
                                  headers={"Content-Type": "application/json", "X-Forwarded-For": f"10.77.{i}.9"})
     t = time.time()
     try:
-        return json.loads(urllib.request.urlopen(req, timeout=150).read()), time.time() - t, ""
+        return json.loads(urllib.request.urlopen(req, timeout=150).read()), time.time() - t, ""  # nosemgrep
     except Exception as e:  # noqa: BLE001
         return None, time.time() - t, str(e)[:200]
 
@@ -162,6 +164,9 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--min-score", type=float, default=0.0)
     a = ap.parse_args()
+    if not re.match(r"^https?://[a-zA-Z0-9.\-:]+$", a.base):
+        print(f"Error: Invalid base URL format: {a.base}", file=sys.stderr)
+        return 1
     only = set(filter(None, a.only.split(",")))
     todo = [(i, k, m, c) for i, (k, m, c) in enumerate(P) if not only or k in only]
     stamp = int(time.time()) % 200
