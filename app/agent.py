@@ -54,11 +54,9 @@ SERVICE_QUERIES = {
     "wohngeld": "Wohngeld beantragen Mietzuschuss Voraussetzungen Unterlagen"
 }
 FORM_ID = "berlin-anmeldung"
-OUT_OF_SCOPE = ("I only help with the allowed bureaucratic topics: "
-                "cross-service portals, Anmeldung (residence registration), Kindergeld, "
-                "Kinderzuschlag (KiZ), Elterngeld, Wohngeld, Grundsicherungsgeld (Bürgergeld), "
-                "Gewerbeanmeldung (GewA 1), Tax, Rundfunkbeitrag (broadcast fee), Residence permit, and BAföG. "
-                "I cannot answer random or out-of-scope questions. "
+OUT_OF_SCOPE = ("I can help with many different things related to German bureaucracy (allowed bureaucratic topics "
+                "include Anmeldung, taxes, child benefit, residence permits, housing benefit, etc.), "
+                "but I don't answer random questions. "
                 "Try for example: “I moved from Bonn to Berlin. How do I register?”")
 
 
