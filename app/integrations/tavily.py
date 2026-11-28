@@ -6,6 +6,7 @@ we fall back to the hand-checked pages in stub_data (they keep their own as_of d
 says so. With AMTSHELFER_ALLOW_STUBS=0 the failure raises IntegrationError instead (HTTP 502)."""
 
 import logging
+import re
 from datetime import date
 
 import httpx
@@ -46,7 +47,9 @@ def _stub_pages(max_results: int) -> list[Page]:
 
 def _live_search(key: str, query: str, max_results: int, client: httpx.Client | None = None,
                  domains: list[str] | None = None) -> list[Page]:
-    payload = {"query": query, "max_results": max_results, "include_domains": domains or OFFICIAL_DOMAINS}
+    payload = {"query": query, "max_results": max_results}
+    if domains:                       # optional narrowing; by default the whole web is searched
+        payload["include_domains"] = domains
     headers = {"Authorization": f"Bearer {key}"}
     try:
         if client is None:
@@ -66,6 +69,20 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
         if item.get("url")
     ]
     return pages[:max_results]
+
+
+OFFICIAL_HINTS = ("berlin.de", "muenchen.de", "hamburg.de", "stadt-", "bund", "gesetze-im-internet.de", "bamf.de",
+                  "bafin.de", "make-it-in-germany.com", "verbraucherzentrale", ".gov", "europa.eu", "arbeitsagentur.de",
+                  "elster.de", "bzst.de", "familienkasse", "deutsche-rentenversicherung.de")
+
+
+def is_official(url: str) -> bool:
+    host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].lower()
+    return any(h in host for h in OFFICIAL_HINTS)
+
+
+def rank_official_first(pages: list) -> list:
+    return sorted(pages, key=lambda p: (not is_official(p.url),))
 
 
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
@@ -93,6 +110,7 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         _last_fallback = str(e)
         return _stub_pages(max_results)
 
+    pages = rank_official_first(pages)
     _last_fallback = None
     _cache[cache_key] = pages
     return pages

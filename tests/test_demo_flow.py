@@ -206,7 +206,13 @@ def test_classify_keywords():
 def test_city_domains_follow_the_city():
     from app.agent import city_domains, city_name
 
-    assert "muenchen.de" in city_domains("Munich") and "service.berlin.de" not in city_domains("Munich")
+    assert city_domains("Munich") is None
     assert city_name("Munich") == "München"
-    assert "service.berlin.de" in city_domains("Berlin")
-    assert "bundesportal.de" in city_domains("Kleinstadt")
+
+
+def test_official_pages_ranked_first():
+    from app.integrations.tavily import Page, rank_official_first
+
+    pages = [Page(url="https://blog.example.com/a", title="b", content="", as_of="x"),
+             Page(url="https://service.berlin.de/dienstleistung/120686/", title="o", content="", as_of="x")]
+    assert rank_official_first(pages)[0].url.startswith("https://service.berlin.de")

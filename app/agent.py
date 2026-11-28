@@ -7,7 +7,7 @@ from app.integrations import clickhouse, gemini, tavily
 from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
-ANMELDUNG_QUERY = "Anmeldung einer Wohnung {city} Unterlagen Frist"
+ANMELDUNG_QUERY = "Anmeldung Wohnung {city} Bürgeramt Unterlagen Frist offizielle Seite"
 FEDERAL_DOMAINS = ["bundesportal.de", "gesetze-im-internet.de", "bundesregierung.de", "make-it-in-germany.com",
                    "bamf.de", "verbraucherzentrale.de", "bafin.de", "bundesbank.de"]
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
@@ -31,15 +31,16 @@ def city_key(city: str) -> str:
     return CITY_ALIASES.get(c, c)
 
 
-def city_domains(city: str) -> list[str]:
-    return CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
+def city_domains(city: str) -> list[str] | None:
+    """No domain limits: the whole web is searched; official pages are ranked first by tavily."""
+    return None
 
 
 def city_name(city: str) -> str:
     """German spelling for search queries (Munich -> München)."""
     k = city_key(city)
     return k.title() if k in CITY_DOMAINS else (city or "Berlin")
-SERVICE_QUERIES = {"bank_account": "Basiskonto eröffnen Voraussetzungen Unterlagen Ausweis Meldebescheinigung"}
+SERVICE_QUERIES = {"bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen"}
 FORM_ID = "berlin-anmeldung"
 
 
@@ -54,7 +55,6 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
             item.due = deadline.isoformat()
             item.due_label = f"by {deadline.day} {deadline:%b}"
     
-    items.sort(key=lambda x: (x.due is None, x.due or "", x.id))
     return items
 
 

@@ -37,7 +37,7 @@ def test_live_request_and_mapping():
 
     pages = tavily.search_official("Anmeldung Berlin", max_results=3, client=mock_client(handler))
     assert seen["auth"] == "Bearer test-key"
-    assert seen["body"]["include_domains"] == tavily.OFFICIAL_DOMAINS
+    assert "include_domains" not in seen["body"]  # whole web; official pages are ranked first
     assert seen["body"]["max_results"] == 3
     assert [p.url for p in pages] == ["https://service.berlin.de/dienstleistung/120686/"]
     assert pages[0].as_of == date.today().isoformat()

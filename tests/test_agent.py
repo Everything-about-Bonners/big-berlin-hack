@@ -4,7 +4,7 @@ from app.agent import apply_deadlines
 from app.models import ChecklistItem, Situation, Source
 
 
-def test_apply_deadlines_sorts_dated_items_first():
+def test_apply_deadlines_keeps_logical_order():
     sources = [Source(title="Test", url="http://test.com", as_of="2026-11-28")]
     items = [
         ChecklistItem(id="landlord", title="Landlord", detail="x", due_label="within 14 days", sources=sources),
@@ -16,9 +16,7 @@ def test_apply_deadlines_sorts_dated_items_first():
     
     sorted_items = apply_deadlines(items, situation, date(2026, 11, 28))
     
-    assert sorted_items[0].id == "register"
-    assert sorted_items[0].due == "2026-12-04"
-    
-    # Check that the rest are sorted alphabetically by id since they have no due date
+    # Steps stay in the order the user must do them (prerequisites first); only the deadline is filled in.
     ids = [item.id for item in sorted_items]
-    assert ids == ["register", "appointment", "bring", "landlord"]
+    assert ids == ["landlord", "appointment", "register", "bring"]
+    assert next(i for i in sorted_items if i.id == "register").due == "2026-12-04"
