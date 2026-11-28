@@ -231,7 +231,7 @@ if ($("ask-form")) {
         return tr;
       }));
       $("pdf-link").href = p.pdf_url;
-      await loadPdfFrame(p.pdf_url);
+      loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the preview
       $("appt-link").href = p.appointment_url;
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
       show("step-preview"); show("step-secure");
