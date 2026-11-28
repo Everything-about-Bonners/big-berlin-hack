@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import agent, auth, config, forms, metrics, safety, store
+from app import agent, auth, config, forms, live_config, metrics, safety, store
 from app.forms import filler
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, gradium, vonage
@@ -78,7 +78,7 @@ def health() -> HealthResponse:
         status="ok",
         integrations={**agent.integration_modes(), "vonage": vonage.mode(), "gradium": gradium.mode()},
         config=config.readiness(),
-        gemini_model=gemini.MODEL,
+        gemini_model=gemini.answer_model(),
     )
 
 
@@ -107,13 +107,35 @@ _ask_mu = threading.Lock()
 
 
 def _check_length(req: AskRequest) -> None:
-    if len(req.message) > safety.MAX_MESSAGE_CHARS:
-        raise HTTPException(413, safety.TOO_LONG)
+    if len(req.message) > safety.max_chars():
+        raise HTTPException(413, safety.too_long())
+
+
+PLANNED = {"X-Planned-Unavailable": "1"}   # app/main.py logs these 503s as info, not errors (brain error watch)
+
+
+def _check_maintenance() -> None:
+    """Maintenance mode (admin dashboard): new questions get a friendly 503 with the team's message."""
+    msg = live_config.maintenance()
+    if msg:
+        raise HTTPException(503, msg, headers=PLANNED)
+
+
+def _require_flag(name: str, what: str) -> None:
+    if not live_config.flag(name):
+        raise HTTPException(503, f"{what} is turned off right now.", headers=PLANNED)
+
+
+@router.get("/config")
+def public_config() -> JSONResponse:
+    """Public, non-secret UI settings from the admin dashboard: feature flags, enabled languages, banners."""
+    return JSONResponse(live_config.public(), headers={"Cache-Control": "no-cache"})
 
 
 @router.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest, background: BackgroundTasks) -> AskResponse:
     # MissingKey -> 503 via the handler in app/main.py. The case is written to ClickHouse after the response.
+    _check_maintenance()
     _check_length(req)
     return agent.ask(req, defer=background.add_task)
 
@@ -126,8 +148,10 @@ LANG_NAMES = {"en": "English", "de": "German", "uk": "Ukrainian", "ar": "Arabic"
 def clarify(req: ClarifyRequest) -> ClarifyResponse:
     """Up to 3 follow-up questions when the goal misses facts that change the answer (nationality, length of stay…).
     Empty list = answer right away. Never fails: on any problem the UI just asks /ask directly."""
-    if len(req.message) > safety.MAX_MESSAGE_CHARS:
-        raise HTTPException(413, safety.TOO_LONG)
+    if live_config.maintenance() or not live_config.flag("clarify"):
+        return ClarifyResponse(questions=[])
+    if len(req.message) > safety.max_chars():
+        raise HTTPException(413, safety.too_long())
     lang = LANG_NAMES.get((req.language or "").lower()[:2])
     qs = gemini.clarify(req.message.strip(), lang) if lang else gemini.clarify(req.message.strip())
     return ClarifyResponse(questions=[ClarifyQuestion(id=i, question=q, options=list(o)) for i, q, o in qs])
@@ -138,6 +162,7 @@ async def ask_stream(req: AskRequest):
     """Same as /ask, but streams the agent's steps as server-sent events, then the final result.
     Fully async on the event loop: the agent runs on the ask pool and hands events over an asyncio.Queue."""
     global _ask_active
+    _check_maintenance()
     _check_length(req)
     loop = asyncio.get_running_loop()
     q: asyncio.Queue = asyncio.Queue()
@@ -320,6 +345,7 @@ def _preview(case: dict) -> FormPreview:
 
 @router.post("/cases/{case_id}/form", response_model=FormPreview)
 def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Header(None)) -> FormPreview:
+    _require_flag("form_filling", "Form filling")
     case = _case(case_id)
     if case.get("phone") and not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
@@ -356,6 +382,7 @@ def _render_pdf_cached(form_id: str, form: dict) -> bytes:
 @router.get("/cases/{case_id}/pdf")
 def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
     """The case's official PDF, filled. `doc` picks a second document of the case (e.g. the landlord confirmation)."""
+    _require_flag("form_filling", "Form filling")
     try:
         case = _case(case_id)
     except config.IntegrationError as e:
@@ -388,6 +415,7 @@ def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header
 
 @router.post("/verify/start", response_model=VerifyStartResponse)
 def verify_start(body: VerifyStart) -> VerifyStartResponse:
+    _require_flag("sms_verify", "SMS verification")
     case = _case(body.case_id)
     if case.get("phone") and case["phone"] != body.phone:
         raise HTTPException(409, "this case is already bound to another phone number")
@@ -518,6 +546,7 @@ def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
 
 @router.post("/voice/stt", response_model=VoiceSTTResponse)
 async def voice_stt(request: Request) -> VoiceSTTResponse:
+    _require_flag("voice", "Voice input")
     audio = await request.body()
     if len(audio) > 10 * 1024 * 1024:
         raise HTTPException(413, "Recording too long (max ~1 minute).")
@@ -533,6 +562,7 @@ async def voice_stt(request: Request) -> VoiceSTTResponse:
 
 @router.post("/voice/tts")
 def voice_tts(body: VoiceTTSRequest) -> Response:
+    _require_flag("voice", "Read aloud")
     try:
         audio = gradium.tts(body.text, body.language)
     except Exception as e:

@@ -11,10 +11,16 @@
   const written = new WeakMap();    // text node -> the value we wrote (so our own writes are not taken as new source text)
   let dict = {}, uiLang = "en", applying = false;
 
-  const stored = () => { try { return localStorage.getItem("bc-lang") || "auto"; } catch (_) { return "auto"; } };
+  // Languages the team enabled in the admin dashboard (web/config.js); English always works.
+  const enabled = (c) => c === "auto" || c === "en" || !window.bcConfig || (window.bcConfig.languages || []).includes(c);
+  const stored = () => {
+    let v = "auto";
+    try { v = localStorage.getItem("bc-lang") || "auto"; } catch (_) { /* private mode */ }
+    return enabled(v) ? v : "auto";
+  };
   const browserLang = () => {
     const b = (navigator.language || "en").slice(0, 2).toLowerCase();
-    return LANGS.some(([c]) => c === b) ? b : "en";
+    return LANGS.some(([c]) => c === b) && enabled(b) ? b : "en";
   };
   // What the backend should answer in: null = follow the question's language.
   window.bcLang = () => (stored() === "auto" ? null : stored());
@@ -70,7 +76,8 @@
     const sel = document.createElement("select");
     sel.id = "lang-picker"; sel.className = "bc-lang"; sel.setAttribute("aria-label", "Language");
     sel.dataset.noI18n = "1";
-    for (const [c, label] of LANGS) { const o = document.createElement("option"); o.value = c; o.textContent = label; sel.append(o); }
+    if (window.bcFlag && !window.bcFlag("language_picker")) return;
+    for (const [c, label] of LANGS.filter(([c]) => enabled(c))) { const o = document.createElement("option"); o.value = c; o.textContent = label; sel.append(o); }
     sel.value = stored();
     sel.addEventListener("change", () => setLang(sel.value));
     const nav = document.querySelector(".bc-nav") || document.querySelector("header") || document.body;
@@ -78,8 +85,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    picker();
     setLang(stored());
+    (window.bcConfigReady || Promise.resolve()).then(() => {   // picker + languages follow the admin settings
+      picker();
+      const want = stored() === "auto" ? browserLang() : stored();
+      if (want !== uiLang) setLang(stored());
+    });
     new MutationObserver((muts) => {
       if (applying) return;
       for (const m of muts) {

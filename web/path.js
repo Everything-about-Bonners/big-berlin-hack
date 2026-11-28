@@ -74,7 +74,8 @@ const service = (s) => (SERVICES[s.service] || (() => ({
 function buildSteps(r) {
   const s = r.situation || {};
   const svc = service(s);
-  const hasForm = Boolean(r.form_id && r.form_id !== "not-supported");
+  const flag = (n) => typeof window === "undefined" || !window.bcFlag || window.bcFlag(n); // admin feature flags (web/config.js)
+  const hasForm = Boolean(r.form_id && r.form_id !== "not-supported") && flag("form_filling");
   const typeOf = (i) => {
     const t = `${i.id} ${i.title}`;
     if (/appoint|termin|book/i.test(t)) return "appointment";
@@ -87,7 +88,7 @@ function buildSteps(r) {
     { id: "form", type: "form", title: "Fill the form", sub: "we pre-fill what you told us" },
     { id: "secure", type: "secure", title: "Secure fields", sub: "SMS code" },
     { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
-  ] : [];
+  ].filter((n) => n.id !== "secure" || flag("sms_verify")) : [];
   let placed = !hasForm;
   const seen = new Set();
   const placeOwn = () => { own.forEach((n) => layers.push([n])); placed = true; };
@@ -179,6 +180,7 @@ if (typeof document !== "undefined" && $("stage")) {
 
   // ---------- Follow-up questions before answering (nationality, length of stay…) ----------
   async function fetchClarify(goal) {
+    if (window.bcFlag && !window.bcFlag("clarify")) return []; // turned off in the admin dashboard
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 6000); // never hold up the answer for long
     try {

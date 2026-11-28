@@ -5,10 +5,7 @@ Provides OFFICIAL_DOMAINS and FEDERAL_DOMAINS allowlists. In production / Docker
 environments where docs/ is omitted from the image, safe fallbacks are used.
 """
 
-import json
-import os
 import re
-import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -109,24 +106,27 @@ def get_official_domains(doc_path: Path = AMTSHELFER_DOC) -> list[str]:
 
 OFFICIAL_DOMAINS = get_official_domains()   # defaults from docs/amtshelfer.md
 
-# Live settings, edited in the team app's admin section; mounted read-only into the container.
-SETTINGS_PATH = Path(os.environ.get("APP_SETTINGS_PATH", "/srv/app/config/settings.json"))
+# Live settings, edited in the team app's admin dashboard; mounted read-only into the container (app/live_config.py).
 DEFAULT_SETTINGS = {"official_domains": None, "web_fallback": True, "min_official": 3}
-_settings_cache: dict = {"t": 0.0, "data": dict(DEFAULT_SETTINGS)}
+_settings_cache: dict = {}
 
 
 def settings() -> dict:
-    """Current settings (re-read every 15 s, so admin changes apply without a deploy)."""
-    now = time.time()
-    if now - _settings_cache["t"] > 15:
-        data = dict(DEFAULT_SETTINGS)
-        try:
-            if SETTINGS_PATH.is_file():
-                data.update(json.loads(SETTINGS_PATH.read_text(encoding="utf-8")))
-        except Exception:
-            pass
-        _settings_cache.update(t=now, data=data)
-    return _settings_cache["data"]
+    """Current settings (re-read at most every 10 s, so admin changes apply without a deploy)."""
+    from app import live_config
+
+    data = dict(DEFAULT_SETTINGS)
+    cur = live_config.raw()
+    for k in DEFAULT_SETTINGS:
+        if k in cur:
+            data[k] = cur[k]
+    if not isinstance(data["official_domains"], list) or not all(isinstance(d, str) for d in data["official_domains"]):
+        data["official_domains"] = None
+    if not isinstance(data["web_fallback"], bool):
+        data["web_fallback"] = True
+    if isinstance(data["min_official"], bool) or not isinstance(data["min_official"], int):
+        data["min_official"] = 3
+    return data
 
 
 def official_domains() -> list[str]:

@@ -245,3 +245,13 @@ At a live demo the audience shares one venue Wi-Fi, i.e. one public IP: 10 quest
 together would turn most of them away. Abuse is now also capped by the global limit (600 asks/min across all
 clients, Redis), the answer cache + coalescing (repeats cost nothing) and the providers' daily caps and circuit
 breakers, so the per-IP limit can be looser. Still env-configurable (`RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`).
+
+## 2026-11-28 — Live config file + feature flags (admin dashboard)
+The team changes app behaviour from the admin dashboard (`/team/admin`) without a redeploy. One JSON file on the
+VM (`/srv/bbh/appconfig/settings.json`, mounted read-only into the containers) holds sources, feature flags
+(clarify, voice, language picker + enabled languages, form filling, SMS verify), limits, Gemini models, answer
+cache TTL, maintenance mode and an announcement banner. `app/live_config.py` re-reads it at most every 10 s; a
+missing or broken file, or any invalid value, falls back to today's defaults (env vars), so the file can never take
+the app down. Every flag defaults to on. Models are restricted to a known list. The UI reads the public subset via
+`GET /api/config` (no secrets). Flag-off and maintenance responses are 503 with `X-Planned-Unavailable: 1` and are
+logged as info with a `planned-unavailable` marker, so the brain's error watcher does not open bug tickets for them.

@@ -7,7 +7,19 @@ deadlines in code) stay the main defence. Messages are never logged, only the re
 import os
 import re
 
-MAX_MESSAGE_CHARS = int(os.environ.get("ASK_MAX_CHARS", "1000"))
+MAX_MESSAGE_CHARS = int(os.environ.get("ASK_MAX_CHARS", "1000"))   # default; the admin can change it live
+
+
+def max_chars() -> int:
+    from app import live_config
+
+    return live_config.max_message_chars()
+
+
+def too_long() -> str:
+    return f"Your message is too long. Please keep it under {max_chars()} characters (a few sentences are enough)."
+
+
 TOO_LONG = (f"Your message is too long. Please keep it under {MAX_MESSAGE_CHARS} characters "
             "(a few sentences are enough).")
 BLOCKED_ANSWER = ("I can only help with German bureaucracy, and I can't change how I work. "

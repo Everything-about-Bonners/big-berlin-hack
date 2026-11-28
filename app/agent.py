@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
-from app import forms, metrics, providers, safety, singleflight, store
+from app import forms, live_config, metrics, providers, safety, singleflight, store
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
@@ -244,6 +244,11 @@ MAX_CACHED_MESSAGE = 500
 MAP_FIELDS_TTL_S = 3600.0
 # Identical questions asked at the same moment wait this long for the first one's answer (single-flight).
 COALESCE_WAIT_S = float(os.environ.get("AGENT_COALESCE_WAIT_S", "40"))
+
+
+def answer_ttl() -> float:
+    """Exact-message answer cache TTL: the admin's live setting, else AGENT_CACHE_TTL_S."""
+    return live_config.answer_cache_ttl_s(CACHE_TTL_S)
 
 
 def clear_cache() -> None:
@@ -489,7 +494,7 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
     defer(fn) runs fn after the response is sent (case write); without it, the case is written inline."""
     step = progress or (lambda kind, text: None)
     start_time = time.monotonic()
-    budget_s = float(os.environ.get("ASK_BUDGET_S", "60"))  # Gemini needs ~10-20 s for the checklist
+    budget_s = live_config.ask_budget_s()  # admin setting, else ASK_BUDGET_S (60): Gemini needs ~10-20 s
 
     def rem() -> float:
         return max(1.0, budget_s - (time.monotonic() - start_time))
@@ -514,7 +519,7 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
         if cacheable_message:
             ck = _cache_key(req.message)
             entry, lease = singleflight.lead_or_wait(
-                f"answer:{ck}", lambda: _cache_get(ck, CACHE_TTL_S), wait_s=COALESCE_WAIT_S, kind="answer",
+                f"answer:{ck}", lambda: _cache_get(ck, answer_ttl()), wait_s=COALESCE_WAIT_S, kind="answer",
                 on_wait=lambda: step("queue", "Someone just asked the same question: sharing that answer…"))
             metrics.inc("bbh_cache_total", cache="answer", result="hit" if entry else "miss")
             if entry:
@@ -717,7 +722,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                             items=[i.model_copy(deep=True) for i in items], form_id=form_id,
                             created_at=time.monotonic(), search_transparency=search_transparency)
         if cacheable_message:
-            _cache_put(_cache_key(req.message), entry, CACHE_TTL_S)
+            _cache_put(_cache_key(req.message), entry, answer_ttl())
         if skey:
             _cache_put(f"sit:{skey}", entry, SITUATION_TTL_S)
 

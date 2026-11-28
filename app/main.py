@@ -180,10 +180,13 @@ async def integration_failed(request: Request, exc: IntegrationError) -> JSONRes
 
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
-    if exc.status_code >= 500:
+    planned = bool((exc.headers or {}).get("X-Planned-Unavailable"))   # maintenance mode / feature flag off
+    if planned:   # logged as info with a marker the brain's error watcher skips (like intentional stubs)
+        _set_error_state(request, f"planned-unavailable: {exc.detail}", level="info")
+    elif exc.status_code >= 500:
         level = "warning" if exc.status_code == 503 and "gradium" in str(exc.detail).lower() else "error"
         _set_error_state(request, str(exc.detail), level=level)
-    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
+    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code, headers=exc.headers)
 
 
 @app.exception_handler(RequestValidationError)

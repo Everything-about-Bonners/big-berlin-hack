@@ -48,6 +48,15 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
   "gemini_model": "gemini-3.5-flash" }
 ```
 
+### `GET /api/config`: public UI settings (admin dashboard)
+Response `{"flags": {"clarify", "voice", "language_picker", "form_filling", "sms_verify": bool}, "languages": [str],
+"max_message_chars": int, "maintenance": bool, "maintenance_message": str, "announcement": str}`. Never contains
+secrets or the domain list. Read by `web/config.js` (hides the mic, disabled languages, the form/secure steps,
+skips `/api/clarify`, shows the banner). Values come from the live settings file (see "Admin dashboard" below).
+Flag off / maintenance: `/api/ask` and `/api/ask/stream` → 503 with the maintenance message; `/api/clarify` →
+`{"questions": []}`; voice → `/api/voice/*` 503; form filling → form submit + PDF 503; SMS verify →
+`/api/verify/start` 503 (all with header `X-Planned-Unavailable: 1`, logged as info, not as errors).
+
 ### `GET /api/metrics/funnel`
 ```json
 { "total_cases": 120,
@@ -273,6 +282,18 @@ offline), `thumbnail.py`. See README "Add a city form".
 - **Who can deploy:** only the brain (lane:head). Nobody deploys by hand. Key changes go via `needs-human` `nh:keys`.
 - **Local:** `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --reload --port 8000`
 - **Checks:** `./scripts/check.sh` runs ruff and pytest.
+
+## Admin dashboard (team VM, not in this repo)
+`/team/admin?u=<team token>` is served by the team inbox service (`bbh-inbox`, port 8091, Caddy `/team*`). It
+shows live health/metrics/deploy state and writes the **live settings file** `/srv/bbh/appconfig/settings.json`
+(mounted read-only into both app containers at `/srv/app/config/settings.json`, env `APP_SETTINGS_PATH`).
+`app/live_config.py` re-reads it at most every 10 s; missing/invalid file or value = the defaults (env vars).
+Keys of the file: `official_domains`, `web_fallback`, `min_official` (read by `app/domains.py`), `flags.*`,
+`languages`, `limits.{rate_per_min, rate_per_day, max_message_chars, ask_budget_s}`,
+`models.{answer, understand}` (only `live_config.KNOWN_MODELS`), `cache.answer_ttl_s`,
+`content.{maintenance, maintenance_message, announcement}`. The dashboard also manages keys in
+`/etc/bbh/app.env` (names/status only, never values), deploys/rollbacks (shared lock `/srv/bbh/deploy.lock` with
+the brain), cache clearing, logs, brain controls (`/srv/bbh/brain_control.json`) and an audit log.
 
 ## Environment variables
 See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in each tool's secret store.

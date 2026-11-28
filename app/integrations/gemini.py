@@ -13,6 +13,7 @@ from pathlib import Path
 import httpx
 from fastapi import HTTPException
 
+from app import live_config
 from app.config import TIMEOUT_S, key_mode, require
 from app.domains import is_official
 from app.forms import load_schema
@@ -37,6 +38,18 @@ THINKING: dict[str, dict] = {
     "gemini-3.1-flash-lite": {"thinkingBudget": 0},
     "gemini-2.5-flash": {"thinkingBudget": 0},
 }
+
+
+def answer_model() -> str:
+    """Model for answers: the admin's live setting (app/live_config.py), else MODEL."""
+    return live_config.model("answer", MODEL)
+
+
+def understand_model() -> str:
+    """Model for understanding the question: the admin's live setting, else UNDERSTAND_MODEL."""
+    return live_config.model("understand", UNDERSTAND_MODEL)
+
+
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 MAX_PAGES = 4               # pages passed to the checklist prompt
 PAGE_CHARS = 1500           # most relevant characters kept per page
@@ -78,11 +91,11 @@ def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = Fal
         attempts = [(m, budget * 0.6 if i < len(models) - 1 else budget) for i, m in enumerate(models)]
     elif fast:
         attempts = [
-            (MODEL, budget)
+            (answer_model(), budget)
         ]
     else:
         attempts = [
-            (MODEL, budget * 0.6),
+            (answer_model(), budget * 0.6),
             (FALLBACK_MODEL, budget)
         ]
     for model, max_t in attempts:
@@ -184,7 +197,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             }
         }
         try:
-            return Situation(**_call_gemini(key, payload, budget=timeout, models=(UNDERSTAND_MODEL, MODEL)))
+            return Situation(**_call_gemini(key, payload, budget=timeout, models=(understand_model(), answer_model())))
         except HTTPException as e:
             from app.log import log_structured
             log_structured("warn", 200, f"fallback to regex parser: {e.detail}", "gemini")
@@ -508,7 +521,7 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
                 "systemInstruction": {"parts": [{"text": _CHECKLIST_RULES + _NDJSON_FORMAT + rules}]},
             }
             try:
-                _stream_model(key, payload, MODEL, timeout * 0.6, on_obj)
+                _stream_model(key, payload, answer_model(), timeout * 0.6, on_obj)
             except HTTPException as e:
                 from app.log import log_structured
                 log_structured("warn", 200, f"checklist stream failed after {len(streamed)} items: {e.detail}",
@@ -740,10 +753,10 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
         }
     }
     # Key goes in a header, never the URL: httpx error messages include the URL.
-    url = f"{API_BASE}/{MODEL}:generateContent"
+    url = f"{API_BASE}/{answer_model()}:generateContent"
 
     try:
-        resp = _client.post(url, json=_with_thinking(payload, MODEL), headers={"x-goog-api-key": key},
+        resp = _client.post(url, json=_with_thinking(payload, answer_model()), headers={"x-goog-api-key": key},
                             timeout=TIMEOUT_S)
         resp.raise_for_status()
         data = resp.json()
@@ -799,7 +812,7 @@ def clarify(message: str, language: str = "message_language (the language the us
                "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema},
                "systemInstruction": {"parts": [{"text": CLARIFY_RULES.format(lang=language)}]}}
     try:
-        out = _call_gemini(key, payload, budget=timeout, models=(MODEL, UNDERSTAND_MODEL))  # lite garbles text
+        out = _call_gemini(key, payload, budget=timeout, models=(answer_model(), understand_model()))  # lite garbles
     except HTTPException:
         return ()
     qs = []

@@ -88,15 +88,15 @@ def test_tavily_never_narrows_to_unauthorized_domains(monkeypatch):
 def test_settings_file_overrides_allowlist(tmp_path, monkeypatch):
     import json as _json
 
-    from app import domains
+    from app import domains, live_config
 
     f = tmp_path / "settings.json"
     f.write_text(_json.dumps({"official_domains": ["example.gov.de"], "web_fallback": False, "min_official": 1}))
-    monkeypatch.setattr(domains, "SETTINGS_PATH", f)
-    domains._settings_cache["t"] = 0
+    monkeypatch.setenv("APP_SETTINGS_PATH", str(f))
+    live_config.reset_cache()
     assert domains.is_official("https://www.example.gov.de/x")
     assert not domains.is_official("https://service.berlin.de/x")
     assert domains.settings()["web_fallback"] is False
-    domains._settings_cache["t"] = 0
-    monkeypatch.setattr(domains, "SETTINGS_PATH", tmp_path / "missing.json")
+    monkeypatch.setenv("APP_SETTINGS_PATH", str(tmp_path / "missing.json"))
+    live_config.reset_cache()
     assert domains.is_official("https://service.berlin.de/x")

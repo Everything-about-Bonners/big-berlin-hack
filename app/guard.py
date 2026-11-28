@@ -20,14 +20,15 @@ import os
 import re
 import time
 
-from app import metrics, store
+from app import live_config, metrics, store
 
 GUARDED_PATHS = ("/api/ask", "/api/ask/stream")
 MAX_BODY = int(os.environ.get("ASK_MAX_BODY_BYTES", str(16 * 1024)))
 
 
 def _limits() -> tuple[int, int]:
-    return int(os.environ.get("RATE_LIMIT_PER_MIN", "30")), int(os.environ.get("RATE_LIMIT_PER_DAY", "300"))
+    """Per-IP limits: the admin's live settings first, then RATE_LIMIT_PER_MIN / RATE_LIMIT_PER_DAY."""
+    return live_config.rate_per_min(), live_config.rate_per_day()
 
 
 def _is_private(host: str) -> bool:

@@ -49,3 +49,14 @@ def clear_clickhouse_accounts():
     from app.integrations import clickhouse
     with clickhouse._lock:
         clickhouse._accounts.clear()
+
+
+@pytest.fixture(autouse=True)
+def no_live_settings(monkeypatch, tmp_path):
+    """Admin live settings (app/live_config.py): a missing file = all defaults, unless a test writes one."""
+    from app import live_config
+
+    monkeypatch.setenv("APP_SETTINGS_PATH", str(tmp_path / "settings.json"))
+    live_config.reset_cache()
+    yield
+    live_config.reset_cache()
