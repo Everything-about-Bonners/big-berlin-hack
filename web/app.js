@@ -407,7 +407,7 @@ if ($("ask-form")) {
     clearError($("step-ask"));
     try {
       setBusy(true);
-      ["step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => $(id).classList.add("hidden"));
+      ["step-checklist", "step-form", "step-preview", "step-next"].forEach((id) => $(id).classList.add("hidden"));
       show("step-loading");
       const r = await askStreaming(body);
       $("step-loading").classList.add("hidden");
@@ -416,6 +416,9 @@ if ($("ask-form")) {
       if ($("case-page-link")) {
         $("case-page-link").href = `case.html?id=${encodeURIComponent(state.caseId)}`;
         $("case-page-link-wrap").classList.remove("hidden");
+      }
+      if ($("case-page-btn")) {
+        $("case-page-btn").onclick = () => window.location.href = `case.html?id=${encodeURIComponent(state.caseId)}`;
       }
       // Carry what the user already told us into the form so they don't type it twice.
       const sit = r.situation || {};
@@ -463,7 +466,7 @@ if ($("ask-form")) {
       loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the preview
       $("appt-link").href = p.appointment_url;
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
-      show("step-preview"); show("step-secure");
+      show("step-preview"); show("step-next");
     } catch (e) {
       showError(e.message, $("step-form"));
     } finally {
@@ -477,45 +480,6 @@ if ($("ask-form")) {
   protectPdfLink("pdf-link");
   protectDownloadBtn("official-pdf-btn");
 
-  $("verify-start").addEventListener("submit", guarded(async (ev) => {
-    const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
-    state.requestId = r.request_id;
-    $("secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
-    show("verify-check");
-  }));
-
-  $("verify-check").addEventListener("submit", guarded(async (ev) => {
-    const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
-    if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
-    state.token = r.token;
-    saveCaseToken(state.caseId, r.token);
-    const form = $("secure-form");
-    $("verify-start").classList.add("hidden");
-    $("verify-check").classList.add("hidden");
-    form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
-      const label = el("label", {}, `${f.label} (${f.label_de})`);
-      label.append(el("input", { name: f.key, autocomplete: "off" }));
-      return label;
-    }), el("button", { type: "submit" }, "Save securely"));
-    show("secure-form");
-    $("secure-status").replaceChildren(
-      "Unlocked. ",
-      el("a", { href: `case.html?id=${encodeURIComponent(state.caseId)}` }, "Open personal case page")
-    );
-  }));
-
-  $("secure-form").addEventListener("submit", guarded(async (ev) => {
-    const btn = ev.target.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    try {
-      const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-      const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-      $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
-      $("secure-form").classList.add("hidden");
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  }));
 }
 
 if ($("case-app")) {
@@ -755,6 +719,7 @@ $("start-over-btn")?.addEventListener("click", () => {
   }
   if ($("case-page-link-wrap")) $("case-page-link-wrap").classList.add("hidden");
   if ($("case-page-link")) $("case-page-link").removeAttribute("href");
+  if ($("case-page-btn")) $("case-page-btn").onclick = null;
 
   // Reset form step
   if ($("anmeldung-form")) $("anmeldung-form").replaceChildren();
@@ -767,19 +732,9 @@ $("start-over-btn")?.addEventListener("click", () => {
   if ($("pdf-loading")) $("pdf-loading").classList.add("hidden");
   if ($("pdf-frame")) $("pdf-frame").removeAttribute("src");
 
-  // Reset secure step
-  if ($("verify-start")) $("verify-start").classList.remove("hidden");
-  if ($("phone")) $("phone").value = "";
-  if ($("verify-check")) $("verify-check").classList.add("hidden");
-  if ($("code")) $("code").value = "";
-  if ($("secure-form")) {
-    $("secure-form").classList.add("hidden");
-    $("secure-form").replaceChildren();
-  }
-  if ($("secure-status")) $("secure-status").textContent = "";
 
   // Hide later steps and show initial ask step
-  ["step-loading", "step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => {
+  ["step-loading", "step-checklist", "step-form", "step-preview", "step-next"].forEach((id) => {
     if ($(id)) $(id).classList.add("hidden");
   });
   if ($("step-ask")) $("step-ask").classList.remove("hidden");
