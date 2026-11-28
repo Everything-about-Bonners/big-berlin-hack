@@ -1,0 +1,196 @@
+[
+  {
+    "persona_id": "persona_1",
+    "request": {
+      "message": "I moved from Bonn to Berlin. How do I register?",
+      "move_in_date": "2026-11-20"
+    },
+    "status_code": 200,
+    "response": {
+      "case_id": "314e3fece80f",
+      "situation": {
+        "service": "anmeldung",
+        "topic": "Register address",
+        "from_city": "Bonn",
+        "from_country": "Germany",
+        "to_city": "Berlin",
+        "city_assumed": false,
+        "move_in_date": "2026-11-20",
+        "people": 1,
+        "language": "en"
+      },
+      "answer": "To register a residence for 1 person in Berlin, obtain your move-in confirmation, complete the registration form, and submit your application online via BundID or in person at a Bürgeramt within 14 days of moving in.",
+      "checklist": [
+        {
+          "id": "landlord",
+          "title": "Get the confirmation from your housing provider",
+          "detail": "You need to obtain a confirmation of move-in (Einzugs-Bestätigung / Wohnungsgeberbestätigung) from your landlord or housing provider.",
+          "due": "2026-12-04",
+          "due_label": "by 4 Dec",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "register",
+          "title": "Register your main residence in Berlin",
+          "detail": "Complete your registration within 14 days of moving in. You can apply online using a BundID account or in person by booking an appointment at any Bürgeramt in Berlin.",
+          "due": "2026-12-04",
+          "due_label": "by 4 Dec",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            },
+            {
+              "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - послуги - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686/standort/122304",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "appointment",
+          "title": "Book a Bürgeramt appointment (or call 115)",
+          "detail": "Appointments go fast; book as early as possible.",
+          "due": null,
+          "due_label": "now",
+          "sources": [
+            {
+              "title": "Termin buchen – Service Berlin",
+              "url": "https://service.berlin.de/terminvereinbarung",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "bring",
+          "title": "Bring passport/ID, the form and the landlord confirmation",
+          "detail": "Every person moving in must be registered.",
+          "due": null,
+          "due_label": "on the day",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        }
+      ],
+      "form_id": "berlin-anmeldung",
+      "mode": {
+        "gemini": "cached",
+        "tavily": "cached",
+        "clickhouse": "live"
+      }
+    }
+  },
+  {
+    "persona_id": "persona_2",
+    "request": {
+      "message": "Hello, I just moved to Berlin from Munich and need to do the Anmeldung. What do I need?",
+      "move_in_date": "2026-11-25"
+    },
+    "status_code": 200,
+    "response": {
+      "case_id": "8107e2391349",
+      "situation": {
+        "service": "anmeldung",
+        "topic": "register address Anmeldung",
+        "from_city": "Munich",
+        "from_country": "Germany",
+        "to_city": "Berlin",
+        "city_assumed": false,
+        "move_in_date": "2026-11-25",
+        "people": 1,
+        "language": "en"
+      },
+      "answer": "To register a residence for 1 person in Berlin, obtain your move-in confirmation, complete the registration form, and submit your application online via BundID or in person at a Bürgeramt within 14 days of moving in.",
+      "checklist": [
+        {
+          "id": "landlord",
+          "title": "Get the confirmation from your housing provider",
+          "detail": "You need to obtain a confirmation of move-in (Einzugs-Bestätigung / Wohnungsgeberbestätigung) from your landlord or housing provider.",
+          "due": "2026-12-09",
+          "due_label": "by 9 Dec",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "register",
+          "title": "Register your main residence in Berlin",
+          "detail": "Complete your registration within 14 days of moving in. You can apply online using a BundID account or in person by booking an appointment at any Bürgeramt in Berlin.",
+          "due": "2026-12-09",
+          "due_label": "by 9 Dec",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            },
+            {
+              "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - послуги - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686/standort/122304",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "appointment",
+          "title": "Book a Bürgeramt appointment (or call 115)",
+          "detail": "Appointments go fast; book as early as possible.",
+          "due": null,
+          "due_label": "now",
+          "sources": [
+            {
+              "title": "Termin buchen – Service Berlin",
+              "url": "https://service.berlin.de/terminvereinbarung",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        },
+        {
+          "id": "bring",
+          "title": "Bring passport/ID, the form and the landlord confirmation",
+          "detail": "Every person moving in must be registered.",
+          "due": null,
+          "due_label": "on the day",
+          "sources": [
+            {
+              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+              "url": "https://service.berlin.de/dienstleistung/120686",
+              "as_of": "2026-11-28",
+              "official": true
+            }
+          ]
+        }
+      ],
+      "form_id": "berlin-anmeldung",
+      "mode": {
+        "gemini": "cached",
+        "tavily": "cached",
+        "clickhouse": "live"
+      }
+    }
+  }
+]
