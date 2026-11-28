@@ -145,35 +145,41 @@ async function loadPdfFrame(url) {
 
   if (loading) {
     loading.classList.remove("hidden");
-    frame.classList.add("hidden");
   }
-  frame.onload = () => {
-    if (loading) {
-      loading.classList.add("hidden");
-      frame.classList.remove("hidden");
-    }
-  };
-  frame.onerror = () => {
-    if (loading) {
-      loading.classList.add("hidden");
-      frame.classList.remove("hidden");
-    }
+
+  let done = false;
+  let fallback = null;
+  const hideLoading = () => {
+    if (done) return;
+    done = true;
+    if (fallback) clearTimeout(fallback);
+    if (loading) loading.classList.add("hidden");
   };
 
-  if (!state.token) { frame.src = url; return; }
+  frame.onload = hideLoading;
+  frame.onerror = hideLoading;
+
+  if (!state.token) {
+    // PDF rendering in Chromium/Safari often does not fire iframe onload.
+    // Ensure the loading indicator is dismissed once loaded or via fallback.
+    fallback = setTimeout(hideLoading, 1500);
+    frame.src = url;
+    return;
+  }
+
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
     if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
     frame.src = URL.createObjectURL(await res.blob());
+    hideLoading();
   } catch (e) {
-    if (loading) {
-      loading.classList.add("hidden");
-      frame.classList.remove("hidden");
-    }
+    hideLoading();
     throw e;
-  } finally { clearTimeout(timer); }
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function loadForm() {
