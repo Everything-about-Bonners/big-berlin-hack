@@ -412,7 +412,9 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
     metrics.inc("bbh_cache_total", cache="map_fields", result="miss")
     try:
         fields = gemini.map_fields(message, form_id)
-        if isinstance(fields, dict) and is_cache_enabled():
+        if not isinstance(fields, dict):
+            return {}
+        if is_cache_enabled():
             # Empty = nothing to prefill (or a failed call, which map_fields swallows): remember it briefly too,
             # otherwise every repeat of a question without personal details costs a Gemini call.
             store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
@@ -434,6 +436,8 @@ def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str,
 
     def with_form() -> dict[str, Any]:
         form = form_fn() if form_fn else {}
+        if not isinstance(form, dict):
+            form = {}
         if form_id and form_id != "not-supported":
             missing = fp.missing_required(form_id, fp.build_fields(form_id, form, set()))
         else:
