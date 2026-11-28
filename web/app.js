@@ -241,27 +241,29 @@ function renderNextSteps(containerId, steps) {
     const content = el("div", { class: "journey-content" });
     
     const titleDiv = el("div", { class: "journey-title" });
-    titleDiv.append(el("strong", {}, step.title));
-    content.append(titleDiv);
+    titleDiv.appendChild(el("strong", {}, step.title));
+    content.appendChild(titleDiv);
     
-    content.append(el("div", { class: "journey-detail detail" }, step.detail));
+    content.appendChild(el("div", { class: "journey-detail detail" }, step.detail));
     
     if (step.url) {
       const link = el("a", { href: step.url, target: "_blank", rel: "noopener", class: "bc-link" }, "Open link ↗");
-      content.append(el("div", { style: "margin-top: 0.5rem;" }, link));
+      content.appendChild(el("div", { style: "margin-top: 0.5rem;" }, link));
     }
     
     if (step.source) {
        const src = el("div", { class: "source-chips", style: "margin-top: 0.5rem;" });
        const chip = el("a", { class: "source-chip", href: step.source.url, target: "_blank", rel: "noopener" });
-       chip.append(el("span", { class: "source-title" }, step.source.title), el("span", { class: "source-date" }, `as of ${step.source.as_of}`));
-       if (step.source.official === false) chip.append(el("span", { class: "source-date" }, " · not an official site"));
-       src.append(chip);
-       content.append(src);
+       chip.appendChild(el("span", { class: "source-title" }, step.source.title));
+       chip.appendChild(el("span", { class: "source-date" }, `as of ${step.source.as_of}`));
+       if (step.source.official === false) chip.appendChild(el("span", { class: "source-date" }, " · not an official site"));
+       src.appendChild(chip);
+       content.appendChild(src);
     }
     
-    li.append(icon, content);
-    ul.append(li);
+    li.appendChild(icon);
+    li.appendChild(content);
+    ul.appendChild(li);
   });
   
   container.replaceChildren(title, ul);
