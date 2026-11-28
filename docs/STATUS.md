@@ -1,4 +1,5 @@
 # Status
+- Sat 16:57 #188 #177: Update stub data with the recommended Hackathon set
 - Sat 16:56 #162 #155: Experience: Polish the reminders list on the case page
 - Sat 16:50 #186 #173: Create docs/amtshelfer.md with official sources and form library
 - Sat 16:49 #184 #168: Core: Enforce strict government domain allowlist for searches
