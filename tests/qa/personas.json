@@ -5,7 +5,8 @@
     "service": "Anmeldung",
     "language": "EN",
     "question": "Hi, I just moved to Berlin from Italy. How do I register my new address?",
-    "message": "Hi, I just moved to Berlin from Italy. How do I register my new address?"
+    "message": "Hi, I just moved to Berlin from Italy. How do I register my new address?",
+    "move_in_date": "2026-11-20"
   },
   {
     "id": "munich_kindergeld",
@@ -69,7 +70,8 @@
     "service": "Anmeldung",
     "language": "TR",
     "question": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?",
-    "message": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?"
+    "message": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?",
+    "move_in_date": "2026-11-22"
   },
   {
     "id": "leipzig_kindergeld",
@@ -133,7 +135,8 @@
     "service": "Anmeldung",
     "language": "UK",
     "question": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?",
-    "message": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?"
+    "message": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?",
+    "move_in_date": "2026-11-24"
   },
   {
     "id": "hamburg_kindergeld",
