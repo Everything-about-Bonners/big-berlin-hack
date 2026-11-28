@@ -1,4 +1,5 @@
 # Status
+- Sat 20:36 #362 #202: Aikido DOM Cross-Site Scripting (XSS) via jQuery Execution Sinks in web/app.js
 - Sat 20:36 #372 #351: Experience: Build public Insights dashboard page
 - Sat 20:35 #377 #344: Experience: Render 'How I found this' search transparency box
 - Sat 20:34 #373 #350: Proof: Update demo cases for twins Hamburg and Munich bank account
