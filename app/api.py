@@ -250,8 +250,23 @@ def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
     history = [{"role": "user", "text": body.message, "timestamp": asked_at},
                {"role": "assistant", "text": result.answer,
                 "timestamp": datetime.now(timezone.utc).isoformat()}]
+    
+    case = _case(case_id)
+    form_id = case.get("form_id")
+    form_data = {}
+    if form_id and form_id != "not-supported":
+        try:
+            form_data = gemini.map_fields(body.message, form_id)
+        except Exception as e:
+            log.warning("map_fields failed for case %s: %s", case_id, type(e).__name__)
+
     try:
-        clickhouse.update_case(case_id, append_history=history)
+        if form_data:
+            known = {f.key for f in forms.load_schema(form_id).fields}
+            merged = {**case.get("form", {}), **{k: v for k, v in form_data.items() if k in known}}
+            clickhouse.update_case(case_id, append_history=history, form={k: v for k, v in merged.items() if v})
+        else:
+            clickhouse.update_case(case_id, append_history=history)
     except Exception as e:  # history is best effort: the user still gets the answer
         log.warning("could not store follow-up history for case %s: %s", case_id, type(e).__name__)
     return result
