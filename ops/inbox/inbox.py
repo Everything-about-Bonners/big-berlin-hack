@@ -23,6 +23,7 @@ STATE = os.path.join(DIR, "state.json")
 VAPID_PRIV = os.path.join(DIR, "vapid_private.pem")
 VAPID_PUB = open(os.path.join(DIR, "vapid_public.txt")).read().strip()
 BASE = "/team"
+HUMAN_TYPES = {"nh:phone", "nh:keys", "nh:decision"}   # the only kinds of questions that reach phones
 APP_ENV = os.environ.get("APP_ENV_FILE", "/etc/bbh/app.env")
 SECRETISH = re.compile(r"(tvly-|f13_|sk-|AIza|ghp_|github_pat_|xox[bp]-|-----BEGIN|password|passwd|pwd\s*[:=]|secret\s*[:=]|api[ _-]?key\s*[:=]|token\s*[:=])"
                        r"|[A-Za-z0-9_\-]{32,}", re.I)
@@ -99,8 +100,9 @@ def items(force=False):
         rows = json.loads(gh(kind, "list", "-R", REPO, "-l", "needs-human", "--state", "open",
                              "--json", "number,title,body,url,labels,comments,createdAt", "--limit", "50") or "[]")
         for r in rows:
-            if kind == "pr" and "hold" not in {l["name"] for l in r["labels"]}:
-                continue                      # the brain is still handling this PR itself
+            names = {l["name"] for l in r["labels"]}
+            if kind == "pr" or not names & HUMAN_TYPES:
+                continue        # PRs, reviews and agent failures are the brain's job, not a human question
             comments = r.get("comments", [])
             bot = [c for c in comments if c["body"].startswith(BOT)]
             human = [c for c in comments if not c["body"].startswith(BOT)]
@@ -118,6 +120,68 @@ def items(force=False):
             })
     _cache.update(t=time.time(), items=out)
     return out
+
+
+# ---------- request tracking ----------
+_req_cache = {"t": 0, "rows": []}
+REQ_MARK = re.compile(r"<!-- requester:([A-Za-z0-9-]+) -->")
+
+
+def requester_of(body, users_by_name):
+    m = REQ_MARK.search(body or "")
+    if m:
+        return m.group(1)
+    m = re.search(r"Requested by \*\*(.+?)\*\* via the team app", body or "")
+    return users_by_name.get(m.group(1)) if m else None
+
+
+def requests(force=False):
+    """All team-app requests with their sub-tasks and a status."""
+    if not force and time.time() - _req_cache["t"] < 30:
+        return _req_cache["rows"]
+    st = load()
+    by_name = {u["name"]: u["login"] for u in st["users"].values()}
+    reqs = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--search", "\"via the team app\" in:body",
+                         "--json", "number,title,body,state,createdAt,closedAt,labels,comments", "--limit", "60") or "[]")
+    allsub = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--search", "\"Part of #\" in:body",
+                           "--json", "number,title,body,state,labels", "--limit", "300") or "[]")
+    rows = []
+    for r in reqs:
+        who = requester_of(r.get("body"), by_name)
+        if not who:
+            continue
+        n = r["number"]
+        subs = [x for x in allsub if re.search(rf"Part of #{n}\b", x.get("body") or "")]
+        done = sum(1 for x in subs if x["state"] == "CLOSED")
+        names = {l["name"] for l in r["labels"]}
+        bot = [c for c in r.get("comments", []) if c["body"].startswith(BOT)]
+        human = [c for c in r.get("comments", []) if not c["body"].startswith(BOT)]
+        if r["state"] == "CLOSED":
+            status = "done"
+        elif subs and done == len(subs):
+            status = "done"
+        elif any("in-progress" in {l["name"] for l in x["labels"]} for x in subs) or (subs and done):
+            status = "building"
+        elif subs:
+            status = "planned"
+        elif "in-progress" in names:
+            status = "planning"
+        else:
+            status = "received"
+        last = (bot[-1]["body"].lstrip(BOT).strip() if bot else "")
+        last = re.sub(r"\s+", " ", re.sub(r"[#*`>]", "", last))[:220]
+        rows.append({
+            "n": r["number"], "who": who, "title": r["title"].replace("Request: ", ""), "status": status,
+            "done": done, "total": len(subs), "created": r["createdAt"], "update": last,
+            "waiting_on_human": "needs-human" in names,
+            "replies": [re.sub(r"^\*\*.*?\*\* \(team app\): ", "", c["body"])[:200] for c in human][-3:],
+            "subs": [{"n": x["number"], "title": x["title"], "state": "done" if x["state"] == "CLOSED" else
+                      ("building" if "in-progress" in {l["name"] for l in x["labels"]} else "todo")} for x in subs],
+            "open": r["state"] == "OPEN",
+        })
+    rows.sort(key=lambda x: x["created"], reverse=True)
+    _req_cache.update(t=time.time(), rows=rows)
+    return rows
 
 
 def brain_status():
@@ -179,6 +243,18 @@ def notifier():
                     push(head, f'Unanswered {it["age_min"]} min', it["title"][:120], f'{BASE}/?u={users[head]}#{key}')
                     st["notified"][key] = prev + "esc"
                     changed = True
+            for rq in requests(force=True):
+                key = f"req{rq['n']}"
+                if rq["open"] and rq["total"] and rq["done"] == rq["total"]:
+                    gh("issue", "close", str(rq["n"]), "-R", REPO, "-c",
+                       f"{BOT} Done: all {rq['total']} sub-tasks are merged and deployed.")
+                    _req_cache["t"] = 0
+                if rq["status"] != st["notified"].get(key) and rq["status"] in ("planned", "done"):
+                    if rq["who"] in users:
+                        msg = (f"Planned into {rq['total']} tasks" if rq["status"] == "planned" else "Done and deployed ✓")
+                        push(rq["who"], f"Your request: {msg}", rq["title"][:120], f"{BASE}/?u={users[rq['who']]}#req{rq['n']}")
+                    st["notified"][key] = rq["status"]
+                    changed = True
             if changed:
                 with lock:
                     cur = load()
@@ -234,6 +310,11 @@ class H(BaseHTTPRequestHandler):
             return self.reply(200, {"user": u, "vapid": VAPID_PUB}) if u else self.reply(403, {"error": "unknown link"})
         if not u:
             return self.reply(403, {"error": "unknown link"})
+        if rel == "/api/requests":
+            rows = requests()
+            mine = [r for r in rows if r["who"] == u["login"]]
+            team = [r for r in rows if r["who"] != u["login"]]
+            return self.reply(200, {"mine": mine, "team": team})
         if rel == "/api/inbox":
             all_items = items()
             mine = [i for i in all_items if u["login"] in i["to"]]
@@ -275,6 +356,19 @@ class H(BaseHTTPRequestHandler):
                        f"Make sure the app reads it, verify the integration works live, and close this issue.")
                 log(f"{u['login']} set key {name}")
                 return self.reply(200, {"ok": True})
+            if rel == "/api/reply":
+                text = (data.get("text") or "").strip()
+                n = int(data["n"])
+                if not text:
+                    return self.reply(400, {"error": "empty"})
+                if SECRETISH.search(text):
+                    return self.reply(422, {"error": "This looks like a key or password. Use the 🔑 key box instead."})
+                gh("issue", "reopen", str(n), "-R", REPO) if data.get("reopen") else None
+                gh("api", f"repos/{REPO}/issues/{n}/comments", "-F", "body=@-",
+                   inp=f"**{u['name']}** (team app): {text}\n\n@brain please act on this follow-up for this request.")
+                _req_cache["t"] = 0
+                log(f"{u['login']} replied on request #{n}")
+                return self.reply(200, {"ok": True})
             if rel == "/api/answer":
                 text = (data.get("text") or "").strip()
                 if SECRETISH.search(text) and not data.get("force"):
@@ -297,7 +391,8 @@ class H(BaseHTTPRequestHandler):
                 lane = data.get("lane") or user_lane(u["login"])
                 title = "Request: " + text.splitlines()[0][:70]
                 url = gh("issue", "create", "-R", REPO, "-t", title, "-F", "-", "-l", "agent-plan", "-l", f"lane:{lane}",
-                         inp=f"{text}\n\nRequested by **{u['name']}** via the team app.").strip()
+                         inp=f"{text}\n\nRequested by **{u['name']}** via the team app.\n<!-- requester:{u['login']} -->").strip()
+                _req_cache["t"] = 0
                 log(f"{u['login']} asked: {title}")
                 return self.reply(200, {"ok": True, "url": url})
             if rel == "/api/subscribe":

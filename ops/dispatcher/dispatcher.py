@@ -36,6 +36,9 @@ LANE_NAMES = ["head", "core", "experience", "proof"]
 APP_URL = os.environ.get("APP_URL", "")
 APP_ENV_FILE = os.environ.get("APP_ENV_FILE", "/etc/bbh/app.env")
 DASH_PORT = int(os.environ.get("DASH_PORT", "8090"))
+QA_EVERY_MIN = int(os.environ.get("QA_EVERY_MIN", "30"))     # at least this often, and after every deploy
+QA_MIN_GAP_MIN = int(os.environ.get("QA_MIN_GAP_MIN", "10"))
+QA_PYTHON = os.environ.get("QA_PYTHON", "/srv/bbh/venv/bin/python")   # has playwright + chromium
 
 CLONE = os.path.join(WORKDIR, "repo")
 TREES = os.path.join(WORKDIR, "worktrees")
@@ -45,7 +48,7 @@ last_autopilot: dict[str, float] = {}
 lock = threading.Lock()
 started: dict[str, float] = {}
 events = collections.deque(maxlen=60)
-snapshot = {"issues": [], "prs": [], "deploy": "never", "updated": ""}
+snapshot = {"issues": [], "prs": [], "deploy": "never", "updated": "", "qa": "not run yet"}
 DASH_BASE = os.environ.get("DASH_BASE", "/brain")
 stream_cv = threading.Condition()
 stream_buf = collections.deque(maxlen=3000)   # (seq, task, kind, text)
@@ -419,6 +422,32 @@ You are in a worktree on branch `{branch}` from origin/main. Turn the idea into 
 """ + COMMON + "\nFinish with: PR URL, epic URLs, the demo wow moment in one line."
 
 
+QA_PROMPT = """You are the QA engineer for {repo}. The live app is at {app} (deployed from main@{sha}).
+Goal: find what is broken for a real user, fix small safe things, and ticket the rest. Be fast (aim < 20 min).
+
+1. Read docs/BRIEF.md (demo script), docs/ARCHITECTURE.md (API contracts), docs/STATUS.md.
+2. Test the LIVE app, not the code:
+   - API: hit every contract endpoint in ARCHITECTURE.md with realistic data, starting with the demo question
+     "I moved from Bonn to Berlin. How do I register?". Check status codes, response shape, that every checklist item
+     has a working official source link (HTTP 200), and response times (> 30 s is a bug).
+   - UI: write and run a Playwright script with `{qa_python}` (Chromium is installed): open {app} at 390x844 (phone) and
+     1280x800, walk the demo script step by step (type the question, wait for the checklist, open the form, fill it,
+     preview the PDF, secure page). Collect console errors, failed network requests, overflow/clipped text, dead buttons.
+     Save screenshots under /tmp/qa-{sha}/ and mention what they show.
+3. For each problem, first check open issues with label `qa` (`gh issue list -R {repo} -l qa`) to avoid duplicates.
+   - SMALL + SAFE (a few lines, obvious cause, no API contract/data model/security/secrets change, tests still pass):
+     fix it in this worktree (branch `{branch}`), run ./scripts/check.sh, commit. Put all safe fixes of this run into ONE PR:
+     `git push -u origin {branch}` then `gh pr create -R {repo} --base main --head {branch} --title "QA fix: <summary>"
+     --label lane:head --body "<what was broken, how verified, Closes #.. if any>"`.
+   - Anything else: `gh issue create -R {repo}` titled "Bug: <symptom>", labels `qa`, `agent-ready`, and the lane that owns it
+     (lane:core backend/AI, lane:experience UI, lane:proof tests/docs, lane:head infra/deploy). Body: steps to reproduce on the
+     live app, expected vs actual, evidence (status code, console error, screenshot description).
+   Never create needs-human issues for bugs; only for something that truly needs a person (a real phone, an account).
+4. Update the single issue titled "QA status" (create it with label `qa-report` if missing) with `gh issue edit --body-file`:
+   date/time, sha, a table of demo steps with ✅/❌, bugs found (links), fixes made (PR link), overall verdict in one line.
+""" + COMMON + "\nFinish with: verdict, bugs ticketed, PR URL (if any)."
+
+
 # ---------- tasks ----------
 def task_issue(n, kind, lane, branch):
     wt = None
@@ -521,12 +550,58 @@ def task_followup(n, is_pr, lane, branch):
             sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
 
 
+def task_qa(sha):
+    branch = f"qa-{sha[:7]}-{int(time.time()) % 100000}"
+    wt = None
+    try:
+        wt = worktree(branch, new_from_main=True)
+        prompt = QA_PROMPT.format(repo=REPO, app=APP_URL, sha=sha[:7], branch=branch, qa_python=QA_PYTHON)
+        ok, text = run_agent("head", prompt.replace("{repo}", REPO), wt, f"qa-{sha[:7]}")
+        snapshot["qa"] = f"{datetime.now():%H:%M} {'ok' if ok else 'failed'}: {(text or '').strip().splitlines()[0][:140] if text else ''}"
+        log(f"qa {sha[:7]}: {'done' if ok else 'failed'}")
+    finally:
+        last_qa["t"] = time.time()
+        if wt:
+            sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
+
+
+last_qa = {"t": 0.0, "sha": ""}
+
+
+def qa(cfg):
+    if not APP_URL or not os.path.exists(STATE_FILE):
+        return
+    sha = open(STATE_FILE).read().strip()
+    since = (time.time() - last_qa["t"]) / 60
+    with lock:
+        if "qa" in running or "deploy" in running:
+            return
+    new_deploy = sha != last_qa["sha"] and since >= QA_MIN_GAP_MIN
+    if not (new_deploy or since >= QA_EVERY_MIN) or busy("head") >= cfg["head"]["max"]:
+        return
+    if "FAILED" in snapshot.get("deploy", ""):
+        return                                      # a failed deploy already has its own fix ticket
+    last_qa["sha"] = sha
+    spawn("qa", "head", "", task_qa, sha)
+
+
 def task_autopilot(lane):
     ok, text = run_agent(lane, AUTOPILOT_PROMPT.format(repo=REPO, lane=lane).replace("{repo}", REPO), CLONE, f"auto-{lane}")
     log(f"autopilot {lane}: {'ok' if ok else 'failed'} {text[:200]!r}")
 
 
 # ---------- loops ----------
+def triage_unlabeled(cfg):
+    """Issues humans open on GitHub without labels would sit forever: send them to the planner."""
+    rows = gh_json("issue", "list", "-R", REPO, "--state", "open", "--json", "number,labels,author", "--limit", "100") or []
+    for it in rows:
+        if it["labels"] or not can_write((it.get("author") or {}).get("login")):
+            continue
+        edit_labels(it["number"], add=["agent-plan", "lane:head"])
+        comment(it["number"], "No labels found, so I'm planning this and routing the parts to the right lanes.")
+        log(f"triaged #{it['number']}")
+
+
 def claim_issues(cfg):
     for label, kind in (("brain-kickoff", "kickoff"), ("agent-plan", "plan"), ("agent-ready", "implement")):
         issues = gh_json("issue", "list", "-R", REPO, "-l", label, "--state", "open",
@@ -607,6 +682,11 @@ def manage_prs(cfg):
             problem = "merge conflict with main"
         elif state == "failure":
             problem = "CI checks are failing (see `gh pr checks`)"
+        if problem == "merge conflict with main":   # main moved; not the PR's fault, never ask a human
+            if busy(lane) >= cfg[lane]["max"]:
+                continue
+            spawn(key, lane, branch, task_fix, n, branch, problem, lane)
+            continue
         if problem:
             if attempts >= 2:
                 flag(n, f"still blocked after 2 automatic attempts: {problem}", lane, is_pr=True)
@@ -848,7 +928,7 @@ def render_board():
                       f'<span class="meta">{e(", ".join(sorted(names(p))))}</span></li>' for p in prs)
     nh_rows = "".join(f'<li><a href="{e(i["url"])}" target="_blank">#{i["number"]}</a> {e(i["title"])}</li>' for i in nh)
     app = f'<a href="{e(APP_URL)}" target="_blank">{e(APP_URL)}</a>' if APP_URL else "—"
-    return (f'<p class="meta">App: {app} · deploy: {e(snapshot["deploy"])} · board updated {e(snapshot["updated"])} · '
+    return (f'<p class="meta">App: {app} · deploy: {e(snapshot["deploy"])} · QA: {e(snapshot["qa"])} · board updated {e(snapshot["updated"])} · '
             f'<span style="color:var(--warn)">in progress</span> · <span style="color:var(--bad)">needs human</span></p>'
             f'<div class="grid">{"".join(cols)}</div><div class="grid">'
             f'<section><h2>Needs human ({len(nh)})</h2><ul>{nh_rows or "<li class=meta>nothing</li>"}</ul></section>'
@@ -979,7 +1059,7 @@ def main():
         try:
             ensure_clone()
             cfg = lanes_cfg()
-            for step in (claim_issues, manage_prs, followups, release_epics, autopilot, deploy_if_needed):
+            for step in (triage_unlabeled, claim_issues, manage_prs, followups, release_epics, autopilot, deploy_if_needed, qa):
                 try:
                     step(cfg)
                 except Exception as e:

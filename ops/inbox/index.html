@@ -2,125 +2,208 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1514">
+<meta name="theme-color" content="#0e1413">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/team/manifest.json__U__">
 <link rel="apple-touch-icon" href="/team/icon-192.png">
 <title>Team</title>
 <style>
-:root{--bg:#0f1514;--card:#172221;--line:#2a3735;--fg:#e8efed;--mut:#93a4a1;--acc:#4fc2b8;--acc2:#0d6b66;--warn:#f0ad4e;--bad:#ef8a82}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif}
-body{padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 24px) max(16px,env(safe-area-inset-left))}
-h1{font-size:22px;margin:4px 0 2px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
-.mut{color:var(--mut);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.card.waiting{opacity:.6}
-.q{white-space:pre-wrap;font-size:15px;max-height:220px;overflow:auto;margin:8px 0;color:#cfdad7}
-.title{font-weight:600;font-size:17px}
-.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#22312f;color:var(--acc);margin-right:6px}
-textarea{width:100%;min-height:84px;font:16px/1.4 inherit;color:var(--fg);background:#0c1211;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
-button{font:600 16px inherit;border:0;border-radius:10px;padding:12px 16px;background:var(--acc2);color:#fff;width:100%;margin-top:8px}
-button.sec{background:#22312f;color:var(--fg)}
+:root{--bg:#0e1413;--card:#161f1e;--line:#25312f;--fg:#eef3f2;--mut:#8d9e9b;--acc:#4fc2b8;--btn:#0f766e;
+  --hot:#f5a524;--hotbg:#2a2111;--hotline:#6b5220;--ok:#5fd39a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden;max-width:100%;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 28px)}
+.pad{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:#1f2b29;color:var(--acc)}
+.bell{background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:7px 12px;font-size:14px;width:auto;margin:0}
+.label{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:26px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.count{background:var(--hot);color:#1d1404;font-weight:700;border-radius:99px;padding:1px 9px;font-size:12px;letter-spacing:0}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px max(18px,env(safe-area-inset-left)) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.hot{flex:0 0 calc(100% - 44px);max-width:520px;scroll-snap-align:center;background:var(--hotbg);border:1.5px solid var(--hotline);
+  border-radius:18px;padding:16px;box-shadow:0 0 0 3px rgba(245,165,36,.08)}
+.hot .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d9b77a}
+.hot h3{margin:8px 0 6px;font-size:18px;line-height:1.3}
+.q{font-size:14px;color:#d5ddd9;white-space:pre-wrap;max-height:7.5em;overflow:hidden}
+.q.open{max-height:none}
+.more{background:none;border:0;color:var(--hot);padding:4px 0;font-size:14px;width:auto;margin:2px 0 0}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:9px;background:#33403e;transition:width .2s}.dots i.on{background:var(--hot);width:16px}
+.clear{margin:0 max(18px,env(safe-area-inset-left));border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--ok)}
+.sent{color:var(--ok);font-size:14px;margin-top:10px}
+textarea,input{display:block;width:100%;max-width:100%;font-family:inherit;font-size:16px;line-height:1.4;color:var(--fg);background:#0b100f;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+textarea:focus,input:focus{border-color:var(--acc)}
+textarea{min-height:88px;resize:vertical;margin-top:12px}
+button{font-family:inherit;font-weight:600;font-size:16px;border:0;border-radius:12px;padding:13px 16px;background:var(--btn);color:#fff;width:100%;margin-top:10px}
+.hot button:not(.more){background:var(--hot);color:#1d1404}
 button:disabled{opacity:.5}
-a{color:var(--acc)}
-.ok{color:var(--acc);font-size:14px;margin-top:6px}
-.empty{text-align:center;color:var(--mut);padding:18px 0}
-.banner{background:#2b2414;border:1px solid #5a4a22;color:#f5d9a6;border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
-details summary{cursor:pointer;color:var(--mut);font-size:14px;margin:6px 0}
-ul{padding-left:18px;margin:6px 0}li{margin:2px 0;font-size:14px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.status{display:flex;gap:10px;align-items:center;font-size:15px}
+.pulse{width:9px;height:9px;border-radius:9px;background:var(--acc);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(79,194,184,.6)}70%{box-shadow:0 0 0 8px rgba(79,194,184,0)}100%{box-shadow:0 0 0 0 rgba(79,194,184,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none}summary::-webkit-details-marker{display:none}
+ul{margin:8px 0 0;padding-left:18px}li{font-size:14px;color:#cbd5d2;margin:3px 0}
+a{color:var(--acc);text-decoration:none}
+.links{display:flex;gap:16px;margin-top:12px;font-size:14px}
+.banner{background:#1b2524;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;color:#cbd5d2}
+.warn{font-size:12px;color:#c9a56a;margin-top:8px}
+.req{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.req .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.req h4{margin:0;font-size:16px;line-height:1.3;font-weight:600}
+.st{flex:none;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.st.received,.st.planning{background:#1f2b29;color:var(--mut)}.st.planned{background:#16283a;color:#7cb8ff}
+.st.building{background:var(--hotbg);color:var(--hot)}.st.done{background:#13291f;color:var(--ok)}.st.ask{background:#3a1a18;color:#ff9b91}
+.bar{height:6px;border-radius:9px;background:#22302e;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.upd{font-size:13px;color:var(--mut)}
+.subs{list-style:none;padding:0;margin:8px 0 0}.subs li{display:flex;gap:8px;font-size:14px;margin:4px 0}
+.subs b{width:18px;flex:none;text-align:center}
+.reply{display:flex;gap:8px;margin-top:10px}.reply input{flex:1}.reply button{width:auto;margin:0;padding:0 16px}
 </style></head><body>
-<div id="app"><p class="mut">Loading…</p></div>
+<div id="app" class="pad"><p style="color:var(--mut)">Loading…</p></div>
 <script>
 const qs = new URLSearchParams(location.search);
 let TOKEN = qs.get('u') || '';
 try { if (TOKEN) localStorage.setItem('u', TOKEN); else TOKEN = localStorage.getItem('u') || ''; } catch (_) {}
-const app = document.getElementById('app');
 const api = (p, body) => fetch('/team/api/' + p + '?u=' + encodeURIComponent(TOKEN),
   body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {})
   .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || r.status); return j; }));
 const esc = s => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let me = null, vapid = '', drafts = {};
+const clean = q => (q || '').replace(/^#+\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').trim();
+let me = null, vapid = '', drafts = {}, railPos = 0;
+const openReq = new Set();
+const ST = {received: 'Received', planning: 'Planning', planned: 'Planned', building: 'Building', done: 'Done ✓'};
+const ICON = {done: '✓', building: '◐', todo: '○'};
+function reqCard(r) {
+  const id = 'req' + r.n, pct = r.total ? Math.round(100 * r.done / r.total) : (r.status === 'done' ? 100 : 0);
+  const who = r.who !== me.login ? `<span class="upd"> · ${esc(r.who)}</span>` : '';
+  return `<details class="req rq" id="${id}" ${openReq.has(id) ? 'open' : ''}><summary style="color:var(--fg)">
+    <div class="row"><h4>${esc(r.title)}${who}</h4>
+      <span class="st ${r.waiting_on_human ? 'ask' : r.status}">${r.waiting_on_human ? 'Needs answer' : ST[r.status]}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="upd">${r.total ? `${r.done}/${r.total} tasks done` : ''}${r.total && r.update ? ' · ' : ''}${esc(r.update.slice(0, 110))}${r.update.length > 110 ? '…' : ''}</div>
+  </summary>
+    ${r.subs.length ? `<ul class="subs">${r.subs.map(x => `<li><b>${ICON[x.state]}</b><span>${esc(x.title)}</span></li>`).join('')}</ul>` : ''}
+    ${r.replies.length ? `<div class="upd" style="margin-top:8px">Your notes: ${r.replies.map(esc).join(' · ')}</div>` : ''}
+    <div class="reply"><input id="r-${r.n}" placeholder="${r.status === 'done' ? 'Not right? Say what to change' : 'Add details or correct it'}" value="${esc(drafts['r-' + r.n] || '')}">
+      <button onclick="reply(${r.n}, ${r.status === 'done' && !r.open})">Send</button></div>
+  </details>`;
+}
+async function reply(n, reopen) {
+  const t = document.getElementById('r-' + n);
+  if (!t.value.trim()) return;
+  try { await api('reply', {n, text: t.value, reopen}); drafts['r-' + n] = ''; t.value = ''; t.blur(); openReq.add('req' + n); await load(); }
+  catch (e) { alert(e.message); }
+}
 
-function card(it, mine) {
+function hotCard(it) {
   const id = it.kind + it.n;
-  return `<div class="card ${it.waiting_for_brain ? 'waiting' : ''}" id="${id}">
-    <div><span class="chip">${esc(it.lane)}</span><span class="mut">${it.age_min} min ago · #${it.n}</span></div>
-    <div class="title">${esc(it.title)}</div>
-    ${it.waiting_for_brain
-      ? `<div class="ok">Answered: “${esc(it.last_answer)}”. The brain is working on it.</div>`
-      : `<details ${mine ? 'open' : ''}><summary>Question</summary><div class="q">${esc(it.question)}</div></details>
-         <div class="mut">⚠️ Answers are public. Never paste keys or passwords here.</div>
-         <textarea id="t-${id}" placeholder="Answer in plain words…">${esc(drafts[id] || '')}</textarea>
-         <button onclick="answer('${id}', ${it.n})">Send answer</button>`}
-    <div class="mut" style="margin-top:6px"><a href="${esc(it.url)}" target="_blank">details</a></div>
+  if (it.waiting_for_brain) return `<div class="hot" id="${id}" style="opacity:.7">
+      <div class="top"><span>#${it.n} · ${esc(it.lane)}</span><span>answered</span></div>
+      <h3>${esc(it.title)}</h3><div class="sent">✓ “${esc(it.last_answer.replace(/^\*\*.*?\*\* \(team app\): /, ''))}” The brain is on it.</div></div>`;
+  return `<div class="hot" id="${id}">
+    <div class="top"><span>#${it.n} · ${esc(it.lane)}</span><span>${it.age_min < 60 ? it.age_min + ' min' : Math.round(it.age_min / 60) + ' h'} ago</span></div>
+    <h3>${esc(it.title)}</h3>
+    <div class="q" id="q-${id}">${esc(clean(it.question))}</div>
+    <button class="more" onclick="toggleQ('${id}', this)">Show more</button>
+    <textarea id="t-${id}" placeholder="Your answer, in plain words">${esc(drafts['t-' + id] || '')}</textarea>
+    <button onclick="answer('${id}', ${it.n})">Send answer</button>
+    <div class="warn">Answers are public. Keys go in “Add a key” below.</div>
   </div>`;
 }
 
+function toggleQ(id, b) { const q = document.getElementById('q-' + id); q.classList.toggle('open'); b.textContent = q.classList.contains('open') ? 'Show less' : 'Show more'; }
+
 async function load() {
-  document.querySelectorAll('textarea[id^="t-"]').forEach(t => drafts[t.id.slice(2)] = t.value);
-  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
-  let d;
-  try { d = await api('inbox'); } catch (e) { app.innerHTML = `<p class="banner">${esc(e.message)}</p>`; return; }
-  const ios = /iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
+  document.querySelectorAll('textarea[id],input[id]').forEach(t => { if (t.type !== 'password') drafts[t.id] = t.value; });
+  const a = document.activeElement;
+  if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) return;
+  const rail = document.querySelector('.rail'); if (rail) railPos = rail.scrollLeft;
+  const keyOpen = !!document.querySelector('#keys[open]'), workOpen = !!document.querySelector('#work[open]');
+  const teamOpen = !!document.querySelector('#teamreq[open]');
+  document.querySelectorAll('details.rq[open]').forEach(x => openReq.add(x.id));
+  document.querySelectorAll('details.rq:not([open])').forEach(x => openReq.delete(x.id));
+  let d, reqs = {mine: [], team: []};
+  try { [d, reqs] = await Promise.all([api('inbox'), api('requests').catch(() => ({mine: [], team: []}))]); } catch (e) { document.getElementById('app').innerHTML = `<p class="banner">${esc(e.message)}</p>`; return; }
+  const open = d.mine.filter(i => !i.waiting_for_brain).length;
   const pushOk = 'serviceWorker' in navigator && 'PushManager' in window;
-  const perm = pushOk ? Notification.permission : 'unsupported';
-  const b = d.brain || {};
-  app.innerHTML = `
-    <h1>Hi ${esc(me.name)} 👋</h1>
-    <div class="mut">Lane: <b>${esc(me.lane)}</b> · you only answer; agents do the rest</div>
-    ${ios ? `<div class="banner">For notifications on iPhone: tap <b>Share → Add to Home Screen</b>, then open the app from there.</div>` : ''}
-    ${pushOk && perm !== 'granted' ? `<button onclick="enablePush()">🔔 Turn on notifications</button>` : ''}
-    <h2>Waiting for you (${d.mine.filter(i => !i.waiting_for_brain).length})</h2>
-    ${d.mine.length ? d.mine.map(i => card(i, true)).join('') : '<div class="empty">Nothing needs you right now ✨</div>'}
-    <h2>Ask the brain</h2>
-    <div class="card">
-      <textarea id="ask" placeholder="e.g. The checklist should show deadlines as a date">${esc(drafts.ask || '')}</textarea>
-      <button onclick="ask()">Send to the brain</button>
-      <div id="askok" class="ok"></div>
-    </div>
-    <h2>🔑 Give the brain a key</h2>
-    <div class="card">
-      <div class="mut">Goes straight to the server, never to GitHub. Answers above are public, keys are not.</div>
-      <input id="kname" placeholder="Name, e.g. VONAGE_API_KEY" autocapitalize="characters" autocomplete="off"
-        style="width:100%;font:16px inherit;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c1211;color:var(--fg)">
-      <input id="kval" type="password" placeholder="Value" autocomplete="off"
-        style="width:100%;font:16px inherit;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c1211;color:var(--fg)">
-      <button onclick="addKey()">Save key securely</button><div id="keyok" class="ok"></div>
-    </div>
-    <h2>What the brain is doing</h2>
-    <div class="card">
-      <div class="mut">Working on</div><ul>${(b.working_on || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li class="mut">idle</li>'}</ul>
-      <div class="mut">Recently merged · open PRs: ${b.open_prs ?? '–'}</div><ul>${(b.recently_merged || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <a href="/brain" target="_blank">Live brain view →</a> · <a href="/" target="_blank">Open the app →</a>
-    </div>
-    ${d.others.length ? `<details><summary>Other people's questions (${d.others.length})</summary>${d.others.map(i => card(i, false)).join('')}</details>` : ''}
-    <p class="mut" style="margin-top:24px">Updates every 20 s.</p>`;
-  if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+  const ios = /iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
+  const b = d.brain || {}, working = b.working_on || [];
+  document.getElementById('app').outerHTML = `<div id="app">
+    <div class="pad"><header>
+      <div><h1>Hi ${esc(me.name)}</h1><span class="chip">${esc(me.lane)} lane</span></div>
+      ${pushOk && Notification.permission !== 'granted' ? `<button class="bell" onclick="enablePush()">🔔 Notify me</button>` : ''}
+    </header>
+    ${ios ? `<p class="banner" style="margin-top:12px">For notifications: Share → Add to Home Screen, then open from there.</p>` : ''}
+    <div class="label"><span>Needs you</span>${open ? `<span class="count">${open}</span>` : ''}</div></div>
+    ${d.mine.length ? `<div class="rail">${d.mine.map(hotCard).join('')}</div>
+       ${d.mine.length > 1 ? `<div class="dots">${d.mine.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
+      : `<div class="clear">✓ Nothing needs you. The agents are working.</div>`}
+    <div class="pad">
+      <div class="label"><span>Tell the brain</span></div>
+      <div class="card">
+        <textarea id="ask" style="margin-top:0;min-height:110px" placeholder="Anything in plain words: what to build, fix or change next.">${esc(drafts.ask || '')}</textarea>
+        <button onclick="ask()">Send</button><div id="askok" class="sent"></div>
+      </div>
+      <div class="label"><span>Your requests</span><span style="letter-spacing:0;text-transform:none">${reqs.mine.length ? reqs.mine.filter(r => r.status === 'done').length + '/' + reqs.mine.length + ' done' : ''}</span></div>
+      ${reqs.mine.length ? reqs.mine.map(reqCard).join('') : '<div class="upd">Nothing yet. What you send above shows up here with live progress.</div>'}
+      ${reqs.team.length ? `<details id="teamreq" ${teamOpen ? 'open' : ''}><summary>Team requests (${reqs.team.length}) ›</summary><div style="margin-top:10px">${reqs.team.map(reqCard).join('')}</div></details>` : ''}
+      <div class="label"><span>Brain</span></div>
+      <div class="card">
+        <div class="status"><span class="pulse"></span><span>${working.length ? `Working on ${working.length} task${working.length > 1 ? 's' : ''}` : 'Idle'} · ${b.open_prs ?? 0} in review</span></div>
+        <details id="work" ${workOpen ? 'open' : ''}><summary>Show details ›</summary>
+          <ul>${working.map(x => `<li>${esc(x)}</li>`).join('') || '<li>nothing running</li>'}</ul>
+          ${(b.recently_merged || []).length ? `<div style="color:var(--mut);font-size:13px;margin-top:8px">Recently done</div><ul>${b.recently_merged.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        </details>
+        <div class="links"><a href="/" target="_blank">Open the app ↗</a><a href="/brain" target="_blank">Live brain ↗</a></div>
+      </div>
+      <details id="keys" ${keyOpen ? 'open' : ''} style="margin-top:22px"><summary>🔑 Add a key ›</summary>
+        <div class="card" style="margin-top:10px">
+          <input id="kname" placeholder="Name, e.g. VONAGE_API_KEY" autocapitalize="characters" autocomplete="off" value="${esc(drafts.kname || '')}">
+          <input id="kval" type="password" placeholder="Value" autocomplete="off" style="margin-top:8px">
+          <button onclick="addKey()">Save on the server</button><div id="keyok" class="sent"></div>
+        </div>
+      </details>
+    </div></div>`;
+  const r2 = document.querySelector('.rail');
+  if (r2) {
+    r2.scrollLeft = railPos;
+    const dots = [...document.querySelectorAll('.dots i')];
+    r2.addEventListener('scroll', () => {
+      const i = Math.round(r2.scrollLeft / (r2.firstElementChild.offsetWidth + 12));
+      dots.forEach((x, k) => x.classList.toggle('on', k === i));
+    }, {passive: true});
+    if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({inline: 'center', block: 'nearest'});
+      history.replaceState(null, '', location.pathname + location.search); }
+  }
 }
 
 async function answer(id, n) {
   const t = document.getElementById('t-' + id);
   if (!t.value.trim()) return;
-  t.nextElementSibling.disabled = true;
-  try { await api('answer', {n, text: t.value}); delete drafts[id]; t.value = ''; await load(); }
-  catch (e) { alert('Could not send: ' + e.message); t.nextElementSibling.disabled = false; }
-}
-
-async function addKey() {
-  const n = document.getElementById('kname'), v = document.getElementById('kval');
-  if (!n.value.trim() || !v.value.trim()) return;
-  try { await api('key', {name: n.value, value: v.value}); document.getElementById('keyok').textContent = 'Saved ✓ ' + n.value.toUpperCase() + ' (the app redeploys in a minute)'; n.value = ''; v.value = ''; }
-  catch (e) { alert('Could not save: ' + e.message); }
+  t.nextElementSibling.nextElementSibling.disabled = true;
+  try { await api('answer', {n, text: t.value}); delete drafts['t-' + id]; t.value = ''; t.blur(); await load(); }
+  catch (e) { alert(e.message); t.nextElementSibling.nextElementSibling.disabled = false; }
 }
 
 async function ask() {
   const t = document.getElementById('ask');
   if (!t.value.trim()) return;
-  try { const r = await api('ask', {text: t.value}); drafts.ask = ''; t.value = '';
-        document.getElementById('askok').innerHTML = 'Sent ✓ The brain is planning it. <a target="_blank" href="' + esc(r.url) + '">view</a>'; }
-  catch (e) { alert('Could not send: ' + e.message); }
+  try { await api('ask', {text: t.value}); drafts.ask = ''; t.value = ''; t.blur();
+        document.getElementById('askok').textContent = '✓ Sent. Track it under “Your requests”.'; setTimeout(load, 1500); }
+  catch (e) { alert(e.message); }
+}
+
+async function addKey() {
+  const n = document.getElementById('kname'), v = document.getElementById('kval');
+  if (!n.value.trim() || !v.value.trim()) return;
+  try { await api('key', {name: n.value, value: v.value});
+        document.getElementById('keyok').textContent = '✓ Saved ' + n.value.toUpperCase() + '. The app redeploys in a minute.';
+        n.value = ''; v.value = ''; drafts.kname = ''; }
+  catch (e) { alert(e.message); }
 }
 
 function b64(s) { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/'));
@@ -129,15 +212,14 @@ function b64(s) { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((
 async function enablePush() {
   try {
     const reg = await navigator.serviceWorker.register('/team/sw.js', {scope: '/team/'});
-    const perm = await Notification.requestPermission();
-    if (perm !== 'granted') { alert('Notifications were blocked. Allow them in your browser settings.'); return; }
+    if (await Notification.requestPermission() !== 'granted') { alert('Notifications are blocked. Allow them in your browser settings.'); return; }
     const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(vapid)});
-    await api('subscribe', sub.toJSON());
-    load();
+    await api('subscribe', sub.toJSON()); load();
   } catch (e) { alert('Could not turn on notifications: ' + e.message); }
 }
 
 (async () => {
+  const app = document.getElementById('app');
   if (!TOKEN) { app.innerHTML = '<p class="banner">Open your personal link from Ricards.</p>'; return; }
   try { const r = await api('me'); me = r.user; vapid = r.vapid; }
   catch (e) { app.innerHTML = '<p class="banner">This link is not valid. Ask Ricards for yours.</p>'; return; }
