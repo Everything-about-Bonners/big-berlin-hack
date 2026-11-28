@@ -15,8 +15,7 @@ def test_kg1_twins_arrived(client):
     bad = client.post(f"/api/cases/{case_id}/form", json={"fields": {"tax_id": "12345"}})
     assert bad.status_code == 422
 
-    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
-                                          "password": "password123", "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     auth = {"Authorization": f"Bearer {ok['token']}"}
 
@@ -41,8 +40,7 @@ def test_wohngeld_rent_went_up(client):
     bad = client.post(f"/api/cases/{case_id}/form", json={"fields": {"bank_details": "DE123"}})
     assert bad.status_code == 422
 
-    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser_wohngeld",
-                                          "password": "password123", "phone": "+49000000001"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000001"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     auth = {"Authorization": f"Bearer {ok['token']}"}
 

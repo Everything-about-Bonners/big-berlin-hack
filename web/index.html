@@ -160,7 +160,7 @@
                 <label class="bc-field" style="grid-column: span 2;"><span>Mobile number (for 2FA)</span><input id="phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
               </div>
               <div class="bc-row" style="margin-top: 1.5rem">
-                <button type="button" id="btn-secure-back" class="bc-ghost">Back to graphs</button>
+                <button type="button" id="back-to-graphs-start" class="bc-ghost">Back to graphs</button>
                 <button type="submit" id="btn-verify-start" class="bc-pill">Create / Log in</button>
               </div>
             </form>
@@ -169,6 +169,7 @@
               <div class="bc-codes" id="code-boxes"></div>
               <input type="hidden" id="code">
               <div class="bc-row">
+                <button type="button" id="btn-verify-back" class="bc-ghost">Back</button>
                 <span class="bc-faint-text" id="resend"></span>
                 <div class="bc-row">
                   <button id="btn-verify-check" class="bc-pill">Unlock</button>

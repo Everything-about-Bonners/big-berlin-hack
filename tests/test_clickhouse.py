@@ -16,6 +16,7 @@ class FakeClickHouse:
     def __init__(self):
         self.cases: dict[str, dict] = {}
         self.reminders: list[dict] = []
+        self.accounts: dict[str, dict] = {}
         self.ddl: list[str] = []
         self.headers: dict = {}
 
@@ -35,7 +36,18 @@ class FakeClickHouse:
         if q.startswith("INSERT INTO reminders"):
             self.reminders += [json.loads(line) for line in body.splitlines()]
             return httpx.Response(200)
+        if q.startswith("INSERT INTO accounts"):
+            row = json.loads(body)
+            self.accounts[row["username"]] = row
+            return httpx.Response(200)
         assert request.url.params["select_sequential_consistency"] == "1"
+        if "FROM accounts FINAL WHERE username" in q:
+            un = request.url.params["param_un"]
+            row = self.accounts.get(un)
+            if not row:
+                return httpx.Response(200, text="")
+            payload = {"username": row["username"], "password_hash": row["password_hash"], "phone": row["phone"]}
+            return httpx.Response(200, text=json.dumps(payload) + "\n")
         if "FROM reminders FINAL WHERE status = 'scheduled'" in q:
             param_now = request.url.params["param_now"]
             cids = []
@@ -279,4 +291,17 @@ def test_insights_stub(monkeypatch):
     assert res["questions_per_city"] == {"Berlin": 1}
     assert res["median_answer_time_ms"] == 950
     assert res["top_missing_documents"] == {"income_proof": 1}
+
+
+def test_accounts_round_trip(fake):
+    client = httpx.Client(transport=httpx.MockTransport(fake))
+    assert clickhouse.get_account("nonexistent", client=client) is None
+    clickhouse.write_account("alice", "hash123", "+4912345678", client=client)
+    acc = clickhouse.get_account("alice", client=client)
+    assert acc is not None
+    assert acc["username"] == "alice"
+    assert acc["password_hash"] == "hash123"
+    assert acc["phone"] == "+4912345678"
+    assert re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}", fake.accounts["alice"]["updated_at"])
+
 

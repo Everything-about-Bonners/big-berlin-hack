@@ -151,16 +151,13 @@ def test_form_is_partial_update_and_phone_is_bound(client):
     client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
     p = client.post(f"/api/cases/{case_id}/form", json={"fields": {"birth_date": "1991-01-01"}}).json()
     assert {f["key"]: f["status"] for f in p["fields"]}["family_name"] == "filled"
-    client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
-                                          "password": "password123", "phone": "+49000000000"})
-    r = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser2",
-                                          "password": "password123", "phone": "+49111111111"})
+    client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"})
+    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49111111111"})
     assert r.status_code == 409
 
 
 def test_validation_errors_do_not_echo_input(client):
-    r = client.post("/api/verify/start", json={"case_id": "x", "username": "testuser",
-                                     "password": "password123", "phone": "+49123456789012345678901"})
+    r = client.post("/api/verify/start", json={"case_id": "x", "phone": "+49123456789012345678901"})
     assert r.status_code == 422 and "+49123456789012345678901" not in r.text
 
 

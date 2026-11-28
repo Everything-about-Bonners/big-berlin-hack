@@ -1,9 +1,9 @@
 """API contract models. These mirror docs/ARCHITECTURE.md "Contracts".
 Changing a model = contract change = its own PR reviewed by core + experience."""
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Source(BaseModel):
@@ -136,9 +136,15 @@ class FormPreview(BaseModel):
 
 class VerifyStart(BaseModel):
     case_id: str
-    username: str = Field(min_length=3, max_length=50)
-    password: str = Field(min_length=8)
+    username: str | None = Field(default=None, min_length=3, max_length=50)
+    password: str | None = Field(default=None, min_length=8)
     phone: str = Field(min_length=6, max_length=20, description="E.164, e.g. +4915112345678")
+
+    @model_validator(mode="after")
+    def validate_credentials(self) -> Self:
+        if (self.username is None) ^ (self.password is None):
+            raise ValueError("both username and password must be provided if either is present")
+        return self
 
 
 class VerifyStartResponse(BaseModel):

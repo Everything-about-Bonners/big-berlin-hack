@@ -105,8 +105,7 @@ def test_timeout_falls_back_to_stub_gracefully(fake_vonage, client):
 
     case_id = client.post("/api/ask", json={"message": "Ich ziehe von Bonn nach Berlin."}).json()["case_id"]
     fake_vonage(boom)
-    r = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser_timeout",
-                                          "password": "password123", "phone": PHONE})
+    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": PHONE})
     assert r.status_code == 200
     assert r.json()["request_id"].startswith("stub-")
     assert r.json()["mode"] == "stub (fallback)" 

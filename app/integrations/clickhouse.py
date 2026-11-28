@@ -186,9 +186,10 @@ def get_account(username: str, client: httpx.Client | None = None) -> dict[str, 
         return None if account is None else {**account}
 
 def write_account(username: str, password_hash: str, phone: str, client: httpx.Client | None = None) -> None:
+    now_iso = _now()
     if _live():
         _ensure_schema(client)
-        row = {"username": username, "password_hash": password_hash, "phone": phone, "updated_at": _now()}
+        row = {"username": username, "password_hash": password_hash, "phone": phone, "updated_at": _ch_dt(now_iso)}
         _post("INSERT INTO accounts FORMAT JSONEachRow", body=json.dumps(row, ensure_ascii=False),
               params=ASYNC_WAIT, client=client)
     else:
@@ -197,7 +198,7 @@ def write_account(username: str, password_hash: str, phone: str, client: httpx.C
                 "username": username,
                 "password_hash": password_hash,
                 "phone": phone,
-                "updated_at": _now()
+                "updated_at": now_iso
             }
 
 def create_case(data: dict[str, Any], client: httpx.Client | None = None, case_id: str | None = None) -> str:

@@ -668,7 +668,15 @@ if (typeof document !== "undefined" && $("stage")) {
     status.textContent = text;
   }
 
-  $("btn-secure-back").addEventListener("click", closePane);
+  const btnVerifyBack = $("btn-verify-back");
+  if (btnVerifyBack) {
+    btnVerifyBack.addEventListener("click", () => {
+      clearInterval(resendTimer);
+      $("verify-check").classList.add("hidden");
+      $("verify-start").classList.remove("hidden");
+      setSecureStatus("", "info");
+    });
+  }
 
   $("verify-start").addEventListener("submit", guarded(async (ev) => {
     ev.preventDefault();
@@ -689,6 +697,9 @@ if (typeof document !== "undefined" && $("stage")) {
       $("verify-check").classList.remove("hidden");
       codeBoxes(live ? 4 : 6); // Vonage Verify sends 4 digits; the stub accepts 123456
       startResend();
+    } catch (err) {
+      setSecureStatus(err.message, "error");
+      throw err;
     } finally {
       btn.textContent = "Create / Log in";
       btn.disabled = false;
