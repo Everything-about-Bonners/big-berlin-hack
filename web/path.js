@@ -659,6 +659,12 @@ if (typeof document !== "undefined" && $("stage")) {
       );
       $("pdf-link").href = p.pdf_url;
       renderOfficialDocs("official-docs", "official-pdf-btn", p.documents); // real government PDFs, if any
+      renderNextSteps("review-next-steps", p.next_steps);
+      const apptBtn = $("review-appt-link");
+      if (apptBtn) {
+        apptBtn.href = p.appointment_url || "#";
+        apptBtn.classList.toggle("hidden", !p.appointment_url);
+      }
       loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the review
     } catch (e) { rows.replaceChildren(); caseError(e); }
   }
