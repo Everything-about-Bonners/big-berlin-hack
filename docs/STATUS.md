@@ -17,6 +17,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:45 #83 Form refactored to a step-by-step wizard (auto-saves each section).
 
 The demo owner reads this every hour to decide what goes into the demo.
+- (now) #122 Head: unstuck and merged the 6 PRs (#53, #52, #62, #68, #69, #58) on hold.
 - (now) #32 Pitch scripts: 5-minute pitch and 2-minute video drafted in docs/pitch/.
 
 - 15:05 #19 UI polish: one Stub/Live badge (names the stubbed integrations, stays correct after asking) and a clear "you submit it yourself" footer.
