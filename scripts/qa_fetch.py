@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import json
 import time
-import urllib.request
 import urllib.error
+import urllib.request
 from pathlib import Path
 
 LIVE_URL = "https://35-234-86-120.sslip.io/api/ask"
