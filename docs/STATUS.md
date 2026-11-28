@@ -1,4 +1,5 @@
 # Status
+- Sat 23:20 #498 #472: Bug: Preset prompt pills (Berlin, Kindergeld, Wohngeld) were lost in the main page redesign
 - Sat 23:19 #477 Fix scrolling in the follow-up chat
 - Sat 23:19 #496 QA fix: Prevent title overflow on mobile
 - Sat 23:12 #469 Refine language selector arrow
