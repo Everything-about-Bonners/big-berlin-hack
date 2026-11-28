@@ -403,8 +403,23 @@ if ($("case-app")) {
       }));
     }
 
+    $("case-reminders").className = "reminder-list";
     $("case-reminders").replaceChildren(...c.reminders.map((r) => {
-      return el("li", {}, `${new Date(r.send_at).toLocaleString()}: ${r.text} (${r.status})`);
+      const dateStr = new Date(r.send_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+      
+      const icon = el("span", { class: "reminder-sms-icon" }, "SMS");
+      const dateEl = el("span", { class: "reminder-date" });
+      dateEl.append(icon, " " + dateStr);
+      
+      const statusBadge = el("span", { class: `badge status-${r.status.toLowerCase()}` }, r.status);
+      const header = el("div", { class: "reminder-header" });
+      header.append(dateEl, statusBadge);
+      
+      const body = el("div", { class: "reminder-body" }, `"${r.text}"`);
+      
+      const li = el("li", { class: "reminder-card" });
+      li.append(header, body);
+      return li;
     }));
 
     if (c.preview) {
