@@ -119,8 +119,25 @@ function buildSteps(r) {
   return steps;
 }
 
+// "Do it directly" (GET /api/actions): which map node shows which action. appointment -> the appointment node;
+// register/form/account -> the form node. No such node -> the first checklist step (never lost, never doubled).
+function actionsFor(steps, actions) {
+  const out = {};
+  const first = (steps || []).find((n) => n.item && n.type === "step") || (steps || []).find((n) => n.item);
+  const appt = (steps || []).find((n) => n.type === "appointment");
+  const form = (steps || []).find((n) => n.id === "form");
+  for (const a of actions || []) {
+    const node = (a.step === "appointment" ? appt : form) || first;
+    if (node) (out[node.id] = out[node.id] || []).push(a);
+  }
+  return out;
+}
+
+// tel: link from a phone number as written on the page ("(030) 115" -> "tel:030115").
+const telHref = (v) => `tel:${String(v).replace(/(?!^\+)[^\d]/g, "")}`;
+
 if (typeof module !== "undefined") {
-  module.exports = { buildSteps, hasAgreedToTerms, setAgreedToTerms, hasAgreed, setAgreed, resetAgreed }; // for tests/test_path_steps.py
+  module.exports = { buildSteps, actionsFor, telHref, hasAgreedToTerms, setAgreedToTerms, hasAgreed, setAgreed, resetAgreed }; // for tests/test_path_steps.py
 }
 
 if (typeof document !== "undefined" && $("stage")) {
@@ -414,6 +431,63 @@ if (typeof document !== "undefined" && $("stage")) {
     graph.classList.remove("hidden");
     paint(); layout(P.o);
     if (animateIn) enter();
+    loadActions();
+  }
+
+  // ---------- "Do it directly": direct actions for the city (lazy, never blocks the map) ----------
+  const directFor = (n) => (n && P.r?._actions ? actionsFor(P.steps, P.r._actions.list)[n.id] || [] : []);
+
+  async function loadActions() {
+    const sit = P.r?.situation || {};
+    if (!sit.to_city || !sit.service || P.r._actions || P.r === P.actionsFor) return;
+    P.actionsFor = P.r; // one request per case
+    if (window.bcConfigReady) await window.bcConfigReady.catch(() => null);
+    if (window.bcFlag && !window.bcFlag("direct_actions")) return; // turned off in the admin dashboard
+    const r = P.r, ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const q = new URLSearchParams({ city: sit.to_city, service: sit.service });
+      const res = await fetch(`/api/actions?${q}`, { signal: ctrl.signal });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (P.r !== r || !Array.isArray(data.actions)) return; // a new question was asked meanwhile
+      r._actions = { list: data.actions, mode: data.mode };
+      save();
+      if (P.open) { const n = P.steps[P.active]; renderDirect($(n.id === "form" ? "form-direct" : "item-direct"), directFor(n)); if (n.type === "appointment") fillItem(n); }
+    } catch (_) { /* slow or failed: the panes stay exactly as before */ } finally { clearTimeout(timer); }
+  }
+
+  function renderDirect(box, list) {
+    if (!box) return;
+    const safe = (list || []).filter((a) => {
+      if (!["online_service", "account", "booking"].includes(a.kind)) return Boolean(a.value);
+      try { return new URL(a.value).protocol === "https:"; } catch (_) { return false; }
+    });
+    box.hidden = !safe.length;
+    if (!safe.length) { box.replaceChildren(); return; }
+    const rows = safe.map((a) => {
+      const row = el("li", { class: `bc-direct-item k-${a.kind}` });
+      let main;
+      if (["online_service", "account", "booking"].includes(a.kind)) {
+        main = el("a", { class: "bc-ghost bc-ink bc-direct-btn", href: a.value, target: "_blank", rel: "noopener noreferrer" }, `${a.label} ↗`);
+      } else if (a.kind === "phone") {
+        main = el("span", { class: "bc-direct-text" });
+        main.append(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("a", { class: "bc-link", href: telHref(a.value) }, a.value));
+      } else {
+        main = el("span", { class: "bc-direct-text" });
+        main.append(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("span", {}, a.value));
+      }
+      main.dataset.noI18n = "1";
+      let host = "";
+      try { host = new URL(a.source.url).host.replace(/^www\./, ""); } catch (_) { /* keep empty */ }
+      const src = el("a", { class: "bc-direct-src", href: a.source.url, target: "_blank", rel: "noopener" }, `found on ${host} · as of ${a.source.as_of}`);
+      row.append(main, src);
+      return row;
+    });
+    const list_ = el("ul", { class: "bc-direct-list" });
+    list_.append(...rows);
+    box.replaceChildren(el("div", { class: "bc-mono bc-label" }, "DO IT DIRECTLY"), list_,
+      el("p", { class: "bc-faint-text" }, "Links, numbers and addresses copied from the official pages. We never book or submit anything for you."));
   }
 
   const status = (i) => (i < P.cur ? "done" : i === P.cur ? "cur" : "up");
@@ -641,12 +715,16 @@ if (typeof document !== "undefined" && $("stage")) {
     $("item-detail").textContent = item.detail;
     const actions = [];
     if (n.type === "appointment") {
-      let url = APPOINTMENT_URL;
-      try { url = new URL(item.sources?.[0]?.url || APPOINTMENT_URL).href; } catch (_) { /* AI-provided url: fall back */ }
-      actions.push(el("a", { class: "bc-ghost bc-ink", href: url, target: "_blank", rel: "noopener" }, `Book on ${new URL(url).host} ↗`),
-        el("span", { class: "bc-faint-text" }, "We never book for you."));
+      // A verified booking page from "Do it directly" replaces the generic link (it is shown in the block below).
+      if (!directFor(n).some((a) => a.kind === "booking")) {
+        let url = APPOINTMENT_URL;
+        try { url = new URL(item.sources?.[0]?.url || APPOINTMENT_URL).href; } catch (_) { /* AI-provided url: fall back */ }
+        actions.push(el("a", { class: "bc-ghost bc-ink", href: url, target: "_blank", rel: "noopener" }, `Book on ${new URL(url).host} ↗`),
+          el("span", { class: "bc-faint-text" }, "We never book for you."));
+      }
     }
     $("item-actions").replaceChildren(...actions);
+    renderDirect($("item-direct"), directFor(n));
     $("item-sources").replaceChildren(...(item.sources || []).map((s) => {
       const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
       a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
@@ -685,6 +763,7 @@ if (typeof document !== "undefined" && $("stage")) {
       }));
     }
     syncForm();
+    renderDirect($("form-direct"), directFor(P.steps[P.active]));
   }
   function syncForm() {
     const fields = editableFields();

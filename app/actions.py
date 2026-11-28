@@ -137,7 +137,8 @@ def checked(city_k: str, service: str) -> list[CityAction]:
         return []
     return [CityAction(kind=a["kind"], label=a["label"], value=a["value"], step=a["step"],
                        source=Source(title=a["source"][0], url=a["source"][1], as_of=stub_data.ACTIONS_AS_OF))
-            for a in stub_data.BERLIN_ACTIONS.get(service, [])]
+            for a in stub_data.BERLIN_ACTIONS.get(service, [])
+            if is_official(a["source"][1]) and (a["kind"] not in URL_KINDS or is_official(a["value"]))]
 
 
 def _merge(first: list[CityAction], more: list[CityAction]) -> list[CityAction]:

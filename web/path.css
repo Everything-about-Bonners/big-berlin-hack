@@ -446,3 +446,14 @@ a { color: var(--ink); }
 /* "How I found this": one search per line */
 .bc-queries{display:block;list-style:disc;margin:0 0 16px;padding-inline-start:20px;font:400 15px/1.5 var(--sans)}
 .bc-queries li{display:list-item;margin:2px 0;overflow-wrap:anywhere}
+
+/* "Do it directly": verified direct actions per city (GET /api/actions) */
+.bc-direct { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+.bc-direct[hidden] { display: none; }
+.bc-direct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bc-direct-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.bc-direct-btn { background: var(--surface); overflow-wrap: anywhere; }
+.bc-direct-text { font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.bc-direct-k { color: var(--muted); }
+.bc-direct-src { font-size: 12px; color: var(--faint); text-decoration: none; overflow-wrap: anywhere; }
+.bc-direct-src:hover { text-decoration: underline; }

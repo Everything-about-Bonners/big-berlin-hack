@@ -169,3 +169,15 @@ def test_berlin_live_uses_hand_checked_set_without_credits(live, client):
     b = client.get("/api/actions", params={"city": "Berlin", "service": "anmeldung"}).json()
     assert b["mode"] == "live (hand-checked)" and len(b["actions"]) == 5
     assert live == {"search": 0, "extract": 0, "gemini": 0}
+
+
+def test_hand_checked_set_respects_the_live_allowlist(monkeypatch):
+    from app import domains
+    monkeypatch.setattr(domains, "settings", lambda: {**domains.DEFAULT_SETTINGS,
+                                                      "official_domains": ["berlin.de", "service.berlin.de"]})
+    domains._settings_cache.clear()
+    try:
+        kinds = [a.kind for a in actions.checked("berlin", "anmeldung")]
+        assert "online_service" not in kinds and "booking" in kinds      # gemeinsamonline.de not on that list
+    finally:
+        domains._settings_cache.clear()

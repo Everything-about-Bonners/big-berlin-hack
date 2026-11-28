@@ -131,3 +131,39 @@ def test_agreement_storage_helpers():
         "afterUnsetToTerms": False,
     }
 
+
+
+def node_call(expr: str):
+    script = f"const m = require({json.dumps(str(ROOT / 'web' / 'path.js'))});" \
+             f"process.stdout.write(JSON.stringify({expr}));"
+    return json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+def act(kind, step):
+    return {"kind": kind, "label": kind, "value": "x", "step": step, "source": {"url": "https://berlin.de/"}}
+
+
+DIRECT = [act("online_service", "register"), act("account", "account"), act("booking", "appointment"),
+          act("phone", "appointment")]
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_actions_for_maps_steps_to_nodes():
+    got = node_call(f"m.actionsFor(m.buildSteps({json.dumps(ANMELDUNG)}), {json.dumps(DIRECT)})")
+    assert {k: [a["kind"] for a in v] for k, v in got.items()} == {
+        "form": ["online_service", "account"], "c-appointment": ["booking", "phone"]}
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_actions_for_without_form_or_appointment_uses_first_step():
+    no_form = {**ANMELDUNG, "form_id": None,
+               "checklist": [item("register", "Register your address"), item("bring", "Bring your passport")]}
+    got = node_call(f"m.actionsFor(m.buildSteps({json.dumps(no_form)}), {json.dumps(DIRECT)})")
+    assert list(got) == ["c-register"] and len(got["c-register"]) == 4          # nothing lost
+    assert node_call("m.actionsFor([], [])") == {}
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_tel_href():
+    assert node_call('["(030) 115", "+49 40 4279-09867", "0341 115"].map(m.telHref)') == \
+        ["tel:030115", "tel:+494042790986" + "7", "tel:0341115"]
