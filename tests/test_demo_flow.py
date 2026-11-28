@@ -451,3 +451,26 @@ def test_kindergeld_and_wohngeld_fixtures(client):
     wohngeld_body = r_wohngeld.json()
     assert wohngeld_body["situation"]["service"] == "wohngeld"
     assert wohngeld_body["form_id"] == "wohngeld"
+
+
+def test_official_pdf_stretch_goal(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+
+    # Bind phone number so verification is required for PDF
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+
+    # Verify sensitive data guard prevents access without token
+    res_no_token = client.get(f"/api/cases/{case_id}/pdf?type=official")
+    assert res_no_token.status_code == 401
+
+    # Complete verification to get token
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    assert ok["verified"] is True
+    token = ok["token"]
+
+    # Access official PDF with token and validate content type
+    res_with_token = client.get(f"/api/cases/{case_id}/pdf?type=official", headers={"Authorization": f"Bearer {token}"})
+    assert res_with_token.status_code == 200
+    assert res_with_token.headers["content-type"] == "application/pdf"
+    assert res_with_token.content.startswith(b"%PDF")
+
