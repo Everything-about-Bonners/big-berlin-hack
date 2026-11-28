@@ -125,7 +125,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 /* Split View for Preview */
 .split-view { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .pane-table { flex: 1; min-width: 300px; }
-.pane-pdf { flex: 1; min-width: 300px; display: flex; flex-direction: column; }
+.pane-pdf { flex: 1; min-width: 300px; display: flex; flex-direction: column; position: relative; }
 #pdf-frame { width: 100%; height: 500px; border: 1px solid #e2e8f0; border-radius: .5rem; }
 
 /* Legend */
@@ -179,6 +179,26 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .badge.status-scheduled { background: #e0e7ff; color: #4338ca; }
 .badge.status-sent { background: #dcfce3; color: #166534; }
 .badge.status-failed { background: #fee2e2; color: #991b1b; }
+
+/* PDF Loading State */
+.pdf-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: .5rem;
+  background: #f8fafc;
+  z-index: 5;
+}
+.pdf-loading.hidden, #pdf-loading.hidden { display: none; }
+.spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--teal); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
 @media print {
   header, footer, button, .demo-actions {

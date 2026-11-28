@@ -140,15 +140,46 @@ function protectPdfLink(id) {
 // The iframe can't send the Bearer token either, so once verified load the PDF as a blob.
 async function loadPdfFrame(url) {
   const frame = $("pdf-frame");
+  const loading = $("pdf-loading");
   if (!frame) return;
-  if (!state.token) { frame.src = url; return; }
+
+  if (loading) {
+    loading.classList.remove("hidden");
+  }
+
+  let done = false;
+  let fallback = null;
+  const hideLoading = () => {
+    if (done) return;
+    done = true;
+    if (fallback) clearTimeout(fallback);
+    if (loading) loading.classList.add("hidden");
+  };
+
+  frame.onload = hideLoading;
+  frame.onerror = hideLoading;
+
+  if (!state.token) {
+    // PDF rendering in Chromium/Safari often does not fire iframe onload.
+    // Ensure the loading indicator is dismissed once loaded or via fallback.
+    fallback = setTimeout(hideLoading, 1500);
+    frame.src = url;
+    return;
+  }
+
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
     if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
     frame.src = URL.createObjectURL(await res.blob());
-  } finally { clearTimeout(timer); }
+    hideLoading();
+  } catch (e) {
+    hideLoading();
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function loadForm() {
