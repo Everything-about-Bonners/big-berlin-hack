@@ -58,3 +58,29 @@ def test_no_form_means_no_form_secure_review_steps():
     steps = build({"situation": {"service": "other"}, "form_id": "not-supported",
                    "checklist": [item("a", "Call the Finanzamt")]})
     assert [s["id"] for s in steps] == ["goal", "c-a", "end"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_has_agreed_to_terms_and_set_agreed_to_terms():
+    path_js = json.dumps(str(ROOT / "web" / "path.js"))
+    script = f"""
+    const store = new Map();
+    global.localStorage = {{
+      getItem: (k) => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k)
+    }};
+    const {{ hasAgreedToTerms, setAgreedToTerms }} = require({path_js});
+    const results = [];
+    results.push(hasAgreedToTerms());
+    setAgreedToTerms(true);
+    results.push(hasAgreedToTerms());
+    setAgreedToTerms(false);
+    results.push(hasAgreedToTerms());
+    global.localStorage.setItem('bc-agreed', '1');
+    results.push(hasAgreedToTerms());
+    process.stdout.write(JSON.stringify(results));
+    """
+    res = json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert res == [False, True, False, True]
+

@@ -8,7 +8,7 @@ const APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/";
 
 function hasAgreedToTerms() {
   try {
-    return localStorage.getItem(TERMS_KEY) === "true";
+    return localStorage.getItem(TERMS_KEY) === "true" || localStorage.getItem("bc-agreed") === "1";
   } catch (e) {
     return false;
   }
@@ -18,8 +18,10 @@ function setAgreedToTerms(value) {
   try {
     if (value) {
       localStorage.setItem(TERMS_KEY, "true");
+      localStorage.setItem("bc-agreed", "1");
     } else {
       localStorage.removeItem(TERMS_KEY);
+      localStorage.removeItem("bc-agreed");
     }
   } catch (e) {
     // catch exceptions silently
@@ -102,7 +104,7 @@ if (typeof module !== "undefined") module.exports = { buildSteps, hasAgreedToTer
 
 if (typeof document !== "undefined" && $("stage")) {
   if (new URLSearchParams(window.location.search).has("reset_terms")) {
-    try { localStorage.removeItem("bc-agreed"); } catch (_) {}
+    setAgreedToTerms(false);
   }
 
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -143,7 +145,7 @@ if (typeof document !== "undefined" && $("stage")) {
     if (cb && btn) {
       cb.addEventListener("change", (e) => { btn.disabled = !e.target.checked; });
       btn.addEventListener("click", () => {
-        try { localStorage.setItem("bc-agreed", "1"); } catch (_) {}
+        setAgreedToTerms(true);
         agreeStep.classList.add("hidden");
         showGraph(true);
       });
@@ -180,9 +182,7 @@ if (typeof document !== "undefined" && $("stage")) {
       think.classList.add("hidden");
       save();
       const agreeStep = $("step-agree");
-      let agreed = false;
-      try { agreed = localStorage.getItem("bc-agreed") === "1"; } catch (_) {}
-      if (agreeStep && !agreed) {
+      if (agreeStep && !hasAgreedToTerms()) {
         P.phase = "agree";
         agreeStep.classList.remove("hidden");
       } else {
