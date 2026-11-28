@@ -1,4 +1,5 @@
 # Status
+- Sat 22:19 #460 #458: Sync pitch scripts and BRIEF.md with new account creation UI
 - Sat 22:12 #457 #456: Fix unmatched closing div tags in chat widget
 - Sat 22:09 #449 QA fix: prevent workspace pane from overflowing on mobile and deduplicate search transparency URLs
 - Sat 22:05 #443 QA fix: Fix incorrect source injections for cities other than Berlin
