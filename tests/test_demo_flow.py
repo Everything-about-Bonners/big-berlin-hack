@@ -85,7 +85,9 @@ def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
 
 def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
-    for var in ("GEMINI_API_KEY", "TAVILY_API_KEY", "CLICKHOUSE_HOST"):
+    from app.integrations import clickhouse
+    monkeypatch.setattr(clickhouse, "IMPLEMENTED", False)
+    for var in ("GEMINI_API_KEY", "TAVILY_API_KEY"):
         monkeypatch.delenv(var, raising=False)
     assert client.post("/api/ask", json={"message": "I moved to Berlin"}).status_code == 200
 
