@@ -1,4 +1,5 @@
 # Status
+- Sat 18:25 #237 #226: Gracefully fallback on voice endpoints when gradium is down
 - Sat 18:24 #281 #274: Experience Polish: Support 'Fill demo case' for Kindergeld and Wohngeld forms
 - Sat 18:23 #282 #273: Proof: Add e2e test for Gradium voice stretch goal
 - Sat 18:23 #280 #276: Experience Polish: Add loading state to follow-up Q&A on the case page
