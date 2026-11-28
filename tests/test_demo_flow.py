@@ -250,8 +250,10 @@ def test_out_of_scope_question_is_refused(client, monkeypatch):
 
 def test_gemini_timeout_is_within_budget(client, monkeypatch):
     import time
-    from app.integrations import gemini
+
     from fastapi import HTTPException
+
+    from app.integrations import gemini
 
     timeouts_requested = []
 
