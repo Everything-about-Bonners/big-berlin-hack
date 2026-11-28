@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1413">
+<meta name="robots" content="noindex">
+<title>Admin · BureauCat</title>
+<style>
+:root{--bg:#0e1413;--card:#161f1e;--line:#25312f;--fg:#eef3f2;--mut:#8d9e9b;--acc:#4fc2b8;--btn:#0f766e;
+  --hot:#f5a524;--hotbg:#2a2111;--bad:#f07167;--badbg:#2b1514;--ok:#5fd39a;--okbg:#13291f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,system-ui,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 12px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 40px) max(14px,env(safe-area-inset-left))}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+h2{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.mut{color:var(--mut);font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+nav a:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;scroll-margin-top:56px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.kpi{background:#0f1716;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.kpi b{display:block;font-size:19px;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:12px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:#1f2b29;color:var(--acc);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--hotbg);color:var(--hot)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}
+th{color:var(--mut);font-weight:500}
+button{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:#fff;padding:8px 13px;cursor:pointer}
+button.ghost{background:none;color:var(--fg);border-color:var(--line)}
+button.danger{background:none;color:var(--bad);border-color:#6b2b27}
+button.small{font-size:12px;padding:5px 9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;font-size:15px;background:#0f1716;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:90px}
+label.sw{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+label.sw input{width:20px;height:20px;accent-color:var(--acc)}
+.field{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.field input,.field select{width:100%}
+.langs{display:flex;flex-wrap:wrap;gap:6px}.langs label{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
+pre,.log{font:12px/1.45 ui-monospace,Menlo,monospace;background:#0b100f;border:1px solid var(--line);border-radius:10px;padding:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:55vh;margin:8px 0 0}
+.log div.e{color:var(--bad);background:#1c0f0e}
+.steps div{padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.small{font-size:12px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#e9f6f4;color:#06201d;
+  padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw}
+#toast.show{opacity:1}#toast.err{background:#ffd9d5;color:#3b0c08}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(92vw,440px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#login{max-width:420px;margin:12vh auto 0}
+#login input{width:100%;margin-top:8px}
+</style></head>
+<body>
+<form id="login" class="card" hidden autocomplete="on">
+  <h1>🛠 BureauCat admin</h1>
+  <p class="mut">Log in with the admin token.</p>
+  <input id="login-name" name="username" placeholder="Your name (for the audit log)" maxlength="40" autocomplete="username">
+  <input id="login-token" name="password" type="password" placeholder="Admin token" autocomplete="current-password" required>
+  <div class="row" style="margin-top:12px"><button type="submit">Log in</button><span id="login-err" class="mut"></span></div>
+</form>
+<div id="app" hidden>
+<header><div><h1>🛠 Admin</h1><div class="mut" id="who">BureauCat control room</div></div>
+  <div class="row"><a class="mut" href="/" target="_blank" rel="noopener">App ↗</a><button class="ghost small" data-click="logout">Log out</button></div></header>
+<nav><a href="#overview">Overview</a><a href="#config">App config</a><a href="#keys">Keys</a><a href="#ops">Ops</a><a href="#logs">Logs</a><a href="#content">Content</a><a href="#audit">Audit</a></nav>
+<main class="grid">
+  <section class="card" id="overview"><div class="shead"><h2>📊 Overview</h2><span class="mut" id="ov-time"></span></div><div id="ov">Loading…</div></section>
+  <section class="card" id="ops"><div class="shead"><h2>🚀 Ops actions</h2></div>
+    <div class="row">
+      <button data-click="act" data-arg="deploy" data-confirm="Deploy origin/main now? (zero downtime, ~1–3 min)">Deploy main</button>
+      <button class="ghost" data-click="act" data-arg="smoke">Run e2e smoke check</button>
+      <button class="ghost" data-click="act" data-arg="restart" data-confirm="Restart the app containers? (blue/green, no downtime)">Restart app</button>
+      <button class="ghost" data-click="act" data-arg="clear_cache" data-confirm="Delete all cached answers? The next questions will be slower until the cache is warm again.">Clear answer cache</button>
+      <button class="danger" data-click="act" data-arg="rollback" data-confirm="Roll back to the previous image? Live switches to the older version until the next deploy.">Roll back</button>
+    </div>
+    <div id="job" class="mut" style="margin-top:10px">No action running.</div></section>
+  <section class="card" id="config"><div class="shead"><h2>⚙️ App config <span class="pill">live, no redeploy</span></h2><span class="mut" id="cfg-upd"></span></div><div id="cfg">Loading…</div></section>
+  <section class="card" id="keys"><div class="shead"><h2>🔑 Keys</h2><span class="mut">values are never shown</span></div><div id="ks">Loading…</div>
+    <div class="row" style="margin-top:10px"><input id="k-name" placeholder="KEY_NAME" style="width:170px;text-transform:uppercase" autocomplete="off">
+      <input id="k-val" type="password" placeholder="value (hidden)" style="flex:1;min-width:140px" autocomplete="new-password">
+      <button data-click="keySave">Save key</button></div>
+    <div class="mut small" style="margin-top:6px" id="ks-note"></div></section>
+  <section class="card" id="logs"><div class="shead"><h2>📜 App logs</h2>
+    <div class="row"><input id="lf" placeholder="Filter…" style="width:140px"><label class="mut"><input type="checkbox" id="lerr"> errors only</label><button class="ghost" data-click="loadLogs">Refresh</button></div></div>
+    <div class="mut small" id="lmeta"></div><div class="log" id="lg">Loading…</div></section>
+  <section class="card" id="content"><div class="shead"><h2>📄 Content</h2></div><div id="ct">Loading…</div></section>
+  <section class="card" id="audit"><div class="shead"><h2>🧾 Audit log</h2><button class="ghost" data-click="loadAudit">Refresh</button></div><div id="au">Loading…</div></section>
+</main>
+</div>
+<div id="toast"></div>
+<dialog id="dlg"><p id="dlg-t" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="dlg-no">Cancel</button><button id="dlg-yes">Yes, do it</button></div></dialog>
+<script src="/admin/admin.js"></script>
+</body></html>

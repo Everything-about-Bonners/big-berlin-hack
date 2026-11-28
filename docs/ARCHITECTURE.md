@@ -32,7 +32,8 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Demo data + simulator | `fixtures/` | lane:proof | Invented people only |
 | Tests / e2e | `tests/` | lane:proof | Each lane adds unit tests for its own logic. Proof owns `tests/test_demo_flow.py` and e2e |
 | README, pitch, video, Aikido report | `README.md`, `docs/pitch/` | lane:proof | |
-| Infra + deploy + CI | `Dockerfile`, `docker-compose.yml`, `scripts/`, `.github/`, `ops/` | lane:head | |
+| Infra + deploy + CI | `Dockerfile`, `docker-compose.yml`, `scripts/`, `.github/` | lane:head | |
+| Admin dashboard | `admin/` | lane:head | Host service at `/admin`, see "Admin dashboard" below |
 | Product docs | `docs/BRIEF.md`, `docs/ARCHITECTURE.md` | lane:head | |
 
 ## Contracts
@@ -295,17 +296,33 @@ offline), `thumbnail.py`. See README "Add a city form".
 - **Local:** `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --reload --port 8000`
 - **Checks:** `./scripts/check.sh` runs ruff and pytest.
 
-## Admin dashboard (team VM, not in this repo)
-`/team/admin?u=<team token>` is served by the team inbox service (`bbh-inbox`, port 8091, Caddy `/team*`). It
-shows live health/metrics/deploy state and writes the **live settings file** `/srv/bbh/appconfig/settings.json`
-(mounted read-only into both app containers at `/srv/app/config/settings.json`, env `APP_SETTINGS_PATH`).
-`app/live_config.py` re-reads it at most every 10 s; missing/invalid file or value = the defaults (env vars).
-Keys of the file: `official_domains`, `web_fallback`, `min_official` (read by `app/domains.py`), `flags.*`,
-`languages`, `limits.{rate_per_min, rate_per_day, max_message_chars, ask_budget_s}`,
-`models.{answer, understand}` (only `live_config.KNOWN_MODELS`), `cache.answer_ttl_s`,
-`content.{maintenance, maintenance_message, announcement}`. The dashboard also manages keys in
-`/etc/bbh/app.env` (names/status only, never values), deploys/rollbacks (shared lock `/srv/bbh/deploy.lock` with
-the brain), cache clearing, logs, brain controls (`/srv/bbh/brain_control.json`) and an audit log.
+## Admin dashboard (`admin/`, lane:head)
+A separate small service (Python stdlib only, no app imports): `admin/server.py` + `admin/index.html` +
+`admin/admin.js`. It runs **on the VM host**, not in the app container, because it needs host access (docker,
+`scripts/deploy.sh`, `/etc/bbh/app.env`, the live settings file). systemd unit `admin/bbh-admin.service` runs it
+from the deploy checkout (`/srv/bbh/deploy`) on `127.0.0.1:8092`; Caddy routes `https://<host>/admin*` to it. It
+restarts itself when a deploy changes `admin/server.py` (only while no admin action runs).
+
+- **Login**: `ADMIN_TOKEN` (env, else `/etc/bbh/app.env`; min. 16 chars; missing = login disabled), compared with
+  `hmac.compare_digest`. `POST /admin/api/login {token, name}` sets an httpOnly, Secure, SameSite=Strict session
+  cookie (12 h, Path=/admin); scripts may send `Authorization: Bearer <ADMIN_TOKEN>`. 10 failed logins per IP in
+  10 min → 429. Everything under `/admin/api/*` except login is 401 without auth.
+- **Changes** are `POST` with a JSON body only (415 otherwise: no cross-site form posts), validated, written
+  atomically, and appended to the audit log `/srv/bbh/admin_audit.jsonl` (time, login name, action, old→new; never
+  secret values). Strict CSP (`script-src 'self'`, no inline handlers), `frame-ancestors 'none'`, `no-store`.
+- **Sections / endpoints** (`GET` read, `POST` change):
+  `overview` (health, integration modes, deployed sha vs origin/main, containers, Redis, metrics, funnel),
+  `config` (the **live settings file** `/srv/bbh/appconfig/settings.json`, mounted read-only into both app
+  containers at `/srv/app/config/settings.json` and read by `app/live_config.py` at most every 10 s; keys:
+  `official_domains`, `web_fallback`, `min_official`, `flags.*`, `languages`, `limits.{rate_per_min, rate_per_day,
+  max_message_chars, ask_budget_s}`, `models.{answer, understand}`, `cache.answer_ttl_s`,
+  `content.{maintenance, maintenance_message, announcement}`), `keys` (names + set/missing + integration mode,
+  never values; set/replace/remove → atomic write with backup, then a blue/green restart), `action` (deploy
+  origin/main, roll back to `bureaucat:previous`, restart = `SKIP_BUILD=1 scripts/deploy.sh`, clear the answer
+  cache, e2e smoke check, warm the demo questions), `job` (live log of the running action), `logs` (last 200 app
+  log lines, redacted), `content` (official form library, cached answer count), `audit`.
+- **Deploy lock**: deploy / rollback / restart hold the flock `/srv/bbh/deploy.lock`; anything else that deploys on
+  the VM takes the same lock, so two deploys never overlap. A deploy writes `/srv/bbh/deployed_sha`.
 
 ## Environment variables
 See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in each tool's secret store.

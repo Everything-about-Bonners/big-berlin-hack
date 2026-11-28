@@ -24,7 +24,7 @@ if [ -f requirements-dev.txt ]; then
     PY=.venv/bin/python
   fi
   $PY -m pip install -q --disable-pip-version-check -r requirements-dev.txt
-  $PY -m ruff check app tests
+  $PY -m ruff check app tests admin
   $PY -m pytest -q
   bash -n scripts/deploy.sh
   ran=1

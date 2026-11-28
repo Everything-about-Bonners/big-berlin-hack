@@ -1,0 +1,23 @@
+# BureauCat admin dashboard (admin/server.py), served by Caddy at https://<host>/admin -> 127.0.0.1:8092.
+# Runs from the VM's deploy checkout (/srv/bbh/deploy), so every deploy of main also ships the dashboard
+# (server.py restarts itself when the checkout changes and no admin action is running).
+# Install: sudo cp admin/bbh-admin.service /etc/systemd/system/ && sudo systemctl daemon-reload \
+#          && sudo systemctl enable --now bbh-admin
+[Unit]
+Description=BureauCat admin dashboard
+After=network-online.target docker.service
+
+[Service]
+User=ricards
+# needs: docker (group), /etc/bbh/app.env (keys + ADMIN_TOKEN), /srv/bbh/appconfig, /srv/bbh/deploy, /srv/bbh/deploy.lock
+Environment=ADMIN_PORT=8092
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=/srv/bbh/deploy
+ExecStart=/usr/bin/python3 /srv/bbh/deploy/admin/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -67,6 +67,14 @@ Hamburg, Bonn, Köln). To add one (needs `pip install -r requirements-dev.txt`):
 6. **Test**: add the form's expected values to `tests/test_forms_library.py`, run `./scripts/check.sh`, and eyeball
    the fill with `render_review.py <form dir> /tmp/out --filled filled.pdf`.
 
+## 🛠 Admin dashboard
+`https://35-234-86-120.sslip.io/admin`: one page (phone or laptop) to run the live product without a redeploy:
+health and metrics, feature flags (follow-up questions, voice, languages, PDF form filling, SMS verify), rate
+limits, Gemini models, answer cache, maintenance mode and an announcement banner, official sources, API keys
+(status only, never values), deploy / rollback / restart / e2e check, redacted logs, the official form library and
+an audit log. Log in with the admin token (`ADMIN_TOKEN` on the server). Code: `admin/` (standalone stdlib service,
+systemd unit `admin/bbh-admin.service`); details in docs/ARCHITECTURE.md "Admin dashboard".
+
 ## 🚀 Run Locally
 
 ```bash
