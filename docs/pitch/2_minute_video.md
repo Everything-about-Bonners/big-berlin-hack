@@ -9,7 +9,7 @@
 **Voiceover:** "Last year, 186,222 people moved to Berlin. Each has 14 days to register or face a €1,000 fine. The problem isn't getting an appointment—Berlin serves those fast. The problem is navigating the maze of German forms and knowing exactly what documents you need to bring. Meet BureauCat."
 
 **[0:15 - 0:35] One Sentence & Checklist**
-*Visual: Screen capture typing "I moved from Bonn to Berlin. How do I register?" into the app.*
+*Visual: Screen capture typing "I moved from Bonn to Berlin. How do I register?" into the app, clicking the "I agree" checkbox, and continuing.*
 **Voiceover:** "BureauCat is an AI agent. I type just one sentence about my move."
 *Visual: Personal checklist appears instantly. Cursor hovers over the deadline and the 'Wohnungsgeberbestätigung' item, then clicks a source link to service.berlin.de.*
 **Voiceover:** "Instantly, I get a personal checklist calculating my exact deadline and warning me to bring a landlord confirmation. Every step links to its official source: **Tavily** searches only official pages, and **Gemini** writes the checklist from what they say."
@@ -18,7 +18,7 @@
 *Visual: Quick fill of basic details (name, old address). Click 'Generate'.*
 **Voiceover:** "But what about the German form? We add a few basic details..."
 *Visual: The pre-filled Berlin Anmeldung PDF opens. Highlight the colored fields.*
-**Voiceover:** "...and here's the magic. A pre-filled Berlin Anmeldung that follows the official form's fields. *[TODO: if the official-PDF stretch goal lands, say "the official Berlin Anmeldung PDF, filled in".]* It’s ready for you to sign. We don't submit it for you, but we give you the booking links and the completed paperwork in seconds."
+**Voiceover:** "...and here's the magic. The official Berlin Anmeldung PDF, filled in. It’s ready for you to sign. We don't submit it for you, but we give you the booking links and the completed paperwork in seconds."
 
 **[1:05 - 1:30] Lock It Down**
 *Visual: Typing phone number, phone screen shows Vonage SMS code. Entering code on the site.*
