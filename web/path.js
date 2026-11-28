@@ -142,6 +142,7 @@ if (typeof document !== "undefined" && $("stage")) {
     } catch (_) { /* private mode: the case still lives on the server */ } // per tab: no personal data left on shared laptops
   };
   const restart = (draft = "") => {
+    try { sessionStorage.removeItem("bc-pane-chat"); } catch (_) {}
     try { sessionStorage.removeItem(SAVE_KEY); sessionStorage.setItem(DRAFT_KEY, draft); } catch (_) { /* ignore */ }
     if (state.caseId) clearCaseToken(state.caseId);
     state.caseId = null; state.token = null; state.formValues = null; // full reset is the reload below
@@ -236,6 +237,9 @@ if (typeof document !== "undefined" && $("stage")) {
 
   async function ask(goal, clarified) {
     if (P.phase !== "intro") return; // double click / Enter+click would create two cases
+    try { sessionStorage.removeItem("bc-pane-chat"); } catch (_) {}
+    document.getElementById("pane-chat-history")?.replaceChildren();
+    document.getElementById("pane-chat-widget")?.classList.remove("expanded");
     if (!clarified) {
       P.phase = "clarify"; $("ask-btn").disabled = true; $("clarify")?.remove();
       const qs = await fetchClarify(goal);

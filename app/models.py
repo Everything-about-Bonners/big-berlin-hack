@@ -58,7 +58,7 @@ class AskResponse(BaseModel):
 
 class FollowUpRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
-    context: str | None = Field(None, description="UI state context, e.g. which pane is open")
+    context: str | None = Field(None, max_length=500, description="UI state context, e.g. which pane is open")
 
 
 class FollowUpResponse(BaseModel):

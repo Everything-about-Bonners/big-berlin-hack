@@ -368,6 +368,7 @@ a { color: var(--ink); }
   border-radius: 12px;
   font: 400 14px/1.4 var(--sans);
   max-width: 85%;
+  white-space: pre-wrap;
 }
 
 .bc-chat-msg.user {
@@ -383,6 +384,14 @@ a { color: var(--ink); }
   color: var(--text-2);
   align-self: flex-start;
   border-bottom-left-radius: 2px;
+}
+
+.bc-chat-msg.loading {
+  color: var(--placeholder);
+  background: var(--paper-2);
+  border: 1px dashed var(--rule);
+  align-self: flex-start;
+  font-style: italic;
 }
 
 .bc-chat-form {
