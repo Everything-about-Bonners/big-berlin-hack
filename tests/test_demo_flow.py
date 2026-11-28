@@ -84,6 +84,8 @@ def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
 
 
 def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
+    from app.integrations import gemini
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     for var in ("GEMINI_API_KEY", "TAVILY_API_KEY", "CLICKHOUSE_HOST"):
         monkeypatch.delenv(var, raising=False)
