@@ -156,7 +156,7 @@ _SCRIPT = {"uk": r"[Ѐ-ӿ]", "ru": r"[Ѐ-ӿ]", "ar": r"[؀-ۿ]", "fa": r"[؀-ۿ]
 _STOP = {
     "en": "the and for your you with from this that are is be will must can after before within by of to have "
           "has not if it or apply register get check book prepare submit wait now soon then when where which "
-          "who need needs required their they at as on into until an a".split(),
+          "who need needs required their they at as on into until".split(),
     "de": "und der das für ihre ihr sie mit von ist sind werden wird muss müssen können nach vor innerhalb bei "
           "zum zur nicht wenn oder sich dem den des einen einer eine auf beantragen vorbereiten anmelden jetzt "
           "bis ab beim unterlagen".split(),
@@ -186,8 +186,10 @@ def check_segment(text: str, code: str | None) -> bool:
     if len(letters) < 4:
         return True
     if c in _SCRIPT:
-        target = len(re.findall(_SCRIPT[c], s))   # German office names (Jobcenter, Bürgergeld) may stay Latin
-        return target / len(letters) >= 0.3
+        # word-based: German office names (Jobcenter, Bürgergeld, Dortmund) may stay in Latin script
+        words = re.findall(r"[^\W\d_]+", s)
+        own = sum(1 for w in words if re.search(_SCRIPT[c], w))
+        return own >= 1 and own / len(words) >= 0.34
     # Latin-script target: text mostly in Cyrillic/Arabic is wrong.
     if len(re.findall(r"[Ѐ-ӿ؀-ۿ]", s)) / len(letters) > 0.3:
         return False

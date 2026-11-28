@@ -42,8 +42,8 @@ def translate_texts(texts: list[str], code: str, timeout: float = CHECK_TIMEOUT_
                "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema},
                "systemInstruction": {"parts": [{"text": rules}]}}
     try:
-        out = gemini._call_gemini(key, payload, budget=timeout,
-                                  models=(gemini.understand_model(), gemini.answer_model()))
+        # the main model: the lite model garbles umlauts in German terms ('Bürgerbüro' -> 'B3rgerb3ro')
+        out = gemini._call_gemini(key, payload, budget=timeout, models=(gemini.answer_model(),))
     except HTTPException as e:
         log.warning("translate failed: %s", str(e.detail)[:120])
         return None
