@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
         pass
 
 
-app = FastAPI(title="Amtshelfer", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="BureauCat", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 
 

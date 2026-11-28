@@ -1,4 +1,4 @@
-# 5-Minute Pitch Script: Amtshelfer
+# 5-Minute Pitch Script: BureauCat
 
 **Speaker:** [Presenter Name]
 **Role:** Pitching to the main jury (optimizing for creativity, technical complexity, and partner tech)
@@ -12,14 +12,14 @@
 
 Appointments are actually available—Berlin serves 100% of requests within 14 days now. The real problem isn't waiting; it's **understanding and completeness**. Newcomers face a maze of German bureaucratic language, multiple portals, and the constant fear of forgetting a mandatory document like the landlord confirmation.
 
-Ukraine has Diia.AI. Germany has hundreds of disconnected portals. We built the bridge. Meet **Amtshelfer**."
+Ukraine has Diia.AI. Germany has hundreds of disconnected portals. We built the bridge. Meet **BureauCat**."
 
 *(Source: https://www.statistik-berlin-brandenburg.de/106-2025)*
 
 ## 2. One Sentence In (0:30 - 0:45)
 
 **[Screen: Live App Demo]**
-"Amtshelfer is an AI agent for German bureaucracy. It works from public official pages and your own words.
+"BureauCat is an AI agent for German bureaucracy. It works from public official pages and your own words.
 
 Watch this. I am going to act as Olena, who just moved. I type exactly one sentence into the app:
 *'I moved from Bonn to Berlin. How do I register?'*"
@@ -27,7 +27,7 @@ Watch this. I am going to act as Olena, who just moved. I type exactly one sente
 ## 3. Sourced Checklist (0:45 - 1:45)
 
 **[Screen: Checklist appears on screen]**
-"In seconds, Amtshelfer gives me a **personal, sourced checklist**.
+"In seconds, BureauCat gives me a **personal, sourced checklist**.
 
 Notice three things:
 1. It calculates my exact deadline: 'Register by December 4th.'
@@ -86,11 +86,11 @@ Five partner technologies doing real, structural work."
 
 ## 8. Close (4:45 - 5:00)
 
-**[Slide: Amtshelfer Logo & Next Steps]**
+**[Slide: BureauCat Logo & Next Steps]**
 "We turned a stressful, high-stakes process into a one-sentence interaction.
 
 Today, it's the Berlin Anmeldung. Tomorrow, we use the exact same pipeline for Kindergeld and Wohngeld.
 
-Amtshelfer: One sentence in. Sourced checklist and completed form out.
+BureauCat: One sentence in. Sourced checklist and completed form out.
 
 Thank you."

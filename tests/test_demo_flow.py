@@ -34,7 +34,7 @@ def test_health_reports_modes(client, monkeypatch):
 
 
 def test_frontend_served(client):
-    assert "Amtshelfer" in client.get("/").text
+    assert "BureauCat" in client.get("/").text
 
 
 def test_ask_returns_sourced_checklist_with_deadline(client):

@@ -1,4 +1,4 @@
-// Amtshelfer frontend (lane:experience). Talks only to the /api contract in docs/ARCHITECTURE.md.
+// BureauCat frontend (lane:experience). Talks only to the /api contract in docs/ARCHITECTURE.md.
 const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
 

@@ -1,8 +1,8 @@
-# Amtshelfer: AI Agent for German Bureaucracy
+# BureauCat: AI Agent for German Bureaucracy
 
 **Describe your situation in one sentence. Get a sourced checklist with deadlines and a pre-filled official form to review.**
 
-Amtshelfer is inspired by Ukraine's Diia.AI but built for Germany, where there are no state registers to plug into. It works dynamically from public official pages and the user's own words. The agent never submits anything; you sign and submit it yourself. 
+BureauCat is inspired by Ukraine's Diia.AI but built for Germany, where there are no state registers to plug into. It works dynamically from public official pages and the user's own words. The agent never submits anything; you sign and submit it yourself. 
 
 Our first slice: the Berlin address registration (Anmeldung).
 
@@ -39,7 +39,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 
 We integrated multiple partner technologies, each doing real, essential work in the product pipeline:
 
-| Partner | What it does in Amtshelfer | Where / status |
+| Partner | What it does in BureauCat | Where / status |
 | :--- | :--- | :--- |
 | **Gemini** (Google DeepMind) | Turns the free-text message (any language) into a structured situation. Writes the checklist *only* from retrieved official pages, citing each claim. Maps conversation details to form fields. | `app/integrations/gemini.py` (live REST API with structured JSON output; stub when `GEMINI_API_KEY` is unset) |
 | **Tavily** | Searches and extracts strictly **official** sources (e.g., `service.berlin.de`, `gesetze-im-internet.de`). Every checklist item links to the page it came from with an "as of" date. | `app/integrations/tavily.py` (live Search API with `include_domains`; stub when `TAVILY_API_KEY` is unset) |
