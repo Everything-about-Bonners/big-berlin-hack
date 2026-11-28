@@ -1,4 +1,5 @@
 # Status
+- Sat 18:57 #295 #289: Add unit tests for 503 response on Gradium STT/TTS failures
 - Sat 18:54 #300 QA fix: prevent long source titles from overflowing on small screens
 - Sat 18:54 #299 #272: SMS screenshot for pitch fallback
 - Sat 18:51 #294 #286: Core Stretch: Fill the official Berlin Anmeldung PDF itself (AcroForm)
