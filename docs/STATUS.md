@@ -1,4 +1,5 @@
 # Status
+- Sat 20:13 #371 #353: Experience: Polish Vonage 2FA flow in demo path
 - Sat 20:07 #365 #354: Experience: Add demo-mode URL parameter to preload cases
 - Sat 20:05 #369 #349: Proof: Write script to publish QA results and open bugs
 - Sat 20:03 #363 #201: Fix XSS in ops/inbox/index.html
