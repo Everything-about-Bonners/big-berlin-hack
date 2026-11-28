@@ -1,11 +1,15 @@
 :root { --teal: #0f766e; --purple: #6d28d9; --brown: #92400e; --bg: #f8fafc; }
 * { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; background: var(--bg); color: #0f172a; margin: 0; }
-header, main, footer { max-width: 860px; margin: 0 auto; padding: 1rem; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: #0f172a; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+header, main, footer { width: 100%; max-width: 860px; margin: 0 auto; padding: 1rem; }
+main { flex: 1; }
+.header-top { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
 h1 { margin: 0; color: var(--teal); }
 .tag { margin: .25rem 0; color: #475569; }
-.modes span { display: inline-block; font-size: .75rem; padding: .1rem .5rem; margin: .1rem; border-radius: 1rem; background: #e2e8f0; }
-.modes span.live { background: #ccfbf1; }
+.badge { font-size: .75rem; font-weight: 600; padding: .25rem .75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; cursor: help; }
+.badge.live { background: #ccfbf1; color: #0f766e; }
+.badge.stub { background: #fef08a; color: #854d0e; }
+.stub-list { font-size: .75rem; color: #854d0e; margin-left: .5rem; }
 .card { background: #fff; border-radius: .75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px #0002; }
 .hidden { display: none; }
 .loading-text { font-style: italic; color: #475569; animation: pulse 1.5s infinite; }
@@ -29,7 +33,7 @@ table { width: 100%; border-collapse: collapse; }
 td { padding: .3rem; border-bottom: 1px solid #e2e8f0; }
 td.filled { color: var(--teal); } td.secure_link { color: var(--purple); } td.signature { color: var(--brown); } td.missing { color: #b91c1c; }
 fieldset { border: 1px solid #e2e8f0; border-radius: .5rem; margin-bottom: .75rem; }
-footer { font-size: .8rem; color: #64748b; }
+footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-align: center; line-height: 1.5; padding: 1.5rem 1rem; }
 
 /* Journey Graph */
 .journey-graph { list-style: none; padding: 0; margin: 1.5rem 0; position: relative; }

@@ -31,9 +31,18 @@ const guarded = (fn) => async (ev) => {
   }
 };
 
+// /api/health reports every integration; /api/ask only some (no vonage). Merge updates into
+// the last known modes so a partial update can never flip the badge to "Live Mode" wrongly.
+let currentModes = {};
 function renderModes(modes) {
-  $("modes").replaceChildren(...Object.entries(modes).map(([k, v]) =>
-    el("span", { class: v === "live" ? "live" : "stub", title: v }, `${k}: ${v === "live" ? "live" : "stub"}`)));
+  currentModes = { ...currentModes, ...(modes || {}) };
+  const stubs = Object.entries(currentModes).filter(([, v]) => v !== "live").map(([k]) => k);
+  const isStub = stubs.length > 0;
+  const details = Object.entries(currentModes).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const badge = el("span", { class: isStub ? "badge stub" : "badge live", title: details }, isStub ? "Stub Mode" : "Live Mode");
+  const children = [badge];
+  if (isStub) children.push(el("span", { class: "stub-list" }, `Stub: ${stubs.join(", ")}`));
+  $("modes").replaceChildren(...children);
 }
 
 function renderJourneyNodes(items, startIndex = 0) {

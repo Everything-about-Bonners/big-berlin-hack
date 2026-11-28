@@ -8,9 +8,11 @@
 </head>
 <body>
   <header>
-    <h1>Amtshelfer</h1>
+    <div class="header-top">
+      <h1>Amtshelfer</h1>
+      <div id="modes"></div>
+    </div>
     <p class="tag">Your AI helper for German bureaucracy. We prepare, you review and submit.</p>
-    <div id="modes" class="modes"></div>
   </header>
 
   <main>
@@ -74,7 +76,11 @@
       <p id="secure-status"></p>
     </section>
   </main>
-  <footer>Amtshelfer never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
+  <footer>
+    <strong>Amtshelfer never submits anything for you and gives no legal advice.</strong><br>
+    You must review the generated PDF, sign it by hand, and submit it yourself to the authority.<br>
+    Demo forms are not for submission.
+  </footer>
   <script src="voice.js"></script>
   <script src="app.js"></script>
 </body>
