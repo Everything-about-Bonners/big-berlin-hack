@@ -669,6 +669,23 @@ if (typeof document !== "undefined" && $("stage")) {
 
   // ---------- boot: restore a saved case, or prefill a draft ----------
   (async () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const scenario = urlParams.get("scenario");
+    const DEMO_SCENARIOS = {
+      bank: "I moved from Uzbekistan to Berlin. How do I open a bank account?",
+      anmeldung: "I moved from Bonn to Berlin. How do I register?",
+      kindergeld: "I have a new baby, how do I get kindergeld?",
+      wohngeld: "I need help with rent."
+    };
+
+    if (scenario && DEMO_SCENARIOS[scenario]) {
+      try { sessionStorage.removeItem(SAVE_KEY); } catch (_) { /* ignore */ }
+      msg.value = DEMO_SCENARIOS[scenario];
+      syncAsk();
+      ask(DEMO_SCENARIOS[scenario]);
+      return;
+    }
+
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null"); } catch (_) { /* ignore */ }
     let draft = "";
