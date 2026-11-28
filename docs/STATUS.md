@@ -1,4 +1,5 @@
 # Status
+- (now) #110 Situation model and gemini.understand stub updated to support kindergeld and wohngeld, and extract cities correctly.
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.
@@ -16,8 +17,8 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:45 #83 Form refactored to a step-by-step wizard (auto-saves each section).
 
 The demo owner reads this every hour to decide what goes into the demo.
-
 - (now) #32 Pitch scripts: 5-minute pitch and 2-minute video drafted in docs/pitch/.
+
 - 15:05 #19 UI polish: one Stub/Live badge (names the stubbed integrations, stays correct after asking) and a clear "you submit it yourself" footer.
 - #28 `gemini.map_fields()` maps free text to non-sensitive form fields (offline-tested; not wired into any endpoint yet).
 - 15:20 #27 Source-check test validates official domains and `as_of` dates for every checklist source, and asserts HTTP 200 per URL where the network reaches it (service.berlin.de verified 200 from the VM; www.gesetze-im-internet.de times out from the VM, so its 200 is not verified).
