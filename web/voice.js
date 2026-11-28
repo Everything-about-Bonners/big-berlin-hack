@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (mediaRecorder && mediaRecorder.state === 'recording') {
                 mediaRecorder.stop();
                 inputBtn.classList.remove('recording');
-                inputBtn.textContent = '🎤';
+                inputBtn.setAttribute('aria-label', 'Speak your goal');
                 return;
             }
 
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
 
                 mediaRecorder.onstop = async () => {
-                    inputBtn.textContent = '⏳';
+                    inputBtn.classList.add('busy');
                     const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
                     
                     try {
@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             const data = await response.json();
                             if (data.text) {
                                 messageArea.value = data.text;
+                                messageArea.dispatchEvent(new Event('input'));
                             }
                         } else if (response.status === 503) {
                             if (window.showError) window.showError('Voice input is not live yet (Gradium not connected). Please type instead.', document.getElementById('step-ask'));
@@ -52,12 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     
                     stream.getTracks().forEach(track => track.stop());
-                    inputBtn.textContent = '🎤';
+                    inputBtn.classList.remove('busy');
                 };
 
                 mediaRecorder.start();
                 inputBtn.classList.add('recording');
-                inputBtn.textContent = '🛑';
+                inputBtn.setAttribute('aria-label', 'Stop recording');
             } catch (err) {
                 console.error('Could not start recording', err);
                 if (window.showError) window.showError('Microphone access is required for voice input.', document.getElementById('step-ask'));
@@ -67,15 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (readBtn) {
         readBtn.addEventListener('click', async () => {
-            if (window.clearError) window.clearError(document.getElementById('step-checklist'));
-            const answer = document.getElementById('answer');
-            const checklist = document.getElementById('checklist');
-            const textToRead = [answer && answer.innerText, checklist && checklist.innerText]
-                .filter(Boolean).join('\n').trim();
+            if (window.clearError) window.clearError(document.getElementById('pane-body'));
+            const textToRead = (readBtn.dataset.text || '').trim();
             if (!textToRead) return;
 
             readBtn.disabled = true;
-            readBtn.textContent = '⏳';
+            readBtn.textContent = 'Loading…';
 
             try {
                 const response = await fetch('/api/voice/tts', {
@@ -91,47 +89,47 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     audio.onended = () => {
                         readBtn.disabled = false;
-                        readBtn.textContent = '🔊 Read Aloud';
+                        readBtn.textContent = 'Read aloud';
                     };
                     
                     audio.onerror = () => {
                         readBtn.disabled = false;
-                        readBtn.textContent = '🔊 Read Aloud';
+                        readBtn.textContent = 'Read aloud';
                     };
                     
                     audio.play().catch(e => {
                         console.error("Audio playback error:", e);
                         readBtn.disabled = false;
-                        readBtn.textContent = '🔊 Read Aloud';
+                        readBtn.textContent = 'Read aloud';
                     });
-                    readBtn.textContent = '🔊 Playing...';
+                    readBtn.textContent = 'Playing…';
                 } else if (!response.ok) {
                     console.warn('Gradium TTS unavailable or failed');
                     if ('speechSynthesis' in window) {
                         const utterance = new SpeechSynthesisUtterance(textToRead);
                         utterance.onend = utterance.onerror = () => {
                             readBtn.disabled = false;
-                            readBtn.textContent = '🔊 Read Aloud';
+                            readBtn.textContent = 'Read aloud';
                         };
                         window.speechSynthesis.cancel();
                         window.speechSynthesis.speak(utterance);
-                        readBtn.textContent = '🔊 Playing...';
+                        readBtn.textContent = 'Playing…';
                     } else {
                         console.error('TTS failed', response.status);
                         if (window.showError) {
-                            window.showError('Voice synthesis is not available on this device. Please read the text instead.', document.getElementById('step-checklist'));
+                            window.showError('Voice synthesis is not available on this device. Please read the text instead.', document.getElementById('pane-body'));
                         } else {
                             alert('Voice synthesis is not available on this device. Please read the text instead.');
                         }
                         readBtn.disabled = false;
-                        readBtn.textContent = '🔊 Read Aloud';
+                        readBtn.textContent = 'Read aloud';
                     }
                 }
             } catch (err) {
                 console.error('Error playing TTS', err);
-                if (window.showError) window.showError('Error playing voice.', document.getElementById('step-checklist'));
+                if (window.showError) window.showError('Error playing voice.', document.getElementById('pane-body'));
                 readBtn.disabled = false;
-                readBtn.textContent = '🔊 Read Aloud';
+                readBtn.textContent = 'Read aloud';
             }
         });
     }

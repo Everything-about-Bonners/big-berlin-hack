@@ -1,56 +1,7 @@
-// BureauCat frontend (lane:experience). Talks only to the /api contract in docs/ARCHITECTURE.md.
+// BureauCat shared frontend helpers + case page (lane:experience). Main page flow: path.js.
+// Talks only to the /api contract in docs/ARCHITECTURE.md.
 const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
-
-// Streams the agent's steps into the loading card (like a chat that shows its work), then returns the result.
-// Checklist items arrive one by one ("item" events) and are shown immediately; the final "result" replaces them
-// with the complete, authoritative checklist.
-async function askStreaming(body) {
-  const streamed = [];
-  const showItem = (item) => {
-    streamed.push(item);
-    const list = $("checklist");
-    if (!list) return;
-    if (streamed.length === 1) {
-      $("answer").textContent = "Writing your checklist… every step links to its official source.";
-      list.classList.add("journey-graph");
-      list.replaceChildren();
-      show("step-checklist");
-    }
-    renderJourneyNodes([item], streamed.length - 1).forEach((node) => list.appendChild(node));
-  };
-  const list = $("live-steps");
-  const add = (text, cls = "running") => {
-    if (!list) return;
-    list.querySelectorAll(".live-step.running").forEach((li) => li.classList.replace("running", "done"));
-    const li = document.createElement("li"); li.className = `live-step ${cls}`; li.textContent = text; list.append(li);
-  };
-  if (list) list.replaceChildren();
-  let res;
-  try {
-    res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  } catch (_) { res = null; }
-  if (res && (res.status === 429 || res.status === 413)) throw new Error(await friendlyError(res));
-  if (!res || !res.ok || !res.body) return api("/api/ask", { method: "POST", body: JSON.stringify(body) });
-  const reader = res.body.getReader(), dec = new TextDecoder();
-  let buf = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let i;
-    while ((i = buf.indexOf("\n\n")) >= 0) {
-      const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2);
-      if (!line.trim()) continue;
-      const ev = JSON.parse(line);
-      if (ev.type === "step") add(ev.text, ev.kind === "done" ? "done" : "running");
-      else if (ev.type === "item") showItem(ev.data);
-      else if (ev.type === "result") { add("Showing your checklist", "done"); return ev.data; }
-      else if (ev.type === "error") throw new Error(`${ev.status}: ${ev.detail}`);
-    }
-  }
-  throw new Error("The connection closed before the answer arrived. Please try again.");
-}
 
 // 429 (rate limit) / 413 (too long): show the server's plain-language detail, not raw JSON.
 async function friendlyError(res) {
@@ -227,7 +178,7 @@ function protectDownloadBtn(id) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(objUrl);
-    } catch (e) { showError(e.message, btn.closest('.card')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
+    } catch (e) { showError(e.message, btn.closest('.card, .bc-p')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
   });
 }
 
@@ -245,7 +196,7 @@ async function downloadPdf(url, filename, btn) {
     const a = el("a", { href: objUrl, download: filename });
     document.body.append(a); a.click(); a.remove();
     URL.revokeObjectURL(objUrl);
-  } catch (e) { showError(e.message, btn.closest(".card")); } finally {
+  } catch (e) { showError(e.message, btn.closest(".card, .bc-p")); } finally {
     clearTimeout(timer); btn.textContent = original; btn.disabled = false;
   }
 }
@@ -286,7 +237,7 @@ function protectPdfLink(id) {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
       win.location = URL.createObjectURL(await res.blob());
-    } catch (e) { win?.close(); showError(e.message, link.closest('.card')); } finally { clearTimeout(timer); }
+    } catch (e) { win?.close(); showError(e.message, link.closest('.card, .bc-p')); } finally { clearTimeout(timer); }
   });
 }
 
@@ -340,190 +291,6 @@ const caseTokenKey = (caseId) => `caseToken:${caseId}`;
 function saveCaseToken(caseId, token) { if (caseId && token) sessionStorage.setItem(caseTokenKey(caseId), token); }
 function loadCaseToken(caseId) { return caseId ? sessionStorage.getItem(caseTokenKey(caseId)) : null; }
 function clearCaseToken(caseId) { if (caseId) sessionStorage.removeItem(caseTokenKey(caseId)); }
-
-async function loadForm() {
-  if (!state.formId || state.formId === "not-supported") return;
-  state.schema = await api(`/api/forms/${state.formId}`);
-  const form = $("anmeldung-form");
-  state.formValues = state.formValues || {};
-  
-  const sectionsData = {};
-  state.schema.fields.filter((f) => !f.sensitive && !f.signature).forEach((f) => {
-    if (!sectionsData[f.section]) sectionsData[f.section] = [];
-    sectionsData[f.section].push(f);
-  });
-  const sectionKeys = Object.keys(sectionsData);
-  if (sectionKeys.length === 0) return;
-  let currentIdx = 0;
-
-  const renderSection = () => {
-    form.replaceChildren();
-    const secKey = sectionKeys[currentIdx];
-    const fieldset = el("fieldset");
-    const sectionName = secKey.replace(/_/g, " ");
-    fieldset.append(el("legend", {}, sectionName.charAt(0).toUpperCase() + sectionName.slice(1)));
-
-    sectionsData[secKey].forEach((f) => {
-      const label = el("label", {});
-      label.append(el("span", {}, `${f.label} (${f.label_de})`));
-      if (f.required) label.append(el("span", { class: "required-indicator", title: "Required field" }, " *"));
-      const attrs = { name: f.key };
-      if (f.required) attrs.required = "required";
-      let input;
-      if (f.type === "select") {
-        input = el("select", attrs);
-        input.append(el("option", { value: "" }, "-"), ...f.options.map((o) => el("option", { value: o }, o)));
-        if (state.formValues[f.key]) input.value = state.formValues[f.key];
-      } else {
-        input = el("input", { ...attrs, type: f.type === "date" ? "date" : "text" });
-        if (state.formValues[f.key]) input.value = state.formValues[f.key];
-      }
-      label.append(input);
-      fieldset.append(label);
-    });
-    form.append(fieldset);
-
-    const controls = el("div", { style: "display: flex; gap: 1rem; margin-top: 1rem;" });
-    if (currentIdx > 0) {
-      const prevBtn = el("button", { type: "button", class: "secondary-btn" }, "Previous");
-      prevBtn.addEventListener("click", () => {
-        Object.assign(state.formValues, Object.fromEntries([...new FormData(form)]));
-        currentIdx--;
-        renderSection();
-      });
-      controls.append(prevBtn);
-    }
-    
-    if (currentIdx < sectionKeys.length - 1) {
-      const nextBtn = el("button", { type: "button" }, "Next");
-      nextBtn.addEventListener("click", async () => {
-        if (!form.reportValidity()) return;
-        Object.assign(state.formValues, Object.fromEntries([...new FormData(form)]));
-        nextBtn.disabled = true;
-        const originalText = nextBtn.textContent;
-        nextBtn.textContent = "Saving...";
-        clearError(form.closest('.card'));
-        try {
-          const fields = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
-          await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
-          currentIdx++;
-          renderSection();
-        } catch (e) {
-          nextBtn.disabled = false;
-          nextBtn.textContent = originalText;
-          showError(e.message, form.closest('.card'));
-        }
-      });
-      controls.append(nextBtn);
-    } else {
-      const submitBtn = el("button", { type: "submit" }, "Prepare for review");
-      controls.append(submitBtn);
-    }
-    form.append(controls);
-  };
-  
-  // Re-render hook for "Fill demo case": the wizard shows one section at a time, so the
-  // demo values go into state.formValues and the current section is redrawn from them.
-  state.renderSection = renderSection;
-  renderSection();
-  show("step-form");
-}
-
-document.querySelectorAll(".preset-pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const msg = $("message");
-    if (msg) {
-      msg.value = btn.dataset.prompt;
-      // Focus the textarea so the user sees the update clearly
-      msg.focus();
-    }
-  });
-});
-
-if ($("ask-form")) {
-  $("ask-form").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const body = { message: $("message").value, move_in_date: null };  // the agent reads the date from the message
-    const inputs = [$("ask-btn"), $("message"), $("move-in")];
-    const setBusy = (busy) => inputs.forEach((i) => { if (i) i.disabled = busy; });
-    clearError($("step-ask"));
-    try {
-      setBusy(true);
-      ["step-checklist", "step-form", "step-preview", "step-next"].forEach((id) => $(id).classList.add("hidden"));
-      show("step-loading");
-      const r = await askStreaming(body);
-      $("step-loading").classList.add("hidden");
-      state.caseId = r.case_id; state.formId = r.form_id;
-      // Same tab on purpose: sessionStorage (the unlock token) is per-tab and is not copied into a noopener/_blank tab.
-      if ($("case-page-link")) {
-        $("case-page-link").href = `case.html?id=${encodeURIComponent(state.caseId)}`;
-        $("case-page-link-wrap").classList.remove("hidden");
-      }
-      if ($("case-page-btn")) {
-        $("case-page-btn").onclick = () => window.location.href = `case.html?id=${encodeURIComponent(state.caseId)}`;
-      }
-      // Carry what the user already told us into the form so they don't type it twice.
-      const sit = r.situation || {};
-      state.formValues = state.formValues || {};
-      [["move_in_date", sit.move_in_date], ["new_city", sit.to_city], ["prev_city", sit.from_city]]
-        .forEach(([k, v]) => { if (v && !state.formValues[k]) state.formValues[k] = v; });
-      renderModes(r.mode);
-      $("answer").textContent = r.answer;
-      if (!r.form_id) {                       // out of scope: just the explanation, no checklist or form
-        $("checklist").replaceChildren();
-        show("step-checklist");
-        return;
-      }
-      $("checklist").classList.add("journey-graph");
-      $("checklist").replaceChildren(...renderJourneyNodes(r.checklist));
-      show("step-checklist");
-      if (r.form_id && r.form_id !== "not-supported") {
-        await loadForm();
-      }
-    } catch (e) {
-      $("step-loading").classList.add("hidden");
-      showError(e.message, $("step-ask"));
-    } finally {
-      setBusy(false);
-    }
-  });
-
-  $("anmeldung-form").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    clearError($("step-form"));
-    const btn = ev.target.querySelector('button[type="submit"]');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-    }
-    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-    try {
-      const p = await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
-      $("preview").replaceChildren(...p.fields.map((f) => {
-        const tr = el("tr");
-        tr.append(el("td", {}, f.label_de), el("td", { class: f.status }, f.value || "missing"));
-        return tr;
-      }));
-      $("pdf-link").href = p.pdf_url;
-      renderOfficialDocs("official-docs", "official-pdf-btn", p.documents);
-      loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the preview
-      $("appt-link").href = p.appointment_url;
-      $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
-      show("step-preview"); show("step-next");
-    } catch (e) {
-      showError(e.message, $("step-form"));
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = "Prepare for review";
-      }
-    }
-  });
-
-  protectPdfLink("pdf-link");
-  protectDownloadBtn("official-pdf-btn");
-
-}
 
 if ($("case-app")) {
   const urlParams = new URLSearchParams(window.location.search);
@@ -625,6 +392,13 @@ if ($("case-app")) {
     const c = await api(`/api/cases/${state.caseId}`);
     const sit = c.situation;
     $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
+    // Step progress from the path map lives in this browser only (path.js); the API has no field for it yet.
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("bureaucat:case") || "null");
+      if (saved?.r?.case_id === state.caseId && saved.total) {
+        $("case-situation").textContent += ` · Path: ${Math.min(saved.cur, saved.total)} of ${saved.total} steps done.`;
+      }
+    } catch (_) { /* no saved progress */ }
     
     $("case-checklist").classList.add("journey-graph");
     $("case-checklist").replaceChildren(...renderJourneyNodes(c.checklist));
@@ -692,99 +466,7 @@ if ($("case-app")) {
 
 api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});
 
-$("fill-demo-case")?.addEventListener("click", async () => {
-  clearError($("step-form"));
-  try {
-    let demoFileName = "demo_case.json";
-    if (state.formId === "kg1") {
-      demoFileName = "demo_case_kg1.json";
-    } else if (state.formId === "wohngeld") {
-      demoFileName = "demo_case_wohngeld.json";
-    }
-    const demoData = await api(`/${demoFileName}`);
-    if (demoData && demoData.fields) {
-      const typed = Object.fromEntries([...new FormData($("anmeldung-form"))]);
-      state.formValues = { ...(state.formValues || {}), ...typed, ...demoData.fields };
-      if (state.renderSection) state.renderSection();
-    }
-  } catch (e) {
-    showError("Could not load demo case: " + e.message, $("step-form"));
-  }
-});
-
-$("print-checklist-btn")?.addEventListener("click", () => {
-  window.print();
-});
 $("case-print-checklist-btn")?.addEventListener("click", () => {
   window.print();
 });
 
-$("start-over-btn")?.addEventListener("click", () => {
-  if (state.caseId) {
-    clearCaseToken(state.caseId);
-  }
-  state.caseId = null;
-  state.formId = null;
-  state.schema = null;
-  state.requestId = null;
-  state.token = null;
-  state.formValues = null;
-  state.renderSection = null;
-
-  // Reset ask step
-  if ($("message")) {
-    $("message").value = "I moved from Bonn to Berlin. How do I register?";
-    $("message").disabled = false;
-  }
-  if ($("move-in")) {
-    $("move-in").value = "";
-    $("move-in").disabled = false;
-  }
-  if ($("ask-btn")) {
-    $("ask-btn").disabled = false;
-  }
-  if ($("voice-read-btn")) {
-    $("voice-read-btn").disabled = false;
-    $("voice-read-btn").textContent = "🔊 Read Aloud";
-  }
-  if ($("voice-input-btn")) {
-    $("voice-input-btn").classList.remove("recording");
-    $("voice-input-btn").textContent = "🎤";
-  }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  // Reset checklist step
-  if ($("answer")) $("answer").textContent = "";
-  if ($("checklist")) {
-    $("checklist").replaceChildren();
-    $("checklist").classList.remove("journey-graph");
-  }
-  if ($("case-page-link-wrap")) $("case-page-link-wrap").classList.add("hidden");
-  if ($("case-page-link")) $("case-page-link").removeAttribute("href");
-  if ($("case-page-btn")) $("case-page-btn").onclick = null;
-
-  // Reset form step
-  if ($("anmeldung-form")) $("anmeldung-form").replaceChildren();
-
-  // Reset preview step
-  if ($("preview")) $("preview").replaceChildren();
-  if ($("official-docs")) $("official-docs").replaceChildren();
-  if ($("pdf-link")) $("pdf-link").removeAttribute("href");
-  if ($("appt-link")) $("appt-link").removeAttribute("href");
-  if ($("next-steps")) $("next-steps").replaceChildren();
-  if ($("pdf-loading")) $("pdf-loading").classList.add("hidden");
-  if ($("pdf-frame")) $("pdf-frame").removeAttribute("src");
-
-
-  // Hide later steps and show initial ask step
-  ["step-loading", "step-checklist", "step-form", "step-preview", "step-next"].forEach((id) => {
-    if ($(id)) $(id).classList.add("hidden");
-  });
-  if ($("step-ask")) $("step-ask").classList.remove("hidden");
-
-  if (typeof window.scrollTo === "function") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-});

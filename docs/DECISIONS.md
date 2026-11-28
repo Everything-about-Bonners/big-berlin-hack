@@ -190,3 +190,16 @@ Measured with a load test against a test Caddy during a deploy: 0 failed health 
 - Provenance: 9 files re-downloaded from the official URL on 2026-11-28 with identical sha256. Frankfurt's host
   answered 403 to automated downloads (not re-verified); Köln offers only an online form, our PDF is a print of it
   (`source_verified: false` in both meta.json files).
+
+## Sat 20:30 — Main page = goal prompt → path map → workspace pane (design 3a)
+Why: the old page showed all five steps at once. The redesign (handoff "3a") maps the steps as a graph and opens
+one step at a time in a side pane. Code: `web/path.js` + `web/path.css`; `app.js` keeps the shared helpers + case page.
+- The map is built in the browser from the existing `/api/ask` checklist (`buildSteps` in path.js: keyword-typed
+  nodes, plus our own form → secure → review steps before the first appointment). No contract change. Better:
+  the agent returns typed steps `{id, type, title, subtitle, dependsOn[]}`; that is its own contract PR.
+- Step completion is kept per browser tab (sessionStorage `bureaucat:case`, like the unlock token), so no personal data
+  stays on a shared laptop; the case page shows it when opened from the same tab. Form values still go to the server.
+- Left out on purpose (no data behind them, would be invented): appointment slot list, drafted landlord letter,
+  ID expiry check, "what it unlocks" list, add-to-calendar.
+- Fonts from Google Fonts (Source Serif 4, Geist, Geist Mono), with system fallbacks.
+Rejected: a frontend framework (no build step, see 14:30).

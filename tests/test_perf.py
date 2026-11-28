@@ -297,7 +297,7 @@ def test_ready_reports_draining(client, monkeypatch, tmp_path):
 
 def test_html_references_versioned_assets(client):
     html = client.get("/").text
-    assert 'src="app.js?v=' in html and 'href="style.css?v=' in html
+    assert 'src="app.js?v=' in html and 'src="path.js?v=' in html and 'href="path.css?v=' in html
     assert client.get("/").headers["cache-control"] == "no-cache"
     assert 'src="app.js?v=' in client.get("/case.html").text
 

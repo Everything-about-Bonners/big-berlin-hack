@@ -38,12 +38,12 @@ def test_pdf_loading_elements_and_styles():
     assert 'id="pdf-loading"' in index_html
     assert 'id="pdf-frame"' in index_html
 
-    style_css = (ROOT / "web" / "style.css").read_text(encoding="utf-8")
-    # Must have high-specificity hidden rule so #pdf-loading hides cleanly
-    assert ".pdf-loading.hidden" in style_css or "#pdf-loading.hidden" in style_css
-    # Must not define #pdf-loading with display: flex that overrides .hidden
-    assert "#pdf-loading, .pdf-loading { display: flex" not in style_css
-    assert "#pdf-loading {" not in style_css
+    for css in ("style.css", "path.css"):
+        style_css = (ROOT / "web" / css).read_text(encoding="utf-8")
+        # Must have high-specificity hidden rule so #pdf-loading hides cleanly
+        assert ".pdf-loading.hidden" in style_css or "#pdf-loading.hidden" in style_css
+        # Must not define #pdf-loading with display: flex that overrides .hidden
+        assert "#pdf-loading {" not in style_css
 
     app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
     # Frame should not be hidden with display:none to avoid PDF plugin load bugs
@@ -53,22 +53,19 @@ def test_pdf_loading_elements_and_styles():
 
 
 def test_start_over_button_and_reset_behavior():
+    """Start over (critical on-stage demo reset) drops the saved case and the unlock token, then reloads:
+    a fresh page is the only reset that can't miss a field."""
     index_html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
     assert 'id="start-over-btn"' in index_html
 
-    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
-    assert '$("start-over-btn")' in app_js
-
-    # Verify state resets
-    assert "state.caseId = null;" in app_js
-    assert "state.token = null;" in app_js
-    assert "state.formValues = null;" in app_js
-    assert "state.renderSection = null;" in app_js
+    path_js = (ROOT / "web" / "path.js").read_text(encoding="utf-8")
+    assert '$("start-over-btn").addEventListener("click", () => restart())' in path_js
+    assert "sessionStorage.removeItem(SAVE_KEY)" in path_js
+    assert "clearCaseToken(state.caseId)" in path_js
+    assert "location.assign(location.pathname)" in path_js
 
 
-    # Verify checklist and preview sub-elements reset
-    assert '$("case-page-link-wrap").classList.add("hidden")' in app_js
-    assert '$("preview").replaceChildren()' in app_js
-    assert '$("next-steps").replaceChildren()' in app_js
-    assert '$("pdf-frame").removeAttribute("src")' in app_js
-
+def test_main_page_has_no_emoji_buttons():
+    for name in ("index.html", "voice.js"):
+        text = (ROOT / "web" / name).read_text(encoding="utf-8")
+        assert not any(e in text for e in "🎤🖨🔊⏳🛑"), name

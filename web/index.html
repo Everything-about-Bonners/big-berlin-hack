@@ -5,101 +5,170 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BureauCat</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="path.css">
 </head>
-<body>
-  <header>
-    <div class="header-top">
-      <h1 class="brand"><a href="/"><img src="logo.svg" alt="" width="68" height="68">Bureau<span>Cat</span></a></h1>
-      <div style="display: flex; gap: 1rem; align-items: center;">
-        <div id="modes"></div>
-        <button type="button" id="start-over-btn" class="secondary-btn">Start Over</button>
-      </div>
+<body class="bc">
+  <header class="bc-header">
+    <a class="bc-brand" href="/"><img src="logo.svg" alt="" width="26" height="26">BureauCat</a>
+    <div class="bc-goalbar hidden" id="goalbar">
+      <span class="bc-goalpill" id="goal-pill"></span>
+      <span class="bc-mono bc-faint" id="progress-text"></span>
     </div>
-    <p class="tag">Your AI helper for German bureaucracy. We prepare, you review and submit.</p>
+    <nav class="bc-nav">
+      <span id="modes"></span>
+      <a id="my-case-link" class="hidden" href="case.html">My case</a>
+      <button type="button" id="start-over-btn" class="bc-link">Start over</button>
+    </nav>
   </header>
 
-  <main>
-    <section id="step-ask" class="card">
-      <h2>1. Describe your situation</h2>
-      <form id="ask-form">
-        <div class="preset-pills" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
-          <button type="button" class="preset-pill" data-prompt="I moved from Bonn to Berlin. How do I register?">Berlin Anmeldung</button>
-          <button type="button" class="preset-pill" data-prompt="I just had a baby and want to apply for child benefit.">Kindergeld</button>
-          <button type="button" class="preset-pill" data-prompt="My rent is too high for my income. Can I get housing benefit?">Wohngeld</button>
-        </div>
-        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
-          <textarea id="message" rows="3" style="margin-bottom: 0;">I moved from Bonn to Berlin. How do I register?</textarea>
-          <button type="button" id="voice-input-btn" class="secondary-btn" title="Speak your situation">🎤</button>
-        </div>
-        <button type="submit" id="ask-btn">Ask</button>
-      </form>
-    </section>
-
-    <section id="step-loading" class="card hidden">
-      <ol id="live-steps" class="live-steps"><li class="live-step running">Understanding your question…</li></ol>
-    </section>
-
-    <section id="step-checklist" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h2>2. Your checklist</h2>
-        <div style="display: flex; gap: 0.5rem;">
-          <button type="button" id="print-checklist-btn" class="secondary-btn">🖨️ Print Checklist</button>
-          <button type="button" id="voice-read-btn" class="secondary-btn">🔊 Read Aloud</button>
-        </div>
-      </div>
-      <p id="answer"></p>
-      <p id="case-page-link-wrap" class="hidden"><a id="case-page-link" href="case.html">Open your case page (reminders & secure fields)</a></p>
-      <ol id="checklist"></ol>
-    </section>
-
-    <section id="step-form" class="card hidden">
-      <h2>3. Fill the registration form</h2>
-      <p class="hint">Passport/ID number and religion are not asked here. They go via the secure page, never to the AI.</p>
-      <div class="demo-actions"><button type="button" id="fill-demo-case" class="btn-secondary">Fill demo case</button></div>
-      <form id="anmeldung-form"></form>
-    </section>
-
-    <section id="step-preview" class="card hidden">
-      <h2>4. Review before you submit</h2>
-      <div class="split-view">
-        <div class="pane-table">
-          <div class="legend">
-            <span class="legend-item filled">Filled</span>
-            <span class="legend-item secure_link">Secure link</span>
-            <span class="legend-item signature">Signature</span>
-            <span class="legend-item missing">Missing</span>
+  <main class="bc-stage" id="stage">
+    <!-- Stage 1: goal prompt -->
+    <section class="bc-intro" id="intro">
+      <div class="bc-intro-col" id="step-ask">
+        <h1 class="bc-headline">Enter your goal.<br><span>We'll show you the path.</span></h1>
+        <form class="bc-chat" id="ask-form">
+          <label class="sr-only" for="message">Your goal</label>
+          <textarea id="message" rows="3" placeholder="I moved from Bonn to Berlin. How do I register?"></textarea>
+          <div class="bc-chat-row">
+            <button type="button" id="voice-input-btn" class="bc-mic" aria-label="Speak your goal" title="Speak your goal"><span></span></button>
+            <span class="bc-mono bc-placeholder">↵ to ask</span>
+            <button type="submit" id="ask-btn" class="bc-pill" disabled>Ask</button>
           </div>
-          <table id="preview"></table>
-          <p><a id="pdf-link" target="_blank">Open PDF in new tab</a> · <a id="appt-link" target="_blank">Book appointment</a></p>
-          <div style="margin-top: 1rem;"><button type="button" id="official-pdf-btn" class="btn-secondary">Download Official Form</button></div>
-          <div id="official-docs" class="official-docs"></div>
-          <ol id="next-steps"></ol>
-        </div>
-        <div class="pane-pdf">
-          <div id="pdf-loading" class="pdf-loading hidden">
-            <div class="spinner"></div>
-            <p class="loading-text">Generating PDF…</p>
-          </div>
-          <iframe id="pdf-frame" title="PDF preview"></iframe>
-        </div>
+        </form>
+        <p class="bc-note" id="ask-note" hidden></p>
+        <p class="bc-footnote">We draft it. You review, sign and submit — nothing is ever sent for you.</p>
       </div>
     </section>
 
-    <section id="step-next" class="card hidden">
-      <h2>5. Secure your case</h2>
-      <p>Reminders, Q&A history, and sensitive fields (like passport number) are managed on your personal case page. Unlock it via SMS.</p>
-      <div style="margin-top: 1rem;">
-        <button type="button" id="case-page-btn">Open your case page</button>
+    <!-- Loading -->
+    <section class="bc-thinking hidden" id="step-loading" aria-live="polite">
+      <div class="bc-mono bc-label">MAPPING YOUR PATH</div>
+      <div class="bc-thinking-goal" id="thinking-goal"></div>
+      <div class="bc-bar"><div id="thinking-bar"></div></div>
+      <div class="bc-mono bc-faint" id="live-step"></div>
+    </section>
+
+    <!-- Stage 2: path map -->
+    <section class="bc-graph hidden" id="graph">
+      <div class="bc-graph-title" data-fade>
+        <h2 id="map-title"></h2>
+        <div class="bc-mono bc-faint" id="map-meta"></div>
+      </div>
+      <div class="bc-graph-hint bc-mono bc-faint" data-fade>Click any shape to open it</div>
+      <svg id="edges" aria-hidden="true">
+        <defs>
+          <marker id="bc-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1b19"/></marker>
+          <marker id="bc-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#bdb7a9"/></marker>
+        </defs>
+      </svg>
+      <div class="bc-halo" id="halo"><div></div></div>
+      <div class="bc-ring" id="ring"></div>
+      <div id="nodes"></div>
+      <div class="bc-legend" data-fade aria-hidden="true">
+        <span><i class="lg-step"></i>Step</span><span><i class="lg-document"></i>Document</span><span><i class="lg-form"></i>Form</span>
+        <span><i class="lg-secure"></i>Secure</span><span><i class="lg-appointment"></i>Appointment</span><span><i class="lg-goal"></i>Goal</span>
+      </div>
+      <div class="bc-continue" data-fade>
+        <button type="button" class="bc-cta" id="continue-btn"><span id="continue-label"></span><span class="bc-cta-arrow">→</span></button>
       </div>
     </section>
+
+    <!-- Workspace pane -->
+    <aside class="bc-pane" id="pane" aria-labelledby="pane-title" inert>
+      <div class="bc-pane-head">
+        <div class="bc-pane-tagrow">
+          <span class="bc-mono bc-tag" id="pane-tag"></span>
+          <span class="bc-chip" id="pane-status"></span>
+          <button type="button" class="bc-close" id="pane-close" aria-label="Close">×</button>
+        </div>
+        <h2 class="bc-pane-title" id="pane-title"></h2>
+      </div>
+
+      <div class="bc-pane-body" id="pane-body">
+        <div class="bc-p" data-pane="goal">
+          <blockquote class="bc-quote" id="goal-quote"></blockquote>
+          <p class="bc-text" id="answer"></p>
+          <div>
+            <div class="bc-mono bc-label">WHAT WE UNDERSTOOD</div>
+            <dl class="bc-table" id="understood"></dl>
+          </div>
+          <div class="bc-row">
+            <button type="button" class="bc-ghost" id="voice-read-btn">Read aloud</button>
+            <button type="button" class="bc-link" id="edit-goal">Not right? Edit your goal</button>
+          </div>
+        </div>
+
+        <div class="bc-p" data-pane="item">
+          <span class="bc-chip bc-chip-soft" id="item-due"></span>
+          <p class="bc-text" id="item-detail"></p>
+          <div class="bc-row" id="item-actions"></div>
+          <div>
+            <div class="bc-mono bc-label">OFFICIAL SOURCES</div>
+            <div class="source-chips" id="item-sources"></div>
+          </div>
+        </div>
+
+        <div class="bc-p" data-pane="form">
+          <div class="bc-progress">
+            <div class="bc-progress-track"><div id="form-progress-fill"></div></div>
+            <span class="bc-mono bc-faint" id="form-progress"></span>
+            <a href="#" class="bc-link" id="form-preview-link">Preview PDF</a>
+          </div>
+          <p class="bc-text">Passport/ID number and religion are not asked here. They go on the secure page, never to the AI.</p>
+          <form id="anmeldung-form" class="bc-form" novalidate></form>
+          <div><button type="button" id="fill-demo-case" class="bc-ghost">Fill demo case</button></div>
+        </div>
+
+        <div class="bc-p" data-pane="secure">
+          <p class="bc-text">Passport number and religion are stored only here, behind an SMS code. They're never sent to the AI.</p>
+          <form id="verify-start" class="bc-inline-form">
+            <label class="bc-field"><span>Your mobile number</span><input id="phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
+            <button class="bc-pill">Send code</button>
+          </form>
+          <form id="verify-check" class="hidden">
+            <div class="bc-faint-text" id="code-sent-to"></div>
+            <div class="bc-codes" id="code-boxes"></div>
+            <input type="hidden" id="code">
+            <div class="bc-row"><span class="bc-faint-text" id="resend"></span><button class="bc-pill">Unlock</button></div>
+          </form>
+          <form id="secure-form" class="bc-form hidden"></form>
+          <p class="bc-text" id="secure-status" aria-live="polite"></p>
+        </div>
+
+        <div class="bc-p bc-review" data-pane="review">
+          <div class="bc-sheet">
+            <div id="pdf-loading" class="pdf-loading hidden"><div class="spinner"></div><p class="bc-faint-text">Generating PDF…</p></div>
+            <iframe id="pdf-frame" title="PDF preview of your form"></iframe>
+          </div>
+          <div>
+            <div class="bc-status-rows" id="review-rows"></div>
+            <div class="bc-row">
+              <span><button type="button" id="official-pdf-btn" class="bc-pill">Download PDF</button></span>
+              <a id="pdf-link" class="bc-ghost" target="_blank" rel="noopener">Print</a>
+            </div>
+            <div id="official-docs" class="official-docs"></div>
+            <p class="bc-disclaimer">BureauCat never submits anything for you and gives no legal advice. Review the PDF, sign it by hand and submit it yourself. Demo forms are not for submission.</p>
+          </div>
+        </div>
+
+        <div class="bc-p" data-pane="end">
+          <p class="bc-outcome" id="end-outcome"></p>
+          <p class="bc-text">Your case page keeps your checklist, form and SMS reminders. It's unlocked with the same SMS code.</p>
+          <div><a id="case-page-link" class="bc-ghost" href="case.html">Open your case page</a></div>
+          <p class="bc-disclaimer">BureauCat never submits anything for you and gives no legal advice. Demo forms are not for submission.</p>
+        </div>
+      </div>
+
+      <div class="bc-pane-foot">
+        <button type="button" class="bc-link" id="pane-back">← Back to map</button>
+        <button type="button" class="bc-pill" id="pane-primary"></button>
+      </div>
+    </aside>
   </main>
-  <footer>
-    <strong>BureauCat never submits anything for you and gives no legal advice.</strong><br>
-    You must review the generated PDF, sign it by hand, and submit it yourself to the authority.<br>
-    Demo forms are not for submission.
-  </footer>
   <script src="voice.js"></script>
   <script src="app.js"></script>
+  <script src="path.js"></script>
 </body>
 </html>
