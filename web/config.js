@@ -25,7 +25,7 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "bc-banner"; el.setAttribute("role", "status");
-      el.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;max-width:min(92vw,640px);"
+      el.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1000;max-width:min(92vw,640px);"
         + "padding:10px 16px;border-radius:12px;font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)";
       document.body.append(el);
     }
