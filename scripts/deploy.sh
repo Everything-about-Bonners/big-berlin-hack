@@ -12,6 +12,7 @@
 #      (SSE) are finished (up to STREAM_DRAIN_MAX s, from /api/ready's open_streams), stop it gracefully,
 #      recreate blue with the new image, wait until ready.
 #   4. drain and remove green. Live is back on :8000 (the brain's log watcher reads that container).
+# SKIP_BUILD=1 skips step 1 (admin dashboard: restart with a new /etc/bbh/app.env, or roll back to an image).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -75,8 +76,13 @@ rollback() {
   exit 1
 }
 
-log "1/4 build"
-compose build app
+if [ "${SKIP_BUILD:-0}" = 1 ]; then   # restart / rollback from the admin dashboard: same image, fresh env
+  docker image inspect "$APP_IMAGE" >/dev/null 2>&1 || { log "no image $APP_IMAGE to restart"; exit 1; }
+  log "1/4 build skipped (SKIP_BUILD=1): restarting $APP_IMAGE"
+else
+  log "1/4 build"
+  compose build app
+fi
 compose up -d redis || log "redis did not start: the app falls back to per-container caches"
 
 log "2/4 start green on :$GREEN_PORT"
