@@ -1,4 +1,5 @@
 # Status
+- Sat 17:30 #129 #108: Enforce 25s overall time budget for /api/ask to avoid UI abort
 - Sat 17:28 #215 #209: Security: Insecure document method in index.html
 - Sat 17:27 #221 #218: Experience Stretch: Add UI button to download the official PDF
 - Sat 17:25 #220 #216: Experience Polish: Add 'Print Checklist' button and print styles
