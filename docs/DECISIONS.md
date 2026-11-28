@@ -64,3 +64,5 @@ the HTTP-200 check tries each URL separately: any `httpx.HTTPError` marks only t
 is reachable. Domain and `as_of` checks are a separate offline test that always runs. `service.berlin.de`
 is reachable, so the 200 check really runs in practice. Swapping the BMG §17 source for a
 service.berlin.de page is a lane:core content choice, not done here.
+
+- #80 Follow-up answers keep the #79 contract (`answer` + `new_checklist_items`). Official-source citations are appended to `answer` as a "Sources:" list instead of a new `sources` field (adding a field would be a contract change = its own PR). `new_checklist_items` is empty for now.

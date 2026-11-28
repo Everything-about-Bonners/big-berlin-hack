@@ -4,7 +4,7 @@ Deadlines are computed here in code (never by the LLM) from the move-in date."""
 from datetime import date, timedelta
 
 from app.integrations import clickhouse, gemini, tavily
-from app.models import AskRequest, AskResponse, ChecklistItem, Situation
+from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
 FORM_ID = "berlin-anmeldung"
@@ -41,3 +41,17 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
                                       "checklist": [i.model_dump() for i in items], "form_id": FORM_ID})
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=FORM_ID, mode=integration_modes())
+
+
+def handle_followup(case: dict, message: str) -> FollowUpResponse:
+    """Answer a follow-up question for an existing case, citing official pages in the answer.
+    new_checklist_items stays empty for now (contract allows an empty list)."""
+    situation = Situation(**case["situation"])
+    city = situation.to_city or "Berlin"
+    query = f"{message} {city} {situation.service}"
+    pages = tavily.search_official(query)
+    answer, sources = gemini.answer_followup(situation, message, pages)
+    if sources:
+        cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
+        answer = f"{answer}\n\nSources:\n{cited}"
+    return FollowUpResponse(answer=answer, new_checklist_items=[])
