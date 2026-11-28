@@ -25,7 +25,7 @@ async def reminder_worker_loop() -> None:
                 case_id = due["case_id"]
                 phone = due["phone"]
                 text = due["text"]
-                reminder_index = due["reminder_index"]
+                reminder_id = due["reminder_id"]
 
                 try:
                     success = await asyncio.to_thread(vonage.send_sms, phone, text)
@@ -35,7 +35,7 @@ async def reminder_worker_loop() -> None:
                     new_status = "failed"
 
                 await asyncio.to_thread(
-                    clickhouse.update_reminder_status, case_id, reminder_index, new_status
+                    clickhouse.update_reminder_status, case_id, reminder_id, new_status
                 )
         except NotImplementedError as e:
             # Live ClickHouse reminder queries are not built yet (#22): warn once, not every 60 s.

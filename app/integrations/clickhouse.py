@@ -113,7 +113,8 @@ def _write_case(case: dict[str, Any], client: httpx.Client | None = None) -> Non
 
 def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
                      client: httpx.Client | None = None) -> None:
-    rows = [json.dumps({"case_id": case_id, "send_at": _ch_dt(r["send_at"]), "text": r["text"],
+    rows = [json.dumps({"case_id": case_id,
+                        "send_at": _ch_dt(r["send_at"]), "text": r["text"],
                         "status": r.get("status", "scheduled"), "updated_at": _ch_dt(updated_at)},
                        ensure_ascii=False) for r in reminders]
     if rows:
@@ -142,22 +143,35 @@ def get_case(case_id: str, client: httpx.Client | None = None) -> dict[str, Any]
         return None if case is None else {**case}
 
 
-def update_case(case_id: str, client: httpx.Client | None = None, **changes: Any) -> dict[str, Any]:
+def update_case(case_id: str, client: httpx.Client | None = None, 
+                expected_version: str | None = None, **changes: Any) -> dict[str, Any]:
     append_history = changes.pop("append_history", None)
+    if "reminders" in changes:
+        for r in changes["reminders"]:
+            if "id" not in r:
+                r["id"] = uuid.uuid4().hex[:8]
+    
     if _live():
         case = get_case(case_id, client)
         if case is None:
             raise KeyError(case_id)
+        if expected_version is not None and case["updated_at"] != expected_version:
+            raise ValueError("Conflict: case was updated concurrently")
+        
         if append_history:
             case.setdefault("history", []).extend(append_history)
         case.update(changes, updated_at=_now())
+        
+        # Write case first, then reminders
         _write_case(case, client)
-        if "reminders" in changes:
-            _write_reminders(case_id, changes["reminders"], case["updated_at"], client)
+        if case.get("reminders"):
+            _write_reminders(case_id, case["reminders"], case["updated_at"], client)
         return case
     with _lock:
         if case_id not in _cases:
             raise KeyError(case_id)
+        if expected_version is not None and _cases[case_id]["updated_at"] != expected_version:
+            raise ValueError("Conflict: case was updated concurrently")
         if append_history:
             _cases[case_id].setdefault("history", []).extend(append_history)
         _cases[case_id].update(changes, updated_at=_now())
@@ -183,37 +197,70 @@ def _parse_ts(value: str) -> datetime | None:
     return ts if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
 
 
-def get_due_reminders(now_iso: str) -> list[dict[str, Any]]:
+def get_due_reminders(now_iso: str, client: httpx.Client | None = None) -> list[dict[str, Any]]:
     """Scheduled reminders with send_at <= now, for cases that have a bound phone.
     Timestamps are compared as datetimes (send_at may carry any UTC offset, e.g. +01:00)."""
-    if _live():
-        raise NotImplementedError  # TODO(core): SELECT FROM reminders WHERE status = 'scheduled' AND send_at <= now()
     now = _parse_ts(now_iso)
     if now is None:
         raise ValueError("now_iso must be an ISO 8601 timestamp")
+
+    if _live():
+        sql = (
+            "SELECT DISTINCT case_id FROM reminders FINAL "
+            "WHERE status = 'scheduled' AND send_at <= {now:DateTime64(3, 'UTC')}"
+        )
+        rows = _select_rows(sql, {"param_now": _ch_dt(now_iso)}, client=client)
+        case_ids = [r["case_id"] for r in rows]
+        cases_to_check = {}
+        for cid in case_ids:
+            c = get_case(cid, client=client)
+            if c:
+                cases_to_check[cid] = c
+    else:
+        with _lock:
+            cases_to_check = {cid: {**c} for cid, c in _cases.items()}
+
     due = []
-    with _lock:
-        for case in _cases.values():
-            phone = case.get("phone")
-            if not phone:
-                continue
-            for i, r in enumerate(case.get("reminders", [])):
-                send_at = _parse_ts(r.get("send_at", ""))
-                if r.get("status") == "scheduled" and send_at is not None and send_at <= now:
-                    due.append({
-                        "case_id": case["case_id"],
-                        "phone": phone,
-                        "text": r["text"],
-                        "reminder_index": i
-                    })
+    for case in cases_to_check.values():
+        phone = case.get("phone")
+        if not phone:
+            continue
+        for r in case.get("reminders", []):
+            send_at = _parse_ts(r.get("send_at", ""))
+            if r.get("status") == "scheduled" and send_at is not None and send_at <= now:
+                due.append({
+                    "case_id": case["case_id"],
+                    "phone": phone,
+                    "text": r["text"],
+                    "reminder_id": r.get("id")
+                })
     return due
 
 
-def update_reminder_status(case_id: str, reminder_index: int, status: str) -> None:
+def update_reminder_status(case_id: str, reminder_id: str, status: str, client: httpx.Client | None = None) -> None:
     if _live():
-        raise NotImplementedError  # TODO(core): UPDATE reminders SET status = status
+        for _ in range(5):
+            case = get_case(case_id, client=client)
+            if not case:
+                return
+            rem = next((r for r in case.get("reminders", []) if r.get("id") == reminder_id), None)
+            if not rem:
+                return
+            if rem.get("status") == status:
+                return
+            
+            rem["status"] = status
+            try:
+                update_case(case_id, client=client, expected_version=case["updated_at"], reminders=case["reminders"])
+                return
+            except ValueError:
+                pass  # Retry on conflict
+        raise IntegrationError(f"Failed to update reminder {reminder_id} after retries")
+
     with _lock:
         case = _cases.get(case_id)
-        if case and 0 <= reminder_index < len(case.get("reminders", [])):
-            case["reminders"][reminder_index]["status"] = status
-            case["updated_at"] = _now()
+        if case:
+            rem = next((r for r in case.get("reminders", []) if r.get("id") == reminder_id), None)
+            if rem:
+                rem["status"] = status
+                case["updated_at"] = _now()
