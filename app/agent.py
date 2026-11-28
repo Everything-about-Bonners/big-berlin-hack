@@ -11,6 +11,7 @@ from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, timedelta
+from typing import Any
 
 from app import store
 from app.config import allow_stubs, require
@@ -330,7 +331,15 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
     cached_items = [i.model_copy(deep=True) for i in entry.items]
     cached_items = apply_deadlines(cached_items, cached_situation, today)
     step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
-    case_id = _create_case(cached_situation, cached_items, entry.form_id, defer)
+
+    form_data = {}
+    if entry.form_id and entry.form_id != "not-supported":
+        try:
+            form_data = gemini.map_fields(req.message, entry.form_id)
+        except Exception as e:
+            log.warning("map_fields failed in cache: %s", type(e).__name__)
+
+    case_id = _create_case(cached_situation, cached_items, entry.form_id, defer, form=form_data)
     return AskResponse(
         case_id=case_id,
         situation=cached_situation,
@@ -341,10 +350,13 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
     )
 
 
-def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer) -> str:
+def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer,
+                 form: dict[str, Any] | None = None) -> str:
     """Store the case. With defer (a background-task runner), the ClickHouse write happens after the answer
     is sent; the case id is generated here so the response does not wait for it."""
     data = {"situation": situation.model_dump(), "checklist": [i.model_dump() for i in items], "form_id": form_id}
+    if form:
+        data["form"] = form
     if defer is None:
         return clickhouse.create_case(data)
     case_id = uuid.uuid4().hex[:12]
@@ -492,7 +504,15 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
 
     items = apply_deadlines(items, situation, today)
     step("done", f"Done: {len(items)} steps, every one linked to its source")
-    case_id = _create_case(situation, items, form_id, defer)
+
+    form_data = {}
+    if form_id and form_id != "not-supported":
+        try:
+            form_data = gemini.map_fields(req.message, form_id)
+        except Exception as e:
+            log.warning("map_fields failed: %s", type(e).__name__)
+
+    case_id = _create_case(situation, items, form_id, defer, form=form_data)
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes())
 

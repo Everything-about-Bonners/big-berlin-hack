@@ -279,12 +279,12 @@ def test_bank_account_question_is_not_answered_as_anmeldung(client, monkeypatch)
     assert body["situation"]["from_city"] == "Uzbekistan"
     assert "Register your new address (Anmeldung)" not in [i["title"] for i in body["checklist"]]
     assert body["form_id"] == "not-supported"
-    
+
     # Prerequisite registration step is present and conditional
     register_item = next(i for i in body["checklist"] if i["id"] == "register")
     assert "Register your address first (Anmeldung)" in register_item["title"]
     assert "often" in register_item["detail"].lower() or "usually" in register_item["detail"].lower()
-    
+
     # Sourced with BaFin and Berlin Anmeldung
     source_urls = [s["url"] for s in register_item["sources"]]
     assert any("service.berlin.de" in u for u in source_urls)
@@ -604,7 +604,6 @@ def test_repeated_simple_question_is_cached(client, monkeypatch):
     assert events[-1]["data"]["mode"]["tavily"] == "cached"
 
 
-@pytest.mark.xfail(reason="Blocked by Core #284 (wiring map_fields)")
 def test_form_field_pre_filling_from_ask(client, monkeypatch):
     from app.integrations import clickhouse, gemini
 
@@ -628,3 +627,42 @@ def test_form_field_pre_filling_from_ask(client, monkeypatch):
     
     assert statuses.get("family_name") == "filled"
     assert values.get("family_name") == "PrefilledName"
+
+
+def test_map_fields_wiring(client, monkeypatch):
+    from app.integrations import gemini, vonage
+
+    def mock_map_fields(message, form_id):
+        if "Bonn" in message:
+            return {"prev_city": "Bonn", "family_name": "MappedSurname"}
+        return {"family_name": "Testuser", "first_names": "Mapped"}
+
+    monkeypatch.setattr(gemini, "map_fields", mock_map_fields)
+
+    # Test 1: /api/ask should invoke map_fields and merge
+    r = client.post("/api/ask", json={"message": "I am Testuser Mapped and I moved to Berlin."})
+    assert r.status_code == 200
+    case_id = r.json()["case_id"]
+
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    token = ok["token"]
+
+    page = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {token}"})
+    assert page.status_code == 200
+    form_preview = page.json().get("preview")
+    assert form_preview is not None
+    fields = {f["key"]: f["value"] for f in form_preview["fields"] if f.get("value")}
+    assert fields.get("family_name") == "Testuser"
+    assert fields.get("first_names") == "Mapped"
+
+    # Test 2: /api/cases/{case_id}/followup should invoke map_fields and merge new fields
+    r2 = client.post(f"/api/cases/{case_id}/followup", json={"message": "I moved from Bonn."})
+    assert r2.status_code == 200
+
+    page2 = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {token}"})
+    form_preview2 = page2.json().get("preview")
+    fields2 = {f["key"]: f["value"] for f in form_preview2["fields"] if f.get("value")}
+
+    assert fields2.get("prev_city") == "Bonn"
+    assert fields2.get("family_name") == "MappedSurname"
