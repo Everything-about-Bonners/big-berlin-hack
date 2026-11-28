@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (inputBtn) {
         inputBtn.addEventListener('click', async () => {
+            if (window.clearError) window.clearError(document.getElementById('step-ask'));
             if (mediaRecorder && mediaRecorder.state === 'recording') {
                 mediaRecorder.stop();
                 inputBtn.classList.remove('recording');
@@ -41,10 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
                                 messageArea.value = data.text;
                             }
                         } else if (response.status === 503) {
-                            alert('Voice input is not live yet (Gradium not connected). Please type instead.');
+                            if (window.showError) window.showError('Voice input is not live yet (Gradium not connected). Please type instead.', document.getElementById('step-ask'));
                         } else {
                             console.error('STT failed', response.status);
-                            alert('Voice recognition failed. Please type instead.');
+                            if (window.showError) window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
                         }
                     } catch (err) {
                         console.error('Error during STT request', err);
@@ -59,13 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 inputBtn.textContent = '🛑';
             } catch (err) {
                 console.error('Could not start recording', err);
-                alert('Microphone access is required for voice input.');
+                if (window.showError) window.showError('Microphone access is required for voice input.', document.getElementById('step-ask'));
             }
         });
     }
 
     if (readBtn) {
         readBtn.addEventListener('click', async () => {
+            if (window.clearError) window.clearError(document.getElementById('step-checklist'));
             const answer = document.getElementById('answer');
             const checklist = document.getElementById('checklist');
             const textToRead = [answer && answer.innerText, checklist && checklist.innerText]
@@ -116,11 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     readBtn.textContent = '🔊 Playing...';
                 } else {
                     console.error('TTS failed', response.status);
+                    if (window.showError) window.showError('Voice playback failed.', document.getElementById('step-checklist'));
                     readBtn.disabled = false;
                     readBtn.textContent = '🔊 Read Aloud';
                 }
             } catch (err) {
                 console.error('Error playing TTS', err);
+                if (window.showError) window.showError('Error playing voice.', document.getElementById('step-checklist'));
                 readBtn.disabled = false;
                 readBtn.textContent = '🔊 Read Aloud';
             }

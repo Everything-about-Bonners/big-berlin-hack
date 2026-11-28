@@ -23,6 +23,20 @@ const el = (tag, attrs = {}, text = "") => {
   return e;
 };
 const show = (id) => $(id).classList.remove("hidden");
+window.showError = (msg, contextNode) => {
+  if (!contextNode) contextNode = document.querySelector("main");
+  let errBox = contextNode.querySelector(".error-box");
+  if (!errBox) {
+    errBox = el("div", { class: "error-box" });
+    contextNode.append(errBox);
+  }
+  errBox.textContent = msg;
+};
+window.clearError = (contextNode) => {
+  if (!contextNode) contextNode = document.querySelector("main");
+  const errBox = contextNode.querySelector(".error-box");
+  if (errBox) errBox.remove();
+};
 const guarded = (fn) => async (ev) => {
   ev.preventDefault();
   try { await fn(ev); } catch (e) { 
@@ -116,7 +130,7 @@ function protectDownloadBtn(id) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(objUrl);
-    } catch (e) { alert(e.message); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
+    } catch (e) { showError(e.message, btn.closest('.card')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
   });
 }
 
@@ -133,7 +147,7 @@ function protectPdfLink(id) {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
       win.location = URL.createObjectURL(await res.blob());
-    } catch (e) { win?.close(); alert(e.message); } finally { clearTimeout(timer); }
+    } catch (e) { win?.close(); showError(e.message, link.closest('.card')); } finally { clearTimeout(timer); }
   });
 }
 
@@ -247,6 +261,7 @@ async function loadForm() {
         nextBtn.disabled = true;
         const originalText = nextBtn.textContent;
         nextBtn.textContent = "Saving...";
+        clearError(form.closest('.card'));
         try {
           const fields = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
           await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
@@ -255,7 +270,7 @@ async function loadForm() {
         } catch (e) {
           nextBtn.disabled = false;
           nextBtn.textContent = originalText;
-          alert(e.message);
+          showError(e.message, form.closest('.card'));
         }
       });
       controls.append(nextBtn);
@@ -279,6 +294,7 @@ if ($("ask-form")) {
     const body = { message: $("message").value, move_in_date: $("move-in").value || null };
     const inputs = [$("ask-btn"), $("message"), $("move-in")];
     const setBusy = (busy) => inputs.forEach((i) => { if (i) i.disabled = busy; });
+    clearError($("step-ask"));
     try {
       setBusy(true);
       ["step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => $(id).classList.add("hidden"));
@@ -309,7 +325,7 @@ if ($("ask-form")) {
       await loadForm();
     } catch (e) {
       $("step-loading").classList.add("hidden");
-      alert(e.message);
+      showError(e.message, $("step-ask"));
     } finally {
       setBusy(false);
     }
@@ -317,6 +333,7 @@ if ($("ask-form")) {
 
   $("anmeldung-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    clearError($("step-form"));
     const btn = ev.target.querySelector('button[type="submit"]');
     if (btn) {
       btn.disabled = true;
@@ -336,7 +353,7 @@ if ($("ask-form")) {
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
       show("step-preview"); show("step-secure");
     } catch (e) {
-      alert(e.message);
+      showError(e.message, $("step-form"));
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -551,6 +568,7 @@ if ($("case-app")) {
 api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});
 
 $("fill-demo-case")?.addEventListener("click", async () => {
+  clearError($("step-form"));
   try {
     // Static copy of fixtures/demo_case.json served from web/ (keep in sync; tests/test_web_demo_case.py checks it).
     const demoData = await api("/demo_case.json");
@@ -560,7 +578,7 @@ $("fill-demo-case")?.addEventListener("click", async () => {
       if (state.renderSection) state.renderSection();
     }
   } catch (e) {
-    alert("Could not load demo case: " + e.message);
+    showError("Could not load demo case: " + e.message, $("step-form"));
   }
 });
 
