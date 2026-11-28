@@ -60,7 +60,8 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
                  domains: list[str] | None = None) -> list[Page]:
     payload = {"query": query, "max_results": max_results}
     if domains:                       # optional narrowing; by default the whole web is searched
-        allowed = [d for d in domains if any(d == od or d.endswith("." + od) for od in official_domains())]
+        od_list = official_domains()
+        allowed = [d for d in domains if any(d == od or d.endswith("." + od) for od in od_list)]
         if allowed:
             payload["include_domains"] = allowed
     headers = {"Authorization": f"Bearer {key}"}
@@ -90,7 +91,8 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         return _stub_pages(max_results)
 
     if domains is not None:
-        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in official_domains())] or None
+        od_list = official_domains()
+        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in od_list)] or None
 
     cache_key = hashlib.sha256(json.dumps([query, max_results, sorted(domains or ())]).encode()).hexdigest()
     cached, lease = singleflight.lead_or_wait(f"tavily:{cache_key}", lambda: _cache_get(cache_key),
