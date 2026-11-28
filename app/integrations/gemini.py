@@ -175,7 +175,6 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                    "'other' = anything else. Never force a question into 'anmeldung'. "
                                    "Extract the city (e.g., Bonn, Hamburg, Munich) from the user's message "
                                    "for from_city and to_city. from_city may also be a country. "
-                                   "Set to_city to Berlin if not specified but they are registering in Berlin. "
                                    "Extract the move_in_date if present. Determine the user's language. "
                                    "If people is not specified, default to 1."}]
             }
@@ -190,7 +189,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
     m = re.search(rf"from {_CITY} to {_CITY}", message)
     from_loc = m.group(1) if m else None
     return Situation(service=classify(message), topic=message[:120],
-                     from_city=from_loc, to_city=m.group(2) if m else "Berlin")
+                     from_city=from_loc, to_city=m.group(2) if m else None)
 
 
 def classify(message: str) -> str:

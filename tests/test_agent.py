@@ -156,6 +156,9 @@ def test_ask_berlin_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     mock_gemini.mode.return_value = "stub"
     mock_tavily.mode.return_value = "stub"
     mock_clickhouse.mode.return_value = "stub"
+    mock_gemini.mode.return_value = "stub"
+    mock_tavily.mode.return_value = "stub"
+    mock_clickhouse.mode.return_value = "stub"
     
     req = AskRequest(message="I moved from Bonn to Berlin. How do I register?")
     resp = ask(req, date(2026, 11, 28))
@@ -453,3 +456,25 @@ def test_cache_hit_fails_loudly_when_stubs_disabled(monkeypatch):
     assert "GEMINI_API_KEY" in str(exc.value)
     clear_cache()
 
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_assumes_berlin_if_no_city_specified(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
+    # If the user does not specify a city, gemini.understand returns to_city=None
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city=None)
+    mock_get_city_documents.return_value = []
+    mock_tavily.search_official.return_value = []
+    mock_gemini.write_checklist.return_value = ("You must register...", [])
+    mock_clickhouse.create_case.return_value = "case123"
+    mock_gemini.mode.return_value = "stub"
+    mock_tavily.mode.return_value = "stub"
+    mock_clickhouse.mode.return_value = "stub"
+    
+    req = AskRequest(message="How do I register?")
+    resp = ask(req, date(2026, 11, 28))
+    
+    assert resp.situation.to_city == "Berlin"
+    assert resp.situation.city_assumed is True
+    assert "I assumed Berlin. Tell me your city for local rules." in resp.answer

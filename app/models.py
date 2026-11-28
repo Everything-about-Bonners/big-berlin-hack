@@ -28,6 +28,7 @@ class Situation(BaseModel):
     from_city: str | None = None
     from_country: str | None = None
     to_city: str | None = None
+    city_assumed: bool = False
     move_in_date: str | None = None
     people: int = 1
     language: str = "en"
