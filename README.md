@@ -1,4 +1,22 @@
-# Hack team kit (boilerplate, no product code)
+# Amtshelfer: an AI agent for German bureaucracy
+
+Describe your situation in one sentence. You get a sourced checklist with deadlines and a pre-filled
+official form to review. You sign and submit it yourself. First slice: the Berlin address registration
+(Anmeldung). Live at https://35-234-86-120.sslip.io.
+See `docs/BRIEF.md` and `docs/ARCHITECTURE.md`.
+
+Run locally: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --port 8000`
+
+## Partner tech used
+- **Gemini**: understands the user's message and writes the checklist only from the official pages it is given, citing each claim (`app/integrations/gemini.py`; stub in the skeleton).
+- **Tavily**: searches official Berlin and federal sources; every claim links to its source with an "as of" date (`app/integrations/tavily.py`; stub in the skeleton).
+- **Vonage**: Verify SMS code unlocks the personal case page where sensitive numbers go, plus reminder SMS (`app/integrations/vonage.py`; stub in the skeleton).
+- **ClickHouse**: case store and the reminder queue (`app/integrations/clickhouse.py`; in-memory stub in the skeleton).
+- **Aikido**: security scan of this repo (planned, lane:proof).
+
+---
+
+# Team kit notes (boilerplate)
 
 Tool-agnostic setup for a 24h hackathon where each teammate drives their own AI coding
 agents: Claude Code, Codex, Jules, Gemini CLI / Antigravity, Cursor, or plain hands.

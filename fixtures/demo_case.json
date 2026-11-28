@@ -1,0 +1,23 @@
+{
+  "_note": "Invented person for the demo (lane:proof owns this file). Never put real personal data here.",
+  "message": "I moved from Bonn to Berlin. How do I register?",
+  "move_in_date": "2026-11-20",
+  "fields": {
+    "move_in_date": "2026-11-20",
+    "new_street": "Weserstr. 112",
+    "new_postcode": "12047",
+    "new_city": "Berlin",
+    "dwelling_type": "sole residence",
+    "prev_street": "Musterweg 1",
+    "prev_postcode": "53111",
+    "prev_city": "Bonn",
+    "prev_kept": "no",
+    "family_name": "Koval",
+    "first_names": "Olena",
+    "sex": "female",
+    "birth_date": "1990-04-02",
+    "birth_place": "Kyiv, Ukraine",
+    "citizenship": "ukrainian",
+    "id_type": "Reisepass"
+  }
+}

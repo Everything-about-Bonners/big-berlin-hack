@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amtshelfer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Amtshelfer</h1>
+    <p class="tag">Your AI helper for German bureaucracy. We prepare, you review and submit.</p>
+    <div id="modes" class="modes"></div>
+  </header>
+
+  <main>
+    <section id="step-ask" class="card">
+      <h2>1. Describe your situation</h2>
+      <form id="ask-form">
+        <textarea id="message" rows="3">I moved from Bonn to Berlin. How do I register?</textarea>
+        <label>Move-in date (optional) <input type="date" id="move-in"></label>
+        <button type="submit">Ask</button>
+      </form>
+    </section>
+
+    <section id="step-checklist" class="card hidden">
+      <h2>2. Your checklist</h2>
+      <p id="answer"></p>
+      <ol id="checklist"></ol>
+    </section>
+
+    <section id="step-form" class="card hidden">
+      <h2>3. Fill the registration form</h2>
+      <p class="hint">Passport/ID number and religion are not asked here. They go via the secure page, never to the AI.</p>
+      <form id="anmeldung-form"></form>
+    </section>
+
+    <section id="step-preview" class="card hidden">
+      <h2>4. Review before you submit</h2>
+      <table id="preview"></table>
+      <p><a id="pdf-link" target="_blank">Open PDF preview</a> · <a id="appt-link" target="_blank">Book appointment</a></p>
+      <ol id="next-steps"></ol>
+    </section>
+
+    <section id="step-secure" class="card hidden">
+      <h2>5. Secure page (SMS code)</h2>
+      <form id="verify-start"><input id="phone" placeholder="+49..." autocomplete="tel"><button>Send code</button></form>
+      <form id="verify-check" class="hidden"><input id="code" placeholder="123456" inputmode="numeric"><button>Unlock</button></form>
+      <form id="secure-form" class="hidden"></form>
+      <p id="secure-status"></p>
+    </section>
+  </main>
+  <footer>Amtshelfer never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: amtshelfer:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # Caddy on the VM proxies https://35-234-86-120.sslip.io -> here
+    env_file:
+      - path: /etc/bbh/app.env
+        required: false

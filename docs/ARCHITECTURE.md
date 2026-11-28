@@ -1,30 +1,164 @@
-# Architecture (fill in Saturday before splitting work)
+# Architecture: Amtshelfer
 
-Goal of this file: let 3–5 humans and their agents build in parallel without
-merge conflicts. Define module boundaries and the contracts between them FIRST,
-commit stubs that satisfy the contracts, then build behind them.
+The stack is **FastAPI (Python 3.12)** with a **static HTML/JS frontend** that FastAPI serves itself.
+It is one Docker container on port 8000, with no build step for the frontend.
+Every partner integration sits behind a module with a stub. A missing key switches only that
+integration to a labelled stub (`mode: "stub (...)"`). With `AMTSHELFER_ALLOW_STUBS=0`, a missing key
+returns 503 instead, and the error names the variable.
+
+```
+browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ integrations/gemini.py  (understand, checklist)
+                                   │                └──▶ integrations/tavily.py  (official sources)
+                                   ├──▶ app/forms/   (schema, preview, PDF)
+                                   ├──▶ integrations/vonage.py   (Verify OTP, SMS)
+                                   └──▶ integrations/clickhouse.py (cases, reminders)
+```
 
 ## Modules and owners
 | Module | Path | Lane (docs/ROLES.md) | Notes |
 |---|---|---|---|
-|  |  | lane:core |  |
-|  |  | lane:experience |  |
-|  |  | lane:proof |  |
+| API routes + models (contract) | `app/api.py`, `app/models.py` | lane:core | Contract changes go through a separate PR, reviewed by core and experience |
+| Agent pipeline | `app/agent.py` | lane:core | Message → situation → sources → checklist. Deadlines are computed in code, never by the LLM |
+| Gemini | `app/integrations/gemini.py` | lane:core | Never receives a field with `sensitive: true` |
+| Tavily | `app/integrations/tavily.py`, `app/integrations/stub_data.py` | lane:core | `include_domains` = official sites only |
+| Vonage | `app/integrations/vonage.py` | lane:core | Verify v2 plus Messages SMS. Never log phone numbers |
+| ClickHouse | `app/integrations/clickhouse.py` | lane:core | Tables `cases` and `reminders`; in-memory stub |
+| Reminder worker | `app/reminders.py` (new) | lane:core | Background loop: due reminders → Vonage SMS |
+| Form library | `app/forms/` (`*.json` schemas, `preview.py`) | lane:core | `berlin_anmeldung.json` = field structure of the official form |
+| Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify |
+| Frontend | `web/` (`index.html`, `app.js`, `style.css`, new pages) | lane:experience | Calls only the contracts below |
+| Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
+| Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
+| Demo data + simulator | `fixtures/` | lane:proof | Invented people only |
+| Tests / e2e | `tests/` | lane:proof | Each lane adds unit tests for its own logic. Proof owns `tests/test_demo_flow.py` and e2e |
+| README, pitch, video, Aikido report | `README.md`, `docs/pitch/` | lane:proof | |
+| Infra + deploy + CI | `Dockerfile`, `docker-compose.yml`, `scripts/`, `.github/`, `ops/` | lane:head | |
+| Product docs | `docs/BRIEF.md`, `docs/ARCHITECTURE.md` | lane:head | |
 
 ## Contracts
-<!-- HTTP endpoints, event payloads, function signatures between modules.
-     Changing anything here = separate PR reviewed by both module owners. -->
+The source of truth is `app/models.py`, which pydantic validates. All bodies are JSON, and every date
+is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy on the VM owns them.
 
-### Example
-`POST /api/events`
+### `GET /api/health`
 ```json
-{ "type": "string", "ts": "ISO-8601", "payload": {} }
+{ "status": "ok",
+  "integrations": { "gemini": "live", "tavily": "stub (TAVILY_API_KEY missing)",
+                    "clickhouse": "stub (not implemented yet)", "vonage": "stub (...)" } }
 ```
 
+### `POST /api/ask`: demo steps 1–2
+Request: `{ "message": "I moved from Bonn to Berlin. How do I register?", "move_in_date": "2026-11-20" | null }`
+Response:
+```json
+{ "case_id": "1edff03fa43c",
+  "situation": { "service": "anmeldung", "from_city": "Bonn", "to_city": "Berlin",
+                 "move_in_date": "2026-11-20", "people": 1, "language": "en" },
+  "answer": "You moved from Bonn to Berlin. You must register ... within 14 days ...",
+  "checklist": [
+    { "id": "register", "title": "Register your new address (Anmeldung)", "detail": "...",
+      "due": "2026-12-04", "due_label": "by 4 Dec",
+      "sources": [ { "title": "Anmeldung einer Wohnung – Service Berlin",
+                     "url": "https://service.berlin.de/dienstleistung/120686/", "as_of": "2026-11-28" } ] }
+  ],
+  "form_id": "berlin-anmeldung",
+  "mode": { "gemini": "live", "tavily": "live", "clickhouse": "live" } }
+```
+Rules:
+- An item without a source is dropped.
+- `due` for `register` is move-in + 14 days. Without a move-in date, it counts from today.
+- Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid.
+
+### `GET /api/forms/{form_id}`: demo step 3
+```json
+{ "form_id": "berlin-anmeldung", "title": "...", "title_de": "Anmeldung bei der Meldebehörde",
+  "source_url": "https://service.berlin.de/dienstleistung/120686/", "as_of": "2026-11-28", "note": "...",
+  "fields": [ { "key": "family_name", "label": "Family name", "label_de": "Familienname",
+                "section": "person_1", "type": "text|date|select|postcode", "required": true,
+                "sensitive": false, "signature": false, "options": null } ] }
+```
+
+### `POST /api/cases/{case_id}/form`: demo step 4
+- Request: `{ "fields": { "family_name": "Koval", ... } }`. Only non-sensitive keys are allowed; unknown keys are ignored.
+- A **sensitive key returns 422** and is never stored.
+
+Response (`FormPreview`):
+```json
+{ "case_id": "...", "form_id": "berlin-anmeldung",
+  "fields": [ { "key": "id_number", "label": "...", "label_de": "Seriennummer",
+                "value": "enter via secure link", "status": "filled|missing|secure_link|signature" } ],
+  "missing": ["birth_date"],
+  "pdf_url": "/api/cases/<id>/pdf",
+  "appointment_url": "https://service.berlin.de/terminvereinbarung/",
+  "next_steps": [ { "title": "...", "detail": "...", "url": "..." | null, "source": { ...Source } | null } ] }
+```
+
+### `GET /api/cases/{case_id}/pdf`
+Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive values are masked.
+
+### `POST /api/verify/start` and `POST /api/verify/check`: demo step 6 (Vonage 2FA)
+- Start, request: `{ "case_id": "...", "phone": "+49..." }`. Response: `{ "request_id": "...", "mode": "live|stub (...)" }`
+- Check, request: `{ "request_id": "...", "code": "123456" }`. Response: `{ "verified": true, "token": "<case_id>.<hmac>" }`
+- In stub mode only, code `123456` is accepted.
+
+### `POST /api/cases/{case_id}/secure-fields` (header `Authorization: Bearer <token>`)
+- Request: `{ "fields": { "id_number": "..." } }`. Only keys with `sensitive: true` are allowed.
+- Response: `{ "ok": true, "secure_fields_set": ["id_number"] }`. Values are never echoed back.
+- Codes: 401 without a valid token; 422 for a non-sensitive key.
+
+### `GET /api/cases/{case_id}` (header `Authorization: Bearer <token>`): case page
+```json
+{ "case_id": "...", "situation": { ... }, "checklist": [ ... ], "preview": { ...FormPreview } | null,
+  "secure_fields_set": ["id_number"],
+  "reminders": [ { "send_at": "2026-12-01T09:00:00+01:00", "text": "...", "status": "scheduled|sent|failed" } ],
+  "updated_at": "..." }
+```
+
+### Internal Python interfaces (core-internal; tests rely on them)
+- `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
+- `gemini.understand(message) -> Situation`
+- `gemini.write_checklist(situation, pages) -> (summary, list[ChecklistItem])`
+- `vonage.start_verify(phone) -> request_id`
+- `vonage.check_verify(request_id, code) -> bool`
+- `vonage.send_sms(phone, text) -> bool`
+- `clickhouse.create_case(dict) -> case_id`
+- `clickhouse.get_case(id)`
+- `clickhouse.update_case(id, **changes)`
+- `clickhouse.find_by_verify_request(request_id)`
+
+Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = True` once live code exists.
+
+## Privacy rules (enforced in code and tests)
+1. Form fields with `sensitive: true` (`id_number`, `religion`, and later tax ID and IBAN) are
+   rejected by `/form`. They are accepted only by `/secure-fields` with a Verify token, and they are
+   never passed to `gemini.*`.
+2. Phone numbers and sensitive values are never logged.
+3. Every external call has a timeout (`HTTP_TIMEOUT_S`, default 15 s) and a clear error. The live
+   demo must not hang.
+
 ## Deployment
-- Public URL (needed for webhooks):
-- How to deploy:
-- Who can deploy:
+- **Public URL:** https://35-234-86-120.sslip.io. Caddy on the VM sends `/brain*` to the dashboard,
+  answers `/health` itself, and proxies everything else to `localhost:8000`.
+- **How to deploy:** the brain runs `scripts/deploy.sh` on every new `main`. The script runs
+  `docker compose up -d --build`, then waits for `http://localhost:8000/api/health`.
+- **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000`.
+- **Env:** compose reads `env_file: /etc/bbh/app.env` (optional) on the VM.
+- **Who can deploy:** only the brain (lane:head). Nobody deploys by hand. Key changes go via `needs-human` `nh:keys`.
+- **Local:** `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --reload --port 8000`
+- **Checks:** `./scripts/check.sh` runs ruff and pytest.
 
 ## Environment variables
-See `.env.example`. Real values live only in each tool's secret store and the deploy target.
+See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in each tool's secret store.
+
+| Var | Used by | Required for |
+|---|---|---|
+| `GEMINI_API_KEY` | gemini.py | live understanding/checklist (already on the VM) |
+| `TAVILY_API_KEY` | tavily.py | live official-source search |
+| `VONAGE_API_KEY`, `VONAGE_API_SECRET` | vonage.py | Verify + SMS |
+| `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH` | vonage.py | only if we use JWT auth (Messages/Voice) |
+| `VONAGE_SMS_FROM` | vonage.py | sender name for SMS (default `Amtshelfer`) |
+| `CLICKHOUSE_HOST`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` | clickhouse.py | persistent cases + reminders |
+| `APP_SECRET` | auth.py | signing case tokens. If unset, a random value is used and tokens die on restart |
+| `PUBLIC_BASE_URL` | SMS links | `https://35-234-86-120.sslip.io` |
+| `AMTSHELFER_ALLOW_STUBS` | config.py | `1` (default) = stubs on a missing key; `0` = fail loudly |
+| `HTTP_TIMEOUT_S` | all integrations | default 15 |
+| `GRADIUM_API_KEY` | stretch voice | |

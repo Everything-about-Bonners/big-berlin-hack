@@ -1,0 +1,298 @@
+{
+ "form_id": "berlin-anmeldung",
+ "title": "Registration of a residence (Berlin)",
+ "title_de": "Anmeldung bei der Meldebehörde",
+ "source_url": "https://service.berlin.de/dienstleistung/120686/",
+ "as_of": "2026-11-28",
+ "note": "Field structure modelled on the official Berlin form. Demo copy, not for submission.",
+ "fields": [
+  {
+   "key": "move_in_date",
+   "label": "Date of move-in",
+   "label_de": "Tag des Einzugs",
+   "section": "new_address",
+   "type": "date",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "new_street",
+   "label": "Street and house number",
+   "label_de": "Straße, Hausnummer",
+   "section": "new_address",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "new_addition",
+   "label": "Address addition (floor, c/o)",
+   "label_de": "Adressierungszusätze",
+   "section": "new_address",
+   "type": "text",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "new_postcode",
+   "label": "Postcode",
+   "label_de": "Postleitzahl",
+   "section": "new_address",
+   "type": "postcode",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "new_city",
+   "label": "City",
+   "label_de": "Gemeinde",
+   "section": "new_address",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "dwelling_type",
+   "label": "The new flat is",
+   "label_de": "Die neue Wohnung ist",
+   "section": "new_address",
+   "type": "select",
+   "required": true,
+   "sensitive": false,
+   "signature": false,
+   "options": [
+    "sole residence",
+    "main residence",
+    "secondary residence"
+   ]
+  },
+  {
+   "key": "prev_street",
+   "label": "Previous street and house number",
+   "label_de": "Bisherige Straße, Hausnummer",
+   "section": "previous_address",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "prev_postcode",
+   "label": "Previous postcode",
+   "label_de": "Bisherige Postleitzahl",
+   "section": "previous_address",
+   "type": "postcode",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "prev_city",
+   "label": "Previous city",
+   "label_de": "Bisherige Gemeinde",
+   "section": "previous_address",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "prev_kept",
+   "label": "Previous flat is kept",
+   "label_de": "Bisherige Wohnung wird beibehalten",
+   "section": "previous_address",
+   "type": "select",
+   "required": false,
+   "sensitive": false,
+   "signature": false,
+   "options": [
+    "no",
+    "yes, as main residence",
+    "yes, as secondary residence"
+   ]
+  },
+  {
+   "key": "family_name",
+   "label": "Family name",
+   "label_de": "Familienname",
+   "section": "person_1",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "birth_name",
+   "label": "Name at birth",
+   "label_de": "Geburtsname",
+   "section": "person_1",
+   "type": "text",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "first_names",
+   "label": "First names",
+   "label_de": "Vornamen",
+   "section": "person_1",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "doctoral_degree",
+   "label": "Doctoral degree",
+   "label_de": "Doktorgrad",
+   "section": "person_1",
+   "type": "text",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "sex",
+   "label": "Sex",
+   "label_de": "Geschlecht",
+   "section": "person_1",
+   "type": "select",
+   "required": true,
+   "sensitive": false,
+   "signature": false,
+   "options": [
+    "female",
+    "male",
+    "diverse",
+    "not specified"
+   ]
+  },
+  {
+   "key": "birth_date",
+   "label": "Date of birth",
+   "label_de": "Geburtsdatum",
+   "section": "person_1",
+   "type": "date",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "birth_place",
+   "label": "Place and country of birth",
+   "label_de": "Geburtsort, Land",
+   "section": "person_1",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "religion",
+   "label": "Religious affiliation (church tax)",
+   "label_de": "Religionsgesellschaft",
+   "section": "person_1",
+   "type": "text",
+   "required": false,
+   "sensitive": true,
+   "signature": false
+  },
+  {
+   "key": "citizenship",
+   "label": "Citizenship(s)",
+   "label_de": "Staatsangehörigkeit(en)",
+   "section": "person_1",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "marital_status",
+   "label": "Marital status",
+   "label_de": "Familienstand",
+   "section": "person_1",
+   "type": "select",
+   "required": false,
+   "sensitive": false,
+   "signature": false,
+   "options": [
+    "single",
+    "married",
+    "civil partnership",
+    "divorced",
+    "widowed"
+   ]
+  },
+  {
+   "key": "id_type",
+   "label": "ID document type",
+   "label_de": "Art des Dokuments",
+   "section": "id_document",
+   "type": "select",
+   "required": true,
+   "sensitive": false,
+   "signature": false,
+   "options": [
+    "Personalausweis",
+    "Reisepass",
+    "other passport"
+   ]
+  },
+  {
+   "key": "id_authority",
+   "label": "Issuing authority",
+   "label_de": "Ausstellungsbehörde",
+   "section": "id_document",
+   "type": "text",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "id_number",
+   "label": "Document serial number",
+   "label_de": "Seriennummer",
+   "section": "id_document",
+   "type": "text",
+   "required": true,
+   "sensitive": true,
+   "signature": false
+  },
+  {
+   "key": "id_issued",
+   "label": "Issued on",
+   "label_de": "Ausstellungsdatum",
+   "section": "id_document",
+   "type": "date",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "id_valid_until",
+   "label": "Valid until",
+   "label_de": "Gültig bis",
+   "section": "id_document",
+   "type": "date",
+   "required": false,
+   "sensitive": false,
+   "signature": false
+  },
+  {
+   "key": "signature",
+   "label": "Signature",
+   "label_de": "Unterschrift",
+   "section": "signature",
+   "type": "text",
+   "required": true,
+   "sensitive": false,
+   "signature": true
+  }
+ ]
+}

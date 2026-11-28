@@ -15,14 +15,19 @@ while IFS= read -r pkg; do
   ran=1
 done < <(find . -name package.json -not -path '*/node_modules/*' -not -path './.git/*')
 
-# Python projects
-while IFS= read -r dir; do
-  echo "== python: $dir"
-  (cd "$dir" \
-    && { [ -f requirements.txt ] && pip install -q -r requirements.txt || true; } \
-    && { [ -f pyproject.toml ] && pip install -q -e . || true; } \
-    && { ls tests test_*.py */test_*.py >/dev/null 2>&1 && python -m pytest -q || echo "no python tests"; })
+# Python app (FastAPI, repo root): ruff lint + pytest in a local venv (.venv, git-ignored).
+if [ -f requirements-dev.txt ]; then
+  echo "== python: app/ + tests/"
+  PY=python3
+  if [ -z "${CI:-}" ]; then
+    [ -x .venv/bin/python ] || python3 -m venv .venv
+    PY=.venv/bin/python
+  fi
+  $PY -m pip install -q --disable-pip-version-check -r requirements-dev.txt
+  $PY -m ruff check app tests
+  $PY -m pytest -q
+  bash -n scripts/deploy.sh
   ran=1
-done < <(find . \( -name requirements.txt -o -name pyproject.toml \) -not -path './.git/*' -not -path '*/node_modules/*' -printf '%h\n' | sort -u)
+fi
 
 [ "$ran" = 1 ] || echo "No package.json / requirements.txt / pyproject.toml yet: nothing to check."
