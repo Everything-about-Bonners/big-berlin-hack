@@ -185,7 +185,7 @@ def write_checklist(situation: Situation, pages: list[Page],
             pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
             
         system_instruction = (
-            "You are Amtshelfer. Write a personalized checklist for the user based ONLY on the provided pages. "
+            "You are BureauCat. Write a personalized checklist for the user based ONLY on the provided pages. "
             "Each checklist item must cite at least one of the provided page URLs in source_urls. "
             "If an item cannot be sourced from the provided pages, omit it. "
             "Do NOT compute the exact 'due' date; only provide a qualitative "
@@ -320,7 +320,7 @@ def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tu
             pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
             
         system_instruction = (
-            "You are Amtshelfer, a helpful assistant. Answer the user's follow-up question based "
+            "You are BureauCat, a helpful assistant. Answer the user's follow-up question based "
             "ONLY on the provided pages. "
             "If the user asks about a service and key details are missing from their situation "
             "(e.g., number of children or twins for Kindergeld, rent amount for Wohngeld), "

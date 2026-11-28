@@ -429,7 +429,7 @@ self.addEventListener('notificationclick', e => {
 """
 
 MANIFEST = json.dumps({
-    "name": "Amtshelfer Team", "short_name": "Team", "start_url": "/team/", "scope": "/team/",
+    "name": "BureauCat Team", "short_name": "Team", "start_url": "/team/", "scope": "/team/",
     "display": "standalone", "background_color": "#0f1514", "theme_color": "#0f1514",
     "icons": [{"src": "/team/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "/team/icon-512.png", "sizes": "512x512", "type": "image/png"}]})

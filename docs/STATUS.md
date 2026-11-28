@@ -1,6 +1,7 @@
 # Status
 - (now) #134 Verified live API prompt mapping for new services and added fallback queries + tests.
 - (now) #144 Display the anonymised funnel metrics from ClickHouse on the dispatcher (brain) dashboard and team inbox.
+- (now) Rebrand: app is now BureauCat, with the cat logo + wordmark in the header and the icon as favicon.
 - (now) #110 Situation model and gemini.understand stub updated to support kindergeld and wohngeld, and extract cities correctly.
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 

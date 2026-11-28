@@ -1,12 +1,12 @@
-# Brief: Amtshelfer
+# Brief: BureauCat
 
 ## One sentence
-Amtshelfer is an AI agent for German bureaucracy: describe your situation in one sentence, get a
+BureauCat is an AI agent for German bureaucracy: describe your situation in one sentence, get a
 **sourced personal checklist** with deadlines and a **pre-filled official form** to review. You sign
 and submit it yourself; the agent never submits anything.
 
 Inspired by Ukraine's Diia.AI, but for Germany, where there are no state registers to plug into.
-Amtshelfer works from public official pages and the user's own words.
+BureauCat works from public official pages and the user's own words.
 
 ## User and problem
 - **Who exactly:** people who just moved to or within Berlin, especially newcomers from abroad who
