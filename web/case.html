@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Case - Amtshelfer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Amtshelfer - Case Page</h1>
+    <p class="tag">Secure personal case page.</p>
+    <div id="modes" class="modes"></div>
+  </header>
+
+  <main id="case-app">
+    <section id="case-lock" class="card">
+      <h2>Unlock your case</h2>
+      <p class="hint">Please enter your phone number to receive an SMS code.</p>
+      <form id="case-verify-start">
+        <label>Phone number<input id="case-phone" placeholder="+49..." autocomplete="tel" required></label>
+        <button type="submit">Send code</button>
+      </form>
+      <form id="case-verify-check" class="hidden">
+        <label>SMS Code<input id="case-code" placeholder="123456" inputmode="numeric" required></label>
+        <button type="submit">Unlock</button>
+      </form>
+      <p id="case-secure-status"></p>
+    </section>
+
+    <section id="case-content" class="card hidden">
+      <h2>Case Details</h2>
+      <div id="case-situation" class="hint" style="margin-bottom: 1rem;"></div>
+      
+      <h3>Checklist</h3>
+      <ol id="case-checklist"></ol>
+      
+      <h3>Reminders</h3>
+      <ul id="case-reminders" style="font-size: 0.9rem;"></ul>
+
+      <h3>Form Status</h3>
+      <table id="case-preview"></table>
+      <p style="margin-top: 1rem;"><a id="case-pdf-link" target="_blank">Open PDF preview</a> · <a id="case-appt-link" target="_blank">Book appointment</a></p>
+
+      <h3 style="margin-top: 2rem;">Secure Fields</h3>
+      <p class="hint">Enter sensitive information here. It is never sent to the AI.</p>
+      <form id="case-secure-form"></form>
+      <p id="case-save-status"></p>
+    </section>
+  </main>
+  <footer>Amtshelfer never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
