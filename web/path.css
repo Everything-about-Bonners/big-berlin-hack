@@ -182,6 +182,7 @@ a { color: var(--ink); }
 .bc-group { border: 0; padding: 0; margin: 0; }
 .bc-group legend { font: 500 20px var(--sans); margin-bottom: 14px; padding: 0; }
 .bc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; align-items: end; }
+.bc-col-span-2 { grid-column: span 2; }
 .bc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .bc-field > span { font-size: 12px; color: var(--muted); }
 .bc-field input, .bc-field select { width: 100%; border: 0; border-bottom: 1px solid var(--rule-3); border-radius: 0; background: transparent; padding: 9px 0; font: 400 17px var(--sans); color: var(--ink); outline: 0; }
@@ -281,6 +282,7 @@ a { color: var(--ink); }
   .bc-pane-head, .bc-pane-body, .bc-pane-foot { padding-left: 16px; padding-right: 16px; }
   .bc-pane-title { font-size: 26px; }
   .bc-grid, .bc-review { grid-template-columns: 1fr; }
+  .bc-col-span-2 { grid-column: span 1; }
   .bc-sheet { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
