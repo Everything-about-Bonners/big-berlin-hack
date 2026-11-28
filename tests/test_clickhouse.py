@@ -134,9 +134,9 @@ def test_live_get_due_reminders_and_update(fake):
     assert due[0]["case_id"] == cid
     assert due[0]["phone"] == "+49000"
     assert due[0]["text"] == "A"
-    assert due[0]["reminder_index"] == 0
+    assert "reminder_id" in due[0]
     
-    clickhouse.update_reminder_status(cid, due[0]["reminder_index"], "sent", client=client)
+    clickhouse.update_reminder_status(cid, due[0]["reminder_id"], "sent", client=client)
     
     # verify it was updated
     case = clickhouse.get_case(cid, client=client)

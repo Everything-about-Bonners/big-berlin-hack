@@ -35,11 +35,12 @@ SCHEMA = [
     ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY case_id""",
     """CREATE TABLE IF NOT EXISTS reminders (
         case_id String,
+        id String,
         send_at DateTime64(3, 'UTC'),
         text String,
         status String,
         updated_at DateTime64(3, 'UTC')
-    ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (case_id, send_at)""",
+    ) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (case_id, id)""",
 ]
 
 
@@ -113,9 +114,10 @@ def _write_case(case: dict[str, Any], client: httpx.Client | None = None) -> Non
 
 def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
                      client: httpx.Client | None = None) -> None:
-    rows = [json.dumps({"case_id": case_id, "send_at": _ch_dt(r["send_at"]), "text": r["text"],
+    rows = [json.dumps({"case_id": case_id, "id": r.get("id") or str(i), 
+                        "send_at": _ch_dt(r["send_at"]), "text": r["text"],
                         "status": r.get("status", "scheduled"), "updated_at": _ch_dt(updated_at)},
-                       ensure_ascii=False) for r in reminders]
+                       ensure_ascii=False) for i, r in enumerate(reminders)]
     if rows:
         _post("INSERT INTO reminders FORMAT JSONEachRow", body="\n".join(rows), client=client)
 
@@ -142,22 +144,35 @@ def get_case(case_id: str, client: httpx.Client | None = None) -> dict[str, Any]
         return None if case is None else {**case}
 
 
-def update_case(case_id: str, client: httpx.Client | None = None, **changes: Any) -> dict[str, Any]:
+def update_case(case_id: str, client: httpx.Client | None = None, 
+                expected_version: str | None = None, **changes: Any) -> dict[str, Any]:
     append_history = changes.pop("append_history", None)
+    if "reminders" in changes:
+        for r in changes["reminders"]:
+            if "id" not in r:
+                r["id"] = uuid.uuid4().hex[:8]
+    
     if _live():
         case = get_case(case_id, client)
         if case is None:
             raise KeyError(case_id)
+        if expected_version is not None and case["updated_at"] != expected_version:
+            raise ValueError("Conflict: case was updated concurrently")
+        
         if append_history:
             case.setdefault("history", []).extend(append_history)
         case.update(changes, updated_at=_now())
+        
+        # Write case first, then reminders
         _write_case(case, client)
-        if "reminders" in changes:
-            _write_reminders(case_id, changes["reminders"], case["updated_at"], client)
+        if case.get("reminders"):
+            _write_reminders(case_id, case["reminders"], case["updated_at"], client)
         return case
     with _lock:
         if case_id not in _cases:
             raise KeyError(case_id)
+        if expected_version is not None and _cases[case_id]["updated_at"] != expected_version:
+            raise ValueError("Conflict: case was updated concurrently")
         if append_history:
             _cases[case_id].setdefault("history", []).extend(append_history)
         _cases[case_id].update(changes, updated_at=_now())
@@ -211,27 +226,42 @@ def get_due_reminders(now_iso: str, client: httpx.Client | None = None) -> list[
         phone = case.get("phone")
         if not phone:
             continue
-        for i, r in enumerate(case.get("reminders", [])):
+        for r in case.get("reminders", []):
             send_at = _parse_ts(r.get("send_at", ""))
             if r.get("status") == "scheduled" and send_at is not None and send_at <= now:
                 due.append({
                     "case_id": case["case_id"],
                     "phone": phone,
                     "text": r["text"],
-                    "reminder_index": i
+                    "reminder_id": r.get("id")
                 })
     return due
 
 
-def update_reminder_status(case_id: str, reminder_index: int, status: str, client: httpx.Client | None = None) -> None:
+def update_reminder_status(case_id: str, reminder_id: str, status: str, client: httpx.Client | None = None) -> None:
     if _live():
-        case = get_case(case_id, client=client)
-        if case and 0 <= reminder_index < len(case.get("reminders", [])):
-            case["reminders"][reminder_index]["status"] = status
-            update_case(case_id, client=client, reminders=case["reminders"])
-        return
+        for _ in range(5):
+            case = get_case(case_id, client=client)
+            if not case:
+                return
+            rem = next((r for r in case.get("reminders", []) if r.get("id") == reminder_id), None)
+            if not rem:
+                return
+            if rem.get("status") == status:
+                return
+            
+            rem["status"] = status
+            try:
+                update_case(case_id, client=client, expected_version=case["updated_at"], reminders=case["reminders"])
+                return
+            except ValueError:
+                pass  # Retry on conflict
+        raise IntegrationError(f"Failed to update reminder {reminder_id} after retries")
+
     with _lock:
         case = _cases.get(case_id)
-        if case and 0 <= reminder_index < len(case.get("reminders", [])):
-            case["reminders"][reminder_index]["status"] = status
-            case["updated_at"] = _now()
+        if case:
+            rem = next((r for r in case.get("reminders", []) if r.get("id") == reminder_id), None)
+            if rem:
+                rem["status"] = status
+                case["updated_at"] = _now()
