@@ -1,4 +1,5 @@
 # Status
+- Sat 17:03 #196 Bigger BureauCat logo and favicon
 - Sat 17:01 #191 #176: Inject Amtshelfer rules into Gemini checklist and followup prompts
 - Sat 17:00 #157 Fix UI issues after Vonage verification
 - Sat 16:58 #135 #116: Core: Update agent.ask to use local data and dynamic form IDs
