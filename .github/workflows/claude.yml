@@ -1,7 +1,3 @@
-# "@claude <request>" in an issue, issue comment or PR review comment starts a Claude run
-# in GitHub Actions. Setup: install the Claude GitHub App on the repo, then add repo secret
-# CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`; usage counts against that person's plan).
-# Only users with write access can trigger it.
 name: Claude Code
 
 on:
