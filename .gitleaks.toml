@@ -1,0 +1,17 @@
+# gitleaks config: default rules + a small allowlist for known non-secrets.
+# Used by .github/workflows/secrets.yml. Run locally: gitleaks git --config .gitleaks.toml .
+title = "big-berlin-hack gitleaks config"
+
+[extend]
+useDefault = true
+
+# .env.example only lists variable NAMES with empty or placeholder values.
+[[allowlists]]
+description = "env template (names only, no values)"
+paths = ['''(^|/)\.env\.example$''']
+
+# Discord user IDs are public identifiers used to @mention owners, not credentials.
+[[allowlists]]
+description = "Discord user IDs for needs-human pings"
+targetRules = ["discord-client-id"]
+paths = ['''^docs/owners\.json$''']
