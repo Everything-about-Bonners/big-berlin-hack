@@ -159,12 +159,12 @@ def test_keys_never_show_values_and_validate(srv):
     for bad, msg in bad_inputs:
         s, r, _ = call(srv, "POST", "/admin/api/key", bad, headers=auth)
         assert s == 400 and msg in r["error"], (bad, r)
-    new = {"name": "TAVILY_API_KEY", "value": "tvly-secret-123456"}
+    new = {"name": "TAVILY_API_KEY", "value": "tvly-dummy-123456"}
     s, r, _ = call(srv, "POST", "/admin/api/key", new, headers=auth)
     assert s == 200 and r["ok"]
-    assert "TAVILY_API_KEY=tvly-secret-123456" in srv["env"].read_text()
+    assert "TAVILY_API_KEY=tvly-dummy-123456" in srv["env"].read_text()
     assert oct(srv["env"].stat().st_mode)[-3:] == "600"
-    assert "tvly-secret" not in (srv["tmp"] / "audit.jsonl").read_text()
+    assert "tvly-dummy" not in (srv["tmp"] / "audit.jsonl").read_text()
 
 
 def test_actions_need_confirm(srv):
@@ -176,7 +176,7 @@ def test_actions_need_confirm(srv):
 
 
 def test_redaction():
-    out = server.redact("key=AIzaSyAbc123def456 +49 151 12345678 a.b@x.de 83.135.183.58 "
-                        "req 0123456789abcdef0123456789abcdef Bearer: tvly-abcdef123456")
+    out = server.redact("key=AIzaDummyAbc123def456 +49 151 12345678 a.b@x.de 83.135.183.58 "
+                        "req 0123456789abcdef0123456789abcdef Bearer: tvly-dummydef123456")
     assert "AIza" not in out and "151 1234" not in out and "a.b@x.de" not in out and "183.58" not in out
-    assert "tvly-abc" not in out and "0123456789abcdef0123456789abcdef" in out     # request ids stay readable
+    assert "tvly-dummy" not in out and "0123456789abcdef0123456789abcdef" in out     # request ids stay readable
