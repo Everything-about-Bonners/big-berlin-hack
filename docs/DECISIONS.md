@@ -123,3 +123,9 @@ To prevent the UI from aborting `/api/ask` after 30s (which hides the fallback c
 - Sources: government domains from docs/amtshelfer.md are searched FIRST. Only if fewer than 3 official pages exist,
   the open web fills the gap, and those sources are labelled "not an official site" in the UI.
 - This overrides the stricter "government domains only / listed topics only" rule in docs/amtshelfer.md. Do not revert.
+
+## 2026-11-28 #240 Switch default Gemini model to gemini-3.5-flash for response time
+Switched `MODEL` from `gemini-3.8-flash` to `gemini-3.5-flash` (with `FALLBACK_MODEL = "gemini-3.8-flash"`).
+Benchmarking showed a consistent speedup (map_fields latency down from ~9s to ~3s). The fast path for short
+follow-up questions in `_call_gemini` routes directly to `MODEL` (`gemini-3.5-flash`).
+

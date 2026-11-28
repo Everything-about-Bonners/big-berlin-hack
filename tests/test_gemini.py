@@ -114,3 +114,58 @@ def test_answer_followup_degrades_gracefully_on_timeout(monkeypatch):
     assert len(sources) == 1
     assert "/dienstleistung/120686" in sources[0].url
 
+
+def test_call_gemini_fast_routes_to_fast_model(monkeypatch):
+    called_models = []
+
+    def mock_call_model(key, payload, model, timeout):
+        called_models.append((model, timeout))
+        return {"result": "ok"}
+
+    monkeypatch.setattr(gemini, "_call_model", mock_call_model)
+
+    res = gemini._call_gemini("key", {}, budget=15.0, fast=True)
+    assert res == {"result": "ok"}
+    assert len(called_models) == 1
+    assert called_models[0][0] == gemini.MODEL
+    assert called_models[0][0] == "gemini-3.5-flash"
+    assert 14.0 < called_models[0][1] <= 15.0
+
+
+def test_call_gemini_fallback_on_failure(monkeypatch):
+    called_models = []
+
+    def mock_call_model(key, payload, model, timeout):
+        called_models.append(model)
+        if model == gemini.MODEL:
+            raise HTTPException(status_code=503, detail="overloaded")
+        return {"result": "ok_from_fallback"}
+
+    monkeypatch.setattr(gemini, "_call_model", mock_call_model)
+
+    res = gemini._call_gemini("key", {}, budget=25.0, fast=False)
+    assert res == {"result": "ok_from_fallback"}
+    assert called_models == [gemini.MODEL, gemini.FALLBACK_MODEL]
+    assert called_models == ["gemini-3.5-flash", "gemini-3.8-flash"]
+
+
+def test_answer_followup_short_query_uses_fast_path(monkeypatch):
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key")
+
+    fast_flags = []
+
+    def mock_call_gemini(key, payload, budget=25.0, fast=False):
+        fast_flags.append((fast, budget))
+        return {"answer": "Short answer", "source_urls": []}
+
+    monkeypatch.setattr(gemini, "_call_gemini", mock_call_gemini)
+
+    pages = [Page(title="T", url="https://service.berlin.de/1", content="C", as_of="2026-11-28")]
+    situation = Situation(service="anmeldung", to_city="Berlin")
+
+    ans, sources = gemini.answer_followup(situation, "Short question?", pages)
+    assert ans == "Short answer"
+    assert fast_flags == [(True, 15.0)]
+
+
