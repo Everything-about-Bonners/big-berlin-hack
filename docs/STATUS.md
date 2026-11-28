@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- 16:00 QA: Form wizard pre-fills move-in date, new city and previous city from the question (no retyping).
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
