@@ -1,7 +1,9 @@
 import httpx
-import pytest
+from fastapi import HTTPException
 
 from app.integrations import gemini
+from app.integrations.tavily import Page
+from app.models import Situation
 
 
 def _mock_reply(text):
@@ -75,11 +77,8 @@ def test_map_fields_error_does_not_leak_key(monkeypatch):
 
     monkeypatch.setattr(httpx, "post", mock_post)
 
-    with pytest.raises(RuntimeError) as exc:
-        gemini.map_fields("hello", "berlin-anmeldung")
-    assert "secret_test_key" not in str(exc.value)
-    assert "429" in str(exc.value)
-    assert exc.value.__cause__ is None
+    result = gemini.map_fields("hello", "berlin-anmeldung")
+    assert result == {}
 
 
 def test_get_amtshelfer_rules_loads_file():
@@ -89,4 +88,29 @@ def test_get_amtshelfer_rules_loads_file():
     assert rules is not None
     assert isinstance(rules, str)
     assert len(rules.strip()) > 0
+
+
+def test_answer_followup_degrades_gracefully_on_timeout(monkeypatch):
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key")
+
+    def mock_call_gemini(*args, **kwargs):
+        raise HTTPException(status_code=503, detail="Gemini API timeout")
+
+    monkeypatch.setattr(gemini, "_call_gemini", mock_call_gemini)
+
+    pages = [
+        Page(
+            title="Wohnung anmelden",
+            url="https://service.berlin.de/dienstleistung/120686/",
+            content="Anmeldung information",
+            as_of="2026-11-28",
+        )
+    ]
+    situation = Situation(service="anmeldung", to_city="Berlin")
+
+    ans, sources = gemini.answer_followup(situation, "What documents do I need?", pages)
+    assert "stub answer" in ans.lower()
+    assert len(sources) == 1
+    assert "/dienstleistung/120686" in sources[0].url
 

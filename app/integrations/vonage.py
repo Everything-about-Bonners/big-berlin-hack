@@ -130,6 +130,8 @@ def check_verify(request_id: str, code: str) -> bool:
         return False
     if response.status_code == 429:
         raise VonageError("too many wrong codes, request a new code in a minute", 429)
+    if response.status_code >= 500:
+        raise VonageError(f"verification service temporarily unavailable (HTTP {response.status_code})", 503)
     raise VonageError(f"could not check the code, {_describe(response)}", 502)
 
 

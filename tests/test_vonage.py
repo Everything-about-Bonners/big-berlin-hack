@@ -50,6 +50,13 @@ def test_check_verify_too_many_attempts_is_clear_429(fake_vonage):
         vonage.check_verify("req-1", "999999")
     assert err.value.status == 429
 
+def test_check_verify_api_down_gives_clear_503(fake_vonage):
+    fake_vonage(lambda r: httpx.Response(502, json={}))
+    with pytest.raises(vonage.VonageError) as err:
+        vonage.check_verify("req-1", "123456")
+    assert err.value.status == 503
+    assert "temporarily unavailable" in str(err.value).lower()
+
 
 def test_start_verify_409_cancels_open_request_and_retries(fake_vonage):
     calls = {"post": 0}
@@ -78,6 +85,13 @@ def test_start_verify_409_that_cannot_be_cancelled_gives_clear_error(fake_vonage
     assert err.value.status == 409
     assert "already sent" in str(err.value)
 
+
+def test_start_verify_invalid_phone_422_gives_clear_400(fake_vonage):
+    fake_vonage(lambda r: httpx.Response(422, json={"title": "Invalid params", "detail": "Invalid params"}))
+    with pytest.raises(vonage.VonageError) as err:
+        vonage.start_verify(PHONE)
+    assert err.value.status == 400
+    assert "invalid phone number" in str(err.value).lower()
 
 def test_start_verify_trial_number_rejected_falls_back_to_stub(fake_vonage):
     fake_vonage(lambda r: httpx.Response(403, json={"title": "Forbidden", "detail": "Non-whitelisted destination"}))
