@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import router
 from app.config import IntegrationError, MissingKey
+from app.integrations import gradium
 from app.integrations.vonage import VonageError
 from app.log import RequestContext, log_structured, set_request_context
 from app.reminders import reminder_worker_loop
@@ -35,7 +36,7 @@ app = FastAPI(title="BureauCat", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 
 
-def _set_error_state(request: Request, detail: str):
+def _set_error_state(request: Request, detail: str, level: str | None = None):
     request.state.error_detail = detail
     d = detail.lower()
     if "gemini" in d:
@@ -46,6 +47,13 @@ def _set_error_state(request: Request, detail: str):
         request.state.integration = "clickhouse"
     elif "vonage" in d:
         request.state.integration = "vonage"
+    elif "gradium" in d:
+        request.state.integration = "gradium"
+
+    if level:
+        request.state.log_level = level
+    elif "gradium" in d:
+        request.state.log_level = "warning"
 
 
 @app.middleware("http")
@@ -67,14 +75,20 @@ async def log_errors(request: Request, call_next):
     if status_code >= 500 or exc:
         detail = "Internal Server Error"
         integration = None
+        level = "error"
         
         if exc:
             detail = f"{type(exc).__name__}: {str(exc)}"
+            if isinstance(exc, (MissingKey, gradium.GradiumUnavailable)):
+                level = "warning"
+                if isinstance(exc, gradium.GradiumUnavailable):
+                    integration = "gradium"
         else:
             detail = getattr(request.state, "error_detail", detail)
             integration = getattr(request.state, "integration", None)
+            level = getattr(request.state, "log_level", level)
             
-        log_structured("error", status_code, detail, integration)
+        log_structured(level, status_code, detail, integration)
 
     if exc:
         return JSONResponse({"detail": "Internal Server Error"}, status_code=500, headers={"X-Request-ID": request_id})
@@ -85,7 +99,13 @@ async def log_errors(request: Request, call_next):
 
 @app.exception_handler(MissingKey)
 async def missing_key(request: Request, exc: MissingKey) -> JSONResponse:
-    _set_error_state(request, str(exc))
+    _set_error_state(request, str(exc), level="warning")
+    return JSONResponse({"detail": str(exc)}, status_code=503)
+
+
+@app.exception_handler(gradium.GradiumUnavailable)
+async def gradium_unavailable(request: Request, exc: gradium.GradiumUnavailable) -> JSONResponse:
+    _set_error_state(request, str(exc), level="warning")
     return JSONResponse({"detail": str(exc)}, status_code=503)
 
 
@@ -105,7 +125,8 @@ async def integration_failed(request: Request, exc: IntegrationError) -> JSONRes
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
     if exc.status_code >= 500:
-        _set_error_state(request, str(exc.detail))
+        level = "warning" if exc.status_code == 503 and "gradium" in str(exc.detail).lower() else "error"
+        _set_error_state(request, str(exc.detail), level=level)
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
 
 
