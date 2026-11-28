@@ -99,3 +99,18 @@ def test_back_to_graphs_buttons():
         i18n = json.loads((ROOT / "web" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
         assert "Back to graphs" in i18n
 
+
+def test_case_html_unlock_form_fields():
+    """Verify that case.html has username and password fields to match 2FA unlock requirements."""
+    case_html = (ROOT / "web" / "case.html").read_text(encoding="utf-8")
+    assert 'id="case-username"' in case_html
+    assert 'id="case-password"' in case_html
+    assert 'id="case-phone"' in case_html
+    assert 'id="btn-case-verify-back"' in case_html
+
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert 'case-username' in app_js
+    assert 'case-password' in app_js
+    assert 'btn-case-verify-back' in app_js
+
+
