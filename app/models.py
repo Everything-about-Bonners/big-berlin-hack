@@ -22,7 +22,8 @@ class ChecklistItem(BaseModel):
 
 
 class Situation(BaseModel):
-    service: Literal["anmeldung"] = "anmeldung"
+    service: Literal["anmeldung", "bank_account", "other"] = "anmeldung"
+    topic: str | None = None  # the user's actual goal in a few English words
     from_city: str | None = None
     to_city: str | None = None
     move_in_date: str | None = None

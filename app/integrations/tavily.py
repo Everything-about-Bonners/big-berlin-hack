@@ -44,8 +44,9 @@ def _stub_pages(max_results: int) -> list[Page]:
     return [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES][:max_results]
 
 
-def _live_search(key: str, query: str, max_results: int, client: httpx.Client | None = None) -> list[Page]:
-    payload = {"query": query, "max_results": max_results, "include_domains": OFFICIAL_DOMAINS}
+def _live_search(key: str, query: str, max_results: int, client: httpx.Client | None = None,
+                 domains: list[str] | None = None) -> list[Page]:
+    payload = {"query": query, "max_results": max_results, "include_domains": domains or OFFICIAL_DOMAINS}
     headers = {"Authorization": f"Bearer {key}"}
     try:
         if client is None:
@@ -67,19 +68,20 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     return pages[:max_results]
 
 
-def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None) -> list[Page]:
+def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
+                    domains: list[str] | None = None) -> list[Page]:
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
     global _last_fallback
     key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
     if not IMPLEMENTED or key is None:
         return _stub_pages(max_results)
 
-    cache_key = (query, max_results, date.today().isoformat())
+    cache_key = (query, max_results, date.today().isoformat(), tuple(domains or ()))
     if cache_key in _cache:
         return _cache[cache_key]
 
     try:
-        pages = _live_search(key, query, max_results, client)
+        pages = _live_search(key, query, max_results, client, domains)
         if not pages:
             raise IntegrationError("Tavily returned no results on the official domains")
     except IntegrationError as e:

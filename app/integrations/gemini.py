@@ -65,7 +65,8 @@ def understand(message: str) -> Situation:
         schema = {
             "type": "OBJECT",
             "properties": {
-                "service": {"type": "STRING", "enum": ["anmeldung"]},
+                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "other"]},
+                "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True},
                 "to_city": {"type": "STRING", "nullable": True},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
@@ -82,6 +83,9 @@ def understand(message: str) -> Situation:
             },
             "systemInstruction": {
                 "parts": [{"text": "Extract the situation details from the user's message. "
+                                   "service is what the user wants to get done: 'anmeldung' = register an address, "
+                                   "'bank_account' = open a bank account, 'other' = anything else. Never force a "
+                                   "question into 'anmeldung'. from_city may be a city or a country. "
                                    "Set to_city to Berlin if not specified but they are registering in Berlin. "
                                    "Extract the move_in_date if present. Determine the user's language. "
                                    "If people is not specified, default to 1."}]
@@ -95,7 +99,18 @@ def understand(message: str) -> Situation:
             pass                      # Gemini unavailable: the regex parser below keeps the demo working
 
     m = re.search(rf"from {_CITY} to {_CITY}", message)
-    return Situation(from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
+    return Situation(service=classify(message), topic=message[:120],
+                     from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
+
+
+def classify(message: str) -> str:
+    """Keyword fallback when Gemini is unavailable."""
+    t = message.lower()
+    if re.search(r"bank|konto|account", t):
+        return "bank_account"
+    if re.search(r"regist|anmeld|address|adresse|moved|umzug|ummeld", t):
+        return "anmeldung"
+    return "other"
 
 
 def _cite(pages: list[Page], marker: str) -> Source | None:
@@ -108,7 +123,8 @@ def _cite(pages: list[Page], marker: str) -> Source | None:
     return None
 
 
-def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
+def write_checklist(situation: Situation, pages: list[Page],
+                    question: str | None = None) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
@@ -154,11 +170,16 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
             "If an item cannot be sourced from the provided pages, omit it. "
             "Do NOT compute the exact 'due' date; only provide a qualitative "
             "'due_label' like 'within 14 days' or 'now'. "
-            "CRITICAL: The main step for registering the address MUST use the exact id 'register'. "
+            "Answer EXACTLY the user's question, never a different one. "
+            "If the goal needs a registered address first (e.g. opening a bank account usually needs the "
+            "Meldebescheinigung), include that as an early step with the exact id 'register', "
+            "citing a registration page. "
+            "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
             "Other items should have short intuitive ids like 'landlord' or 'bring'."
         )
         
         user_prompt = (
+            f"User question: {question or situation.topic or ''}\n"
             f"User situation:\n"
             f"Service: {situation.service}\n"
             f"From: {situation.from_city}\n"
@@ -212,6 +233,8 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
             
             return data.get("summary", ""), checklist
 
+    if situation.service != "anmeldung":
+        return _generic_checklist(situation, pages)
     reg = _cite(pages, "/dienstleistung/120686")
     law = _cite(pages, "/bmg/__17")
     appt = _cite(pages, "/terminvereinbarung")
@@ -233,6 +256,22 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
     summary = (f"You moved{origin} to {situation.to_city or 'Berlin'}. You must register your new address "
                "within 14 days. Here is what to do, with the official source for each step.")
     return summary, items
+
+def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
+    """Deterministic sourced answer for services without a hand-written checklist."""
+    reg = _cite(pages, "/dienstleistung/120686")
+    items = []
+    if reg:
+        items.append(ChecklistItem(id="register", title="Register your address first (Anmeldung)",
+                                   detail="Banks and many offices ask for your registration certificate "
+                                          "(Meldebescheinigung).",
+                                   due_label="within 14 days", sources=[reg]))
+    for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
+        items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
+                                   due_label="next", sources=[Source(title=p.title, url=p.url, as_of=p.as_of)]))
+    goal = situation.topic or situation.service.replace("_", " ")
+    return (f"Here is what official sources say about: {goal}. Each step links to its source."), items
+
 
 def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tuple[str, list[Source]]:
     """Answer a follow-up question based on the official pages."""

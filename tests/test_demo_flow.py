@@ -180,3 +180,24 @@ def test_gemini_timeout_falls_back_to_sourced_checklist(client, monkeypatch):
     r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?"})
     assert r.status_code == 200
     assert r.json()["checklist"], "fallback checklist must not be empty"
+
+
+def test_bank_account_question_is_not_answered_as_anmeldung(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask", json={"message": "I moved from Uzbekistan to Berlin. How do I open a bank account?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["situation"]["service"] == "bank_account"
+    assert body["situation"]["from_city"] == "Uzbekistan"
+    assert "Register your new address (Anmeldung)" not in [i["title"] for i in body["checklist"]]
+
+
+def test_classify_keywords():
+    from app.integrations.gemini import classify
+
+    assert classify("How do I open a bank account?") == "bank_account"
+    assert classify("I moved to Berlin, how do I register?") == "anmeldung"
+    assert classify("Where do I get a library card?") == "other"

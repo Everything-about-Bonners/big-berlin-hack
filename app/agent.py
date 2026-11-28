@@ -7,6 +7,10 @@ from app.integrations import clickhouse, gemini, tavily
 from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
+ANMELDUNG_QUERY = "Anmeldung einer Wohnung {city} Unterlagen Frist"
+TOPIC_DOMAINS = ["service.berlin.de", "berlin.de", "bundesportal.de", "gesetze-im-internet.de", "bafin.de",
+                 "verbraucherzentrale.de", "bundesregierung.de", "make-it-in-germany.com", "bamf.de", "bundesbank.de"]
+SERVICE_QUERIES = {"bank_account": "Basiskonto eröffnen Voraussetzungen Unterlagen Ausweis Meldebescheinigung"}
 FORM_ID = "berlin-anmeldung"
 
 
@@ -35,8 +39,18 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     if req.move_in_date:
         situation.move_in_date = req.move_in_date
     city = situation.to_city or "Berlin"
-    pages = tavily.search_official(f"Anmeldung einer Wohnung {city} Unterlagen Frist")
-    summary, items = gemini.write_checklist(situation, pages)
+    registration = tavily.search_official(ANMELDUNG_QUERY.format(city=city))
+    if situation.service == "anmeldung":
+        pages = registration
+    else:  # answer the real question; keep registration pages as the usual prerequisite
+        query = SERVICE_QUERIES.get(situation.service) or f"{situation.topic or req.message} {city}"
+        topic_pages = tavily.search_official(query, domains=TOPIC_DOMAINS)
+        seen, pages = set(), []
+        for p in topic_pages + registration[:2]:
+            if p.url not in seen:
+                seen.add(p.url)
+                pages.append(p)
+    summary, items = gemini.write_checklist(situation, pages, question=req.message)
     items = [i for i in items if i.sources]  # no source, no claim
     items = apply_deadlines(items, situation, today)
     case_id = clickhouse.create_case({"situation": situation.model_dump(),
