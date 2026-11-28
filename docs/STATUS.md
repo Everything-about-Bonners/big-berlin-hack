@@ -7,7 +7,6 @@
 - Sat 17:25 #220 #216: Experience Polish: Add 'Print Checklist' button and print styles
 - Sat 17:24 #193 #189: Fix 503 error on POST /api/voice/stt
 - Sat 17:23 #125 #118: Add integration tests for multi-service chat capabilities
-- (now) #119 Secure case page is reachable from the main flow after /api/ask (same-tab link), and the per-case unlock token is reused via sessionStorage so no second SMS code is needed (browser-tested in stub mode).
 - Sat 17:20 #128 #123: Head: backlog triage — dedupe multi-service issues, close fixed issues, record scope decision
 - Sat 17:19 #187 #166: Aikido MCP: Scan codebase and create GitHub security issues
 - Sat 17:18 #194 #190: gracefully degrade STT and TTS on failure to prevent 5xx
@@ -37,7 +36,6 @@
 - (now) Rebrand: app is now BureauCat, with the cat logo + wordmark in the header and the icon as favicon.
 - (now) #110 Situation model and gemini.understand stub updated to support kindergeld and wohngeld, and extract cities correctly.
 - (now) #108 /api/ask timeout budget is now bounded below the 30s UI timeout, falling back correctly if Gemini hangs.
-- (now) #119 Secure case page is now reachable from the main flow after /api/ask, and the verification token is reused via sessionStorage so the user does not need a second SMS code on stage.
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.
