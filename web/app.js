@@ -32,6 +32,48 @@ function renderModes(modes) {
     el("span", { class: v === "live" ? "live" : "stub", title: v }, `${k}: ${v === "live" ? "live" : "stub"}`)));
 }
 
+function renderJourneyNodes(items, startIndex = 0) {
+  return items.map((item, i) => {
+    const isCompleted = item.status === 'completed' || item.status === 'done';
+    const actorClass = item.actor === 'system' ? 'system' : 'user';
+    const statusClass = isCompleted ? 'completed' : 'upcoming';
+    
+    const li = el("li", { class: `journey-node ${actorClass} ${statusClass}` });
+    const icon = el("div", { class: `journey-icon ${actorClass}` }, isCompleted ? '✓' : (startIndex + i + 1));
+    const content = el("div", { class: "journey-content" });
+    
+    const labelText = [];
+    if (isCompleted) labelText.push('Completed');
+    if (item.actor) labelText.push(item.actor === 'system' ? 'System Action' : 'Your Action');
+    
+    if (labelText.length > 0) {
+       content.append(el("div", { class: "journey-actor-label" }, labelText.join(' • ')));
+    }
+
+    const titleDiv = el("div", { class: "journey-title" });
+    if (item.due_label && !isCompleted) {
+       titleDiv.append(el("span", { class: "due badge" }, item.due_label));
+    }
+    titleDiv.append(el("strong", {}, item.title));
+    
+    content.append(titleDiv);
+    content.append(el("div", { class: "journey-detail detail" }, item.detail));
+    
+    if (item.sources && item.sources.length > 0) {
+      const src = el("div", { class: "source-chips" });
+      item.sources.forEach((s) => {
+        const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
+        chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        src.append(chip);
+      });
+      content.append(src);
+    }
+    
+    li.append(icon, content);
+    return li;
+  });
+}
+
 // Once a phone is bound, /pdf needs the Bearer token, which a plain link can't send.
 function protectPdfLink(id) {
   const link = $(id);
@@ -142,18 +184,8 @@ if ($("ask-form")) {
         .forEach(([k, v]) => { if (v && !state.formValues[k]) state.formValues[k] = v; });
       renderModes(r.mode);
       $("answer").textContent = r.answer;
-      $("checklist").replaceChildren(...r.checklist.map((item) => {
-        const li = el("li");
-        li.append(el("span", { class: "due badge" }, item.due_label), el("strong", {}, item.title), el("div", { class: "detail" }, item.detail));
-        const src = el("div", { class: "source-chips" });
-        item.sources.forEach((s) => {
-          const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-          chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-          src.append(chip);
-        });
-        li.append(src);
-        return li;
-      }));
+      $("checklist").classList.add("journey-graph");
+      $("checklist").replaceChildren(...renderJourneyNodes(r.checklist));
       show("step-checklist");
       await loadForm();
     } catch (e) {
@@ -268,20 +300,8 @@ if ($("case-app")) {
 
       const items = r.new_checklist_items || [];
       const list = $("case-checklist");
-      items.forEach((item) => {
-        const li = el("li");
-        li.append(el("span", { class: "due" }, item.due_label || ""), el("strong", {}, item.title), el("div", {}, item.detail));
-        if (item.sources && item.sources.length > 0) {
-          const src = el("div", { class: "source-chips" });
-          item.sources.forEach((s) => {
-            const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-            chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-            src.append(chip);
-          });
-          li.append(src);
-        }
-        list.append(li);
-      });
+      list.classList.add("journey-graph");
+      renderJourneyNodes(items, list.children.length).forEach(node => list.append(node));
     } catch (e) {
       // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
       aEl.classList.remove("hint");
@@ -296,11 +316,8 @@ if ($("case-app")) {
     const sit = c.situation;
     $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
     
-    $("case-checklist").replaceChildren(...c.checklist.map((item) => {
-      const li = el("li");
-      li.append(el("span", { class: "due" }, item.due_label), el("strong", {}, item.title), el("div", {}, item.detail));
-      return li;
-    }));
+    $("case-checklist").classList.add("journey-graph");
+    $("case-checklist").replaceChildren(...renderJourneyNodes(c.checklist));
 
     $("case-reminders").replaceChildren(...c.reminders.map((r) => {
       return el("li", {}, `${new Date(r.send_at).toLocaleString()}: ${r.text} (${r.status})`);
