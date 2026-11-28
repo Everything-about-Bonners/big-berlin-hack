@@ -1,4 +1,5 @@
 # Status
+- Sat 21:59 #453 QA fix: move admin banner up to avoid covering bottom buttons
 - Sat 21:48 #451 #450: Bug: Aikido report and pitch scripts show findings as open but they are fixed
 - Sat 21:34 #402 #380: QA Failure: leipzig_bank_account
 - Sat 21:29 #430 #419: Core: Add optional context field to follow-up API for context-aware Q&A
