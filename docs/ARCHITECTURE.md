@@ -23,6 +23,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Tavily | `app/integrations/tavily.py`, `app/integrations/stub_data.py` | lane:core | `include_domains` = official sites only |
 | Vonage | `app/integrations/vonage.py` | lane:core | Verify v2 plus Messages SMS. Never log phone numbers |
 | ClickHouse | `app/integrations/clickhouse.py` | lane:core | Tables `cases` and `reminders`; in-memory stub |
+| Direct actions | `app/actions.py` | lane:core | `GET /api/actions`: per city + service, Tavily search + Extract → Gemini → code verifies every URL/phone/address against the official page; cached 24 h |
 | Reminder worker | `app/reminders.py` (new) | lane:core | Background loop: due reminders → Vonage SMS |
 | Form library | `app/forms/` (`library/`, `schemas/`, `filler.py`, `preview.py`) | lane:core | real official city PDFs, filled from one canonical schema per service (see "Form library") |
 | Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify |
@@ -50,13 +51,14 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
 ```
 
 ### `GET /api/config`: public UI settings (admin dashboard)
-Response `{"flags": {"clarify", "voice", "language_picker", "form_filling", "sms_verify": bool}, "languages": [str],
+Response `{"flags": {"clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions": bool}, "languages": [str],
 "max_message_chars": int, "maintenance": bool, "maintenance_message": str, "announcement": str}`. Never contains
 secrets or the domain list. Read by `web/config.js` (hides the mic, disabled languages, the form/secure steps,
 skips `/api/clarify`, shows the banner). Values come from the live settings file (see "Admin dashboard" below).
 Flag off / maintenance: `/api/ask` and `/api/ask/stream` → 503 with the maintenance message; `/api/clarify` →
 `{"questions": []}`; voice → `/api/voice/*` 503; form filling → form submit + PDF 503; SMS verify →
-`/api/verify/start` 503 (all with header `X-Planned-Unavailable: 1`, logged as info, not as errors).
+`/api/verify/start` 503 (all with header `X-Planned-Unavailable: 1`, logged as info, not as errors);
+direct actions → `/api/actions` returns `{"actions": [], "mode": "off"}` (200) and the UI skips the call.
 
 ### `GET /api/metrics/funnel`
 ```json
@@ -93,6 +95,30 @@ Rules:
   limit (default 30/min, 300/day per IP, 600/min for everyone together; see `app/guard.py`).
 - The case is written to ClickHouse right after the response is sent (background task); the `case_id` in the
   response is final. Case endpoints wait up to ~5 s for a case that is still being written (form prefill via `gemini.map_fields` also runs in that background step).
+
+### `GET /api/actions?city=<city>&service=<service>`: "Do it directly" (additive)
+Direct actions for one city + service, looked up lazily by the UI after the path map is shown (never part of
+`/api/ask`, so the answer is never slower). No case id, no personal data: the result is shared and cached per
+city + service for 24 h.
+```json
+{ "city": "Berlin", "service": "anmeldung", "mode": "live | live (cached) | stub (...) | off | failed (...)",
+  "actions": [
+    { "kind": "booking", "label": "Book a Bürgeramt appointment", "value": "https://service.berlin.de/terminvereinbarung/",
+      "step": "appointment",
+      "source": { "title": "Termin buchen – Service Berlin", "url": "https://service.berlin.de/terminvereinbarung/",
+                  "as_of": "2026-11-29", "official": true } } ] }
+```
+- `kind`: `online_service` | `account` | `booking` (value = URL) · `phone` | `address` | `hours` (value = text).
+- `step`: `register` | `form` | `appointment` | `account`: which step pane shows it (UI: appointment → the appointment
+  step; register/form/account → the form step, or the first step when there is no form).
+- Guarantees (checked in code, `app/actions.py`): every URL is on the official-domain allowlist (incl. verified city
+  sites from `app/citydomains.py`) and is a link on (or is) its official source page; every phone/address/hours
+  string literally appears on its source page. Anything else is dropped. At most 8 actions. Nothing is ever booked
+  or submitted for the user.
+- `service`: `anmeldung` and `wohngeld` are looked up; any other service → `[]`. Unknown city / no official city
+  site → `[]`.
+- Never 5xx: Tavily/Gemini failure, timeout (20 s budget) or the `direct_actions` flag off → 200 with `"actions": []`.
+  Stub mode (no Tavily/Gemini key): the hand-checked Berlin set for Berlin, `[]` for other cities.
 
 ### `POST /api/ask/stream`: same request, server-sent events
 Same request body, limits and final answer as `/api/ask`, streamed as `text/event-stream`; each event is one

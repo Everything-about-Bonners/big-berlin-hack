@@ -3,7 +3,7 @@
 // window.bcConfig. If the endpoint fails, everything stays on (the defaults below).
 (function () {
   const DEFAULTS = {
-    flags: { clarify: true, voice: true, language_picker: true, form_filling: true, sms_verify: true },
+    flags: { clarify: true, voice: true, language_picker: true, form_filling: true, sms_verify: true, direct_actions: true },
     languages: ["en", "de", "uk", "ar", "ru", "tr", "es", "fr"],
     maintenance: false, maintenance_message: "", announcement: "",
   };

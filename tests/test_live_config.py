@@ -139,3 +139,11 @@ def test_admin_cache_clear_drops_in_memory_answers(monkeypatch):
     assert agent._cache_get("k", 60) is entry
     store.incr("answer_gen", 3600)
     assert agent._cache_get("k", 60) is None and "k" not in agent._cache
+
+
+def test_direct_actions_flag(settings, client):
+    assert client.get("/api/config").json()["flags"]["direct_actions"] is True        # default on
+    settings({"flags": {"direct_actions": False}})
+    assert client.get("/api/config").json()["flags"]["direct_actions"] is False
+    r = client.get("/api/actions", params={"city": "Berlin", "service": "anmeldung"})
+    assert r.status_code == 200 and r.json()["actions"] == [] and r.json()["mode"] == "off"

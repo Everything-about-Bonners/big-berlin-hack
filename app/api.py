@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
 from app import agent, auth, config, forms, live_config, metrics, safety, store
@@ -24,6 +24,7 @@ from app.models import (
     AskResponse,
     CasePage,
     ChecklistItem,
+    CityActions,
     ClarifyQuestion,
     ClarifyRequest,
     ClarifyResponse,
@@ -230,6 +231,17 @@ async def ask_stream(req: AskRequest):
     return StreamingResponse(
         events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
     )
+
+
+@router.get("/actions", response_model=CityActions)
+def city_actions(city: str = Query(min_length=1, max_length=80),
+                 service: str = Query(min_length=1, max_length=30, pattern=r"^[a-z_]+$")) -> CityActions:
+    """Direct actions for a city + service (booking page, online service, account step, phone, address, hours),
+    each found on an official page of the city. No case id, no personal data. Never fails with 5xx: any problem
+    returns an empty list (the UI then shows the steps exactly as before)."""
+    if not live_config.flag("direct_actions"):
+        return CityActions(city=city, service=service, actions=[], mode="off")
+    return CityActions(city=city, service=service, actions=[], mode="stub (not implemented yet)")
 
 
 @router.get("/metrics", include_in_schema=False)

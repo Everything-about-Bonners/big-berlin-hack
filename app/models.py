@@ -246,3 +246,24 @@ class ClarifyQuestion(BaseModel):
 
 class ClarifyResponse(BaseModel):
     questions: list[ClarifyQuestion] = []
+
+
+ActionKind = Literal["online_service", "account", "booking", "phone", "address", "hours"]
+ActionStep = Literal["register", "form", "appointment", "account"]
+
+
+class CityAction(BaseModel):
+    """One direct action found on an official page of the city (GET /api/actions). Every value literally appears
+    on its source page; URLs are on the official-domain allowlist. Nothing is ever booked or submitted for the user."""
+    kind: ActionKind
+    label: str = Field(description='Short label, e.g. "Book an appointment at the Bürgeramt"')
+    value: str = Field(description="URL (online_service, account, booking), phone number, address or opening hours")
+    step: ActionStep = Field(description="Which step of the path the action belongs to")
+    source: Source
+
+
+class CityActions(BaseModel):
+    city: str
+    service: str
+    actions: list[CityAction] = Field(default_factory=list)
+    mode: str = Field(description='"live", "live (cached)", "stub (...)", "off" or "failed (...)"')

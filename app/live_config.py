@@ -18,7 +18,7 @@ LANGUAGES = ("en", "de", "uk", "ar", "ru", "tr", "es", "fr")
 # Models the admin dropdown offers (and the only ones accepted from the file).
 KNOWN_MODELS = ("gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite",
                 "gemini-2.5-flash")
-FLAGS = ("clarify", "voice", "language_picker", "form_filling", "sms_verify")
+FLAGS = ("clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions")
 DEFAULT_MAINTENANCE_MESSAGE = "BureauCat is down for a short maintenance. Please try again in a few minutes."
 
 _cache: dict = {"t": 0.0, "data": {}}
