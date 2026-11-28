@@ -256,8 +256,8 @@
   },
   {
    "key": "id_number",
-   "label": "Document serial number",
-   "label_de": "Seriennummer",
+   "label": "Document serial / Passport number",
+   "label_de": "Seriennummer / Passnummer",
    "section": "id_document",
    "type": "text",
    "required": true,
