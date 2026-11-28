@@ -18,10 +18,20 @@ def _load(rel: str) -> dict:
 
 def test_web_copy_matches_fixture():
     assert _load("web/demo_case.json") == _load("fixtures/demo_case.json")
+    assert _load("web/demo_case_kg1.json") == _load("fixtures/demo_case_kg1.json")
+    assert _load("web/demo_case_wohngeld.json") == _load("fixtures/demo_case_wohngeld.json")
 
 
 def test_demo_case_served_statically():
     res = TestClient(app).get("/demo_case.json")
+    assert res.status_code == 200
+    assert res.json()["fields"]["family_name"] == "Koval"
+
+    res = TestClient(app).get("/demo_case_kg1.json")
+    assert res.status_code == 200
+    assert res.json()["fields"]["family_name"] == "Koval"
+
+    res = TestClient(app).get("/demo_case_wohngeld.json")
     assert res.status_code == 200
     assert res.json()["fields"]["family_name"] == "Koval"
 
