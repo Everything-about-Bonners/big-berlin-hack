@@ -1,4 +1,5 @@
 # Status
+- Sat 18:54 #299 #272: SMS screenshot for pitch fallback
 - Sat 18:51 #294 #286: Core Stretch: Fill the official Berlin Anmeldung PDF itself (AcroForm)
 - Sat 18:47 #296 #292: Add unit tests for stretch_metric.py
 - Sat 18:38 #283 #275: Proof: Add e2e test for repeated simple question caching
