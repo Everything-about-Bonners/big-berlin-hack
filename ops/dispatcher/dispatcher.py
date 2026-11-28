@@ -1,39 +1,59 @@
 #!/usr/bin/env python3
-"""Always-on agent dispatcher for the hackathon repo.
+"""Always-on brain for the hackathon repo. Humans only prompt and answer; agents do all code and git.
 
 Every POLL_SEC it:
-  1. Claims open issues labelled `agent-ready` (implement) or `agent-plan` (split into sub-issues),
-     but only if the label was added by someone with write access to the repo.
-  2. Runs Claude Code or Gemini CLI headless (ENGINE) on each claimed issue in its own git worktree
-     (max MAX_PARALLEL at once, TASK_TIMEOUT_MIN each).
-  3. Escalates `needs-human` issues nobody has acted on (Discord ping to backup, then @here).
+  1. Issues labelled `agent-plan` / `agent-ready` → planner / implementer agent on that issue's lane
+     (lane:head|core|experience|proof). Only if the label was added by someone with write access.
+  2. Open PRs → keeps them moving: conflicts and red CI get a fix agent; green PRs get a review agent;
+     approved PRs are squash-merged. 2 failed attempts → `needs-human` + `hold`.
+  3. `needs-human` issues/PRs where a human replied → follow-up agent acts on the answer.
+  4. Idle lanes (autopilot) → lane agent opens its next 1–3 issues from BRIEF/STATUS (once the brief is filled).
+  5. Escalates unanswered `needs-human` flags on Discord.
 
-Needs on PATH: git, gh (authenticated via GH_TOKEN), claude (logged in).
-Config via environment (see dispatcher.env.example). Stdlib only.
+Lanes run on their own engine and credentials (LANES_FILE, JSON):
+  {"core": {"engine": "codex", "max": 2, "home": "/srv/bbh/agents/fux4ik"}, ...}
+  engine: claude | gemini | codex. home: per-teammate CLI login dir (CLAUDE_CONFIG_DIR / CODEX_HOME).
+  Missing lanes default to DEFAULT_ENGINE with max 1.
+Needs on PATH: git, gh (GH_TOKEN), and the CLIs used. Stdlib only.
 """
-import json, os, re, subprocess, threading, time, traceback, urllib.request
+import collections, html, http.server, json, os, re, subprocess, threading, time, traceback, urllib.request
 from datetime import datetime, timezone
 
-REPO = os.environ["REPO"]                                   # owner/name
+REPO = os.environ["REPO"]
 WORKDIR = os.environ.get("WORKDIR", "/srv/bbh")
-MAX_PARALLEL = int(os.environ.get("MAX_PARALLEL", "3"))
 TASK_TIMEOUT_MIN = int(os.environ.get("TASK_TIMEOUT_MIN", "45"))
 POLL_SEC = int(os.environ.get("POLL_SEC", "60"))
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL", "")
 ESCALATE_MIN = [int(x) for x in os.environ.get("ESCALATE_MIN", "20,45").split(",")]
-ONCE = os.environ.get("ONCE") == "1"
-ENGINE = os.environ.get("ENGINE", "claude")                # claude | gemini
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-pro-preview")                       # run one cycle and wait for tasks (testing)
+ONCE = os.environ.get("ONCE") == "1"                       # one cycle, wait for tasks (testing)
+DEFAULT_ENGINE = os.environ.get("ENGINE", "claude")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-pro-preview")
+LANES_FILE = os.environ.get("LANES_FILE", "/etc/bbh/lanes.json")
+AUTOPILOT = os.environ.get("AUTOPILOT", "1") == "1"
+AUTOPILOT_EVERY_MIN = int(os.environ.get("AUTOPILOT_EVERY_MIN", "20"))
+LANE_NAMES = ["head", "core", "experience", "proof"]
+APP_URL = os.environ.get("APP_URL", "")
+APP_ENV_FILE = os.environ.get("APP_ENV_FILE", "/etc/bbh/app.env")
+DASH_PORT = int(os.environ.get("DASH_PORT", "8090"))
 
 CLONE = os.path.join(WORKDIR, "repo")
 TREES = os.path.join(WORKDIR, "worktrees")
 LOGS = os.path.join(WORKDIR, "logs")
-running: dict[int, threading.Thread] = {}
+running: dict[str, tuple[str, str]] = {}      # key -> (lane, branch or "")
+last_autopilot: dict[str, float] = {}
 lock = threading.Lock()
+started: dict[str, float] = {}
+events = collections.deque(maxlen=60)
+snapshot = {"issues": [], "prs": [], "deploy": "never", "updated": ""}
+BOT = "🤖"
+COMMENT_RULE = f"Start EVERY GitHub comment you post with {BOT} (that is how humans and bots are told apart)."
 
 
+# ---------- helpers ----------
 def log(msg):
-    print(f"{datetime.now():%H:%M:%S} {msg}", flush=True)
+    line = f"{datetime.now():%H:%M:%S} {msg}"
+    print(line, flush=True)
+    events.appendleft(line)
 
 
 def sh(*args, cwd=None, check=True, timeout=120, env=None):
@@ -45,6 +65,10 @@ def sh(*args, cwd=None, check=True, timeout=120, env=None):
 
 def gh_json(*args):
     return json.loads(sh("gh", *args) or "null")
+
+
+def ts(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
 def discord(text):
@@ -60,14 +84,21 @@ def discord(text):
 
 
 def comment(n, text):
-    sh("gh", "issue", "comment", str(n), "-R", REPO, "-b", text, check=False)
+    sh("gh", "issue", "comment", str(n), "-R", REPO, "-b", f"{BOT} {text}", check=False)
+
+
+def edit_labels(n, add=(), remove=()):
+    args = ["gh", "issue", "edit", str(n), "-R", REPO]
+    for l in add:
+        args += ["--add-label", l]
+    for l in remove:
+        args += ["--remove-label", l]
+    sh(*args, check=False)
 
 
 def labeller(n, label):
-    """Login of whoever most recently added `label` to issue n."""
-    events = gh_json("api", f"repos/{REPO}/issues/{n}/events?per_page=100")
     who = None
-    for e in events or []:
+    for e in gh_json("api", f"repos/{REPO}/issues/{n}/events?per_page=100") or []:
         if e.get("event") == "labeled" and e.get("label", {}).get("name") == label:
             who = (e.get("actor") or {}).get("login")
     return who
@@ -81,8 +112,34 @@ def can_write(login):
 
 
 def slug(title):
-    s = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-    return s[:40].strip("-") or "task"
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40].strip("-") or "task"
+
+
+def lane_of(labels):
+    for l in labels:
+        name = l["name"] if isinstance(l, dict) else l
+        if name.startswith("lane:") and name[5:] in LANE_NAMES:
+            return name[5:]
+    return "head"
+
+
+def lanes_cfg():
+    try:
+        with open(LANES_FILE) as f:
+            cfg = json.load(f)
+    except Exception:
+        cfg = {}
+    return {ln: {"engine": DEFAULT_ENGINE, "max": 1, **cfg.get(ln, {})} for ln in LANE_NAMES}
+
+
+def busy(lane):
+    with lock:
+        return sum(1 for (l, _) in running.values() if l == lane)
+
+
+def busy_branches():
+    with lock:
+        return {b for (_, b) in running.values() if b}
 
 
 def ensure_clone():
@@ -91,132 +148,545 @@ def ensure_clone():
     if not os.path.isdir(os.path.join(CLONE, ".git")):
         sh("gh", "repo", "clone", REPO, CLONE, timeout=300)
     sh("git", "fetch", "--prune", "origin", cwd=CLONE, timeout=300)
+    sh("git", "checkout", "-q", "--detach", "origin/main", cwd=CLONE, check=False)
 
 
-IMPLEMENT_PROMPT = """You are an autonomous senior engineer on the hackathon repo {repo}.
-Your task is GitHub issue #{n}: "{title}".
-
-Issue body:
----
-{body}
----
-
-You are in a fresh git worktree on branch `{branch}` (based on origin/main).
-Follow AGENTS.md exactly. In particular:
-1. Read AGENTS.md, docs/BRIEF.md and docs/ARCHITECTURE.md first.
-2. Implement the issue inside the module it names. Keep the change small.
-3. Run ./scripts/check.sh until it passes.
-4. Commit, then `git push -u origin {branch}`.
-5. Open a PR with `gh pr create -R {repo} --base main --head {branch}`, title prefixed with "#{n}: ",
-   body following .github/pull_request_template.md and containing "Closes #{n}". Fill "Made with: claude (dispatcher)".
-6. Anything you cannot do or truly verify (real phone/SMS, missing keys, blocked network, accounts,
-   decisions): create an issue with `gh issue create -R {repo} --label needs-human --label nh:<phone|keys|review|decision|other>`
-   containing what/why/exact test steps/expected result/what it blocks, and mention it in the PR.
-7. Never commit secrets. Never push to main.
-Finish with a 3-line summary: what changed, PR URL, any needs-human issues."""
-
-PLAN_PROMPT = """You are the planner for the hackathon repo {repo}.
-Split GitHub issue #{n} "{title}" into 3-8 small, independent sub-issues that one agent can each finish in under an hour.
-
-Issue body:
----
-{body}
----
-
-Read AGENTS.md, docs/BRIEF.md and docs/ARCHITECTURE.md first. For each sub-issue run
-`gh issue create -R {repo}` with: a title, the body format of .github/ISSUE_TEMPLATE/task.md
-(goal, module, acceptance criteria, contracts touched), "Part of #{n}" at the end, label `todo`,
-exactly one lane label (`lane:core`, `lane:experience`, `lane:proof` or `lane:head`, see docs/ROLES.md),
-plus label `agent-ready` ONLY if it needs no human (no real phone, no secrets, no design decision).
-Order them so contracts/stubs come first. Do not write code. Do not edit files.
-Finish by printing the list of created issues with one line each."""
+def worktree(branch, new_from_main):
+    wt = os.path.join(TREES, branch.replace("/", "_"))
+    sh("git", "worktree", "prune", cwd=CLONE)
+    if os.path.isdir(wt):
+        sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
+    if new_from_main:
+        sh("git", "branch", "-D", branch, cwd=CLONE, check=False)
+        sh("git", "worktree", "add", "-b", branch, wt, "origin/main", cwd=CLONE)
+    else:
+        sh("git", "worktree", "add", "-B", branch, wt, f"origin/{branch}", cwd=CLONE)
+    return wt
 
 
-def run_task(n, kind, title, body):
-    log_path = os.path.join(LOGS, f"{n}-{kind}-{int(time.time())}.json")
+def thread_text(n, is_pr=False):
+    kind = "pr" if is_pr else "issue"
+    d = gh_json(kind, "view", str(n), "-R", REPO, "--json", "title,body,comments")
+    parts = [f"Title: {d['title']}", "Body:", d.get("body") or "(empty)", "", "Comments (oldest first):"]
+    for c in d.get("comments", [])[-15:]:
+        parts.append(f"- {c['author']['login']} at {c['createdAt']}: {c['body'][:1500]}")
+    return "\n".join(parts)
+
+
+# ---------- running an agent ----------
+def agent_cmd(engine, prompt, cwd, out_file):
+    if engine == "gemini":
+        return ["gemini", "-p", prompt, "-m", GEMINI_MODEL, "--approval-mode", "yolo", "--skip-trust", "--output-format", "json"]
+    if engine == "codex":
+        return ["codex", "exec", prompt, "-C", cwd, "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check", "-o", out_file]
+    return ["claude", "-p", prompt, "--permission-mode", "auto", "--output-format", "json"]
+
+
+def run_agent(lane, prompt, cwd, tag):
+    """Run the lane's engine headless. Returns (ok, text)."""
+    cfg = lanes_cfg()[lane]
+    engine = cfg["engine"]
+    env = dict(os.environ)
+    if cfg.get("home"):
+        if engine == "claude":
+            env["CLAUDE_CONFIG_DIR"] = os.path.join(cfg["home"], ".claude")
+        elif engine == "codex":
+            env["CODEX_HOME"] = os.path.join(cfg["home"], ".codex")
+    stamp = int(time.time())
+    out_file = os.path.join(LOGS, f"{tag}-{stamp}.last.txt")
+    log(f"{tag}: {engine} on lane {lane}")
+    r = subprocess.run(agent_cmd(engine, prompt, cwd, out_file), cwd=cwd, capture_output=True, text=True,
+                       timeout=TASK_TIMEOUT_MIN * 60, env=env)
+    with open(os.path.join(LOGS, f"{tag}-{stamp}.log"), "w") as f:
+        f.write((r.stdout or "") + "\n--- stderr ---\n" + (r.stderr or ""))
+    if engine == "codex":
+        text = open(out_file).read() if os.path.exists(out_file) else (r.stdout or r.stderr)[-1500:]
+        return r.returncode == 0, text
+    try:
+        data = json.loads(r.stdout)
+        text = data.get("result") or data.get("response") or ""
+        return not (r.returncode != 0 or data.get("is_error") or data.get("error")), text
+    except Exception:
+        return False, (r.stdout or r.stderr or "")[-1500:]
+
+
+def spawn(key, lane, branch, fn, *args):
+    with lock:
+        running[key] = (lane, branch)
+        started[key] = time.time()
+
+    def wrap():
+        try:
+            fn(*args)
+        except Exception as e:
+            log(f"{key}: crashed {e}")
+            traceback.print_exc()
+        finally:
+            with lock:
+                running.pop(key, None)
+                started.pop(key, None)
+    threading.Thread(target=wrap, daemon=True).start()
+
+
+# ---------- prompts ----------
+COMMON = f"""Follow AGENTS.md and docs/ROLES.md exactly. Never push to main. Never commit secrets. {COMMENT_RULE}
+Anything you cannot do or truly verify (real phone/SMS, missing keys, accounts, blocked network, product decisions):
+create an issue with `gh issue create -R {{repo}} --label needs-human --label nh:<phone|keys|review|decision|other> --label lane:<lane>`
+with what/why/exact test steps/expected result/what it blocks. Then continue with what you can do."""
+
+IMPLEMENT_PROMPT = """You are an autonomous senior engineer (lane: {lane}) on {repo}. Task: GitHub issue #{n}.
+
+{thread}
+
+You are in a fresh git worktree on branch `{branch}` (from origin/main).
+1. Read AGENTS.md, docs/BRIEF.md, docs/ARCHITECTURE.md, docs/ROLES.md first.
+2. Implement the issue inside its lane's modules. Keep the change small and working.
+3. Run ./scripts/check.sh until it passes. Update docs/STATUS.md with one line on what now works.
+4. Commit, `git push -u origin {branch}`, then `gh pr create -R {repo} --base main --head {branch}`
+   titled "#{n}: <title>", body per .github/pull_request_template.md with "Closes #{n}".
+""" + COMMON + "\nFinish with 3 lines: what changed, PR URL, needs-human issues."
+
+PLAN_PROMPT = """You are the planner (lane: {lane}) for {repo}. Split issue #{n} into 3-8 small independent
+sub-issues that one agent can finish in under an hour each.
+
+{thread}
+
+Read AGENTS.md, docs/BRIEF.md, docs/ARCHITECTURE.md, docs/ROLES.md first. For each sub-issue run
+`gh issue create -R {repo}` with title, body in the format of .github/ISSUE_TEMPLATE/task.md, "Part of #{n}",
+labels `todo`, exactly one lane label (lane:head for infra/deploy/merging, lane:core, lane:experience, lane:proof),
+and `agent-ready` unless it needs a human. Contracts/stubs first. Do not write code or edit files.
+""" + COMMON + "\nFinish with the list of created issues."
+
+FIX_PROMPT = """You are fixing PR #{n} on {repo} (branch `{branch}`, you are in a worktree of it).
+Problem: {problem}
+
+{thread}
+
+- Merge conflict: `git fetch origin && git rebase origin/main`, resolve keeping both sides' intent, run ./scripts/check.sh.
+- Failing CI: reproduce with ./scripts/check.sh and fix the cause (not the test).
+- Review comments: address every point.
+Then `git push --force-with-lease origin {branch}`. Do not open a new PR. Comment on the PR what you fixed.
+""" + COMMON
+
+REVIEW_PROMPT = """You are the senior reviewer for {repo}. Review PR #{n}. Use `gh pr view {n} -R {repo}` and
+`gh pr diff {n} -R {repo}`; read docs/BRIEF.md, docs/ARCHITECTURE.md, .claude/agents/reviewer.md. Do NOT edit files or push.
+Block only for real problems: leaked secrets, broken contracts, bugs on the demo path, claims that something works
+that was not verified, missing README partner-tech entry for a partner API it touches, or changes far outside its lane.
+End your answer with exactly one final line: `VERDICT: APPROVE` or `VERDICT: CHANGES - <short reason>`.
+If CHANGES, list concrete fixes above that line."""
+
+FOLLOWUP_PROMPT = """A human answered a needs-human item on {repo}: {kind} #{n}. Act on the answer.
+
+{thread}
+
+- If it resolves the item: comment what happens next and close it (`gh issue close` / for a PR remove labels
+  `needs-human` and `hold` with `gh pr edit`). If code work follows, do it: {code_hint}
+- If you still need something from a human: ask ONE precise question in a comment and keep the label.
+""" + COMMON
+
+AUTOPILOT_PROMPT = """You are the autopilot for lane `{lane}` on {repo}. The lane has no open agent work.
+Read docs/BRIEF.md, docs/ARCHITECTURE.md, docs/ROLES.md, docs/STATUS.md, and the open issues and PRs
+(`gh issue list -R {repo}`, `gh pr list -R {repo}`). Decide the 1-3 most valuable next steps for this lane toward the
+demo script in BRIEF.md (demo path first, then robustness, then polish). For each, create an issue with
+`gh issue create -R {repo}` using .github/ISSUE_TEMPLATE/task.md, labels `todo`, `lane:{lane}`, and `agent-ready`
+unless it needs a human. Do not duplicate existing issues. If the lane is truly done, create nothing and say so.
+Do not write code. """ + COMMON
+
+
+KICKOFF_PROMPT = """You are the head architect of a 4-person hackathon team on {repo}. Submission: Sunday 14:00.
+The team lead wrote this idea:
+
+{thread}
+
+You are in a worktree on branch `{branch}` from origin/main. Turn the idea into a buildable plan and skeleton:
+1. Read AGENTS.md, docs/ROLES.md, docs/partners/README.md and the existing docs/BRIEF.md + docs/ARCHITECTURE.md templates.
+2. Fill docs/BRIEF.md completely (one sentence, user/problem with a sourced number if you can, track scoring we
+   optimise for, at least 4 partner technologies each doing real work, 5-minute demo script with ONE wow moment, out of scope).
+3. Fill docs/ARCHITECTURE.md: modules with paths, each mapped to exactly one lane (core / experience / proof; infra and
+   deployment belong to head), API contracts between modules (endpoints + JSON), env vars, deployment.
+4. Scaffold a minimal RUNNING skeleton with stubs that satisfy the contracts (pick a simple stack, e.g. FastAPI + a
+   static or Vite frontend served by it). The app must listen on port 8000 inside docker.
+   Add Dockerfile + docker-compose.yml (service on host port 8000, env_file: /etc/bbh/app.env if present),
+   scripts/deploy.sh (idempotent: `docker compose up -d --build`, then wait for http://localhost:8000 to answer),
+   extend scripts/check.sh to lint/test the stack fast, list new env vars in .env.example.
+5. ./scripts/check.sh must pass. Commit, push, open a PR "Kickoff: <name>" with "Closes #{n}".
+6. Create one epic issue per lane (core, experience, proof, and head if needed): `gh issue create -R {repo}` with
+   a goal, the modules/paths it owns, the demo steps it serves, and acceptance criteria; labels `epic`,
+   `lane:<lane>`, `waiting-kickoff`. Do NOT add agent-plan; the brain releases them after this PR merges.
+""" + COMMON + "\nFinish with: PR URL, epic URLs, the demo wow moment in one line."
+
+
+# ---------- tasks ----------
+def task_issue(n, kind, lane, branch):
     wt = None
     try:
-        if kind == "implement":
-            branch = f"{n}-{slug(title)}"
-            wt = os.path.join(TREES, branch)
-            sh("git", "worktree", "prune", cwd=CLONE)
-            if os.path.isdir(wt):
-                sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
-            sh("git", "branch", "-D", branch, cwd=CLONE, check=False)
-            sh("git", "worktree", "add", "-b", branch, wt, "origin/main", cwd=CLONE)
-            prompt = IMPLEMENT_PROMPT.format(repo=REPO, n=n, title=title, body=body or "(empty)", branch=branch)
+        thread = thread_text(n)
+        if kind == "kickoff":
+            wt = worktree(branch, new_from_main=True)
+            prompt = KICKOFF_PROMPT.format(repo=REPO, n=n, thread=thread, branch=branch)
+            cwd = wt
+        elif kind == "implement":
+            wt = worktree(branch, new_from_main=True)
+            prompt = IMPLEMENT_PROMPT.format(repo=REPO, n=n, lane=lane, thread=thread, branch=branch)
             cwd = wt
         else:
-            prompt = PLAN_PROMPT.format(repo=REPO, n=n, title=title, body=body or "(empty)")
-            sh("git", "checkout", "-q", "--detach", "origin/main", cwd=CLONE)
+            prompt = PLAN_PROMPT.format(repo=REPO, n=n, lane=lane, thread=thread)
             cwd = CLONE
-        log(f"#{n} {kind}: starting {ENGINE}")
-        if ENGINE == "gemini":   # dedicated VM + scoped token, so tools are auto-approved
-            cmd = ["gemini", "-p", prompt, "-m", GEMINI_MODEL, "--approval-mode", "yolo", "--skip-trust", "--output-format", "json"]
-        else:
-            cmd = ["claude", "-p", prompt, "--permission-mode", "auto", "--output-format", "json"]
-        r = subprocess.run(
-            cmd,
-            cwd=cwd, capture_output=True, text=True, timeout=TASK_TIMEOUT_MIN * 60,
-        )
-        with open(log_path, "w") as f:
-            f.write(r.stdout or "")
-            f.write("\n--- stderr ---\n" + (r.stderr or ""))
-        result = ""
-        try:
-            data = json.loads(r.stdout)
-            result = data.get("result") or data.get("response") or ""
-            failed = r.returncode != 0 or data.get("is_error") or bool(data.get("error"))
-        except Exception:
-            failed = True
-            result = (r.stdout or r.stderr or "")[-1500:]
-        if failed:
-            raise RuntimeError(f"{ENGINE} exited {r.returncode}: {result[-800:]}")
-        comment(n, f"🤖 Dispatcher finished ({kind}).\n\n{result[:3000]}")
+        ok, text = run_agent(lane, prompt.replace("{repo}", REPO), cwd, f"i{n}-{kind}")
+        if not ok:
+            raise RuntimeError(text[-800:])
+        comment(n, f"Done ({kind}, lane {lane}).\n\n{text[:3000]}")
         if kind == "plan":
-            sh("gh", "issue", "edit", str(n), "-R", REPO, "--remove-label", "in-progress", check=False)
-        log(f"#{n} {kind}: done")
+            edit_labels(n, remove=["in-progress"])
     except subprocess.TimeoutExpired:
-        fail(n, kind, f"timed out after {TASK_TIMEOUT_MIN} min")
+        flag(n, f"{kind} timed out after {TASK_TIMEOUT_MIN} min", lane)
     except Exception as e:
-        fail(n, kind, str(e))
-        traceback.print_exc()
+        flag(n, f"{kind} failed: {e}", lane)
     finally:
         if wt:
             sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
-        with lock:
-            running.pop(n, None)
 
 
-def fail(n, kind, why):
-    log(f"#{n} {kind}: FAILED {why[:200]}")
-    comment(n, f"🤖 Dispatcher could not finish this ({kind}): {why[:1500]}\n\n"
-               f"A human needs to look. Fix the issue description and re-add `agent-{'ready' if kind == 'implement' else 'plan'}` to retry.")
-    sh("gh", "issue", "edit", str(n), "-R", REPO, "--remove-label", "in-progress",
-       "--add-label", "needs-human", "--add-label", "nh:other", check=False)
+def flag(n, why, lane, is_pr=False):
+    log(f"#{n}: needs human: {why[:200]}")
+    comment(n, f"I could not finish this: {why[:1500]}\n\nReply here with guidance and I'll continue.")
+    if is_pr:
+        sh("gh", "pr", "edit", str(n), "-R", REPO, "--add-label", "needs-human", "--add-label", "nh:review",
+           "--add-label", "hold", check=False)
+    else:
+        edit_labels(n, add=["needs-human", "nh:other", f"lane:{lane}"], remove=["in-progress"])
 
 
-def claim_new_tasks():
-    for label, kind in (("agent-plan", "plan"), ("agent-ready", "implement")):
+def task_fix(n, branch, problem, lane):
+    wt = None
+    try:
+        wt = worktree(branch, new_from_main=False)
+        prompt = FIX_PROMPT.format(repo=REPO, n=n, branch=branch, problem=problem, thread=thread_text(n, True))
+        ok, text = run_agent(lane, prompt.replace("{repo}", REPO), wt, f"pr{n}-fix")
+        if not ok:
+            raise RuntimeError(text[-800:])
+    except Exception as e:
+        flag(n, f"fix failed: {e}", lane, is_pr=True)
+    finally:
+        if wt:
+            sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
+
+
+def task_review(n, branch, head_sha, lane):
+    ok, text = run_agent("head", REVIEW_PROMPT.format(repo=REPO, n=n), CLONE, f"pr{n}-review")
+    if not ok:
+        flag(n, f"review failed: {text[-500:]}", lane, is_pr=True)
+        return
+    verdict = (text.strip().splitlines() or [""])[-1]
+    if verdict.startswith("VERDICT: APPROVE"):
+        out = subprocess.run(["gh", "pr", "merge", str(n), "-R", REPO, "--squash", "--delete-branch",
+                              "--match-head-commit", head_sha], capture_output=True, text=True)
+        if out.returncode == 0:
+            log(f"PR #{n} merged")
+            sh("gh", "pr", "comment", str(n), "-R", REPO, "-b", f"{BOT} Reviewed and merged.\n\n{text[:2000]}", check=False)
+        else:
+            log(f"PR #{n} merge failed: {out.stderr[:200]}")
+    else:
+        sh("gh", "pr", "comment", str(n), "-R", REPO, "-b", f"{BOT} Review: changes needed.\n\n{text[:3000]}", check=False)
+        labels = {l["name"] for l in gh_json("pr", "view", str(n), "-R", REPO, "--json", "labels")["labels"]}
+        k = sum(1 for l in labels if l.startswith("attempt-"))
+        if k >= 2:
+            flag(n, f"reviewer still not satisfied after 2 rounds: {verdict}", lane, is_pr=True)
+            return
+        sh("gh", "pr", "edit", str(n), "-R", REPO, "--add-label", f"attempt-{k + 1}", check=False)
+        task_fix(n, branch, f"Reviewer asked for changes: {verdict}", lane)
+
+
+def task_followup(n, is_pr, lane, branch):
+    wt = None
+    try:
+        cwd = CLONE
+        hint = "work on a new branch `<n>-<slug>` from origin/main and open a PR (Closes #N)."
+        if is_pr and branch:
+            wt = worktree(branch, new_from_main=False)
+            cwd = wt
+            hint = f"you are in a worktree of the PR branch `{branch}`; commit and `git push origin {branch}`."
+        prompt = FOLLOWUP_PROMPT.format(repo=REPO, n=n, kind="PR" if is_pr else "issue",
+                                        thread=thread_text(n, is_pr), code_hint=hint)
+        ok, text = run_agent(lane, prompt.replace("{repo}", REPO), cwd, f"{'pr' if is_pr else 'i'}{n}-followup")
+        if ok and is_pr:
+            sh("gh", "pr", "edit", str(n), "-R", REPO, "--remove-label", "hold", "--remove-label", "attempt-1",
+               "--remove-label", "attempt-2", "--remove-label", "needs-human", "--remove-label", "nh:review", check=False)
+        comment(n, f"Follow-up {'done' if ok else 'failed'}.\n\n{text[:2000]}")
+    finally:
+        if wt:
+            sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
+
+
+def task_autopilot(lane):
+    ok, text = run_agent(lane, AUTOPILOT_PROMPT.format(repo=REPO, lane=lane).replace("{repo}", REPO), CLONE, f"auto-{lane}")
+    log(f"autopilot {lane}: {'ok' if ok else 'failed'} {text[:200]!r}")
+
+
+# ---------- loops ----------
+def claim_issues(cfg):
+    for label, kind in (("brain-kickoff", "kickoff"), ("agent-plan", "plan"), ("agent-ready", "implement")):
         issues = gh_json("issue", "list", "-R", REPO, "-l", label, "--state", "open",
-                         "--json", "number,title,body,labels", "--limit", "50") or []
+                         "--json", "number,title,labels", "--limit", "50") or []
         for it in sorted(issues, key=lambda i: i["number"]):
-            n = it["number"]
+            n, lane = it["number"], ("head" if kind == "kickoff" else lane_of(it["labels"]))
+            key = f"i{n}"
             with lock:
-                if n in running or len(running) >= MAX_PARALLEL:
+                if key in running:
                     continue
+            if busy(lane) >= cfg[lane]["max"]:
+                continue
             who = labeller(n, label)
             if not can_write(who):
-                comment(n, f"🤖 Ignoring `{label}`: it was added by `{who}`, who has no write access.")
-                sh("gh", "issue", "edit", str(n), "-R", REPO, "--remove-label", label, check=False)
+                comment(n, f"Ignoring `{label}`: added by `{who}`, who has no write access.")
+                edit_labels(n, remove=[label])
                 continue
-            sh("gh", "issue", "edit", str(n), "-R", REPO, "--remove-label", label,
-               "--add-label", "in-progress", "--add-label", f"agent:{ENGINE}")
-            comment(n, f"🤖 Dispatcher picked this up ({kind}, requested by @{who}). Timeout {TASK_TIMEOUT_MIN} min.")
-            t = threading.Thread(target=run_task, args=(n, kind, it["title"], it.get("body", "")), daemon=True)
+            edit_labels(n, add=["in-progress", f"agent:{cfg[lane]['engine']}"] + (["kickoff"] if kind == "kickoff" else []),
+                        remove=[label])
+            comment(n, f"Picked up ({kind}, lane {lane}, {cfg[lane]['engine']}, requested by @{who}).")
+            branch = f"{n}-{slug(it['title'])}" if kind in ("implement", "kickoff") else ""
+            spawn(key, lane, branch, task_issue, n, kind, lane, branch)
+
+
+def ci_state(sha):
+    runs = gh_json("api", f"repos/{REPO}/actions/runs?head_sha={sha}&per_page=50") or {}
+    runs = [r for r in runs.get("workflow_runs", []) if r.get("event") in ("pull_request", "push")]
+    if not runs:
+        return "pending"
+    if any(r["status"] != "completed" for r in runs):
+        return "pending"
+    if any(r["conclusion"] in ("failure", "timed_out", "cancelled", "startup_failure", "action_required") for r in runs):
+        return "failure"
+    return "success"
+
+
+def checks_state(rollup):
+    if not rollup:
+        return "pending"
+    state = "success"
+    for c in rollup:
+        if c.get("__typename") == "StatusContext":
+            s = c.get("state", "")
+            if s in ("FAILURE", "ERROR"):
+                return "failure"
+            if s == "PENDING":
+                state = "pending"
+        else:
+            if c.get("status") != "COMPLETED":
+                state = "pending"
+            elif c.get("conclusion") in ("FAILURE", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE"):
+                return "failure"
+    return state
+
+
+def manage_prs(cfg):
+    prs = gh_json("pr", "list", "-R", REPO, "--state", "open", "--json",
+                  "number,headRefName,headRefOid,isDraft,mergeable,labels", "--limit", "50") or []
+    branches = busy_branches()
+    for pr in prs:
+        n, branch = pr["number"], pr["headRefName"]
+        labels = {l["name"] for l in pr["labels"]}
+        lane = lane_of(pr["labels"])
+        if pr["isDraft"] or "hold" in labels or branch in branches:
+            continue
+        key = f"pr{n}"
+        with lock:
+            if key in running:
+                continue
+        attempts = sum(1 for l in labels if l.startswith("attempt-"))
+        state = ci_state(pr["headRefOid"])
+        problem = None
+        if pr["mergeable"] == "CONFLICTING":
+            problem = "merge conflict with main"
+        elif state == "failure":
+            problem = "CI checks are failing (see `gh pr checks`)"
+        if problem:
+            if attempts >= 2:
+                flag(n, f"still blocked after 2 automatic attempts: {problem}", lane, is_pr=True)
+                continue
+            if busy(lane) >= cfg[lane]["max"]:
+                continue
+            sh("gh", "pr", "edit", str(n), "-R", REPO, "--add-label", f"attempt-{attempts + 1}", check=False)
+            spawn(key, lane, branch, task_fix, n, branch, problem, lane)
+        elif state == "success" and pr["mergeable"] == "MERGEABLE":
+            if busy("head") >= cfg["head"]["max"]:
+                continue
+            spawn(key, "head", branch, task_review, n, branch, pr["headRefOid"], lane)
+
+
+def answered(items, since_label_events):
+    """Yield items where the newest human comment is newer than the newest bot comment and the flag."""
+    for it in items:
+        flagged = since_label_events(it["number"])
+        human = [ts(c["createdAt"]) for c in it["comments"] if not c["body"].startswith(BOT)]
+        bot = [ts(c["createdAt"]) for c in it["comments"] if c["body"].startswith(BOT)]
+        if human and (not flagged or max(human) > flagged) and (not bot or max(human) > max(bot)):
+            yield it
+
+
+def flag_time(n):
+    times = [ts(e["created_at"]) for e in gh_json("api", f"repos/{REPO}/issues/{n}/events?per_page=100") or []
+             if e.get("event") == "labeled" and e["label"]["name"] == "needs-human"]
+    return times[-1] if times else None
+
+
+def followups(cfg):
+    issues = gh_json("issue", "list", "-R", REPO, "-l", "needs-human", "--state", "open",
+                     "--json", "number,labels,comments", "--limit", "50") or []
+    prs = gh_json("pr", "list", "-R", REPO, "-l", "needs-human", "--state", "open",
+                  "--json", "number,labels,comments,headRefName", "--limit", "50") or []
+    for is_pr, items in ((False, issues), (True, prs)):
+        for it in answered(items, flag_time):
+            n, lane = it["number"], lane_of(it["labels"])
+            key = f"f{n}"
             with lock:
-                running[n] = t
-            t.start()
+                if key in running or f"pr{n}" in running or f"i{n}" in running:
+                    continue
+            if busy(lane) >= cfg[lane]["max"]:
+                continue
+            spawn(key, lane, it.get("headRefName", "") if is_pr else "", task_followup,
+                  n, is_pr, lane, it.get("headRefName", ""))
+
+
+def brief_ready():
+    try:
+        s = open(os.path.join(CLONE, "docs", "BRIEF.md")).read()
+        return "<!-- e.g." not in s and len(s) > 800
+    except Exception:
+        return False
+
+
+def autopilot(cfg):
+    if not AUTOPILOT or not brief_ready():
+        return
+    issues = gh_json("issue", "list", "-R", REPO, "--state", "open", "--json", "number,labels", "--limit", "200") or []
+    for lane in LANE_NAMES:
+        if busy(lane) or time.time() - last_autopilot.get(lane, 0) < AUTOPILOT_EVERY_MIN * 60:
+            continue
+        open_work = [i for i in issues if lane_of(i["labels"]) == lane and
+                     {l["name"] for l in i["labels"]} & {"agent-ready", "in-progress", "agent-plan"}]
+        if open_work:          # lane still has agent work queued or running
+            continue
+        last_autopilot[lane] = time.time()
+        spawn(f"auto-{lane}", lane, "", task_autopilot, lane)
+
+
+def release_epics(cfg):
+    waiting = gh_json("issue", "list", "-R", REPO, "-l", "waiting-kickoff", "--state", "open",
+                      "--json", "number,title,url,labels", "--limit", "20") or []
+    if not waiting:
+        return
+    if gh_json("issue", "list", "-R", REPO, "-l", "kickoff", "--state", "open", "--json", "number"):
+        return                                   # kickoff PR not merged yet
+    owners = load_owners()
+    lines = []
+    for ep in waiting:
+        lane = lane_of(ep["labels"])
+        edit_labels(ep["number"], add=["agent-plan"], remove=["waiting-kickoff"])
+        who = ", ".join(owners.get("lanes", {}).get(lane, [])) or "team"
+        lines.append(f"- **{lane}** ({who}): {ep['title']} {ep['url']}")
+    discord("Kickoff merged. Architecture is on main and the brain is planning each lane now. "
+            "Lanes are OPEN, start prompting your agents on your lane's issues:\n" + "\n".join(lines)
+            + (f"\nApp: {APP_URL}  Brain: {APP_URL}/brain" if APP_URL else ""))
+    log("epics released")
+
+
+DEPLOY_DIR = os.path.join(WORKDIR, "deploy")
+STATE_FILE = os.path.join(WORKDIR, "deployed_sha")
+
+
+def deploy_if_needed(cfg):
+    sha = sh("git", "rev-parse", "origin/main", cwd=CLONE).strip()
+    last = open(STATE_FILE).read().strip() if os.path.exists(STATE_FILE) else ""
+    with lock:
+        if sha == last or "deploy" in running:
+            return
+    if not os.path.exists(os.path.join(CLONE, "scripts", "deploy.sh")):
+        return
+    spawn("deploy", "deploy", "", task_deploy, sha)
+
+
+def task_deploy(sha):
+    if not os.path.isdir(os.path.join(DEPLOY_DIR, ".git")):
+        sh("git", "clone", "-q", os.path.join(CLONE), DEPLOY_DIR, timeout=300)
+        sh("git", "remote", "set-url", "origin", f"https://github.com/{REPO}.git", cwd=DEPLOY_DIR)
+    sh("git", "fetch", "-q", "origin", cwd=DEPLOY_DIR, timeout=300)
+    sh("git", "checkout", "-q", "--force", sha, cwd=DEPLOY_DIR)
+    log(f"deploying {sha[:7]}")
+    r = subprocess.run(["bash", "scripts/deploy.sh"], cwd=DEPLOY_DIR, capture_output=True, text=True, timeout=900)
+    with open(STATE_FILE, "w") as f:
+        f.write(sha)
+    if r.returncode == 0:
+        snapshot["deploy"] = f"{sha[:7]} ok at {datetime.now():%H:%M}"
+        log(f"deployed {sha[:7]}")
+        return
+    snapshot["deploy"] = f"{sha[:7]} FAILED at {datetime.now():%H:%M}"
+    tail = ((r.stdout or "") + (r.stderr or ""))[-2500:]
+    if not gh_json("issue", "list", "-R", REPO, "--search", "Deploy failed in:title", "--state", "open", "--json", "number"):
+        sh("gh", "issue", "create", "-R", REPO, "-t", f"Deploy failed at {sha[:7]}", "-l", "agent-ready", "-l", "lane:head",
+           "-b", f"`scripts/deploy.sh` failed on the VM for main@{sha}.\n\n```\n{tail}\n```\nFix the deploy so main runs at port 8000.",
+           check=False)
+    log(f"deploy {sha[:7]} failed")
+
+
+def refresh_snapshot():
+    snapshot["issues"] = gh_json("issue", "list", "-R", REPO, "--state", "open",
+                                 "--json", "number,title,url,labels,assignees", "--limit", "200") or []
+    snapshot["prs"] = gh_json("pr", "list", "-R", REPO, "--state", "open",
+                              "--json", "number,title,url,labels,author", "--limit", "50") or []
+    snapshot["updated"] = f"{datetime.now():%H:%M:%S}"
+
+
+def render_dashboard():
+    e = html.escape
+    cfg = lanes_cfg()
+    with lock:
+        run = {k: (v, started.get(k, 0)) for k, v in running.items()}
+    issues, prs = snapshot["issues"], snapshot["prs"]
+    names = lambda it: {l["name"] for l in it["labels"]}
+    lane_cols = []
+    for ln in LANE_NAMES:
+        mine = [i for i in issues if lane_of(i["labels"]) == ln]
+        rows = "".join(
+            f'<li class="{"nh" if "needs-human" in names(i) else ("run" if "in-progress" in names(i) else "")}">'
+            f'<a href="{e(i["url"])}">#{i["number"]}</a> {e(i["title"])}</li>' for i in mine[:25])
+        active = [f"{k} ({int((time.time() - t) / 60)}m)" for k, ((l, _), t) in run.items() if l == ln]
+        lane_cols.append(f'<section><h2>{ln}</h2><p class="meta">{e(cfg[ln]["engine"])} · max {cfg[ln]["max"]} · '
+                         f'running: {e(", ".join(active) or "idle")}</p><ul>{rows or "<li class=meta>no open issues</li>"}</ul></section>')
+    nh = [i for i in issues if "needs-human" in names(i)]
+    pr_rows = "".join(f'<li><a href="{e(p["url"])}">#{p["number"]}</a> {e(p["title"])} '
+                      f'<span class="meta">{e(", ".join(sorted(names(p))))}</span></li>' for p in prs)
+    nh_rows = "".join(f'<li><a href="{e(i["url"])}">#{i["number"]}</a> {e(i["title"])}</li>' for i in nh)
+    ev = "".join(f"<li>{e(x)}</li>" for x in list(events)[:40])
+    app = f'<a href="{e(APP_URL)}">{e(APP_URL)}</a>' if APP_URL else "—"
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="15">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Brain</title><style>
+:root{{--bg:#0f1514;--fg:#e4ecea;--mut:#94a5a2;--card:#162020;--line:#2a3735;--acc:#4fc2b8;--warn:#f0ad4e;--bad:#ef8a82}}
+body{{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;margin:0;padding:16px}}
+a{{color:var(--acc)}}h1{{margin:0 0 4px}}h2{{margin:0 0 4px;text-transform:uppercase;font-size:13px;letter-spacing:.08em}}
+.meta{{color:var(--mut);font-size:12px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}}
+section{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}}
+ul{{margin:6px 0 0;padding-left:18px}}li{{margin:2px 0;word-break:break-word}}li.run{{color:var(--warn)}}li.nh{{color:var(--bad)}}
+</style></head><body><h1>Brain · {e(REPO)}</h1>
+<p class="meta">App: {app} · deploy: {e(snapshot["deploy"])} · updated {e(snapshot["updated"])} · auto-refresh 15s ·
+<span style="color:var(--warn)">in progress</span> · <span style="color:var(--bad)">needs human</span></p>
+<div class="grid">{"".join(lane_cols)}</div><div class="grid">
+<section><h2>Needs human ({len(nh)})</h2><ul>{nh_rows or "<li class=meta>nothing</li>"}</ul></section>
+<section><h2>Open PRs ({len(prs)})</h2><ul>{pr_rows or "<li class=meta>none</li>"}</ul></section>
+<section><h2>Brain log</h2><ul class="meta">{ev}</ul></section></div></body></html>"""
+
+
+class Dash(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = render_dashboard().encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
 
 
 def load_owners():
@@ -234,50 +704,47 @@ def mention(owners, login):
 
 def escalate():
     owners = load_owners()
-    backup = owners.get("backup")
+    who = mention(owners, owners["backup"]) if owners.get("backup") else "@here"
     issues = gh_json("issue", "list", "-R", REPO, "-l", "needs-human", "--state", "open",
-                     "--json", "number,title,url,labels,assignees,comments", "--limit", "100") or []
+                     "--json", "number,title,url,labels,comments", "--limit", "100") or []
     now = datetime.now(timezone.utc)
     for it in issues:
         labels = {l["name"] for l in it["labels"]}
         if "esc-2" in labels:
             continue
-        n = it["number"]
-        events = gh_json("api", f"repos/{REPO}/issues/{n}/events?per_page=100") or []
-        flagged = [e["created_at"] for e in events if e.get("event") == "labeled" and e["label"]["name"] == "needs-human"]
-        if not flagged:
-            continue
-        since = datetime.fromisoformat(flagged[-1].replace("Z", "+00:00"))
-        assignees = {a["login"] for a in it["assignees"]}
-        acted = any((not assignees or c["author"]["login"] in assignees)
-                    and not c.get("body", "").startswith("🤖")
-                    and datetime.fromisoformat(c["createdAt"].replace("Z", "+00:00")) > since
-                    for c in it["comments"])
-        if acted:
+        since = flag_time(it["number"])
+        if not since or any(not c["body"].startswith(BOT) and ts(c["createdAt"]) > since for c in it["comments"]):
             continue
         age = (now - since).total_seconds() / 60
         if age >= ESCALATE_MIN[1]:
-            who = mention(owners, backup) if backup else "@here"
             discord(f"{who} STILL WAITING {int(age)} min — needs human: {it['title']}\n{it['url']}")
-            sh("gh", "issue", "edit", str(n), "-R", REPO, "--add-label", "esc-2", check=False)
+            edit_labels(it["number"], add=["esc-2"])
         elif age >= ESCALATE_MIN[0] and "esc-1" not in labels:
-            who = mention(owners, backup) if backup else "@here"
-            discord(f"{who} no reaction for {int(age)} min — can you take it? {it['title']}\n{it['url']}")
-            sh("gh", "issue", "edit", str(n), "-R", REPO, "--add-label", "esc-1", check=False)
+            discord(f"{who} no reaction for {int(age)} min: {it['title']}\n{it['url']}")
+            edit_labels(it["number"], add=["esc-1"])
 
 
 def main():
-    log(f"dispatcher for {REPO}: max {MAX_PARALLEL} parallel, timeout {TASK_TIMEOUT_MIN} min, poll {POLL_SEC}s")
+    if not ONCE:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", DASH_PORT), Dash)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+    log(f"brain for {REPO}: lanes {json.dumps(lanes_cfg())}, timeout {TASK_TIMEOUT_MIN} min, poll {POLL_SEC}s")
     while True:
         try:
             ensure_clone()
-            claim_new_tasks()
+            cfg = lanes_cfg()
+            for step in (claim_issues, manage_prs, followups, release_epics, autopilot, deploy_if_needed):
+                try:
+                    step(cfg)
+                except Exception as e:
+                    log(f"{step.__name__} error: {e}")
             escalate()
+            refresh_snapshot()
         except Exception as e:
             log(f"cycle error: {e}")
         if ONCE:
-            for t in list(running.values()):
-                t.join()
+            while running:
+                time.sleep(2)
             return
         time.sleep(POLL_SEC)
 

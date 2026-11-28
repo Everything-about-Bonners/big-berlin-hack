@@ -75,5 +75,10 @@ A GitHub Action posts every `needs-human` flag to the team Discord.
 - Demo paths first: anything in the demo script in BRIEF.md beats polish elsewhere.
 - Write a short test for logic you add. No test needed for pure UI glue.
 
-## 8. When unsure
+## 8. Automation contract
+- Start every GitHub comment you post with 🤖 (humans' comments are how the brain detects answers).
+- Open PRs as draft while still working; the brain reviews and merges every non-draft PR with green CI.
+- Humans don't write code or run git. Never ask a human to edit files; ask a precise question instead.
+
+## 9. When unsure
 Ask in the issue thread, tag the issue owner, and continue on something unblocked.
