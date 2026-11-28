@@ -14,5 +14,7 @@ COPY docs/amtshelfer.md ./docs/amtshelfer.md
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health',timeout=2)"
+# Keep-alive 130 s > Caddy's 2 min upstream idle timeout: uvicorn's 5 s default closes connections Caddy is
+# about to reuse (a race that surfaces as a 502 / "connection closed" under load).
 # Graceful shutdown: on SIGTERM finish in-flight answers (streams take up to ~20 s) before exiting.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--timeout-graceful-shutdown", "50"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--timeout-graceful-shutdown", "50", "--timeout-keep-alive", "130"]

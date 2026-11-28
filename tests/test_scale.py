@@ -475,3 +475,23 @@ def test_empty_prefill_is_cached_too(monkeypatch):
     agent._prefill_form("How do I register?", "berlin-anmeldung")
     agent._prefill_form("How do I register?", "berlin-anmeldung")
     assert len(calls) == 1
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+def test_situation_hit_also_caches_the_exact_message(mock_ch, mock_gemini, mock_tavily):
+    agent.clear_cache()
+    mock_gemini.MAX_PAGES = 4
+    mock_gemini.mode.return_value = mock_tavily.mode.return_value = "live"
+    mock_ch.mode.return_value = "stub"
+    mock_ch.create_case.return_value = "case-1"
+    mock_tavily.search_official.return_value = [_page()]
+    mock_gemini.write_checklist.return_value = ("S", [_item()])
+    mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
+    agent.ask(AskRequest(message="I moved from Bonn to Berlin. How do I register?"))
+    mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Leipzig", to_city="Berlin")
+    agent.ask(AskRequest(message="Just arrived in Berlin from Leipzig, what now?"))      # situation hit
+    resp = agent.ask(AskRequest(message="Just arrived in Berlin from Leipzig, what now?"))  # exact hit
+    assert mock_gemini.understand.call_count == 2 and resp.situation.from_city == "Leipzig"
+    agent.clear_cache()

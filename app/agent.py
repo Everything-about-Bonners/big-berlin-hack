@@ -523,6 +523,12 @@ def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable
             on_wait=lambda: step("queue", "Someone in the same situation just asked: sharing that answer…"))
         metrics.inc("bbh_cache_total", cache="situation", result="hit" if entry else "miss")
         if entry:
+            if cacheable_message:   # the next identical message skips understand (a Gemini call) as well
+                own = situation.model_copy(deep=True)
+                own.move_in_date = None if req.move_in_date else own.move_in_date
+                _cache_put(_cache_key(req.message), _CacheEntry(
+                    situation=own, summary=entry.summary, items=[i.model_copy(deep=True) for i in entry.items],
+                    form_id=entry.form_id, created_at=time.monotonic()), SITUATION_TTL_S)
             return _cached_response(entry, req, today, step, defer, situation=situation)
     try:
         return _answer(req, today, step, on_item, defer, rem, cacheable_message, situation, city, skey,
