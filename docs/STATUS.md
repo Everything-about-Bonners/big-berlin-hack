@@ -1,4 +1,5 @@
 # Status
+- Sat 18:47 #296 #292: Add unit tests for stretch_metric.py
 - Sat 18:38 #283 #275: Proof: Add e2e test for repeated simple question caching
 - Sat 18:26 #261 #249: Implement caching for repeated simple questions
 - Sat 18:25 #237 #226: Gracefully fallback on voice endpoints when gradium is down
