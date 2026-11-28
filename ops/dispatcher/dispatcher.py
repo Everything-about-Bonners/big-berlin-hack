@@ -1089,7 +1089,7 @@ def task_qa(sha):
 last_qa = {"t": 0.0, "sha": ""}
 errwatch = {"since": None, "seen": {}}
 STUB_RE = re.compile(r"\bstub\b|not implemented", re.I)
-DEPLOY_QUIET_SEC = int(os.environ.get("DEPLOY_QUIET_SEC", "180"))   # ignore app errors this long after a deploy
+DEPLOY_QUIET_SEC = int(os.environ.get("DEPLOY_QUIET_SEC", "60"))   # ignore app errors this long after a deploy
 
 
 def norm_path(p):
@@ -1106,18 +1106,18 @@ def watch_errors(cfg):
     cid = sh("docker", "ps", "-q", "--filter", "publish=8000", check=False).strip().splitlines()
     if not cid:
         return
-    since = errwatch["since"] or time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 120))
-    now = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())
-    r = subprocess.run(["docker", "logs", "--since", since, "--until", now, cid[0]], capture_output=True, text=True, timeout=30)
-    errwatch["since"] = now
-    lines = ((r.stdout or "") + (r.stderr or "")).splitlines()
     with lock:
-        busy_now = [k for k in ("deploy",) if k in running]
-    deployed_ago = time.time() - os.path.getmtime(STATE_FILE) if os.path.exists(STATE_FILE) else 1e9
-    if busy_now or deployed_ago < DEPLOY_QUIET_SEC:
-        if lines:      # deploy window: container restarts, half-up dependencies: not real bugs
-            log(f"error watch: skipped {len(lines)} log lines ({', '.join(busy_now) or 'just deployed'})")
-        return
+        deploying = "deploy" in running
+    quiet_until = os.path.getmtime(STATE_FILE) + DEPLOY_QUIET_SEC if os.path.exists(STATE_FILE) else 0
+    if deploying or time.time() < quiet_until:
+        return                            # deploy window (container restart, half-up deps): resume after it
+    start = max(time.time() - 120 if not errwatch["since"] else errwatch["since"], quiet_until)
+    since = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(start))
+    now_t = time.time()
+    r = subprocess.run(["docker", "logs", "--since", since, "--until", time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(now_t)),
+                        cid[0]], capture_output=True, text=True, timeout=30)
+    errwatch["since"] = now_t
+    lines = ((r.stdout or "") + (r.stderr or "")).splitlines()
     groups = {}
     for i, line in enumerate(lines):
         m = ERR_LINE.search(line)
