@@ -4,7 +4,7 @@ const state = { caseId: null, formId: null, schema: null, requestId: null, token
 
 async function api(path, opts = {}) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 30000); // the live demo must not hang
+  const timer = setTimeout(() => ctrl.abort(), 90000); // backend answers within ~60 s; never hang forever
   opts = { ...opts, signal: ctrl.signal };
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;

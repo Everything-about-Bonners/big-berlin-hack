@@ -1,6 +1,7 @@
 """The BureauCat agent: message -> situation -> official sources -> sourced checklist.
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
+import os
 import re
 import time
 from datetime import date, timedelta
@@ -120,7 +121,7 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
 
 def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     start_time = time.monotonic()
-    budget_s = 25.0
+    budget_s = float(os.environ.get("ASK_BUDGET_S", "60"))  # Gemini needs ~10-20 s for the checklist
     
     def rem() -> float:
         return max(1.0, budget_s - (time.monotonic() - start_time))

@@ -317,6 +317,6 @@ def test_gemini_timeout_is_within_budget(client, monkeypatch):
     # It should fallback
     assert "You moved from Bonn to Berlin" in r.json()["answer"]
     
-    # The sum of all requested timeouts must be strictly <= 25.0
+    # No single request may exceed the overall budget (ASK_BUDGET_S, default 60 s)
     # Actually, because time is shared, we ensure none of the timeouts exceed 25.0
-    assert max(timeouts_requested) <= 25.0
+    assert max(timeouts_requested) <= 60.0
