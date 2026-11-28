@@ -3,6 +3,8 @@
 One line per merged PR: what now works end to end. Newest on top.
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
+- 15:45 #83 Form refactored to a step-by-step wizard (auto-saves each section).
+
 The demo owner reads this every hour to decide what goes into the demo.
 
 - 15:20 #27 Source-check test validates official domains and `as_of` dates for every checklist source, and asserts HTTP 200 per URL where the network reaches it (service.berlin.de verified 200 from the VM; www.gesetze-im-internet.de times out from the VM, so its 200 is not verified).
