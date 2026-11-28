@@ -180,6 +180,11 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .badge.status-sent { background: #dcfce3; color: #166534; }
 .badge.status-failed { background: #fee2e2; color: #991b1b; }
 
+/* PDF Loading State */
+#pdf-loading, .pdf-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 500px; border: 1px solid #e2e8f0; border-radius: .5rem; background: #f8fafc; }
+.spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--teal); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
 @media print {
   header, footer, button, .demo-actions {
     display: none !important;
