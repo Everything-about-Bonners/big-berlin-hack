@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- 16:20 #94 Demo-path PRs #53, #52, #68, #62, #91, #69, #58 rebased on main and green locally; source-check test no longer fails on service.berlin.de rate limits (429).
 - (now) #98 Checklist items are now deterministically sorted so the computed deadline ("register") appears first.
 - 16:00 QA: Form wizard pre-fills move-in date, new city and previous city from the question (no retyping).
 - (now) #80 Follow-up questions endpoint uses Gemini and Tavily to answer user queries with official sources.

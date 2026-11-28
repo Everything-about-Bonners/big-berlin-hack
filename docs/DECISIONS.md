@@ -82,3 +82,11 @@ stays `python:3.12-slim` without a digest: every deploy rebuilds and picks up De
 patches, and nobody runs Dependabot to bump a digest during the hackathon. If Aikido flags it later,
 pin to `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`
 (index digest on 2026-11-28).
+
+## 2026-11-28 #94 Rebase of demo-path PRs: the wizard wins, both PDF views stay
+- #53 vs #86: the step-by-step wizard stays. "Fill demo case" now fills `state.formValues` for every
+  section and redraws the current one (it no longer only fills inputs that are visible).
+- #52 vs #16: the split view's PDF iframe is added, and the token-protected "Open PDF in new tab" link stays. Once
+  verified, the iframe loads the PDF via a Bearer fetch (blob URL) so it doesn't show a 401.
+- `tests/test_checklist_urls.py`: HTTP 429/503 counts as "not verified" (with a warning), not a failure;
+  service.berlin.de rate-limits CI runners and that turned unrelated PRs red.
