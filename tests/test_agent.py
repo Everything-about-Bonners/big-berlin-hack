@@ -97,6 +97,43 @@ def test_apply_deadlines_ignores_other_services():
     assert sorted_items[0].due_label == "placeholder"
 
 
+def test_apply_deadlines_timing_rules():
+    sources = [Source(title="Test", url="http://test.com", as_of="2026-11-28")]
+    items = [
+        ChecklistItem(
+            id="submit", title="Submit the application", detail="Old detail.", due_label="placeholder", sources=sources
+        ),
+        ChecklistItem(
+            id="other", title="Other step", detail="Other.", due_label="placeholder", sources=sources
+        )
+    ]
+    
+    # Wohngeld
+    sit = Situation(service="wohngeld")
+    result = apply_deadlines([i.model_copy() for i in items], sit, date(2026, 11, 28))
+    assert result[0].due_label == "this month"
+    assert result[0].detail == "paid only from the month you apply (not retroactively). Old detail."
+    assert result[1].due_label == "placeholder"
+    
+    # Kindergeld
+    sit = Situation(service="kindergeld")
+    result = apply_deadlines([i.model_copy() for i in items], sit, date(2026, 11, 28))
+    assert result[0].due_label == "within 6 months"
+    assert result[0].detail == "paid retroactively only 6 months before the month the application arrives. Old detail."
+    
+    # Elterngeld
+    sit = Situation(service="other", topic="I need Elterngeld")
+    result = apply_deadlines([i.model_copy() for i in items], sit, date(2026, 11, 28))
+    assert result[0].due_label == "within 3 months"
+    assert result[0].detail == "paid retroactively at most 3 months before application. Old detail."
+    
+    # Kinderzuschlag
+    sit = Situation(service="other", topic="Kinderzuschlag needed")
+    result = apply_deadlines([i.model_copy() for i in items], sit, date(2026, 11, 28))
+    assert result[0].due_label == "this month"
+    assert result[0].detail == "paid from the month of application, granted for 6 months. Old detail."
+
+
 def test_determine_form_id():
     assert determine_form_id("Berlin", "anmeldung") == "berlin-anmeldung"
     assert determine_form_id("Berlin", "kg1") == "kg1"
