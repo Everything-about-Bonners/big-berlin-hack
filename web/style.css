@@ -67,3 +67,19 @@ footer { font-size: .8rem; color: #64748b; }
 
 .journey-title { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 0.25rem; }
 .journey-detail { margin-top: .25rem; color: #475569; }
+
+.required-indicator {
+    color: var(--teal);
+    font-weight: bold;
+}
+.demo-actions {
+    margin-bottom: 1rem;
+}
+.btn-secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
