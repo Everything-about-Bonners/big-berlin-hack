@@ -1,4 +1,5 @@
 # Status
+- Sat 17:20 #128 #123: Head: backlog triage — dedupe multi-service issues, close fixed issues, record scope decision
 - Sat 17:19 #187 #166: Aikido MCP: Scan codebase and create GitHub security issues
 - Sat 17:18 #194 #190: gracefully degrade STT and TTS on failure to prevent 5xx
 - Sat 17:15 #214 #208: Security: Insecure document method in index.html (line 130)
