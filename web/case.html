@@ -16,24 +16,32 @@
   </header>
 
   <main id="case-app">
-    <section id="case-lock" class="card">
-      <h2>Unlock your case</h2>
-      <p class="hint">Please enter your phone number to receive an SMS code.</p>
-      <form id="case-verify-start">
-        <label>Phone number<input id="case-phone" placeholder="+49..." autocomplete="tel" required></label>
-        <div class="btn-row">
-          <button type="submit">Send code</button>
-          <button type="button" class="secondary-btn" id="case-back-to-graphs-start">Back to graphs</button>
-        </div>
+    <section id="case-lock" class="bc-lock-box" style="margin: 2rem auto;">
+      <div class="bc-lock-header">
+        <svg class="bc-lock-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <h3>Unlock your case</h3>
+      </div>
+      <p class="bc-text bc-faint-text">Please enter your phone number to receive an SMS code.</p>
+      <form id="case-verify-start" class="bc-inline-form">
+        <label class="bc-field"><span>Your mobile number</span><input id="case-phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
+        <button id="btn-case-verify-start" class="bc-pill" type="submit">Send code</button>
+        <button type="button" class="bc-ghost" id="case-back-to-graphs-start">Back to graphs</button>
       </form>
       <form id="case-verify-check" class="hidden">
-        <label>SMS Code<input id="case-code" placeholder="123456" inputmode="numeric" required></label>
-        <div class="btn-row">
-          <button type="submit">Unlock</button>
-          <button type="button" class="secondary-btn" id="case-back-to-graphs-check">Back to graphs</button>
+        <div class="bc-faint-text" id="case-code-sent-to"></div>
+        <div class="bc-codes" id="case-code-boxes"></div>
+        <input type="hidden" id="case-code" required>
+        <div class="bc-row">
+          <span class="bc-faint-text" id="case-resend"></span>
+          <div class="bc-row">
+            <button id="btn-case-verify-check" class="bc-pill" type="submit">Unlock</button>
+            <button type="button" class="bc-ghost" id="case-back-to-graphs-check">Back to graphs</button>
+          </div>
         </div>
       </form>
-      <p id="case-secure-status"></p>
+      <div id="case-secure-status-container" class="hidden">
+        <p class="bc-text" id="case-secure-status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section id="case-content" class="card hidden">

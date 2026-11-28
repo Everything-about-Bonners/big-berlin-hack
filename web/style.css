@@ -1,4 +1,12 @@
-:root { --teal: #0f766e; --purple: #6d28d9; --brown: #92400e; --bg: #f8fafc; }
+:root { 
+  --teal: #0f766e; --purple: #6d28d9; --brown: #92400e; --bg: #f8fafc;
+  --surface: #fff; --ink: #1c1b19; --text-2: #4a4842; --muted: #6b675e;
+  --rule: #e6e2d9; --rule-3: #d9d4c8; --chip: #f2efe8; --paper-2: #fbfaf7;
+  --done: oklch(0.52 0.09 150); --done-chip: oklch(0.93 0.04 150); --done-text: oklch(0.38 0.08 150);
+  --warn: oklch(0.6 0.13 30); --warn-text: oklch(0.48 0.12 30);
+  --sans: Geist, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 0 #e6e2d9, 0 18px 40px -22px rgba(60, 50, 30, .25);
+}
 * { box-sizing: border-box; }
 body { font-family: system-ui, sans-serif; background: var(--bg); color: #0f172a; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
 header, main, footer { width: 100%; max-width: 860px; margin: 0 auto; padding: 1rem; }
@@ -425,3 +433,41 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .bc-chat-form .bc-pill:hover {
   transform: translateY(-1px);
 }
+
+/* SMS code (Industrial Theme) */
+.bc-lock-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; box-shadow: var(--shadow-card); max-width: 520px; transition: all 0.3s ease; margin: 2rem auto; }
+.bc-lock-box.granted { border-color: var(--done); background: var(--chip); }
+.bc-lock-box.denied { border-color: var(--warn); animation: shake 0.4s ease-in-out; }
+.bc-lock-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.bc-lock-header h3 { margin: 0; font: 600 18px var(--sans); color: var(--ink); }
+.bc-lock-icon { color: var(--text-2); transition: color 0.3s ease; }
+.bc-lock-box.granted .bc-lock-icon { color: var(--done); }
+.bc-lock-box.denied .bc-lock-icon { color: var(--warn); }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-6px); } }
+#case-secure-status-container { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 14px; text-align: center; }
+#case-secure-status-container.error { background: oklch(0.95 0.05 30); color: var(--warn-text); border: 1px solid var(--warn); }
+#case-secure-status-container.success { background: var(--done-chip); color: var(--done-text); border: 1px solid var(--done); }
+#case-secure-status-container.info { background: var(--paper-2); color: var(--text-2); border: 1px solid var(--rule); }
+#case-secure-status { margin: 0; }
+
+#case-verify-check { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin-top: 16px; }
+.bc-codes { display: flex; gap: 10px; }
+.bc-code { flex: 1; min-width: 0; height: 60px; border: 1px solid var(--rule-3); border-radius: 10px; text-align: center; font: 500 24px var(--mono); color: var(--ink); background: var(--surface); outline: 0; }
+.bc-code.filled, .bc-code:focus { border: 1.5px solid var(--ink); }
+#case-verify-check .bc-row { justify-content: space-between; }
+
+/* Industrial helpers */
+.bc-pill { padding: 11px 22px; background: var(--ink); color: var(--surface); border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; transition: transform .15s; }
+.bc-pill:hover:not(:disabled) { transform: translateY(-1px); }
+.bc-pill:disabled { opacity: .4; cursor: default; }
+.bc-ghost { display: inline-block; padding: 9px 16px; border: 1px solid var(--rule-3); border-radius: 999px; background: none; font-size: 14px; text-decoration: none; cursor: pointer; color: var(--ink); }
+.bc-ghost:hover { background: var(--paper-2); }
+.bc-text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.bc-faint-text { font-size: 13px; color: var(--muted); }
+.bc-inline-form { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.bc-inline-form .bc-field { flex: 1; min-width: 200px; max-width: 300px; }
+.bc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-bottom: 0; }
+.bc-field > span { font-size: 12px; color: var(--muted); }
+.bc-field input { width: 100%; border: 0 !important; border-bottom: 1px solid var(--rule-3) !important; border-radius: 0 !important; background: transparent !important; padding: 9px 0 !important; font: 400 17px var(--sans) !important; color: var(--ink) !important; outline: 0 !important; margin: 0 !important; box-shadow: none !important; }
+.bc-field input:focus { border-bottom: 1.5px solid var(--ink) !important; }
+.bc-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
