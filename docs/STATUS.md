@@ -1,4 +1,5 @@
 # Status
+- Sat 17:25 #220 #216: Experience Polish: Add 'Print Checklist' button and print styles
 - Sat 17:24 #193 #189: Fix 503 error on POST /api/voice/stt
 - Sat 17:23 #125 #118: Add integration tests for multi-service chat capabilities
 - Sat 17:20 #128 #123: Head: backlog triage — dedupe multi-service issues, close fixed issues, record scope decision
