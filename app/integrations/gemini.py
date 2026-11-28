@@ -145,11 +145,13 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                 "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld",
                                                        "other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
-                "from_city": {"type": "STRING", "nullable": True},
+                "from_city": {"type": "STRING", "nullable": True,
+                              "description": "City the user comes from, in English (e.g. Bonn, Munich)"},
                 "from_country": {"type": "STRING", "nullable": True,
                                  "description": "Country the user comes from, in English (e.g. Germany, "
                                                 "Ukraine); infer it from a foreign city"},
-                "to_city": {"type": "STRING", "nullable": True},
+                "to_city": {"type": "STRING", "nullable": True,
+                            "description": "City the user is moving to, in English (e.g. Berlin, Munich)"},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
                 "language": {"type": "STRING", "description": "ISO language code, e.g. en"}
