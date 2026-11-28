@@ -297,7 +297,9 @@ a { color: var(--ink); }
 [dir="rtl"] .bc-chat, [dir="rtl"] .bc-pane-body, [dir="rtl"] .bc-text { text-align: right; }
 /* Follow-up Chat Widget */
 .bc-chat-widget {
-  flex: none;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(60%, 520px);
   background: var(--surface);
   border-top: 1px solid var(--rule-2);
   padding: 12px 48px;
@@ -319,12 +321,16 @@ a { color: var(--ink); }
 .bc-chat-widget:focus-within {
   box-shadow: 0 -8px 24px -8px rgba(28, 27, 25, 0.08);
 }
+.bc-chat-widget.chat-closed .bc-chat-history,
+.bc-chat-widget.chat-closed .bc-chat-form { display: none; }
+.bc-chat-toggle { margin-left: auto; flex-shrink: 0; background: transparent; border: 1px solid var(--rule-3); border-radius: 4px; padding: 7px 10px; cursor: pointer; }
 
 .bc-chat-header {
   display: flex;
   align-items: center;
   gap: 14px;
   margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .bc-chat-logo {
@@ -353,6 +359,8 @@ a { color: var(--ink); }
 .bc-chat-history {
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  flex: 0 1 auto;
   gap: 12px;
   max-height: 0;
   overflow: hidden;
@@ -402,6 +410,7 @@ a { color: var(--ink); }
 
 .bc-chat-form {
   display: flex;
+  flex-shrink: 0;
   gap: 10px;
   align-items: center;
 }

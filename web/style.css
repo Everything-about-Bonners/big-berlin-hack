@@ -328,6 +328,9 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .bc-chat-widget:focus-within {
   box-shadow: 0 4px 12px rgba(28, 27, 25, 0.08);
 }
+.bc-chat-widget.chat-closed .bc-chat-history,
+.bc-chat-widget.chat-closed .bc-chat-form { display: none; }
+.bc-chat-toggle { margin-left: auto; flex-shrink: 0; background: transparent; border: 1px solid var(--rule-3); border-radius: 4px; padding: 7px 10px; cursor: pointer; }
 
 .bc-chat-header {
   display: flex;
@@ -363,6 +366,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .bc-chat-history {
   display: flex;
   flex-direction: column;
+  min-height: 0;
   gap: 12px;
   max-height: 0;
   overflow: hidden;
@@ -372,7 +376,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 
 .bc-chat-widget.expanded .bc-chat-history,
 .bc-chat-widget:focus-within .bc-chat-history {
-  max-height: 400px;
+  max-height: min(400px, 45vh);
   opacity: 1;
   overflow-y: auto;
   padding-bottom: 8px;
