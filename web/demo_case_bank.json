@@ -1,0 +1,12 @@
+{
+  "_note": "Demo case for Munich bank account (lane:proof owns this file).",
+  "message": "I just moved to Munich and need to open a bank account.",
+  "move_in_date": "2026-11-20",
+  "fields": {
+    "family_name": "Koval",
+    "first_names": "Olena",
+    "city": "München",
+    "street": "Marienplatz 1",
+    "postcode": "80331"
+  }
+}

@@ -468,6 +468,15 @@ def test_kindergeld_and_wohngeld_fixtures(client):
     assert register_item["due_label"] == ""
     assert "If your address is not registered yet: register it first" in register_item["title"]
 
+    bank_fixture = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case_bank.json").read_text())
+    r_bank = client.post(
+        "/api/ask", json={"message": bank_fixture["message"], "move_in_date": bank_fixture.get("move_in_date")}
+    )
+    assert r_bank.status_code == 200
+    bank_body = r_bank.json()
+    assert bank_body["situation"]["service"] == "bank_account"
+    assert bank_body["form_id"] == "not-supported"
+
 
 def test_official_pdf_stretch_goal(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]

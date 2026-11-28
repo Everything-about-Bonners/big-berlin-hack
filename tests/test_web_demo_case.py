@@ -20,6 +20,7 @@ def test_web_copy_matches_fixture():
     assert _load("web/demo_case.json") == _load("fixtures/demo_case.json")
     assert _load("web/demo_case_kg1.json") == _load("fixtures/demo_case_kg1.json")
     assert _load("web/demo_case_wohngeld.json") == _load("fixtures/demo_case_wohngeld.json")
+    assert _load("web/demo_case_bank.json") == _load("fixtures/demo_case_bank.json")
 
 
 def test_demo_case_served_statically():
@@ -30,6 +31,9 @@ def test_demo_case_served_statically():
     assert res.json()["fields"]["family_name"] == "Koval"
 
     res = TestClient(app).get("/demo_case_wohngeld.json")
+    assert res.json()["fields"]["family_name"] == "Koval"
+
+    res = TestClient(app).get("/demo_case_bank.json")
     assert res.json()["fields"]["family_name"] == "Koval"
 
 
