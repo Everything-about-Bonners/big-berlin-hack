@@ -30,8 +30,8 @@ Two ways an issue gets worked on:
 1. `git fetch origin && git rebase origin/main` — resolve conflicts yourself.
 2. Run `./scripts/check.sh` (lint + tests). It must pass. If you can't run it, say so in the PR.
 3. Fill every section of the PR template, including "Needs human".
-4. Update `docs/STATUS.md` (one line: what now works) and append to
-   `docs/DECISIONS.md` if you made a design choice someone else would need to know.
+4. Do NOT edit `docs/STATUS.md` (the brain records status after each merge). Append to
+   `docs/DECISIONS.md` only for a design choice others must know.
 5. Push early and often. Cloud sandboxes expire; unpushed work is lost.
 
 ## 4. Needs-human protocol (IMPORTANT — flag rarely, early, and only when truly blocked)
