@@ -30,4 +30,7 @@ if [ -f requirements-dev.txt ]; then
   ran=1
 fi
 
+# Shell scripts: syntax check.
+bash -n scripts/smoke.sh
+
 [ "$ran" = 1 ] || echo "No package.json / requirements.txt / pyproject.toml yet: nothing to check."

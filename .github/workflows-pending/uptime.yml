@@ -1,0 +1,55 @@
+# STAGED: move to .github/workflows/uptime.yml once the dispatcher token has the
+# "Workflows: write" permission (see the needs-human issue linked in PR #33). Not active here.
+name: uptime
+
+# Checks the PUBLIC URL (Caddy, DNS, TLS, container) from outside the VM.
+# Runs without --require-live: stubs are expected until keys land.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke check public URL
+        id: smoke
+        run: |
+          set -o pipefail
+          ./scripts/smoke.sh 2>&1 | tee smoke.log
+      - name: Open issue if down
+        if: failure() && steps.smoke.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open \
+            --search "Public URL down in:title" --json number --jq 'length')
+          if [ "$open" != "0" ]; then
+            echo "A 'Public URL down' issue is already open; not opening another."
+            exit 0
+          fi
+          {
+            echo "🤖 The scheduled uptime check failed against the public URL."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            echo '```'
+            tail -n 40 smoke.log
+            echo '```'
+            echo
+            echo "Reproduce: \`scripts/smoke.sh\`. Check Caddy, DNS, TLS and \`docker compose ps\` / logs on the VM."
+          } > body.md
+          gh issue create -R "$GITHUB_REPOSITORY" --title "Public URL down" \
+            --label lane:head --label agent-ready --body-file body.md
