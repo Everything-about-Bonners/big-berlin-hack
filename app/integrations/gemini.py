@@ -145,11 +145,13 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                 "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld",
                                                        "other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
-                "from_city": {"type": "STRING", "nullable": True},
+                "from_city": {"type": "STRING", "nullable": True,
+                              "description": "City the user comes from, in English (e.g. Bonn, Munich)"},
                 "from_country": {"type": "STRING", "nullable": True,
                                  "description": "Country the user comes from, in English (e.g. Germany, "
                                                 "Ukraine); infer it from a foreign city"},
-                "to_city": {"type": "STRING", "nullable": True},
+                "to_city": {"type": "STRING", "nullable": True,
+                            "description": "City the user is moving to, in English (e.g. Berlin, Munich)"},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
                 "language": {"type": "STRING", "description": "ISO language code, e.g. en"}
@@ -514,7 +516,9 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
             checklist = [i for i in (_to_item(d, by_url) for d in data.get("items", [])) if i is not None]
             return data.get("summary", ""), checklist
 
-    if situation.service != "anmeldung":
+    to_c = (situation.to_city or "berlin").strip().lower()
+    is_berlin = to_c in ("berlin", "берлін", "берлин", "")
+    if situation.service != "anmeldung" or not is_berlin:
         return _generic_checklist(situation, pages)
     items = demo_checklist(pages)
     from_loc = situation.from_city or situation.from_country
@@ -525,7 +529,9 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
 
 def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Deterministic sourced answer for services without a hand-written checklist."""
-    reg = _cite(pages, "/dienstleistung/120686")
+    to_c = (situation.to_city or "berlin").strip().lower()
+    is_berlin = to_c in ("berlin", "берлін", "берлин", "")
+    reg = _cite(pages, "/dienstleistung/120686") if is_berlin else None
     bafin = _cite(pages, "bafin.de") or _cite(pages, "basiskonto")
     items = []
     if reg:
@@ -566,6 +572,11 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
             "you do not need to pay separately. "
             f"Here is what official sources say about: {goal}. Each step links to its source."
         ), items
+    if situation.service == "anmeldung":
+        from_loc = situation.from_city or situation.from_country
+        origin = f" from {from_loc}" if from_loc else ""
+        return (f"You moved{origin} to {situation.to_city or 'your new city'}. You must register your new address "
+                "within 14 days. Here is what to do, with the official source for each step."), items
     return (f"Here is what official sources say about: {goal}. Each step links to its source."), items
 
 

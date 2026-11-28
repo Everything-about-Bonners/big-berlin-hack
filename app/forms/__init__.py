@@ -21,9 +21,19 @@ LEGACY_FILES = {  # federal forms without an official fillable PDF yet: generate
     "not-supported": "not-supported.json",
 }
 FORM_FILES = {**{fid: "library" for fid in filler.library()}, **LEGACY_FILES}
-CITY_ALIASES = {"munich": "muenchen", "cologne": "koeln", "frankfurt am main": "frankfurt",
-                "frankfurt a.m.": "frankfurt", "frankfurt/main": "frankfurt", "nuremberg": "nuernberg",
-                "hanover": "hannover"}
+CITY_ALIASES = {
+    "munich": "muenchen", "muenchen": "muenchen",
+    "мюнхен": "muenchen", "мюнхена": "muenchen", "мюнхені": "muenchen",
+    "cologne": "koeln", "koeln": "koeln",
+    "кельн": "koeln", "кельна": "koeln", "кельні": "koeln", "кёльн": "koeln", "кёльна": "koeln", "кёльне": "koeln",
+    "frankfurt am main": "frankfurt", "frankfurt a.m.": "frankfurt", "frankfurt/main": "frankfurt",
+    "nuremberg": "nuernberg", "hanover": "hannover",
+    "duesseldorf": "duesseldorf", "dusseldorf": "duesseldorf",
+    "дюссельдорф": "duesseldorf", "дюссельдорфа": "duesseldorf",
+    "hamburg": "hamburg", "гамбург": "hamburg", "гамбурга": "hamburg",
+    "берлін": "berlin", "берліна": "berlin", "берліні": "berlin",
+    "берлин": "berlin", "берлина": "berlin", "берлине": "berlin",
+}
 ABMELDUNG_WORDS = ("abmeld", "deregist", "de-regist", "moving abroad", "leaving germany", "move abroad")
 
 
