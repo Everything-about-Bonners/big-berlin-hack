@@ -603,3 +603,28 @@ def test_repeated_simple_question_is_cached(client, monkeypatch):
     assert events[-1]["data"]["mode"]["gemini"] == "cached"
     assert events[-1]["data"]["mode"]["tavily"] == "cached"
 
+
+@pytest.mark.xfail(reason="Blocked by Core #284 (wiring map_fields)")
+def test_form_field_pre_filling_from_ask(client, monkeypatch):
+    from app.integrations import clickhouse, gemini
+
+    def mock_map_fields(message, form_id):
+        return {"family_name": "PrefilledName", "move_in_date": "2026-11-28"}
+
+    monkeypatch.setattr(gemini, "map_fields", mock_map_fields)
+
+    res = client.post("/api/ask", json={"message": "I moved to Berlin", "move_in_date": "2026-11-28"})
+    assert res.status_code == 200
+    case_id = res.json()["case_id"]
+
+    case = clickhouse.get_case(case_id)
+    assert case is not None
+    assert case["form"].get("family_name") == "PrefilledName"
+    assert case["form"].get("move_in_date") == "2026-11-28"
+
+    p = client.post(f"/api/cases/{case_id}/form", json={"fields": {}}).json()
+    statuses = {f["key"]: f["status"] for f in p["fields"]}
+    values = {f["key"]: f["value"] for f in p["fields"]}
+    
+    assert statuses.get("family_name") == "filled"
+    assert values.get("family_name") == "PrefilledName"
