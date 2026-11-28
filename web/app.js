@@ -73,7 +73,7 @@ window.showError = (msg, contextNode) => {
   let errBox = contextNode.querySelector(".error-box");
   if (!errBox) {
     errBox = el("div", { class: "error-box" });
-    contextNode.append(errBox);
+    contextNode.appendChild(errBox);
   }
   errBox.textContent = msg;
 };
@@ -123,30 +123,30 @@ function renderJourneyNodes(items, startIndex = 0) {
     if (item.actor) labelText.push(item.actor === 'system' ? 'System Action' : 'Your Action');
     
     if (labelText.length > 0) {
-       content.append(el("div", { class: "journey-actor-label" }, labelText.join(' • ')));
+       content.appendChild(el("div", { class: "journey-actor-label" }, labelText.join(' • ')));
     }
 
     const titleDiv = el("div", { class: "journey-title" });
     if (item.due_label && !isCompleted) {
-       titleDiv.append(el("span", { class: "due badge" }, item.due_label));
+       titleDiv.appendChild(el("span", { class: "due badge" }, item.due_label));
     }
-    titleDiv.append(el("strong", {}, item.title));
+    titleDiv.appendChild(el("strong", {}, item.title));
     
-    content.append(titleDiv);
-    content.append(el("div", { class: "journey-detail detail" }, item.detail));
+    content.appendChild(titleDiv);
+    content.appendChild(el("div", { class: "journey-detail detail" }, item.detail));
     
     if (item.sources && item.sources.length > 0) {
       const src = el("div", { class: "source-chips" });
       item.sources.forEach((s) => {
         const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-        chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-        if (s.official === false) chip.append(el("span", { class: "source-date" }, " · not an official site"));
-        src.append(chip);
+        chip.appendChild(el("span", { class: "source-title" }, s.title)); chip.appendChild(el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) chip.appendChild(el("span", { class: "source-date" }, " · not an official site"));
+        src.appendChild(chip);
       });
-      content.append(src);
+      content.appendChild(src);
     }
     
-    li.append(icon, content);
+    li.appendChild(icon); li.appendChild(content);
     return li;
   });
 }
@@ -194,7 +194,7 @@ async function downloadPdf(url, filename, btn) {
     if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
     const objUrl = URL.createObjectURL(await res.blob());
     const a = el("a", { href: objUrl, download: filename });
-    document.body.append(a); a.click(); a.remove();
+    document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(objUrl);
   } catch (e) { showError(e.message, btn.closest(".card, .bc-p")); } finally {
     clearTimeout(timer); btn.textContent = original; btn.disabled = false;
@@ -209,15 +209,15 @@ function renderOfficialDocs(containerId, legacyBtnId, docs) {
     const card = el("div", { class: "official-doc" });
     const img = el("img", { src: d.thumbnail_url, alt: `First page of ${d.title_de}`, loading: "lazy", width: "90" });
     const info = el("div", { class: "official-doc-info" });
-    info.append(el("strong", {}, d.title_de),
-      el("div", { class: "hint" }, d.audience === "landlord" ? `${d.title} · for your landlord to check and sign` : d.title),
-      el("div", { class: "official-source" }, d.label));
+    info.appendChild(el("strong", {}, d.title_de));
+    info.appendChild(el("div", { class: "hint" }, d.audience === "landlord" ? `${d.title} · for your landlord to check and sign` : d.title));
+    info.appendChild(el("div", { class: "official-source" }, d.label));
     const src = el("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "original");
-    info.append(src);
+    info.appendChild(src);
     const btn = el("button", { type: "button", class: "btn-secondary" }, "Download filled PDF");
     btn.addEventListener("click", () => downloadPdf(d.pdf_url, `${d.form_id}-${state.caseId}.pdf`, btn));
-    info.append(btn);
-    card.append(img, info);
+    info.appendChild(btn);
+    card.appendChild(img); card.appendChild(info);
     return card;
   }));
   const legacy = $(legacyBtnId);
@@ -463,16 +463,16 @@ if ($("case-app")) {
       
       const icon = el("span", { class: "reminder-sms-icon" }, "SMS");
       const dateEl = el("span", { class: "reminder-date" });
-      dateEl.append(icon, " " + dateStr);
+      dateEl.appendChild(icon); dateEl.appendChild(document.createTextNode(" " + dateStr));
       
       const statusBadge = el("span", { class: `badge status-${r.status.toLowerCase()}` }, r.status);
       const header = el("div", { class: "reminder-header" });
-      header.append(dateEl, statusBadge);
+      header.appendChild(dateEl); header.appendChild(statusBadge);
       
       const body = el("div", { class: "reminder-body" }, `"${r.text}"`);
       
       const li = el("li", { class: "reminder-card" });
-      li.append(header, body);
+      li.appendChild(header); li.appendChild(body);
       return li;
     }));
 
@@ -480,7 +480,7 @@ if ($("case-app")) {
       state.formId = c.preview.form_id;
       $("case-preview").replaceChildren(...c.preview.fields.map((f) => {
         const tr = el("tr");
-        tr.append(el("td", {}, f.label_de), el("td", { class: f.status }, f.value || "missing"));
+        tr.appendChild(el("td", {}, f.label_de)); tr.appendChild(el("td", { class: f.status }, f.value || "missing"));
         return tr;
       }));
       $("case-pdf-link").href = c.preview.pdf_url;
@@ -500,7 +500,7 @@ if ($("case-app")) {
         if (c.secure_fields_set.includes(f.key)) {
           input.placeholder = "(already saved, enter to update)";
         }
-        label.append(input);
+        label.appendChild(input);
         return label;
       }), el("button", { type: "submit" }, "Save securely"));
     } else {
