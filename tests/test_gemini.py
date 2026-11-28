@@ -6,11 +6,40 @@ from app.integrations import gemini
 
 def _mock_reply(text):
     class MockResponse:
+        status_code = 200
         def raise_for_status(self): pass
         def json(self):
             return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
     return MockResponse()
 
+
+def test_understand_payload_schema(monkeypatch):
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key")
+    calls = []
+
+    def mock_post(url, *args, **kwargs):
+        calls.append((url, kwargs))
+        return _mock_reply('{"service": "kindergeld", "topic": "baby", '
+                           '"from_city": "Munich", "to_city": "Berlin", "people": 1, '
+                           '"language": "en"}')
+
+    monkeypatch.setattr(httpx.Client, "post", mock_post)
+
+    result = gemini.understand("I have a baby, moving from Munich to Berlin")
+    assert result.service == "kindergeld"
+    assert result.from_city == "Munich"
+    assert result.to_city == "Berlin"
+
+    url, kwargs = calls[0]
+    schema = kwargs["json"]["generationConfig"]["responseSchema"]
+    assert "kindergeld" in schema["properties"]["service"]["enum"]
+    assert "wohngeld" in schema["properties"]["service"]["enum"]
+    
+    instruction = kwargs["json"]["systemInstruction"]["parts"][0]["text"]
+    assert "kindergeld" in instruction
+    assert "wohngeld" in instruction
+    assert "from_city and to_city" in instruction
 
 def test_map_fields_filters_sensitive_keys(monkeypatch):
     monkeypatch.setattr(gemini, "IMPLEMENTED", True)
