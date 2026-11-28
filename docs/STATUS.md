@@ -1,4 +1,5 @@
 # Status
+- Sat 17:47 #256 #248: Add docs/SOURCES.md with official data sources
 - Sat 17:47 #255 #243: Expose current Gemini model in /api/health
 - Sat 17:46 #252 #246: Add unit test verifying amtshelfer.md is loaded by Gemini integration
 - Sat 17:45 #254 #245: Document current LLM model and sources MD file in ARCHITECTURE.md
