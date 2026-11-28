@@ -116,3 +116,10 @@ Backlog: #105 closed as duplicate of #106. Of the two splits, #114–#117 (from 
 (no `agent-ready`) until #110 merges. BRIEF "Out of scope" was updated to match.
 ## 2026-11-28 #108 /api/ask timeout budget bounded below the 30s UI timeout
 To prevent the UI from aborting `/api/ask` after 30s (which hides the fallback checklist from the user), `/api/ask` now enforces a 25s overall time budget. This budget is dynamically shared across both Gemini calls (understanding + writing). If Gemini hangs or uses the whole budget, `gemini.py` aborts early and gracefully returns the deterministic sourced checklist. The UI timeout remains at 30s as a safety net.
+
+## Sat 18:20 — Sources and scope: the "middle way" (decided by Ricards, head)
+- Scope: ANY German bureaucracy / official procedure is answered (incl. bank account, insurance). Only non-bureaucracy
+  (recipes, jokes, trivia, coding) is refused.
+- Sources: government domains from docs/amtshelfer.md are searched FIRST. Only if fewer than 3 official pages exist,
+  the open web fills the gap, and those sources are labelled "not an official site" in the UI.
+- This overrides the stricter "government domains only / listed topics only" rule in docs/amtshelfer.md. Do not revert.
