@@ -56,11 +56,20 @@
       <p id="case-save-status"></p>
 
       <h3 style="margin-top: 2rem;">Follow-up questions</h3>
-      <div id="case-qa-history" style="margin-bottom: 1rem;"></div>
-      <form id="case-qa-form">
-        <label>Ask a question<input id="case-qa-input" placeholder="What if I miss the deadline?" required></label>
-        <button type="submit" id="case-qa-btn">Ask</button>
-      </form>
+      <div class="bc-chat-widget" id="case-qa-widget">
+        <div class="bc-chat-header">
+          <img src="logo.svg" alt="" width="28" height="28" class="bc-chat-logo">
+          <div class="bc-chat-bubble">Any questions on this part? feel free to ask below</div>
+        </div>
+        <div class="bc-chat-history" id="case-qa-history">
+          <div class="bc-chat-msg user">What if I miss the deadline?</div>
+          <div class="bc-chat-msg ai">You might face a fine of up to €1,000, but in practice, you usually just need to book the earliest possible appointment.</div>
+        </div>
+        <form class="bc-chat-form" id="case-qa-form">
+          <input type="text" id="case-qa-input" class="bc-chat-input" placeholder="Ask a question..." autocomplete="off" required>
+          <button type="submit" id="case-qa-btn" class="bc-pill">Ask</button>
+        </form>
+      </div>
     </section>
   </main>
   <footer>BureauCat never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
