@@ -320,3 +320,31 @@ def test_gemini_timeout_is_within_budget(client, monkeypatch):
     # No single request may exceed the overall budget (ASK_BUDGET_S, default 60 s)
     # Actually, because time is shared, we ensure none of the timeouts exceed 25.0
     assert max(timeouts_requested) <= 60.0
+
+def test_funnel_metrics_increments(client):
+    initial_metrics = client.get("/api/metrics/funnel").json()
+    
+    # 1. Create a case (total_cases should go up)
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    metrics_after_case = client.get("/api/metrics/funnel").json()
+    assert metrics_after_case["total_cases"] == initial_metrics["total_cases"] + 1
+    assert metrics_after_case["forms_started"] == initial_metrics["forms_started"]
+    assert metrics_after_case["verified_users"] == initial_metrics["verified_users"]
+    
+    # 2. Start a form (forms_started should go up)
+    client.post(f"/api/cases/{case_id}/form", json={"fields": {"family_name": "Koval"}})
+    metrics_after_form = client.get("/api/metrics/funnel").json()
+    assert metrics_after_form["total_cases"] == initial_metrics["total_cases"] + 1
+    assert metrics_after_form["forms_started"] == initial_metrics["forms_started"] + 1
+    assert metrics_after_form["verified_users"] == initial_metrics["verified_users"]
+    
+    # 3. Verify phone (verified_users should go up)
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49999999999"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    assert ok["verified"]
+    
+    metrics_after_verify = client.get("/api/metrics/funnel").json()
+    assert metrics_after_verify["total_cases"] == initial_metrics["total_cases"] + 1
+    assert metrics_after_verify["forms_started"] == initial_metrics["forms_started"] + 1
+    assert metrics_after_verify["verified_users"] == initial_metrics["verified_users"] + 1
+
