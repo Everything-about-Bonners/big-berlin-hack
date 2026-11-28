@@ -212,12 +212,13 @@ def test_city_domains_follow_the_city():
     assert city_name("Munich") == "München"
 
 
-def test_official_pages_ranked_first():
-    from app.integrations.tavily import Page, rank_official_first
+def test_official_pages_filtered():
+    from app.integrations.tavily import is_official
 
-    pages = [Page(url="https://blog.example.com/a", title="b", content="", as_of="x"),
-             Page(url="https://service.berlin.de/dienstleistung/120686/", title="o", content="", as_of="x")]
-    assert rank_official_first(pages)[0].url.startswith("https://service.berlin.de")
+    assert not is_official("https://blog.example.com/a")
+    assert not is_official("https://buergergeld.org/anmeldung")
+    assert is_official("https://service.berlin.de/dienstleistung/120686/")
+    assert is_official("https://verwaltung.bund.de/leistungsverzeichnis/")
 
 
 def test_out_of_scope_question_is_refused(client, monkeypatch):

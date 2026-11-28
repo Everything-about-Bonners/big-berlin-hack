@@ -19,7 +19,6 @@ log = logging.getLogger(__name__)
 
 IMPLEMENTED = True
 SEARCH_URL = "https://api.tavily.com/search"
-OFFICIAL_DOMAINS = ["service.berlin.de", "berlin.de", "gesetze-im-internet.de", "bundesportal.de"]
 
 # Live results only, keyed by (query, max_results, day) so as_of never goes stale and the stub
 # is never cached (setting the key later takes effect on the next call).
@@ -71,18 +70,21 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     return pages[:max_results]
 
 
-OFFICIAL_HINTS = ("berlin.de", "muenchen.de", "hamburg.de", "stadt-", "bund", "gesetze-im-internet.de", "bamf.de",
-                  "bafin.de", "make-it-in-germany.com", "verbraucherzentrale", ".gov", "europa.eu", "arbeitsagentur.de",
-                  "elster.de", "bzst.de", "familienkasse", "deutsche-rentenversicherung.de")
-
+OFFICIAL_DOMAINS = [
+    "verwaltung.bund.de", "id.bund.de", "fimportal.de", "gesetze-im-internet.de",
+    "arbeitsagentur.de", "familienportal.de", "bmfsfj.de", "bzst.de", "elster.de",
+    "rundfunkbeitrag.de", "bafög.de", "bafoeg-digital.de",
+    "service.berlin.de", "berlin.de", "stadt.muenchen.de", "muenchen.de",
+    "hamburg.de", "fhh1.hamburg.de", "stadt-koeln.de", "frankfurt.de", "bonn.de",
+    "dortmund.de", "karlsruhe.de", "stadt-muenster.de",
+    "l-bank.de", "ms.niedersachsen.de", "brandenburg.de", "schleswig-holstein.de",
+    "regierung-mv.de", "fs.egov.sachsen.de", "dresden.de", "buergerservice.bremen.de",
+    "bielefeld.de", "xn--bafg-7qa.de"
+]
 
 def is_official(url: str) -> bool:
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].lower()
-    return any(h in host for h in OFFICIAL_HINTS)
-
-
-def rank_official_first(pages: list) -> list:
-    return sorted(pages, key=lambda p: (not is_official(p.url),))
+    return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
@@ -99,6 +101,7 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
 
     try:
         pages = _live_search(key, query, max_results, client, domains)
+        pages = [p for p in pages if is_official(p.url)]
         if not pages:
             raise IntegrationError("Tavily returned no results on the official domains")
     except IntegrationError as e:
@@ -109,8 +112,6 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         log_structured("warn", 200, f"fallback to checked pages: {e}", "tavily")
         _last_fallback = str(e)
         return _stub_pages(max_results)
-
-    pages = rank_official_first(pages)
     _last_fallback = None
     _cache[cache_key] = pages
     return pages

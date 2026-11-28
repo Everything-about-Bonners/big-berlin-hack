@@ -9,19 +9,26 @@ from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse,
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
 ANMELDUNG_QUERY = "Anmeldung Wohnung {city} Bürgeramt Unterlagen Frist offizielle Seite"
-FEDERAL_DOMAINS = ["bundesportal.de", "gesetze-im-internet.de", "bundesregierung.de", "make-it-in-germany.com",
-                   "bamf.de", "verbraucherzentrale.de", "bafin.de", "bundesbank.de"]
+FEDERAL_DOMAINS = [
+    "verwaltung.bund.de", "id.bund.de", "fimportal.de", "gesetze-im-internet.de",
+    "arbeitsagentur.de", "familienportal.de", "bmfsfj.de", "bzst.de", "elster.de",
+    "rundfunkbeitrag.de", "bafög.de", "bafoeg-digital.de", "xn--bafg-7qa.de",
+    "l-bank.de", "ms.niedersachsen.de", "brandenburg.de", "schleswig-holstein.de",
+    "regierung-mv.de", "fs.egov.sachsen.de"
+]
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
     "berlin": ["service.berlin.de", "berlin.de"],
-    "münchen": ["muenchen.de", "stadt.muenchen.de"],
-    "hamburg": ["hamburg.de"],
+    "münchen": ["stadt.muenchen.de", "muenchen.de"],
+    "hamburg": ["hamburg.de", "fhh1.hamburg.de"],
     "köln": ["stadt-koeln.de"],
     "frankfurt": ["frankfurt.de"],
-    "stuttgart": ["stuttgart.de"],
-    "düsseldorf": ["duesseldorf.de"],
-    "leipzig": ["leipzig.de"],
-    "dresden": ["dresden.de"],
     "bonn": ["bonn.de"],
+    "dortmund": ["dortmund.de"],
+    "karlsruhe": ["karlsruhe.de"],
+    "münster": ["stadt-muenster.de"],
+    "dresden": ["dresden.de"],
+    "bremen": ["buergerservice.bremen.de"],
+    "bielefeld": ["bielefeld.de"],
 }
 CITY_ALIASES = {"munich": "münchen", "muenchen": "münchen", "cologne": "köln", "koeln": "köln",
                 "frankfurt am main": "frankfurt", "duesseldorf": "düsseldorf", "dusseldorf": "düsseldorf"}
