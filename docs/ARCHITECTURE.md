@@ -47,6 +47,13 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
   "config": { "app_secret": "set", "public_base_url": "missing", "allow_stubs": true } }
 ```
 
+### `GET /api/metrics/funnel`
+```json
+{ "total_cases": 120,
+  "forms_started": 85,
+  "verified_users": 60 }
+```
+
 ### `POST /api/ask`: demo steps 1–2
 Request: `{ "message": "I moved from Bonn to Berlin. How do I register?", "move_in_date": "2026-11-20" | null }`
 Response:
