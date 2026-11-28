@@ -363,6 +363,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .bc-chat-history {
   display: flex;
   flex-direction: column;
+  min-height: 0;
   gap: 12px;
   max-height: 0;
   overflow: hidden;
@@ -372,7 +373,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 
 .bc-chat-widget.expanded .bc-chat-history,
 .bc-chat-widget:focus-within .bc-chat-history {
-  max-height: 400px;
+  max-height: min(400px, 45vh);
   opacity: 1;
   overflow-y: auto;
   padding-bottom: 8px;
