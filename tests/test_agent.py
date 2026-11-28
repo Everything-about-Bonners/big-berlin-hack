@@ -151,7 +151,8 @@ def test_ask_berlin_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
     mock_get_city_documents.return_value = []
     mock_tavily.search_official.return_value = []
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("You moved from Bonn to Berlin...", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("You moved from Bonn to Berlin...", [])
     mock_clickhouse.create_case.return_value = "case123"
     mock_gemini.mode.return_value = "stub"
     mock_gemini.MAX_PAGES = 4
@@ -177,7 +178,8 @@ def test_ask_munich_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Munich")
     mock_get_city_documents.return_value = []
     mock_tavily.search_official.return_value = []
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("You moved from Berlin to Munich...", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("You moved from Berlin to Munich...", [])
     mock_clickhouse.create_case.return_value = "case456"
     mock_gemini.mode.return_value = "stub"
     mock_gemini.MAX_PAGES = 4
@@ -206,7 +208,8 @@ def test_ask_uses_local_data_when_available(mock_get_city_documents, mock_clickh
     
     mock_gemini.understand.return_value = Situation(service="bank_account", to_city="Berlin")
     mock_get_city_documents.side_effect = lambda city, srv: [mock_page] if srv == "bank_account" else [mock_reg_page]
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("Bank account checklist...", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("Bank account checklist...", [])
     mock_clickhouse.create_case.return_value = "case789"
     mock_gemini.mode.return_value = "stub"
     mock_gemini.MAX_PAGES = 4
@@ -323,7 +326,8 @@ def test_ask_caches_repeated_simple_questions(mock_get_city_documents, mock_clic
         as_of="2026-11-20",
     )
     mock_tavily.search_official.return_value = [page]
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = (
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = (
         "Checklist for your move to Berlin",
         [
             ChecklistItem(
@@ -400,7 +404,8 @@ def test_ask_cache_respects_ttl(mock_get_city_documents, mock_clickhouse, mock_g
         as_of="2026-11-20",
     )
     mock_tavily.search_official.return_value = [page]
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = (
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = (
         "Checklist",
         [
             ChecklistItem(
@@ -467,7 +472,8 @@ def test_ask_assumes_berlin_if_no_city_specified(mock_get_city_documents, mock_c
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city=None)
     mock_get_city_documents.return_value = []
     mock_tavily.search_official.return_value = []
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("You must register...", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("You must register...", [])
     mock_clickhouse.create_case.return_value = "case123"
     mock_gemini.mode.return_value = "stub"
     mock_gemini.MAX_PAGES = 4
@@ -500,7 +506,8 @@ def test_ask_filters_mixed_state_pages(mock_get_city_documents, mock_clickhouse,
     mock_gemini.understand.return_value = Situation(service="wohngeld", from_city="Bonn", to_city="Berlin", people=1)
     mock_gemini.mode.return_value = "stub"
     mock_gemini.MAX_PAGES = 4
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("Summary", [
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("Summary", [
         ChecklistItem(
             id="wg1", title="Apply", detail="...", due=None, due_label="none",
             sources=[Source(title="Berlin", url="https://service.berlin.de/w", as_of="2026-11-28")]

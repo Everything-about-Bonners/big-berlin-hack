@@ -186,7 +186,8 @@ def test_ask_emits_items_with_deadlines_and_defers_case_write(mock_ch, mock_gemi
 def test_speculative_search_is_reused_when_the_guess_matches(mock_ch, mock_gemini, mock_tavily):
     _mocks(mock_ch, mock_gemini, mock_tavily)
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Hamburg")
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("S", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("S", [])
     mock_tavily.search_official.return_value = [_page()]
     agent.ask(AskRequest(message="I moved from Bonn to Hamburg. How do I register?"))
     assert mock_tavily.search_official.call_count == 1        # started before understand, reused after
@@ -199,7 +200,8 @@ def test_speculative_search_is_reused_when_the_guess_matches(mock_ch, mock_gemin
 def test_speculative_search_is_replaced_when_the_guess_is_wrong(mock_ch, mock_gemini, mock_tavily):
     _mocks(mock_ch, mock_gemini, mock_tavily)
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Köln")
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("S", [])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("S", [])
     mock_tavily.search_official.return_value = [_page()]
     agent.ask(AskRequest(message="Ich bin umgezogen, was muss ich tun?"))   # guess: Berlin
     queries = [c.args[0] for c in mock_tavily.search_official.call_args_list]
@@ -231,7 +233,8 @@ def test_situation_key_groups_same_situation_and_separates_origins():
 def test_situation_cache_answers_a_differently_worded_question(mock_ch, mock_gemini, mock_tavily, monkeypatch):
     _mocks(mock_ch, mock_gemini, mock_tavily, mode="live")
     mock_tavily.search_official.return_value = [_page()]
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("Cached summary", [_item()])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("Cached summary", [_item()])
     mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
     agent.ask(AskRequest(message="I moved from Bonn to Berlin. How do I register?"))
     mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Leipzig", to_city="Berlin")
@@ -248,7 +251,8 @@ def test_shared_cache_works_across_workers(mock_ch, mock_gemini, mock_tavily, mo
     monkeypatch.setenv("AGENT_SHARED_CACHE", "1")
     _mocks(mock_ch, mock_gemini, mock_tavily, mode="live")
     mock_tavily.search_official.return_value = [_page()]
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("S", [_item()])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("S", [_item()])
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
     agent.ask(AskRequest(message="I moved to Berlin. How do I register?"))
     agent._cache.clear()                                      # another worker: empty memory, same store
@@ -363,7 +367,8 @@ def test_every_used_model_has_a_thinking_config(model):
 def test_form_prefill_runs_after_the_answer(mock_ch, mock_gemini, mock_tavily):
     _mocks(mock_ch, mock_gemini, mock_tavily)
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
-    mock_gemini.map_fields.return_value = {}; mock_gemini.write_checklist.return_value = ("S", [_item()])
+    mock_gemini.map_fields.return_value = {}
+    mock_gemini.write_checklist.return_value = ("S", [_item()])
     mock_gemini.map_fields.return_value = {"family_name": "Koval"}
     deferred = []
     agent.ask(AskRequest(message="I am Olena Koval and moved to Berlin"), defer=deferred.append)
