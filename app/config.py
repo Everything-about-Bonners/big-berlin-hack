@@ -16,6 +16,15 @@ def allow_stubs() -> bool:
     return os.environ.get("AMTSHELFER_ALLOW_STUBS", "1") != "0"
 
 
+def readiness() -> dict[str, str | bool]:
+    """Report the readiness of the application configuration."""
+    return {
+        "app_secret": "set" if env("APP_SECRET") else "random (APP_SECRET missing)",
+        "public_base_url": "set" if env("PUBLIC_BASE_URL") else "missing",
+        "allow_stubs": allow_stubs(),
+    }
+
+
 class MissingKey(RuntimeError):
     def __init__(self, var: str, partner: str):
         super().__init__(f"{partner}: environment variable {var} is not set")

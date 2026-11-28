@@ -43,7 +43,8 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
 ```json
 { "status": "ok",
   "integrations": { "gemini": "live", "tavily": "stub (TAVILY_API_KEY missing)",
-                    "clickhouse": "stub (not implemented yet)", "vonage": "stub (...)" } }
+                    "clickhouse": "stub (not implemented yet)", "vonage": "stub (...)" },
+  "config": { "app_secret": "set", "public_base_url": "missing", "allow_stubs": true } }
 ```
 
 ### `POST /api/ask`: demo steps 1–2
