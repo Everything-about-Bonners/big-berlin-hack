@@ -53,6 +53,10 @@ Fields (index, name, type, page, rect [x0,y0,x1,y1] in PDF points, tooltip, near
 
 def main(form_dir: str, images: str | None) -> None:
     form = Path(form_dir)
+    real_path = os.path.realpath(str(form))
+    root_path = os.path.realpath(str(ROOT / "app/forms/library"))
+    if not real_path.startswith(root_path + os.sep) and real_path != root_path:
+        raise ValueError("Invalid path: form_dir must be within app/forms/library")
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is not set")
     fields = json.loads((form / "fields.json").read_text("utf-8"))["fields"]
     vocab = json.loads((ROOT / "app/forms/schemas/fields.json").read_text("utf-8"))
@@ -73,7 +77,11 @@ def main(form_dir: str, images: str | None) -> None:
     resp.raise_for_status()
     text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
     rules = json.loads(text)["rules"]
-    (form / "mapping.proposed.json").write_text(json.dumps({"model": MODEL, "rules": rules}, ensure_ascii=False,
+    target_path = form / "mapping.proposed.json"
+    real_target = os.path.realpath(str(target_path))
+    if not real_target.startswith(root_path + os.sep):
+        raise ValueError("Invalid path")
+    target_path.write_text(json.dumps({"model": MODEL, "rules": rules}, ensure_ascii=False,
                                                            indent=1) + "\n", "utf-8")
     print(f"{form}: {len(rules)} proposed rules -> mapping.proposed.json")
 

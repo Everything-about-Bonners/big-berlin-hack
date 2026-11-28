@@ -7,6 +7,7 @@ Flat PDFs (no fields) get `text_boxes` instead: every printed line with its posi
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -109,10 +110,22 @@ def scan(pdf_path: Path) -> dict:
     return out
 
 
+ROOT = Path(__file__).resolve().parent.parent.parent
+
+
 def main(paths: list[str]) -> None:
-    for p in map(Path, paths):
+    for path_str in paths:
+        p = Path(path_str)
+        real_path = os.path.realpath(str(p))
+        root_path = os.path.realpath(str(ROOT / "app/forms/library"))
+        if not real_path.startswith(root_path + os.sep) and real_path != root_path:
+            raise ValueError(f"Invalid path: {p} must be within app/forms/library")
         data = scan(p)
-        (p.parent / "fields.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        target_path = p.parent / "fields.json"
+        real_target = os.path.realpath(str(target_path))
+        if not real_target.startswith(root_path + os.sep):
+            raise ValueError("Invalid path")
+        target_path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
         print(f"{p}: {len(data['fields'])} fields, {data['pages']} pages, encrypted={data['encrypted']}")
 
 
