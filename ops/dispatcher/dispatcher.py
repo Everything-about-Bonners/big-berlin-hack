@@ -46,6 +46,20 @@ lock = threading.Lock()
 started: dict[str, float] = {}
 events = collections.deque(maxlen=60)
 snapshot = {"issues": [], "prs": [], "deploy": "never", "updated": ""}
+DASH_BASE = os.environ.get("DASH_BASE", "/brain")
+stream_cv = threading.Condition()
+stream_buf = collections.deque(maxlen=3000)   # (seq, task, kind, text)
+stream_seq = [0]
+
+
+def emit(task, kind, text):
+    text = (text or "").strip()
+    if not text:
+        return
+    with stream_cv:
+        stream_seq[0] += 1
+        stream_buf.append((stream_seq[0], task, kind, text[:4000], time.strftime("%H:%M:%S")))
+        stream_cv.notify_all()
 BOT = "🤖"
 COMMENT_RULE = f"Start EVERY GitHub comment you post with {BOT} (that is how humans and bots are told apart)."
 
@@ -177,16 +191,86 @@ def thread_text(n, is_pr=False):
 # ---------- running an agent ----------
 def agent_cmd(engine, prompt, cwd, out_file):
     if engine == "gemini":
-        return ["gemini", "-p", prompt, "-m", GEMINI_MODEL, "--approval-mode", "yolo", "--skip-trust", "--output-format", "json"]
+        return ["gemini", "-p", prompt, "-m", GEMINI_MODEL, "--approval-mode", "yolo", "--skip-trust", "--output-format", "stream-json"]
     if engine == "codex":
-        return ["codex", "exec", prompt, "-C", cwd, "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check", "-o", out_file]
-    return ["claude", "-p", prompt, "--permission-mode", "auto", "--output-format", "json"]
+        return ["codex", "exec", prompt, "-C", cwd, "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
+                "--json", "-o", out_file]
+    return ["claude", "-p", prompt, "--permission-mode", "auto", "--output-format", "stream-json", "--verbose"]
+
+
+def short(v, n=300):
+    if isinstance(v, (dict, list)):
+        v = json.dumps(v, ensure_ascii=False)
+    v = str(v)
+    return v if len(v) <= n else v[:n] + "…"
+
+
+def parse_event(engine, ev, task, acc):
+    """Turn one JSON line from a CLI into dashboard lines; collect the final answer in acc."""
+    t = ev.get("type", "")
+    if engine == "claude":
+        if t == "assistant":
+            for c in ev.get("message", {}).get("content", []):
+                if c.get("type") == "thinking":
+                    emit(task, "think", c.get("thinking", ""))
+                elif c.get("type") == "text":
+                    emit(task, "say", c.get("text", ""))
+                elif c.get("type") == "tool_use":
+                    inp = c.get("input", {})
+                    desc = inp.get("command") or inp.get("file_path") or inp.get("pattern") or inp.get("url") or inp.get("query") or inp
+                    emit(task, "tool", f"{c.get('name')}: {short(desc)}")
+        elif t == "user":
+            for c in ev.get("message", {}).get("content", []):
+                if isinstance(c, dict) and c.get("type") == "tool_result":
+                    out = c.get("content")
+                    if isinstance(out, list):
+                        out = " ".join(x.get("text", "") for x in out if isinstance(x, dict))
+                    emit(task, "result", short(out, 240))
+        elif t == "result":
+            acc["final"] = ev.get("result", "")
+            acc["error"] = bool(ev.get("is_error"))
+    elif engine == "gemini":
+        if t == "message" and ev.get("role") == "assistant":
+            acc["text"] = acc.get("text", "") + (ev.get("content") or "")
+            acc["buf"] = acc.get("buf", "") + (ev.get("content") or "")
+            if "\n" in acc["buf"] or len(acc["buf"]) > 300:
+                emit(task, "say", acc["buf"]); acc["buf"] = ""
+        elif t == "tool_use":
+            emit(task, "tool", f"{ev.get('tool_name')}: {short(ev.get('parameters'))}")
+        elif t == "tool_result":
+            emit(task, "result", short(ev.get("output") or ev.get("status"), 240))
+        elif t == "result":
+            emit(task, "say", acc.pop("buf", ""))
+            acc["final"] = acc.get("text", "")
+            acc["error"] = ev.get("status") not in (None, "success")
+        elif t == "error":
+            emit(task, "error", short(ev))
+    else:  # codex
+        item = ev.get("item") or {}
+        it = item.get("type", "")
+        if t == "item.completed" or t == "item.started":
+            if it == "reasoning":
+                emit(task, "think", item.get("text", ""))
+            elif it == "agent_message":
+                emit(task, "say", item.get("text", ""))
+            elif it == "command_execution" and t == "item.started":
+                emit(task, "tool", f"shell: {short(item.get('command'))}")
+            elif it == "command_execution":
+                emit(task, "result", short(item.get("aggregated_output"), 240))
+            elif it in ("file_change", "web_search", "mcp_tool_call"):
+                emit(task, "tool", f"{it}: {short(item)}")
+        elif t == "error" or t == "turn.failed":
+            emit(task, "error", short(ev))
+
+
+NOISE = re.compile(r"^(Warning:|YOLO mode|Ripgrep|Loaded cached|Data collection|\[STARTUP\])")
 
 
 def run_agent(lane, prompt, cwd, tag):
-    """Run the lane's engine headless. Returns (ok, text)."""
+    """Run the lane's engine headless, streaming its events to the dashboard. Returns (ok, text)."""
     cfg = lanes_cfg()[lane]
     engine = cfg["engine"]
+    task = threading.current_thread().name
     env = dict(os.environ)
     if cfg.get("home"):
         if engine == "claude":
@@ -196,19 +280,36 @@ def run_agent(lane, prompt, cwd, tag):
     stamp = int(time.time())
     out_file = os.path.join(LOGS, f"{tag}-{stamp}.last.txt")
     log(f"{tag}: {engine} on lane {lane}")
-    r = subprocess.run(agent_cmd(engine, prompt, cwd, out_file), cwd=cwd, capture_output=True, text=True,
-                       timeout=TASK_TIMEOUT_MIN * 60, env=env)
+    emit(task, "start", f"{tag} · {engine} · lane {lane}")
+    p = subprocess.Popen(agent_cmd(engine, prompt, cwd, out_file), cwd=cwd, env=env, text=True,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=1)
+    killer = threading.Timer(TASK_TIMEOUT_MIN * 60, p.kill)
+    killer.start()
+    acc = {}
     with open(os.path.join(LOGS, f"{tag}-{stamp}.log"), "w") as f:
-        f.write((r.stdout or "") + "\n--- stderr ---\n" + (r.stderr or ""))
+        for line in p.stdout:
+            f.write(line)
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                parse_event(engine, json.loads(line), task, acc)
+            except ValueError:
+                if not NOISE.match(line):
+                    emit(task, "raw", short(line, 240))
+            except Exception as e:
+                emit(task, "raw", f"(parse) {e}")
+    p.wait()
+    timed_out = not killer.is_alive() and p.returncode != 0
+    killer.cancel()
+    if timed_out:
+        emit(task, "error", f"timed out after {TASK_TIMEOUT_MIN} min")
+        raise subprocess.TimeoutExpired(engine, TASK_TIMEOUT_MIN * 60)
     if engine == "codex":
-        text = open(out_file).read() if os.path.exists(out_file) else (r.stdout or r.stderr)[-1500:]
-        return r.returncode == 0, text
-    try:
-        data = json.loads(r.stdout)
-        text = data.get("result") or data.get("response") or ""
-        return not (r.returncode != 0 or data.get("is_error") or data.get("error")), text
-    except Exception:
-        return False, (r.stdout or r.stderr or "")[-1500:]
+        acc["final"] = open(out_file).read() if os.path.exists(out_file) else ""
+    ok = p.returncode == 0 and not acc.get("error")
+    emit(task, "end", f"{'finished' if ok else 'FAILED'} (exit {p.returncode})")
+    return ok, acc.get("final", "") or acc.get("text", "")
 
 
 def spawn(key, lane, branch, fn, *args):
@@ -226,7 +327,7 @@ def spawn(key, lane, branch, fn, *args):
             with lock:
                 running.pop(key, None)
                 started.pop(key, None)
-    threading.Thread(target=wrap, daemon=True).start()
+    threading.Thread(target=wrap, daemon=True, name=key).start()
 
 
 # ---------- prompts ----------
@@ -677,14 +778,117 @@ ul{{margin:6px 0 0;padding-left:18px}}li{{margin:2px 0;word-break:break-word}}li
 <section><h2>Brain log</h2><ul class="meta">{ev}</ul></section></div></body></html>"""
 
 
+LIVE_JS = """
+<section style="margin-top:12px"><h2>Live agents <span class="meta" id="conn">connecting…</span></h2>
+<div id="live" class="grid"></div></section>
+<script>
+const B = "%BASE%", live = document.getElementById("live"), conn = document.getElementById("conn");
+const boxes = {}, col = {think:"#b9a6ff", say:"#e4ecea", tool:"#4fc2b8", result:"#94a5a2", error:"#ef8a82",
+  start:"#f0ad4e", end:"#f0ad4e", raw:"#94a5a2"};
+function box(task){
+  if(boxes[task]) return boxes[task];
+  const s=document.createElement("section"); s.innerHTML='<h2>'+task+'</h2><div class="feed"></div>';
+  live.prepend(s); boxes[task]=s.querySelector(".feed"); return boxes[task];
+}
+function add(ev){
+  const f=box(ev.task), d=document.createElement("div");
+  d.className="ln"; d.style.color=col[ev.kind]||"#e4ecea";
+  d.textContent=ev.ts+" "+(ev.kind==="think"?"💭 ":ev.kind==="tool"?"🔧 ":ev.kind==="result"?"↳ ":"")+ev.text;
+  const stick=f.scrollTop+f.clientHeight>=f.scrollHeight-30; f.appendChild(d);
+  while(f.childNodes.length>400) f.removeChild(f.firstChild);
+  if(stick) f.scrollTop=f.scrollHeight;
+}
+const es=new EventSource(B+"/stream");
+es.onopen=()=>conn.textContent="● live"; es.onerror=()=>conn.textContent="reconnecting…";
+es.onmessage=m=>add(JSON.parse(m.data));
+setInterval(()=>fetch(B+"/board").then(r=>r.text()).then(h=>{document.getElementById("board").innerHTML=h}).catch(()=>{}),10000);
+</script>"""
+
+
+def render_board():
+    e = html.escape
+    cfg = lanes_cfg()
+    with lock:
+        run = {k: (v, started.get(k, 0)) for k, v in running.items()}
+    issues, prs = snapshot["issues"], snapshot["prs"]
+    names = lambda it: {l["name"] for l in it["labels"]}
+    cols = []
+    for ln in LANE_NAMES:
+        mine = [i for i in issues if lane_of(i["labels"]) == ln]
+        rows = "".join(
+            f'<li class="{"nh" if "needs-human" in names(i) else ("run" if "in-progress" in names(i) else "")}">'
+            f'<a href="{e(i["url"])}" target="_blank">#{i["number"]}</a> {e(i["title"])}</li>' for i in mine[:25])
+        active = [f"{k} ({int((time.time() - t) / 60)}m)" for k, ((l, _), t) in run.items() if l == ln]
+        cols.append(f'<section><h2>{ln}</h2><p class="meta">{e(cfg[ln]["engine"])} · max {cfg[ln]["max"]} · '
+                    f'running: {e(", ".join(active) or "idle")}</p><ul>{rows or "<li class=meta>no open issues</li>"}</ul></section>')
+    nh = [i for i in issues if "needs-human" in names(i)]
+    pr_rows = "".join(f'<li><a href="{e(p["url"])}" target="_blank">#{p["number"]}</a> {e(p["title"])} '
+                      f'<span class="meta">{e(", ".join(sorted(names(p))))}</span></li>' for p in prs)
+    nh_rows = "".join(f'<li><a href="{e(i["url"])}" target="_blank">#{i["number"]}</a> {e(i["title"])}</li>' for i in nh)
+    app = f'<a href="{e(APP_URL)}" target="_blank">{e(APP_URL)}</a>' if APP_URL else "—"
+    return (f'<p class="meta">App: {app} · deploy: {e(snapshot["deploy"])} · board updated {e(snapshot["updated"])} · '
+            f'<span style="color:var(--warn)">in progress</span> · <span style="color:var(--bad)">needs human</span></p>'
+            f'<div class="grid">{"".join(cols)}</div><div class="grid">'
+            f'<section><h2>Needs human ({len(nh)})</h2><ul>{nh_rows or "<li class=meta>nothing</li>"}</ul></section>'
+            f'<section><h2>Open PRs ({len(prs)})</h2><ul>{pr_rows or "<li class=meta>none</li>"}</ul></section></div>')
+
+
+def render_dashboard():
+    return f"""<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Brain</title><style>
+:root{{--bg:#0f1514;--fg:#e4ecea;--mut:#94a5a2;--card:#162020;--line:#2a3735;--acc:#4fc2b8;--warn:#f0ad4e;--bad:#ef8a82}}
+body{{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;margin:0;padding:16px}}
+a{{color:var(--acc)}}h1{{margin:0 0 4px}}h2{{margin:0 0 4px;text-transform:uppercase;font-size:13px;letter-spacing:.08em}}
+.meta{{color:var(--mut);font-size:12px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}}
+section{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}}
+ul{{margin:6px 0 0;padding-left:18px}}li{{margin:2px 0;word-break:break-word}}li.run{{color:var(--warn)}}li.nh{{color:var(--bad)}}
+.feed{{height:340px;overflow:auto;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}}
+.ln{{padding:1px 0;border-bottom:1px solid #1c2827}}
+</style></head><body><h1>Brain · {html.escape(REPO)}</h1><div id="board">{render_board()}</div>
+{LIVE_JS.replace("%BASE%", DASH_BASE)}</body></html>"""
+
+
 class Dash(http.server.BaseHTTPRequestHandler):
-    def do_GET(self):
-        body = render_dashboard().encode()
+    def send(self, body, ctype):
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_GET(self):
+        path = self.path.split("?")[0].rstrip("/")
+        if path.endswith("/stream"):
+            return self.stream()
+        if path.endswith("/board"):
+            return self.send(render_board().encode(), "text/html; charset=utf-8")
+        self.send(render_dashboard().encode(), "text/html; charset=utf-8")
+
+    def stream(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        with stream_cv:
+            backlog = list(stream_buf)[-400:]
+        last = backlog[-1][0] if backlog else stream_seq[0]
+        try:
+            for (seq, task, kind, text, t) in backlog:
+                self.wfile.write(f"data: {json.dumps({'task': task, 'kind': kind, 'text': text, 'ts': t})}\n\n".encode())
+            self.wfile.flush()
+            while True:
+                with stream_cv:
+                    stream_cv.wait(timeout=15)
+                    new = [x for x in stream_buf if x[0] > last]
+                if not new:
+                    self.wfile.write(b": ping\n\n")
+                for (seq, task, kind, text, t) in new:
+                    last = seq
+                    self.wfile.write(f"data: {json.dumps({'task': task, 'kind': kind, 'text': text, 'ts': t})}\n\n".encode())
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            return
 
     def log_message(self, *a):
         pass
@@ -725,10 +929,29 @@ def escalate():
             edit_labels(it["number"], add=["esc-1"])
 
 
+def recover_orphans():
+    """Issues left `in-progress` by a previous brain run (restart/crash) go back to the queue."""
+    issues = gh_json("issue", "list", "-R", REPO, "-l", "in-progress", "--state", "open",
+                     "--json", "number,labels,comments", "--limit", "100") or []
+    for it in issues:
+        bot = [c["body"] for c in it["comments"] if c["body"].startswith(BOT)]
+        if not bot or not bot[-1].startswith(f"{BOT} Picked up"):
+            continue                       # not ours, or already finished
+        names = {l["name"] for l in it["labels"]}
+        label = "brain-kickoff" if "kickoff" in names else ("agent-plan" if "epic" in names else "agent-ready")
+        edit_labels(it["number"], add=[label], remove=["in-progress"])
+        comment(it["number"], f"Brain restarted while this was running; re-queued with `{label}`.")
+        log(f"recovered #{it['number']} -> {label}")
+
+
 def main():
     if not ONCE:
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", DASH_PORT), Dash)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        recover_orphans()
+    except Exception as e:
+        log(f"recover error: {e}")
     log(f"brain for {REPO}: lanes {json.dumps(lanes_cfg())}, timeout {TASK_TIMEOUT_MIN} min, poll {POLL_SEC}s")
     while True:
         try:
