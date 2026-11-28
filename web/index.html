@@ -156,12 +156,19 @@
             <form id="verify-start" class="bc-inline-form">
               <label class="bc-field"><span>Your mobile number</span><input id="phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
               <button id="btn-verify-start" class="bc-pill">Send code</button>
+              <button type="button" class="bc-ghost" id="back-to-graphs-start">Back to graphs</button>
             </form>
             <form id="verify-check" class="hidden">
               <div class="bc-faint-text" id="code-sent-to"></div>
               <div class="bc-codes" id="code-boxes"></div>
               <input type="hidden" id="code">
-              <div class="bc-row"><span class="bc-faint-text" id="resend"></span><button id="btn-verify-check" class="bc-pill">Unlock</button></div>
+              <div class="bc-row">
+                <span class="bc-faint-text" id="resend"></span>
+                <div class="bc-row">
+                  <button id="btn-verify-check" class="bc-pill">Unlock</button>
+                  <button type="button" class="bc-ghost" id="back-to-graphs-check">Back to graphs</button>
+                </div>
+              </div>
             </form>
             <form id="secure-form" class="bc-form hidden"></form>
             <div id="secure-status-container" class="hidden">

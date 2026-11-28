@@ -381,6 +381,11 @@ if ($("case-app")) {
     await loadCaseDetails();
   }));
   
+  const caseBackStart = $("case-back-to-graphs-start");
+  if (caseBackStart) caseBackStart.addEventListener("click", () => { window.location.href = "/"; });
+  const caseBackCheck = $("case-back-to-graphs-check");
+  if (caseBackCheck) caseBackCheck.addEventListener("click", () => { window.location.href = "/"; });
+
   $("case-secure-form").addEventListener("submit", guarded(async (ev) => {
     const btn = ev.target.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;

@@ -73,3 +73,29 @@ def test_main_page_has_no_emoji_buttons():
     for name in ("index.html", "voice.js"):
         text = (ROOT / "web" / name).read_text(encoding="utf-8")
         assert not any(e in text for e in "🎤🖨🔊⏳🛑"), name
+
+
+def test_back_to_graphs_buttons():
+    """Verify that Back to graphs buttons exist on SMS Verify screens and return to graphs."""
+    index_html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    assert 'id="back-to-graphs-start"' in index_html
+    assert 'id="back-to-graphs-check"' in index_html
+    assert ">Back to graphs<" in index_html
+
+    case_html = (ROOT / "web" / "case.html").read_text(encoding="utf-8")
+    assert 'id="case-back-to-graphs-start"' in case_html
+    assert 'id="case-back-to-graphs-check"' in case_html
+    assert ">Back to graphs<" in case_html
+
+    path_js = (ROOT / "web" / "path.js").read_text(encoding="utf-8")
+    assert 'backStart.addEventListener("click", closePane);' in path_js
+    assert 'backCheck.addEventListener("click", closePane);' in path_js
+
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert 'caseBackStart.addEventListener("click", () => { window.location.href = "/"; });' in app_js
+    assert 'caseBackCheck.addEventListener("click", () => { window.location.href = "/"; });' in app_js
+
+    for lang in ("de", "uk", "ru", "tr", "ar"):
+        i18n = json.loads((ROOT / "web" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+        assert "Back to graphs" in i18n
+
