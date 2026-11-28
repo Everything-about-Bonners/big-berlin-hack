@@ -53,7 +53,7 @@ def _token(authorization: str | None) -> str | None:
 def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
-        integrations={**agent.integration_modes(), "vonage": vonage.mode()},
+        integrations={**agent.integration_modes(), "vonage": vonage.mode(), "gradium": gradium.mode()},
         config=config.readiness(),
         gemini_model=gemini.MODEL,
     )
