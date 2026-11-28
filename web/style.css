@@ -5,7 +5,8 @@ header, main, footer { width: 100%; max-width: 860px; margin: 0 auto; padding: 1
 main { flex: 1; }
 .header-top { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
 h1 { margin: 0; color: var(--teal); }
-.brand { display: flex; align-items: center; gap: .4rem; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; letter-spacing: -0.03em; color: #1d1a17; }
+.brand { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; letter-spacing: -0.03em; color: #1d1a17; }
+.brand a { display: flex; align-items: center; gap: .4rem; text-decoration: none; color: inherit; }
 .brand span { color: #f08a3c; }
 .tag { margin: .25rem 0; color: #475569; }
 .badge { font-size: .75rem; font-weight: 600; padding: .25rem .75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; cursor: help; }
