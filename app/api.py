@@ -128,8 +128,8 @@ def clarify(req: ClarifyRequest) -> ClarifyResponse:
     Empty list = answer right away. Never fails: on any problem the UI just asks /ask directly."""
     if len(req.message) > safety.MAX_MESSAGE_CHARS:
         raise HTTPException(413, safety.TOO_LONG)
-    lang = LANG_NAMES.get((req.language or "").lower()[:2], "the language of the user's message")
-    qs = gemini.clarify(req.message.strip(), lang)
+    lang = LANG_NAMES.get((req.language or "").lower()[:2])
+    qs = gemini.clarify(req.message.strip(), lang) if lang else gemini.clarify(req.message.strip())
     return ClarifyResponse(questions=[ClarifyQuestion(id=i, question=q, options=list(o)) for i, q, o in qs])
 
 

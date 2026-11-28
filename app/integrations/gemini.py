@@ -759,12 +759,15 @@ CLARIFY_RULES = (
     "or when the topic is not German bureaucracy. A move between two German cities needs no questions. "
     "Never ask for names, ID or passport numbers, addresses, phone numbers or other identifying data. "
     "Each question gets 2 to 5 short tap-to-answer options (a few words each). "
+    "First set message_language to the ISO code of the language the user WROTE in (an English sentence about "
+    "Germany is 'en'; the topic being Germany never makes it German). "
     "Write questions and options in this language: {lang}."
 )
 
 
 @functools.lru_cache(maxsize=512)
-def clarify(message: str, language: str = "the language of the user's message", timeout: float = 8.0) -> tuple:
+def clarify(message: str, language: str = "message_language (the language the user wrote in)",
+            timeout: float = 8.0) -> tuple:
     """Follow-up questions to ask BEFORE answering, as tuples (id, question, options). Empty when nothing important
     is missing, when Gemini is unavailable or slow (the answer must never wait on this)."""
     if CLARIFY_MARKER in message:
@@ -772,17 +775,19 @@ def clarify(message: str, language: str = "the language of the user's message", 
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED) if IMPLEMENTED else None
     if not key:
         return ()
-    schema = {"type": "OBJECT", "properties": {"questions": {"type": "ARRAY", "items": {
+    schema = {"type": "OBJECT", "propertyOrdering": ["message_language", "questions"], "properties": {
+        "message_language": {"type": "STRING"},
+        "questions": {"type": "ARRAY", "items": {
         "type": "OBJECT", "properties": {
             "id": {"type": "STRING", "description": "short snake_case topic, e.g. nationality, length_of_stay"},
             "question": {"type": "STRING"},
             "options": {"type": "ARRAY", "items": {"type": "STRING"}}},
-        "required": ["id", "question", "options"]}}}, "required": ["questions"]}
+        "required": ["id", "question", "options"]}}}, "required": ["message_language", "questions"]}
     payload = {"contents": [{"parts": [{"text": message}]}],
                "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema},
                "systemInstruction": {"parts": [{"text": CLARIFY_RULES.format(lang=language)}]}}
     try:
-        out = _call_gemini(key, payload, budget=timeout, models=(UNDERSTAND_MODEL,))
+        out = _call_gemini(key, payload, budget=timeout, models=(MODEL, UNDERSTAND_MODEL))  # lite garbles text
     except HTTPException:
         return ()
     qs = []
