@@ -533,7 +533,7 @@ if (typeof document !== "undefined" && $("stage")) {
   });
   $("fill-demo-case").addEventListener("click", async () => {
     clearError($("pane-body"));
-    const file = { kg1: "demo_case_kg1.json", wohngeld: "demo_case_wohngeld.json" }[state.formId] || "demo_case.json";
+    const file = { kg1: "demo_case_kg1.json", wohngeld: "demo_case_wohngeld.json", "not-supported": "demo_case_bank.json" }[state.formId] || "demo_case.json";
     try {
       const demo = await api(`/${file}`);
       state.formValues = { ...state.formValues, ...demo.fields };

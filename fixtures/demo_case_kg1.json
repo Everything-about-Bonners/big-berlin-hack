@@ -1,9 +1,15 @@
 {
   "_note": "Demo case for Kindergeld (lane:proof owns this file).",
-  "message": "I just had a baby in Berlin, how do I apply for Kindergeld?",
+  "message": "I just had twins in Hamburg, how do I apply for Kindergeld?",
   "move_in_date": null,
   "fields": {
     "family_name": "Koval",
-    "tax_id": "12345678901"
+    "first_names": "Olena",
+    "tax_id": "12345678901",
+    "child_1_first_name": "Max",
+    "child_1_birth_date": "2026-11-20",
+    "child_2_first_name": "Moritz",
+    "child_2_birth_date": "2026-11-20",
+    "city": "Hamburg"
   }
 }
