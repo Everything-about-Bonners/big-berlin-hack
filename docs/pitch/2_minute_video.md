@@ -21,7 +21,7 @@
 **Voiceover:** "...and here's the magic. The official Berlin Anmeldung PDF, filled in. It’s ready for you to sign. We don't submit it for you, but we give you the booking links and the completed paperwork in seconds."
 
 **[1:05 - 1:30] Lock It Down**
-*Visual: Typing phone number, phone screen shows Vonage SMS code. Entering code on the site.*
+*Visual: Filling out account creation form, phone screen shows Vonage SMS code. Entering code on the site.*
 **Voiceover:** "Notice we didn't ask for a passport number or religion. Privacy is built-in. We lock sensitive fields down using **Vonage** 2FA. The SMS code unlocks a secure local case page where you enter those details—they never touch the AI. And Vonage schedules an automatic SMS reminder so you never miss that 14-day deadline."
 
 **[1:30 - 2:00] Under the Hood & Close**
