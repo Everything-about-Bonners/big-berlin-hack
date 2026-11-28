@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights - BureauCat</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="path.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .metric-title {
+      font-size: 0.875rem;
+      color: var(--faint);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+    table.bc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    table.bc-table th, table.bc-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    table.bc-table th {
+      font-weight: 500;
+      color: var(--faint);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="bc">
+  <header class="bc-header">
+    <a class="bc-brand" href="/"><img src="logo.svg" alt="" width="26" height="26">BureauCat</a>
+    <nav class="bc-nav">
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <main class="bc-stage" style="padding: 2rem;">
+    <h1 class="bc-headline">Public Insights</h1>
+    <p class="bc-text" style="color: var(--faint);">Live metrics and community needs.</p>
+
+    <div class="insights-grid">
+      <div class="metric-card">
+        <div class="metric-title">Median Answer Time</div>
+        <div class="metric-value" id="median-time">--</div>
+      </div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="metric-card">
+        <div class="metric-title">Questions per Service/City</div>
+        <table class="bc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>City</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody id="service-city-tbody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-title">Top Missing Documents (Unsupported)</div>
+        <table class="bc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>City</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody id="missing-docs-tbody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="insights.js"></script>
+</body>
+</html>
