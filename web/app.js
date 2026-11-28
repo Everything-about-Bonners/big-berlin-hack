@@ -32,6 +32,24 @@ function renderModes(modes) {
     el("span", { class: v === "live" ? "live" : "stub", title: v }, `${k}: ${v === "live" ? "live" : "stub"}`)));
 }
 
+// Once a phone is bound, /pdf needs the Bearer token, which a plain link can't send.
+function protectPdfLink(id) {
+  const link = $(id);
+  if (!link) return;
+  link.addEventListener("click", async (ev) => {
+    if (!state.token) return;
+    ev.preventDefault();
+    const win = window.open("", "_blank");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
+      if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+      win.location = URL.createObjectURL(await res.blob());
+    } catch (e) { win?.close(); alert(e.message); } finally { clearTimeout(timer); }
+  });
+}
+
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
@@ -102,6 +120,8 @@ if ($("ask-form")) {
     } catch (e) { alert(e.message); }
   });
 
+  protectPdfLink("pdf-link");
+
   $("verify-start").addEventListener("submit", guarded(async (ev) => {
     const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
     state.requestId = r.request_id;
@@ -136,6 +156,8 @@ if ($("case-app")) {
   if (!state.caseId) {
     $("case-secure-status").textContent = "Error: No case ID in URL (?id=...).";
   }
+
+  protectPdfLink("case-pdf-link");
 
   $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
     if (!state.caseId) throw new Error("No case ID");

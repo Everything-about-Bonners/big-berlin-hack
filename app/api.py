@@ -83,8 +83,10 @@ def _preview(case: dict) -> FormPreview:
 
 
 @router.post("/cases/{case_id}/form", response_model=FormPreview)
-def submit_form(case_id: str, body: FormSubmit) -> FormPreview:
+def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Header(None)) -> FormPreview:
     case = _case(case_id)
+    if case.get("phone") and not auth.valid(case_id, _token(authorization)):
+        raise HTTPException(401, "verify by SMS code first")
     leaked = set(body.fields) & forms.sensitive_keys(case["form_id"])
     if leaked:
         raise HTTPException(422, f"sensitive fields must use the secure page: {sorted(leaked)}")
@@ -95,8 +97,10 @@ def submit_form(case_id: str, body: FormSubmit) -> FormPreview:
 
 
 @router.get("/cases/{case_id}/pdf")
-def pdf(case_id: str) -> Response:
+def pdf(case_id: str, authorization: str | None = Header(None)) -> Response:
     case = _case(case_id)
+    if case.get("phone") and not auth.valid(case_id, _token(authorization)):
+        raise HTTPException(401, "verify by SMS code first")
     data = fp.render_pdf(case["form_id"], _preview(case).fields)
     return Response(data, media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="anmeldung-{case_id}.pdf"'})

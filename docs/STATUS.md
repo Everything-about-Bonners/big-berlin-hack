@@ -4,6 +4,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 The demo owner reads this every hour to decide what goes into the demo.
 
+- #16 Protected `/form` and `/pdf` endpoints with a Verify token once a phone is bound.
 - 14:45 #31 README.md rewritten with Amtshelfer details, architecture diagram, and partner tech descriptions for final submission.
 - 15:00 #13 Frontend checklist items now render with a deadline badge and styled clickable source chips.
 - 14:20 #35 Container hardened: non-root UID 10001, read-only root fs (+tmpfs /tmp), cap_drop ALL, no-new-privileges, 512m mem limit; health + PDF download verified in the hardened container.

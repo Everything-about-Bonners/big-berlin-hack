@@ -79,6 +79,7 @@ Rules:
 ```
 
 ### `POST /api/cases/{case_id}/form`: demo step 4
+- Header `Authorization: Bearer <token>` is required once a phone is bound to the case. Returns 401 without a valid token.
 - Request: `{ "fields": { "family_name": "Koval", ... } }`. Only non-sensitive keys are allowed; unknown keys are ignored. This is a **partial update**: sent keys are merged into the stored form, and an empty value clears a field.
 - A **sensitive key returns 422** and is never stored.
 
@@ -94,6 +95,7 @@ Response (`FormPreview`):
 ```
 
 ### `GET /api/cases/{case_id}/pdf`
+- Header `Authorization: Bearer <token>` is required once a phone is bound to the case. Returns 401 without a valid token.
 Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive values are masked.
 
 ### `POST /api/verify/start` and `POST /api/verify/check`: demo step 6 (Vonage 2FA)
@@ -135,7 +137,7 @@ Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = T
    never passed to `gemini.*`.
 2. Phone numbers and sensitive values are never logged.
 3. Validation errors (422) never echo submitted values. `MissingKey` becomes 503 everywhere.
-4. Known gap: `/form` and `/pdf` are not token-protected yet. They only need the unguessable `case_id`. Core decides whether to lock them after Verify.
+4. `/form` and `/pdf` endpoints require a Verify token once a phone is bound to the case. Before a phone is bound, they only require the unguessable `case_id`.
 5. Every external call has a timeout (`HTTP_TIMEOUT_S`, default 15 s) and a clear error. The live
    demo must not hang.
 
