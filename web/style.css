@@ -315,11 +315,11 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   background: var(--surface);
   border: 1px solid var(--rule-2);
   border-radius: 0.75rem;
-  padding: 1.25rem;
+  padding: 0.9rem 1.25rem;
   margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0;
   box-shadow: 0 1px 3px #0002;
   transition: box-shadow 0.3s ease;
   font-family: var(--sans);
@@ -333,12 +333,20 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-bottom: 10px;
 }
 
 .bc-chat-logo {
-  width: 32px;
-  height: 32px;
+  width: 56px;
+  height: 56px;
   flex: none;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.bc-chat-widget.expanded .bc-chat-logo,
+.bc-chat-widget:focus-within .bc-chat-logo {
+  width: 112px;
+  height: 112px;
 }
 
 .bc-chat-bubble {
@@ -359,7 +367,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease, margin 0.3s ease;
 }
 
 .bc-chat-widget.expanded .bc-chat-history,
@@ -368,6 +376,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   opacity: 1;
   overflow-y: auto;
   padding-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .bc-chat-msg {
