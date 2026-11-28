@@ -80,3 +80,13 @@ def test_map_fields_error_does_not_leak_key(monkeypatch):
     assert "secret_test_key" not in str(exc.value)
     assert "429" in str(exc.value)
     assert exc.value.__cause__ is None
+
+
+def test_get_amtshelfer_rules_loads_file():
+    """Verify that docs/amtshelfer.md is correctly read without crashing."""
+    gemini._get_amtshelfer_rules.cache_clear()
+    rules = gemini._get_amtshelfer_rules()
+    assert rules is not None
+    assert isinstance(rules, str)
+    assert len(rules.strip()) > 0
+
