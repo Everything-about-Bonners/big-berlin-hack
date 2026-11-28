@@ -96,6 +96,20 @@ function protectPdfLink(id) {
   });
 }
 
+// The iframe can't send the Bearer token either, so once verified load the PDF as a blob.
+async function loadPdfFrame(url) {
+  const frame = $("pdf-frame");
+  if (!frame) return;
+  if (!state.token) { frame.src = url; return; }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
+    if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+    frame.src = URL.createObjectURL(await res.blob());
+  } finally { clearTimeout(timer); }
+}
+
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
@@ -217,6 +231,7 @@ if ($("ask-form")) {
         return tr;
       }));
       $("pdf-link").href = p.pdf_url;
+      await loadPdfFrame(p.pdf_url);
       $("appt-link").href = p.appointment_url;
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
       show("step-preview"); show("step-secure");

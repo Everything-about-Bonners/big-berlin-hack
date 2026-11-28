@@ -23,6 +23,7 @@ The demo owner reads this every hour to decide what goes into the demo.
 - 15:00 #13 Frontend checklist items now render with a deadline badge and styled clickable source chips.
 - 14:20 #35 Container hardened: non-root UID 10001, read-only root fs (+tmpfs /tmp), cap_drop ALL, no-new-privileges, 512m mem limit; health + PDF download verified in the hardened container.
 - 15:07 #14 Form UX (capitalised section legends, required-field markers) and "Fill demo case" button (fills the step-by-step wizard from #86, all sections): loads static `web/demo_case.json` (copy of `fixtures/demo_case.json`); verified served from the Docker image.
+- (now) #15 Split view layout for preview stage (PDF iframe + field-status table with legend and next steps).
 - 14:07 #17 Implemented `web/case.html`, a dedicated secure case page that unlocks via Verify (stub tested with code 123456; live SMS needs-human).
 - 14:55 #9 Checklist stays sourced with live Tavily (stub Gemini now matches live URLs, falls back to hand-checked pages).
 - 14:45 #22 ClickHouse Cloud persistence for cases and reminders (verified live on the VM: create, update, verify lookup, reminder rows).
