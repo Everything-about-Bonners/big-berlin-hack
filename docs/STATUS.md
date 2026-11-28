@@ -1,4 +1,5 @@
 # Status
+- Sat 22:49 #464 #463: Proof: Resolve SSRF vulnerability in quality_probe.py
 - Sat 22:36 #461 #459: Bug: case.html login form is missing username/password fields
 - Sat 22:28 #446 Clarify registration requests before showing the roadmap
 - Sat 22:19 #460 #458: Sync pitch scripts and BRIEF.md with new account creation UI
