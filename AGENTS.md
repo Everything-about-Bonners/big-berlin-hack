@@ -34,7 +34,12 @@ Two ways an issue gets worked on:
    `docs/DECISIONS.md` if you made a design choice someone else would need to know.
 5. Push early and often. Cloud sandboxes expire; unpushed work is lost.
 
-## 4. Needs-human protocol (IMPORTANT — flag early, not at the end)
+## 4. Needs-human protocol (IMPORTANT — flag rarely, early, and only when truly blocked)
+Humans answer on their phones. Every flag interrupts someone, so:
+- Decide technical and product details yourself (pick the sensible default, log it in docs/DECISIONS.md).
+- Never flag for: choosing a library/approach, CI/workflow tweaks, future reminders, nice-to-haves.
+- Before flagging, check open `needs-human` issues; add to an existing one instead of opening a duplicate.
+- Write the flag as ONE short plain-language question a non-developer can answer in a sentence.
 The moment you hit something you cannot do or cannot truly verify, flag it.
 Do NOT fake it, mock it silently, or claim it works. Typical cases:
 - real phone calls, SMS, WhatsApp, 2FA codes to a real number
