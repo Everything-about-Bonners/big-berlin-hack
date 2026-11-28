@@ -1,4 +1,5 @@
 # Status
+- Sat 18:16 #270 #269: Experience Polish: Add a 'Start Over' button for smooth on-stage demo resets
 - Sat 18:15 #266 #262: Proof: Add e2e test for the official PDF download stretch goal
 - Sat 18:14 #126 #103: Fix bug: questions outside Anmeldung get an Anmeldung answer
 - Sat 18:11 #259 #247: Update Gemini model to 3.5-flash for faster responses
