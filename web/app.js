@@ -645,6 +645,7 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
       if (!q || btn.disabled) return;
       if (!state.caseId) { add("ai", "Ask your goal first, then I can answer questions about each step."); return; }
       const step = (document.getElementById("pane-title")?.textContent || "").trim();
+      document.getElementById("pane-chat-widget")?.classList.add("expanded"); // history is collapsed unless expanded
       add("user", q); input.value = ""; btn.disabled = true;
       const wait = add("ai", "…");
       try {
