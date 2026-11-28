@@ -12,7 +12,7 @@
 
 Appointments are actually available—Berlin serves 100% of requests within 14 days now. The real problem isn't waiting; it's **understanding and completeness**. Newcomers face a maze of German bureaucratic language, multiple portals, and the constant fear of forgetting a mandatory document like the landlord confirmation.
 
-Ukraine has Diia.AI. Germany has hundreds of disconnected portals. We built the bridge. Meet **BureauCat**."
+Ukraine has Diia.AI. Germany has hundreds of disconnected portals. We built the bridge. Meet **BureauCat**: German bureaucracy made easy."
 
 *(Source: https://www.statistik-berlin-brandenburg.de/106-2025)*
 

@@ -6,7 +6,7 @@
 
 **[0:00 - 0:15] The Problem**
 *Visual: Quick stat graphic: "186,222 moved to Berlin in 2024. 14 days to register. €1,000 fine."*
-**Voiceover:** "Last year, 186,222 people moved to Berlin. Each has 14 days to register or face a €1,000 fine. The problem isn't getting an appointment—Berlin serves those fast. The problem is navigating the maze of German forms and knowing exactly what documents you need to bring. Meet BureauCat."
+**Voiceover:** "Last year, 186,222 people moved to Berlin. Each has 14 days to register or face a €1,000 fine. The problem isn't getting an appointment—Berlin serves those fast. The problem is navigating the maze of German forms and knowing exactly what documents you need to bring. Meet BureauCat: German bureaucracy made easy."
 
 **[0:15 - 0:35] One Sentence & Checklist**
 *Visual: Screen capture typing "I moved from Bonn to Berlin. How do I register?" into the app, clicking the "I agree" checkbox, and continuing.*
