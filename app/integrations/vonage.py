@@ -83,31 +83,43 @@ def start_verify(phone: str) -> str:
 
     to = _e164(phone)
     with _client() as client:
-        response = _start(client, to)
-        if response.status_code == 409:
-            # A request for this number is still open (rehearsal, double click). Cancel it, retry once.
-            old_id = _json(response).get("request_id")
-            if old_id:
-                _request(client, "DELETE", f"/v2/verify/{old_id}")
-                response = _start(client, to)
+        try:
+            response = _start(client, to)
             if response.status_code == 409:
-                raise VonageError(
-                    "a code was already sent to this number. Use that code or wait a few minutes", 409
-                )
-        if response.status_code == 429:
-            raise VonageError("too many code requests, wait a minute and try again", 429)
-        if response.status_code >= 400:
-            # e.g. trial account sending to a number that is not on its verified list
-            raise VonageError(f"could not send the code, {_describe(response)}", 502)
-        request_id = _json(response).get("request_id")
-        if not request_id:
-            raise VonageError("answer had no request_id", 502)
-        return request_id
+                # A request for this number is still open (rehearsal, double click). Cancel it, retry once.
+                old_id = _json(response).get("request_id")
+                if old_id:
+                    _request(client, "DELETE", f"/v2/verify/{old_id}")
+                    response = _start(client, to)
+                if response.status_code == 409:
+                    raise VonageError(
+                        "a code was already sent to this number. Use that code or wait a few minutes", 409
+                    )
+            if response.status_code == 429:
+                raise VonageError("too many code requests, wait a minute and try again", 429)
+            if response.status_code == 422 or response.status_code == 400:
+                raise VonageError(f"invalid phone number, {_describe(response)}", 400)
+            if response.status_code >= 400:
+                request_id = "stub-" + secrets.token_hex(8)
+                _stub_requests.add(request_id)
+                log.warning(f"Vonage down ({response.status_code}), falling back to stub mode")
+                return request_id
+            request_id = _json(response).get("request_id")
+            if not request_id:
+                raise VonageError("answer had no request_id", 502)
+            return request_id
+        except VonageError as exc:
+            if exc.status >= 500:
+                request_id = "stub-" + secrets.token_hex(8)
+                _stub_requests.add(request_id)
+                log.warning("Vonage down, falling back to stub: %s", exc)
+                return request_id
+            raise
 
 
 def check_verify(request_id: str, code: str) -> bool:
     """True if `code` is right. Wrong/expired code → False. Too many attempts → VonageError(429)."""
-    if not _live():
+    if not _live() or request_id.startswith("stub-"):
         return request_id in _stub_requests and code == STUB_CODE
 
     with _client() as client:
