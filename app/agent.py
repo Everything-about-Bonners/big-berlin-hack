@@ -400,21 +400,27 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
         return {}
     # Same message + form = same fields: repeated questions (the demo sentence) skip this Gemini call.
     key = f"mapf:{form_id}:{_cache_key(message)}"
-    cached = store.get(key) if is_cache_enabled() else None
-    if cached is not None:
-        metrics.inc("bbh_cache_total", cache="map_fields", result="hit")
-        return cached
+    lease = None
+    if is_cache_enabled():
+        # Runs after the answer is sent, before the case write: wait briefly for an identical in-flight prefill.
+        cached, lease = singleflight.lead_or_wait(key, lambda: store.get(key), wait_s=4, kind="map_fields")
+        if cached is not None:
+            metrics.inc("bbh_cache_total", cache="map_fields", result="hit")
+            return cached
     metrics.inc("bbh_cache_total", cache="map_fields", result="miss")
     try:
         fields = gemini.map_fields(message, form_id)
+        if isinstance(fields, dict) and is_cache_enabled():
+            # Empty = nothing to prefill (or a failed call, which map_fields swallows): remember it briefly too,
+            # otherwise every repeat of a question without personal details costs a Gemini call.
+            store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
+        return fields
     except Exception as e:  # noqa: BLE001 - prefill is best effort
         log.warning("map_fields failed: %s", type(e).__name__)
         return {}
-    if isinstance(fields, dict) and is_cache_enabled():
-        # Empty = nothing to prefill (or a failed call, which map_fields swallows): remember it briefly too,
-        # otherwise every repeat of a question without personal details costs a Gemini call.
-        store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
-    return fields
+    finally:
+        if lease:
+            lease.release()
 
 
 def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer,

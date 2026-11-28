@@ -225,7 +225,7 @@ raises `ProviderSkipped` (an `httpx.TransportError`) so each integration's exist
 (regex parser, deterministic checklist, hand-checked pages). `/api/ask/stream` is async: the agent runs on a
 bounded pool per worker (`ASK_THREADS`, now 32) and events go through an `asyncio.Queue`, so an open stream no longer
 holds one of Starlette's 40 sync threads. ClickHouse: `async_insert=1`; new cases with
-`wait_for_async_insert=0` (the case endpoints already retry a missing case, now up to 8 s), updates with
+`wait_for_async_insert=0` (the case endpoints already retry a missing case, now up to 12 s), updates with
 `wait_for_async_insert=1` because the next read-modify-write must see them; 8 s read / 3 s connect timeouts.
 `/api/metrics` (Prometheus) and `/api/metrics/summary` (JSON for the brain) aggregate through Redis.
 Questions > 1000 chars → 413; a narrow prompt-injection pattern list answers without any provider call;

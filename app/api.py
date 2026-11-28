@@ -47,7 +47,7 @@ from app.models import SecureFields as SecureFieldsIn
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/"
-CASE_WRITE_RETRIES = 16       # x 0.5 s: the case is written in the background right after the answer
+CASE_WRITE_RETRIES = 24       # x 0.5 s: the case is written in the background right after the answer
 DRAIN_FILE = os.environ.get("DRAIN_FILE", "/tmp/bureaucat-draining")
 
 
