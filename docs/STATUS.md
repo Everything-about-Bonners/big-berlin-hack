@@ -1,4 +1,5 @@
 # Status
+- Sat 21:34 #402 #380: QA Failure: leipzig_bank_account
 - Sat 21:29 #430 #419: Core: Add optional context field to follow-up API for context-aware Q&A
 - Sat 21:24 #447 QA fix: Header text overflow on mobile
 - Sat 21:20 #401 #381: Fix QA Failure: cologne_anmeldung mixes Berlin sources
