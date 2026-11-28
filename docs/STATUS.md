@@ -1,4 +1,5 @@
 # Status
+- Sat 20:37 #405 #392: Experience: Save Terms of Service agreement to localStorage
 - Sat 20:36 #362 #202: Aikido DOM Cross-Site Scripting (XSS) via jQuery Execution Sinks in web/app.js
 - Sat 20:36 #372 #351: Experience: Build public Insights dashboard page
 - Sat 20:35 #377 #344: Experience: Render 'How I found this' search transparency box
