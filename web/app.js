@@ -608,8 +608,13 @@ api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});
 $("fill-demo-case")?.addEventListener("click", async () => {
   clearError($("step-form"));
   try {
-    // Static copy of fixtures/demo_case.json served from web/ (keep in sync; tests/test_web_demo_case.py checks it).
-    const demoData = await api("/demo_case.json");
+    let demoFileName = "demo_case.json";
+    if (state.formId === "kg1") {
+      demoFileName = "demo_case_kg1.json";
+    } else if (state.formId === "wohngeld") {
+      demoFileName = "demo_case_wohngeld.json";
+    }
+    const demoData = await api(`/${demoFileName}`);
     if (demoData && demoData.fields) {
       const typed = Object.fromEntries([...new FormData($("anmeldung-form"))]);
       state.formValues = { ...(state.formValues || {}), ...typed, ...demoData.fields };
