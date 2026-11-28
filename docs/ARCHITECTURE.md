@@ -15,7 +15,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 ```
 
 ## Modules and owners
-| Module | Path | Lane (docs/ROLES.md) | Notes |
+| Module | Path | Lane | Notes |
 |---|---|---|---|
 | API routes + models (contract) | `app/api.py`, `app/models.py` | lane:core | Contract changes go through a separate PR, reviewed by core and experience |
 | Agent pipeline | `app/agent.py` | lane:core | Message → situation → sources → checklist. Deadlines are computed in code, never by the LLM. Loads `docs/amtshelfer.md` to define rules/sources. |
@@ -267,16 +267,17 @@ offline), `thumbnail.py`. See README "Add a city form".
    demo must not hang.
 
 ## Deployment
-- **Public URL:** https://35-234-86-120.sslip.io. Caddy on the VM sends `/brain*` to the dashboard,
-  `/team*` to the team app, answers `/health` itself, and proxies everything else to the app on
+- **Public URL:** https://35-234-86-120.sslip.io. Caddy on the VM sends `/admin*` to the admin dashboard
+  (`admin/`), `/brain*` and `/team*` to private team tools (not part of this repo), answers `/health` itself, and proxies everything else to the app on
   `localhost:8000` (blue) / `localhost:8001` (green) with `lb_policy first` and an active health check on
   `/api/ready`. Caddy also sets HSTS, `nosniff`, Referrer-Policy and a CSP (`script-src 'self'`: no inline
   scripts in `web/`), compresses responses (zstd/gzip; not `/api/ask/stream`), and caches assets requested as
   `name?v=<hash>` for a year (the HTML is served with these hashed URLs by `app/main.py`).
-- **How to deploy (zero downtime):** the brain runs `scripts/deploy.sh` on every new `main`. Blue/green: build the
+- **How to deploy (zero downtime):** automation on the VM runs `scripts/deploy.sh` on every new `main`
+  (a teammate can also deploy, restart or roll back from the admin dashboard; both share `/srv/bbh/deploy.lock`). Blue/green: build the
   image, start `app-green` on :8001, wait for `/api/ready`, smoke test (`POST /api/ask` with the demo question must
   return ≥ 3 sourced steps). On failure green is removed, the old image tag restored, blue keeps serving and the
-  script exits 1 (the brain tickets it). On success blue drains (`/api/ready` → 409, Caddy moves traffic to green),
+  script exits 1 (a fix ticket is opened). On success blue drains (`/api/ready` → 409, Caddy moves traffic to green),
   waits until its open answer streams are done (`open_streams` in `/api/ready`, max 60 s), stops gracefully, is
   recreated with the new image, and green is drained the same way and removed. At rest the live container is
   always `app` on :8000.
@@ -292,7 +293,8 @@ offline), `thumbnail.py`. See README "Add a city form".
 - **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000` with 5 workers
   (`WEB_CONCURRENCY`), `mem_limit: 1g`, graceful shutdown.
 - **Env:** compose reads `env_file: /etc/bbh/app.env` (optional) on the VM.
-- **Who can deploy:** only the brain (lane:head). Nobody deploys by hand. Key changes go via `needs-human` `nh:keys`.
+- **Who can deploy:** the merge automation and the admin dashboard (`/admin`, `ADMIN_TOKEN`). Nobody deploys by hand
+  on the shell. Keys are changed in the admin dashboard (status only, never values).
 - **Local:** `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --reload --port 8000`
 - **Checks:** `./scripts/check.sh` runs ruff and pytest.
 

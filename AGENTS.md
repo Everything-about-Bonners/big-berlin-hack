@@ -11,11 +11,12 @@ If they contradict your task, stop and ask in the issue. Do not guess.
 
 ## 2. Unit of work = one GitHub issue
 Every issue has exactly one lane label (`lane:head`, `lane:core`, `lane:experience`, `lane:proof`);
-see docs/ROLES.md. Stay in the modules of your issue's lane. The lane owner reviews the PR.
+the modules table in docs/ARCHITECTURE.md maps paths to lanes. Stay in the modules of your issue's lane.
+The lane owner reviews the PR.
 Two ways an issue gets worked on:
 - A human claims it and drives their own agent (labels `in-progress` + `agent:<tool>`).
 - Anyone with write access adds `agent-ready` (implement) or `agent-plan` (split into
-  sub-issues). The dispatcher on the team VM claims it and runs Claude on it automatically.
+  sub-issues). Automation then claims it and runs a coding agent on it.
 
 - Work only on an issue that is assigned to you (or your human) and labelled `in-progress`.
 - Branch: `<issue-number>-<short-slug>`, e.g. `14-vonage-verify-flow`.
@@ -30,7 +31,7 @@ Two ways an issue gets worked on:
 1. `git fetch origin && git rebase origin/main` — resolve conflicts yourself.
 2. Run `./scripts/check.sh` (lint + tests). It must pass. If you can't run it, say so in the PR.
 3. Fill every section of the PR template, including "Needs human".
-4. Do NOT edit `docs/STATUS.md` (the brain records status after each merge). Append to
+4. Do NOT edit `docs/STATUS.md` (it is updated automatically after each merge). Append to
    `docs/DECISIONS.md` only for a design choice others must know.
 5. Push early and often. Cloud sandboxes expire; unpushed work is lost.
 
@@ -53,15 +54,13 @@ Do NOT fake it, mock it silently, or claim it works. Typical cases:
 How to flag (use the first that works):
 1. Open an issue with the "Needs human" template, label `needs-human` AND exactly one type label:
    `nh:phone` (real call/SMS test), `nh:keys` (accounts, keys, credits), `nh:review`,
-   `nh:decision`, `nh:other`. The type decides which ONE person gets pinged (docs/owners.json).
+   `nh:decision`, `nh:other`. The type decides which ONE person gets pinged.
 2. If you cannot create issues: add the label `needs-human` to your PR and fill
    the PR's "Needs human" section.
-3. If you cannot label either: append an entry to `docs/NEEDS_HUMAN.md` in your PR.
 
 Every flag contains: what is needed, why you can't do it, exact steps for the
 human to test it, expected result, and what it blocks. Then continue with the
 parts you CAN do (behind a clearly named stub or feature flag).
-A GitHub Action posts every `needs-human` flag to the team Discord.
 
 ## 5. Secrets and public repo
 - ALL partner keys (Gemini, Tavily, ClickHouse, Vonage, F13) are already configured on the VM and live.
@@ -84,8 +83,8 @@ A GitHub Action posts every `needs-human` flag to the team Discord.
 - Write a short test for logic you add. No test needed for pure UI glue.
 
 ## 8. Automation contract
-- Start every GitHub comment you post with 🤖 (humans' comments are how the brain detects answers).
-- Open PRs as draft while still working; the brain reviews and merges every non-draft PR with green CI.
+- Start every GitHub comment you post with 🤖 (that is how automation tells agent comments from human answers).
+- Open PRs as draft while still working; every non-draft PR with green CI is reviewed and merged automatically.
 - Humans don't write code or run git. Never ask a human to edit files; ask a precise question instead.
 
 ## 9. When unsure
