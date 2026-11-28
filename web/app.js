@@ -81,8 +81,14 @@ if ($("ask-form")) {
   $("ask-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const body = { message: $("message").value, move_in_date: $("move-in").value || null };
+    const inputs = [$("ask-btn"), $("message"), $("move-in")];
+    const setBusy = (busy) => inputs.forEach((i) => { if (i) i.disabled = busy; });
     try {
+      setBusy(true);
+      ["step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => $(id).classList.add("hidden"));
+      show("step-loading");
       const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
+      $("step-loading").classList.add("hidden");
       state.caseId = r.case_id; state.formId = r.form_id;
       renderModes(r.mode);
       $("answer").textContent = r.answer;
@@ -100,7 +106,12 @@ if ($("ask-form")) {
       }));
       show("step-checklist");
       await loadForm();
-    } catch (e) { alert(e.message); }
+    } catch (e) {
+      $("step-loading").classList.add("hidden");
+      alert(e.message);
+    } finally {
+      setBusy(false);
+    }
   });
 
   $("anmeldung-form").addEventListener("submit", async (ev) => {

@@ -8,6 +8,8 @@ h1 { margin: 0; color: var(--teal); }
 .modes span.live { background: #ccfbf1; }
 .card { background: #fff; border-radius: .75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px #0002; }
 .hidden { display: none; }
+.loading-text { font-style: italic; color: #475569; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: .5; } 50% { opacity: 1; } 100% { opacity: .5; } }
 textarea, input, select { width: 100%; padding: .5rem; margin: .25rem 0 .75rem; font: inherit; }
 button { background: var(--teal); color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: .5rem; font: inherit; cursor: pointer; }
 .secondary-btn { background: #e2e8f0; color: #0f172a; padding: .4rem .8rem; }
