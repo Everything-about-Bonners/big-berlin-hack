@@ -1,4 +1,5 @@
 # Status
+- Sat 18:07 #267 #264: Proof: Create test fixtures for Kindergeld and Wohngeld cases
 - Sat 18:05 #265 #263: Proof: Finalize 5-minute pitch script (remove TODOs)
 - Sat 18:01 #127 #119: fix(experience): make secure case page reachable and reuse token
 - Sat 18:00 #260 #239: Degrade gracefully on external API failures
