@@ -361,6 +361,17 @@ if ($("case-app")) {
     $("case-checklist").classList.add("journey-graph");
     $("case-checklist").replaceChildren(...renderJourneyNodes(c.checklist));
 
+    const hist = $("case-qa-history");
+    if (hist) {
+      hist.replaceChildren(...(c.history || []).map(msg => {
+        if (msg.role === 'user') {
+          return el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${msg.text}`);
+        } else {
+          return el("div", { style: "margin-bottom: 1rem;" }, `A: ${msg.text}`);
+        }
+      }));
+    }
+
     $("case-reminders").replaceChildren(...c.reminders.map((r) => {
       return el("li", {}, `${new Date(r.send_at).toLocaleString()}: ${r.text} (${r.status})`);
     }));
