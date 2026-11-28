@@ -33,8 +33,8 @@ def city_key(city: str) -> str:
 
 
 def city_domains(city: str) -> list[str] | None:
-    """No domain limits: the whole web is searched; official pages are ranked first by tavily."""
-    return None
+    """Return official city and federal domains to restrict search to official sources only."""
+    return CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
 
 
 def city_name(city: str) -> str:

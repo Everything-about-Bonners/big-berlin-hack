@@ -206,7 +206,7 @@ def test_classify_keywords():
 def test_city_domains_follow_the_city():
     from app.agent import city_domains, city_name
 
-    assert city_domains("Munich") is None
+    assert "muenchen.de" in city_domains("Munich")
     assert city_name("Munich") == "München"
 
 
