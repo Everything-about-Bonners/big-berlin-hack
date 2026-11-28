@@ -1,4 +1,5 @@
 # Status
+- Sat 20:16 #364 #200: Aikido: Potential file inclusion attack via reading file (LFI)
 - Sat 20:15 #366 #342: Experience: Add Gradium voice UI language and fallback
 - Sat 20:13 #371 #353: Experience: Polish Vonage 2FA flow in demo path
 - Sat 20:07 #365 #354: Experience: Add demo-mode URL parameter to preload cases
