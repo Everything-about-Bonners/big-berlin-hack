@@ -1,4 +1,5 @@
 # Status
+- Sat 20:49 #361 #345: Define 20 persona QA test cases
 - Sat 20:46 #429 #420: Experience: Build the follow-up chat widget UI component
 - Sat 20:46 #432 #423: Experience: Add slogan HTML to intro screen
 - Sat 20:41 #389 #352: Proof: Execute QA sweep and triage bugs
