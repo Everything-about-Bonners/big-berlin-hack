@@ -672,7 +672,7 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
         metrics.inc("bbh_blocked_messages_total", reason=reason)
         return AskResponse(case_id="", situation=Situation(service="out_of_scope", topic="blocked"),
                            answer=safety.BLOCKED_ANSWER, checklist=[], form_id="", mode=integration_modes())
-    cacheable_message = is_cache_enabled() and len(req.message.strip()) <= MAX_CACHED_MESSAGE
+    cacheable_message = not req.clarify and is_cache_enabled() and len(req.message.strip()) <= MAX_CACHED_MESSAGE
     queue_said = []
 
     def on_queue(seconds: int) -> None:
@@ -706,7 +706,7 @@ def _ask_live(
     # search on the goal, not the follow-up answers under "About me:"
     goal_text = req.message.split("\n\n" + ABOUT_ME)[0].strip()
     guessed_service, guessed_city = classify(req.message), guess_city(req.message)
-    if guessed_service != "out_of_scope" and not get_city_documents(guessed_city, guessed_service):
+    if not req.clarify and guessed_service != "out_of_scope" and not get_city_documents(guessed_city, guessed_service):
         spec_domains = city_domains(guessed_city)
         for q in search_plan(guessed_service, guessed_city, goal_text[:150]):
             speculative[(q, city_key(guessed_city))] = _search_pool.submit(
@@ -716,6 +716,16 @@ def _ask_live(
     situation = gemini.understand(req.message, timeout=rem())
     clean_queries(situation)
     resolve_city(situation, goal_text, guessed_city)
+    destination = (req.destination_city or "").strip()
+    if req.clarify and destination:
+        situation.to_city = destination
+        situation.city_assumed = False
+    if (req.clarify and situation.service == "anmeldung"
+            and not re.search(r"abmeldung|deregister", req.message, re.I)
+            and not is_leaving(situation, req.message)
+            and (not situation.to_city or situation.city_assumed)):
+        return AskResponse(case_id="", situation=situation, answer="", checklist=[], form_id="",
+                           mode=integration_modes(), clarification="destination_city")
 
     step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
                        + (f" · {situation.from_city} → {situation.to_city}" if situation.from_city else

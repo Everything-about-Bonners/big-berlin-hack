@@ -157,6 +157,18 @@ if (typeof document !== "undefined" && $("stage")) {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (msg.value.trim()) $("ask-form").requestSubmit(); }
   });
   $("ask-form").addEventListener("submit", (e) => { e.preventDefault(); if (msg.value.trim()) ask(msg.value.trim()); });
+  const clarification = $("clarify-form");
+  const cityInput = $("clarify-city");
+  clarification.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (cityInput.value.trim()) ask(P.goal, cityInput.value.trim());
+  });
+  $("clarify-edit").addEventListener("click", () => {
+    clarification.classList.add("hidden");
+    cityInput.value = "";
+    $("ask-form").classList.remove("hidden");
+    msg.focus();
+  });
   $("start-over-btn").addEventListener("click", () => restart());
   $("edit-goal").addEventListener("click", () => restart(P.goal));
 
@@ -235,18 +247,24 @@ if (typeof document !== "undefined" && $("stage")) {
     card.querySelector("button")?.focus();
   }
 
-  async function ask(goal, clarified) {
+  async function ask(goal, clarified = null, destinationCity = null) {
+    if (typeof clarified === "string") {
+      destinationCity = clarified;
+      clarified = null;
+    }
     if (P.phase !== "intro") return; // double click / Enter+click would create two cases
     try { sessionStorage.removeItem("bc-pane-chat"); } catch (_) {}
     document.getElementById("pane-chat-history")?.replaceChildren();
     document.getElementById("pane-chat-widget")?.classList.remove("expanded");
-    if (!clarified) {
+    if (!clarified && !destinationCity) {
       P.phase = "clarify"; $("ask-btn").disabled = true; $("clarify")?.remove();
       const qs = await fetchClarify(goal);
       P.phase = "intro"; syncAsk();
       if (qs.length) { showClarify(goal, qs); return; }
     }
-    const message = clarified?.extra ? `${goal}\n\nAbout me:\n${clarified.extra}` : goal;
+    if (clarified?.extra) P.clarifiedExtra = clarified.extra;
+    const extra = clarified?.extra || (destinationCity ? P.clarifiedExtra : null);
+    const message = extra ? `${goal}\n\nAbout me:\n${extra}` : goal;
     P.phase = "loading"; $("ask-btn").disabled = true;
     P.goal = goal; showNote("");
     const intro = $("intro");
@@ -260,7 +278,16 @@ if (typeof document !== "undefined" && $("stage")) {
     const bar = $("thinking-bar"); bar.style.transition = "none"; bar.style.width = "0";
     requestAnimationFrame(() => { bar.style.transition = "width 12s cubic-bezier(.1,.6,.3,1)"; bar.style.width = "88%"; });
     try {
-      const [r] = await Promise.all([askStreaming({ message, move_in_date: null, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
+      const [r] = await Promise.all([askStreaming({ message, clarify: true, destination_city: destinationCity, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
+      if (r.clarification === "destination_city") {
+        think.classList.add("hidden");
+        backToIntro(goal);
+        $("ask-form").classList.add("hidden");
+        clarification.classList.remove("hidden");
+        showNote(`“${goal}”`);
+        cityInput.focus();
+        return;
+      }
       if (!r.checklist?.length) { // out of scope: the answer is all there is
         think.classList.add("hidden"); backToIntro(goal); showNote(r.answer); return;
       }
@@ -355,7 +382,7 @@ if (typeof document !== "undefined" && $("stage")) {
     $("case-page-link").href = link;
 
     $("nodes").replaceChildren(...P.steps.map((n, i) => {
-      const b = el("button", { type: "button", class: `bc-node t-${n.type}`, "data-id": n.id });
+      const b = el("button", { type: "button", class: `bc-node t-${n.type}`, "data-id": n.id, title: n.title });
       const inner = el("span", { class: "bc-node-in" });
       const wrap = el("span", { class: "bc-shape-wrap" });
       const shape = el("span", { class: "bc-shape" });
@@ -405,10 +432,10 @@ if (typeof document !== "undefined" && $("stage")) {
     const W = stage.offsetWidth, pf = paneFrac(), phone = isPhone();
     const L = new Set(P.steps.map((n) => n.t)).size;
     // Phones: a vertical list that scrolls (150px per row) instead of squeezing every step on one screen.
-    const H = phone ? Math.max(stage.clientHeight, 150 + (L - 1) * 150 + 140) : stage.offsetHeight;
+    const H = phone ? Math.max(stage.clientHeight, 150 + (L - 1) * 174 + 164) : stage.offsetHeight;
     graph.style.height = phone ? `${H}px` : "";
     const gw = W * (1 - o * pf), s = 1 - o * 0.24, mix = (a, b) => a + (b - a) * o;
-    const [y0, y1] = phone ? [150 / H, 1 - 140 / H] : [0.07, 0.86];
+    const [y0, y1] = phone ? [150 / H, 1 - 164 / H] : [0.15, 0.83];
     graph.style.width = `${gw}px`;
     pane.style.width = `${pf * 100}%`;
     pane.style.transform = `translateX(${(1 - o) * 102}%)`;
@@ -417,7 +444,8 @@ if (typeof document !== "undefined" && $("stage")) {
     P.steps.forEach((n) => {
       const nx = n.nx, ny = y0 + (y1 - y0) * n.t;
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
-      pos[n.id] = { x: mix(wx, nx) * gw, y: mix(wy, ny) * H, r: n.r * s };
+      const inset = Math.min(gw / 2, phone ? 78 : 82);
+      pos[n.id] = { x: Math.min(gw - inset, Math.max(inset, mix(wx, nx) * gw)), y: mix(wy, ny) * H, r: n.r * s };
     });
     P.steps.forEach((n) => { const p = pos[n.id]; n.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${s})`; });
     graph.querySelectorAll(".bc-sub").forEach((e) => { e.style.opacity = Math.max(0, 1 - o * 2); });
@@ -431,7 +459,7 @@ if (typeof document !== "undefined" && $("stage")) {
       const wS = [A.x + ra, A.y], wE = [B.x - rb, B.y], nE = [B.x, B.y - rb];
       // Narrow: same column -> leave below the label; otherwise leave from the side facing the target, enter its top.
       const side = Math.abs(B.x - A.x) < A.r * 2 ? 0 : Math.sign(B.x - A.x);
-      const nS = side ? [A.x + side * ra, A.y] : [A.x, A.y + ra + (phone ? 44 : 24) * s];
+      const nS = side ? [A.x + side * ra, A.y] : [A.x, A.y + ra + (phone ? 78 : 24) * s];
       const S = m(wS, nS), E = m(wE, nE);
       // Near-straight line with a slight upward bow (away from the labels under the shapes); straight when vertical.
       const dx = E[0] - S[0], dy = E[1] - S[1], len = Math.hypot(dx, dy) || 1;
