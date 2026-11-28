@@ -117,6 +117,14 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
   "updated_at": "..." }
 ```
 
+### `POST /api/cases/{case_id}/followup`
+- Request: `{ "message": "Can I bring my dog to the appointment?" }`
+- Response:
+```json
+{ "answer": "Yes, but you must register the dog separately.",
+  "new_checklist_items": [ { "id": "dog", "title": "Register your dog", ... } ] }
+```
+
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
 - `gemini.understand(message) -> Situation`
