@@ -110,6 +110,19 @@ if (typeof document !== "undefined" && $("stage")) {
   $("start-over-btn").addEventListener("click", () => restart());
   $("edit-goal").addEventListener("click", () => restart(P.goal));
 
+  const agreeStep = $("step-agree");
+  if (agreeStep) {
+    const cb = agreeStep.querySelector("input[type=\"checkbox\"]");
+    const btn = agreeStep.querySelector("button");
+    if (cb && btn) {
+      cb.addEventListener("change", (e) => { btn.disabled = !e.target.checked; });
+      btn.addEventListener("click", () => {
+        agreeStep.classList.add("hidden");
+        showGraph(true);
+      });
+    }
+  }
+
   const showNote = (text, isError) => {
     const n = $("ask-note");
     n.hidden = !text; n.textContent = text || ""; n.classList.toggle("bc-error", Boolean(isError));
@@ -139,7 +152,13 @@ if (typeof document !== "undefined" && $("stage")) {
       await new Promise((ok) => setTimeout(ok, RM ? 0 : 280));
       think.classList.add("hidden");
       save();
-      showGraph(true);
+      const agreeStep = $("step-agree");
+      if (agreeStep) {
+        P.phase = "agree";
+        agreeStep.classList.remove("hidden");
+      } else {
+        showGraph(true);
+      }
     } catch (e) {
       think.classList.add("hidden"); backToIntro(goal); showNote(e.message, true);
     }
