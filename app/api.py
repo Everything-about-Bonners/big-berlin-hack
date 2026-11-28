@@ -78,8 +78,15 @@ def get_form(form_id: str) -> FormSchema:
         raise HTTPException(404, "unknown form") from e
 
 
+def _require_supported_form(case: dict) -> str:
+    form_id = case.get("form_id")
+    if not form_id or form_id == "not-supported" or form_id not in forms.FORM_FILES:
+        raise HTTPException(404, "no form for this case")
+    return form_id
+
+
 def _preview(case: dict) -> FormPreview:
-    form_id = case["form_id"]
+    form_id = _require_supported_form(case)
     fields = fp.build_fields(form_id, case["form"], set(case["secure"]))
     as_of = forms.load_schema(form_id).as_of
     src = Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
@@ -102,10 +109,11 @@ def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Head
     case = _case(case_id)
     if case.get("phone") and not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
-    leaked = set(body.fields) & forms.sensitive_keys(case["form_id"])
+    form_id = _require_supported_form(case)
+    leaked = set(body.fields) & forms.sensitive_keys(form_id)
     if leaked:
         raise HTTPException(422, f"sensitive fields must use the secure page: {sorted(leaked)}")
-    known = {f.key for f in forms.load_schema(case["form_id"]).fields}
+    known = {f.key for f in forms.load_schema(form_id).fields}
     merged = {**case["form"], **{k: v for k, v in body.fields.items() if k in known}}
     case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v})
     return _preview(case)
@@ -116,9 +124,10 @@ def pdf(case_id: str, authorization: str | None = Header(None)) -> Response:
     case = _case(case_id)
     if case.get("phone") and not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
-    data = fp.render_pdf(case["form_id"], _preview(case).fields)
+    form_id = _require_supported_form(case)
+    data = fp.render_pdf(form_id, _preview(case).fields)
     return Response(data, media_type="application/pdf",
-                    headers={"Content-Disposition": f'inline; filename="anmeldung-{case_id}.pdf"'})
+                    headers={"Content-Disposition": f'inline; filename="{form_id}-{case_id}.pdf"'})
 
 
 @router.post("/verify/start", response_model=VerifyStartResponse)
@@ -148,7 +157,8 @@ def secure_fields(case_id: str, body: SecureFieldsIn, authorization: str | None 
     if not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
     case = _case(case_id)
-    allowed = forms.sensitive_keys(case["form_id"])
+    form_id = _require_supported_form(case)
+    allowed = forms.sensitive_keys(form_id)
     extra = set(body.fields) - allowed
     if extra:
         raise HTTPException(422, f"not a sensitive field: {sorted(extra)}")
@@ -161,9 +171,11 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
     if not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
     case = _case(case_id)
+    form_id = case.get("form_id")
+    has_form = bool(form_id and form_id != "not-supported" and form_id in forms.FORM_FILES)
     return CasePage(case_id=case_id, situation=Situation(**case["situation"]),
                     checklist=[ChecklistItem(**i) for i in case["checklist"]],
-                    preview=_preview(case) if case["form"] else None,
+                    preview=_preview(case) if (has_form and case["form"]) else None,
                     secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
                     history=case.get("history", []),
                     updated_at=case["updated_at"])

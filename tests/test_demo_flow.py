@@ -268,7 +268,7 @@ def test_gemini_timeout_falls_back_to_sourced_checklist(client, monkeypatch):
 
 
 def test_bank_account_question_is_not_answered_as_anmeldung(client, monkeypatch):
-    from app.integrations import gemini
+    from app.integrations import gemini, tavily
 
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(gemini, "IMPLEMENTED", False)
@@ -278,6 +278,53 @@ def test_bank_account_question_is_not_answered_as_anmeldung(client, monkeypatch)
     assert body["situation"]["service"] == "bank_account"
     assert body["situation"]["from_city"] == "Uzbekistan"
     assert "Register your new address (Anmeldung)" not in [i["title"] for i in body["checklist"]]
+    assert body["form_id"] == "not-supported"
+    
+    # Prerequisite registration step is present and conditional
+    register_item = next(i for i in body["checklist"] if i["id"] == "register")
+    assert "Register your address first (Anmeldung)" in register_item["title"]
+    assert "often" in register_item["detail"].lower() or "usually" in register_item["detail"].lower()
+    
+    # Sourced with BaFin and Berlin Anmeldung
+    source_urls = [s["url"] for s in register_item["sources"]]
+    assert any("service.berlin.de" in u for u in source_urls)
+    assert any("bafin.de" in u for u in source_urls)
+    assert all(tavily.is_official(s["url"]) for s in register_item["sources"])
+
+
+def test_non_anmeldung_cases_guard_form_routes(client, monkeypatch):
+    from app.integrations import gemini, vonage
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask", json={"message": "I moved from Uzbekistan to Berlin. How do I open a bank account?"})
+    assert r.status_code == 200
+    case_id = r.json()["case_id"]
+
+    # Form submission returns 404
+    r_form = client.post(f"/api/cases/{case_id}/form", json={"fields": {"family_name": "Smith"}})
+    assert r_form.status_code == 404
+    assert "no form" in r_form.json()["detail"]
+
+    # PDF returns 404
+    r_pdf = client.get(f"/api/cases/{case_id}/pdf")
+    assert r_pdf.status_code == 404
+    assert "no form" in r_pdf.json()["detail"]
+
+    # Verify and check authenticated routes
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    token = ok["token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Case page returns preview=None
+    page = client.get(f"/api/cases/{case_id}", headers=headers).json()
+    assert page["preview"] is None
+
+    # Secure fields returns 404
+    r_sec = client.post(f"/api/cases/{case_id}/secure-fields", headers=headers, json={"fields": {"id_number": "123"}})
+    assert r_sec.status_code == 404
+    assert "no form" in r_sec.json()["detail"]
 
 
 def test_classify_keywords():

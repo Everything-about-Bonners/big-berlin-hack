@@ -102,6 +102,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                                        "other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True},
+                "from_country": {"type": "STRING", "nullable": True},
                 "to_city": {"type": "STRING", "nullable": True},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
@@ -143,8 +144,9 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             pass                      # Gemini unavailable: the regex parser below keeps the demo working
 
     m = re.search(rf"from {_CITY} to {_CITY}", message)
+    from_loc = m.group(1) if m else None
     return Situation(service=classify(message), topic=message[:120],
-                     from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
+                     from_city=from_loc, to_city=m.group(2) if m else "Berlin")
 
 
 def classify(message: str) -> str:
@@ -251,8 +253,8 @@ def write_checklist(situation: Situation, pages: list[Page],
             "List the steps in the exact order the user must do them: every prerequisite comes before the step that "
             "needs it (e.g. get the landlord confirmation BEFORE registering, prepare documents BEFORE applying). "
             "Be specific to the user's city when the pages allow it. Prefer official pages as sources. "
-            "Do not claim something is required unless a page says so; say 'usually' when pages are vague. "
-            "If the goal needs a registered address first (e.g. opening a bank account usually needs the "
+            "Do not claim something is required unless a page says so; say 'usually' or 'often' when pages are vague. "
+            "If the goal needs a registered address first (e.g. opening a bank account often needs the "
             "Meldebescheinigung), include that as an early step with the exact id 'register', "
             "citing a registration page. "
             "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
@@ -321,7 +323,8 @@ def write_checklist(situation: Situation, pages: list[Page],
     if situation.service != "anmeldung":
         return _generic_checklist(situation, pages)
     items = demo_checklist(pages)
-    origin = f" from {situation.from_city}" if situation.from_city else ""
+    from_loc = situation.from_country or situation.from_city
+    origin = f" from {from_loc}" if from_loc else ""
     summary = (f"You moved{origin} to {situation.to_city or 'Berlin'}. You must register your new address "
                "within 14 days. Here is what to do, with the official source for each step.")
     return summary, items
@@ -329,12 +332,20 @@ def write_checklist(situation: Situation, pages: list[Page],
 def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Deterministic sourced answer for services without a hand-written checklist."""
     reg = _cite(pages, "/dienstleistung/120686")
+    bafin = _cite(pages, "bafin.de") or _cite(pages, "basiskonto")
     items = []
     if reg:
+        sources = [reg]
+        if situation.service == "bank_account" and bafin:
+            sources.append(bafin)
+            detail = ("You must register your address within 14 days of moving in. "
+                      "Banks often request a registration certificate (Meldebescheinigung) or proof of address.")
+        else:
+            detail = ("Banks and many offices ask for your registration certificate "
+                      "(Meldebescheinigung).")
         items.append(ChecklistItem(id="register", title="Register your address first (Anmeldung)",
-                                   detail="Banks and many offices ask for your registration certificate "
-                                          "(Meldebescheinigung).",
-                                   due_label="within 14 days", sources=[reg]))
+                                   detail=detail,
+                                   due_label="within 14 days", sources=sources))
     for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
                                    due_label="next", sources=[_src(p)]))
@@ -469,4 +480,3 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
         status = getattr(getattr(e, "response", None), "status_code", "")
         log_structured("warn", 200, f"fallback: map_fields failed: {type(e).__name__} {status}".strip(), "gemini")
         return {}
-

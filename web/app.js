@@ -189,6 +189,7 @@ function loadCaseToken(caseId) { return caseId ? sessionStorage.getItem(caseToke
 function clearCaseToken(caseId) { if (caseId) sessionStorage.removeItem(caseTokenKey(caseId)); }
 
 async function loadForm() {
+  if (!state.formId || state.formId === "not-supported") return;
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
   state.formValues = state.formValues || {};
@@ -199,6 +200,7 @@ async function loadForm() {
     sectionsData[f.section].push(f);
   });
   const sectionKeys = Object.keys(sectionsData);
+  if (sectionKeys.length === 0) return;
   let currentIdx = 0;
 
   const renderSection = () => {
@@ -306,7 +308,9 @@ if ($("ask-form")) {
       $("checklist").classList.add("journey-graph");
       $("checklist").replaceChildren(...renderJourneyNodes(r.checklist));
       show("step-checklist");
-      await loadForm();
+      if (r.form_id && r.form_id !== "not-supported") {
+        await loadForm();
+      }
     } catch (e) {
       $("step-loading").classList.add("hidden");
       alert(e.message);
@@ -456,7 +460,8 @@ if ($("case-app")) {
     const hist = $("case-qa-history");
     const qEl = el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${question}`);
     const aEl = el("div", { class: "hint", style: "margin-bottom: 1rem;" }, "Asking...");
-    hist.append(qEl, aEl);
+    hist.appendChild(qEl);
+    hist.appendChild(aEl);
 
     try {
       const r = await api(`/api/cases/${state.caseId}/followup`, {
@@ -470,7 +475,7 @@ if ($("case-app")) {
       const items = r.new_checklist_items || [];
       const list = $("case-checklist");
       list.classList.add("journey-graph");
-      renderJourneyNodes(items, list.children.length).forEach(node => list.append(node));
+      renderJourneyNodes(items, list.children.length).forEach(node => list.appendChild(node));
     } catch (e) {
       // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
       aEl.classList.remove("hint");
