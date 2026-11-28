@@ -25,3 +25,10 @@ Why: Both Verify v2 and Messages API SMS endpoints support Basic Auth using the 
 
 ## 2026-11-28 — Vonage errors become clear JSON errors, not 500s (#24)
 Why: demo step 6 must never show a bare 500. Vonage failures raise `VonageError` (with the HTTP status to return), and `app/main.py` turns it into a JSON `{"detail"}` response next to `MissingKey`: timeout → 504, network → 503, 409 open request → cancel + retry once, then 409 "code already sent", 429 → 429, other 4xx/5xx → 502 with Vonage's title/detail. Messages never contain the phone number. `send_sms` returns False instead of raising, so the reminder worker can't crash.
+
+## 14:19 — PDF Preview Colors (#26)
+Why: to show form status at a glance without reading.
+- Dark Green: filled
+- Red: missing
+- Blue: secure_link
+- Orange: signature
