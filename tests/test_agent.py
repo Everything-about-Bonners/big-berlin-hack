@@ -16,6 +16,7 @@ from app.agent import (
     determine_form_id,
     ensure_demo_items,
     is_simple_question,
+    search_plan,
 )
 from app.config import MissingKey
 from app.integrations import stub_data
@@ -574,4 +575,17 @@ def test_ask_search_transparency_populated_and_cached(
     assert len(cached_resp.search_transparency) == len(resp.search_transparency)
     assert cached_resp.search_transparency[0].query == st.query
     assert cached_resp.search_transparency[0].pages[0].url == st.pages[0].url
+
+
+def test_search_plan_includes_city():
+    plan_kg = search_plan("kindergeld", "Leipzig", "kindergeld")
+    assert any("Leipzig" in q for q in plan_kg)
+    assert plan_kg[0] == "Kindergeld beantragen Neugeborene Geburt Familienkasse Voraussetzungen Leipzig"
+
+    plan_wohngeld = search_plan("wohngeld", "Hamburg", "wohngeld")
+    assert any("Hamburg" in q for q in plan_wohngeld)
+
+    plan_bank = search_plan("bank_account", "Frankfurt", "bank account")
+    assert any("Frankfurt" in q for q in plan_bank)
+
 

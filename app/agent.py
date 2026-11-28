@@ -61,9 +61,9 @@ def city_name(city: str) -> str:
     k = city_key(city)
     return k.title() if k in CITY_DOMAINS else (city or "Berlin")
 SERVICE_QUERIES = {
-    "bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen",
-    "kindergeld": "Kindergeld beantragen Neugeborene Geburt Familienkasse Voraussetzungen",
-    "wohngeld": "Wohngeld beantragen Mietzuschuss Voraussetzungen Unterlagen"
+    "bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen {city}",
+    "kindergeld": "Kindergeld beantragen Neugeborene Geburt Familienkasse Voraussetzungen {city}",
+    "wohngeld": "Wohngeld beantragen Mietzuschuss Voraussetzungen Unterlagen {city}"
 }
 FORM_ID = "berlin-anmeldung"
 OUT_OF_SCOPE = ("I can help with many different things related to German bureaucracy (allowed bureaucratic topics "
@@ -353,7 +353,8 @@ def guess_city(message: str) -> str:
 
 def search_plan(service: str, city: str, topic: str) -> list[str]:
     reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
-    query = SERVICE_QUERIES.get(service) or f"{topic} {city_name(city)} Unterlagen Frist"
+    raw_query = SERVICE_QUERIES.get(service)
+    query = raw_query.format(city=city_name(city)) if raw_query else f"{topic} {city_name(city)} Unterlagen Frist"
     return [reg_query] if service == "anmeldung" else [query, reg_query]
 
 
