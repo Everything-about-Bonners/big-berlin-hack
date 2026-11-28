@@ -264,7 +264,9 @@ a { color: var(--ink); }
 @media (max-width: 760px) {
   .bc-header { padding: 0 16px; gap: 12px; }
   .bc-goalbar, #modes { display: none !important; }
-  .bc-nav { gap: 16px; }
+  .bc-nav { gap: 8px; }
+  .bc-brand { font-size: 0; }
+  .bc-brand img { margin-right: 0; }
   .bc-graph-title { left: 16px; top: 16px; right: 16px; }
   .bc-graph-title h2 { font-size: 22px; }
   .bc-graph-hint, .bc-legend { display: none; }
