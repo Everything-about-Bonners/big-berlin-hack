@@ -41,22 +41,31 @@ def valid(case_id: str, token: str | None, now: float | None = None) -> bool:
             and hmac.compare_digest(_sig(case_id), sig))
 
 
+PBKDF2_ITERATIONS = int(os.environ.get("PBKDF2_ITERATIONS", "600000"))   # OWASP 2023 for PBKDF2-HMAC-SHA256
+_LEGACY_ITERATIONS = 100_000   # "salt$key" hashes written before the iteration count was stored
+
+
 def hash_password(password: str, salt: bytes | None = None) -> str:
-    """Hash a password using PBKDF2-HMAC-SHA256 with a cryptographically secure random per-password salt."""
+    """PBKDF2-HMAC-SHA256 with a random per-password salt: "pbkdf2_sha256$<iterations>$<salt>$<key>"."""
     if salt is None:
         salt = secrets.token_bytes(16)
-    key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 100_000)
-    return f"{salt.hex()}${key.hex()}"
+    key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, PBKDF2_ITERATIONS)
+    return f"pbkdf2_sha256${PBKDF2_ITERATIONS}${salt.hex()}${key.hex()}"
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
-    """Verify a password against a stored salt$key hash using constant-time comparison."""
+    """Constant-time check against a stored hash (current format, or the legacy "salt$key" with 100k rounds)."""
     try:
-        salt_hex, key_hex = stored_hash.split("$", 1)
-        salt = bytes.fromhex(salt_hex)
-        expected_key = bytes.fromhex(key_hex)
-        key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 100_000)
-        return hmac.compare_digest(key, expected_key)
+        parts = stored_hash.split("$")
+        if len(parts) == 4 and parts[0] == "pbkdf2_sha256":
+            iterations, salt_hex, key_hex = int(parts[1]), parts[2], parts[3]
+        elif len(parts) == 2:
+            iterations, (salt_hex, key_hex) = _LEGACY_ITERATIONS, parts
+        else:
+            return False
+        if not 1_000 <= iterations <= 5_000_000:
+            return False
+        key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt_hex), iterations)
+        return hmac.compare_digest(key, bytes.fromhex(key_hex))
     except Exception:
         return False
-

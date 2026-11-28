@@ -122,3 +122,24 @@ def test_stream_error_is_generic(client, monkeypatch):
     monkeypatch.setattr(agent, "ask", boom)
     body = client.post("/api/ask/stream", json={"message": "I moved to Berlin"}).text
     assert '"type": "error"' in body and "hunter2" not in body and "10.0.0.5" not in body
+
+
+def test_actions_lookup_is_rate_limited(client, monkeypatch):
+    monkeypatch.setenv("RATE_LIMIT_ACTIONS_PER_MIN", "2")
+    codes = [client.get("/api/actions", params={"city": f"Zzcity{i}", "service": "anmeldung"}).status_code
+             for i in range(3)]
+    assert codes == [200, 200, 429]
+
+
+# --- #488: password hashes carry their iteration count; old hashes still verify ----------------------------------
+def test_password_hash_format_and_legacy():
+    import hashlib
+
+    h = auth.hash_password("correct horse battery")
+    algo, rounds, _, _ = h.split("$")
+    assert algo == "pbkdf2_sha256" and int(rounds) == auth.PBKDF2_ITERATIONS >= 600_000
+    assert auth.verify_password("correct horse battery", h) and not auth.verify_password("wrong", h)
+    salt = b"\x01" * 16
+    legacy = f"{salt.hex()}${hashlib.pbkdf2_hmac('sha256', b'old-password', salt, 100_000).hex()}"
+    assert auth.verify_password("old-password", legacy) and not auth.verify_password("other", legacy)
+    assert not auth.verify_password("x", "pbkdf2_sha256$1$00$00")    # absurd iteration counts are refused

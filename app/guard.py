@@ -40,10 +40,14 @@ EXTRA_LIMITS = (
     (re.compile(r"^/api/clarify$"), "clarify", 30, 300),            # Gemini per call
     (re.compile(r"^/api/voice/(stt|tts)$"), "voice", 20, 300),      # Gradium per call
 )
+# Same for GET requests: a new city in /api/actions costs Tavily credits (city site discovery + lookup).
+EXTRA_GET_LIMITS = (
+    (re.compile(r"^/api/actions$"), "actions", 20, 120),
+)
 
 
-def _extra_bucket(path: str) -> tuple[str, int, int] | None:
-    for pattern, bucket, per_min, per_day in EXTRA_LIMITS:
+def _extra_bucket(path: str, method: str = "POST") -> tuple[str, int, int] | None:
+    for pattern, bucket, per_min, per_day in EXTRA_LIMITS if method == "POST" else EXTRA_GET_LIMITS:
         if pattern.match(path):
             env = f"RATE_LIMIT_{bucket.upper()}"
             return (bucket, int(os.environ.get(f"{env}_PER_MIN", per_min)),
@@ -141,8 +145,32 @@ class AskGuard:
     def __init__(self, app):
         self.app = app
 
+    @staticmethod
+    async def _limited(ip: str, extra: tuple[str, int, int], send) -> bool:
+        """Count one request in the extra bucket; True (and a 429 sent) when over the limit."""
+        bucket, per_min, per_day = extra
+        wait = check_rate(ip, bucket=bucket, limits=(per_min, per_day))
+        if wait is None:
+            return False
+        metrics.inc("bbh_rate_limited_total", scope=bucket)
+        await _send_json(send, 429, {"detail": f"Too many requests in a short time. Please wait "
+                                               f"{'a minute' if wait <= 61 else 'until tomorrow'} and try again."},
+                         headers=[(b"retry-after", str(wait).encode())])
+        return True
+
+    async def _get(self, scope, receive, send):
+        extra = _extra_bucket(scope["path"], "GET")
+        ip = (loadtest_client(scope) or client_ip(scope)) if extra else None
+        if ip and os.environ.get("RATE_LIMIT_ENABLED", "1") != "0" and await self._limited(ip, extra, send):
+            return
+        return await self.app(scope, receive, send)
+
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] != "POST" or not scope["path"].startswith("/api/"):
+        if scope["type"] != "http" or not scope["path"].startswith("/api/"):
+            return await self.app(scope, receive, send)
+        if scope["method"] == "GET":
+            return await self._get(scope, receive, send)
+        if scope["method"] != "POST":
             return await self.app(scope, receive, send)
         path = scope["path"]
         max_body = _max_body(path)
@@ -155,15 +183,8 @@ class AskGuard:
         ip = loadtest_client(scope) or client_ip(scope)
         limited = ip and os.environ.get("RATE_LIMIT_ENABLED", "1") != "0"
         extra = _extra_bucket(path) if limited else None
-        if extra:
-            bucket, per_min, per_day = extra
-            wait = check_rate(ip, bucket=bucket, limits=(per_min, per_day))
-            if wait is not None:
-                metrics.inc("bbh_rate_limited_total", scope=bucket)
-                return await _send_json(
-                    send, 429, {"detail": f"Too many requests in a short time. Please wait "
-                                          f"{'a minute' if wait <= 61 else 'until tomorrow'} and try again."},
-                    headers=[(b"retry-after", str(wait).encode())])
+        if extra and await self._limited(ip, extra, send):
+            return
         if limited and path in GUARDED_PATHS:
             wait = check_global()
             if wait is not None:
