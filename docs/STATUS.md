@@ -1,4 +1,5 @@
 # Status
+- (now) #115 Local data folder loader added to serve city-specific documents alongside Tavily results.
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.

@@ -3,7 +3,7 @@ Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
 from datetime import date, timedelta
 
-from app.integrations import clickhouse, gemini, tavily
+from app.integrations import clickhouse, data_loader, gemini, tavily
 from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
@@ -69,14 +69,15 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
         situation.move_in_date = req.move_in_date
     city = situation.to_city or "Berlin"
     domains = city_domains(city)
+    local_docs = data_loader.get_city_documents(city, situation.service)
     registration = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
     if situation.service == "anmeldung":
-        pages = registration
+        pages = local_docs + registration
     else:  # answer the real question; keep registration pages as the usual prerequisite
         query = SERVICE_QUERIES.get(situation.service) or f"{situation.topic or req.message} {city_name(city)}"
         topic_pages = tavily.search_official(f"{query} {city_name(city)}", domains=domains)
         seen, pages = set(), []
-        for p in topic_pages + registration[:2]:
+        for p in local_docs + topic_pages + registration[:2]:
             if p.url not in seen:
                 seen.add(p.url)
                 pages.append(p)
@@ -94,8 +95,17 @@ def handle_followup(case: dict, message: str) -> FollowUpResponse:
     new_checklist_items stays empty for now (contract allows an empty list)."""
     situation = Situation(**case["situation"])
     city = situation.to_city or "Berlin"
+    
+    local_docs = data_loader.get_city_documents(city, situation.service)
+    
     query = f"{message} {city} {situation.service}"
-    pages = tavily.search_official(query, domains=city_domains(city))
+    tavily_pages = tavily.search_official(query, domains=city_domains(city))
+    
+    seen, pages = set(), []
+    for p in local_docs + tavily_pages:
+        if p.url not in seen:
+            seen.add(p.url)
+            pages.append(p)
     answer, sources = gemini.answer_followup(situation, message, pages)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
