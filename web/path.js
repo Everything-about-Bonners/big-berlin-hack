@@ -441,6 +441,7 @@ if (typeof document !== "undefined" && $("stage")) {
       ["Moving in", sit.move_in_date && fmtDate(sit.move_in_date)], ["First deadline", due && `${due.title}: ${due.due_label}`]];
     $("understood").replaceChildren(...rows.filter(([, v]) => v).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
     $("voice-read-btn").dataset.text = [P.r.answer, ...P.steps.slice(1).map((s, k) => `${k + 1}. ${s.title}`)].join("\n");
+    $("voice-read-btn").dataset.lang = sit.language || navigator.language || 'en-US';
   }
 
   function fillItem(n) {
