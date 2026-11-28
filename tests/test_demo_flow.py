@@ -709,5 +709,5 @@ def test_i18n_dictionaries_cover_the_same_keys():
 
     d = Path(__file__).resolve().parent.parent / "web" / "i18n"
     sets = {f.stem: set(json.loads(f.read_text(encoding="utf-8"))) for f in d.glob("*.json")}
-    assert {"de", "uk", "ar", "ru", "tr"} <= set(sets)
+    assert {"de", "uk", "ar", "ru", "tr", "es", "fr"} <= set(sets)
     assert "Enter your goal." in sets["ar"]
