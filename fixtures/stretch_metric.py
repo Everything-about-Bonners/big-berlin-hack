@@ -10,8 +10,15 @@ from app.forms.preview import build_fields
 from app.forms import load_schema
 
 def calculate_metric(persona_path: str, form_id: str = "berlin-anmeldung"):
-    with open(persona_path, "r", encoding="utf-8") as f:
-        persona = json.load(f)
+    target_path = Path(persona_path).resolve()
+    fixtures_dir = Path(__file__).resolve().parent
+    
+    if not target_path.is_relative_to(fixtures_dir):
+        raise ValueError("Invalid path: persona_path must be within the fixtures directory.")
+    if target_path.suffix != ".json":
+        raise ValueError("Invalid file type: persona_path must be a .json file.")
+    
+    persona = json.loads(target_path.read_text(encoding="utf-8"))
     
     entered_fields = persona.get("fields", {})
     
