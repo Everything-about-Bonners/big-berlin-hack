@@ -237,3 +237,4 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
     display: none !important;
   }
 }
+.error-box { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; padding: 0.75rem; border-radius: 0.5rem; margin-top: 0.75rem; margin-bottom: 0.75rem; font-size: 0.9rem; }
