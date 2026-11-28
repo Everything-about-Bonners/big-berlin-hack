@@ -1,4 +1,5 @@
 # Status
+- Sat 17:53 #233 #228: Proof: Add e2e test for SMS reminder scheduling (demo step 6)
 - Sat 17:53 #251 #242: Create docs/SOURCES.md to track official sources and agent models
 - Sat 17:52 #253 #241: Update architecture documentation with AI model specifics
 - Sat 17:51 #250 #232: Fix Docker deploy by removing docs from .dockerignore
