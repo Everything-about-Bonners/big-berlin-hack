@@ -1,4 +1,5 @@
 # Status
+- Sat 18:26 #261 #249: Implement caching for repeated simple questions
 - Sat 18:25 #237 #226: Gracefully fallback on voice endpoints when gradium is down
 - Sat 18:24 #281 #274: Experience Polish: Support 'Fill demo case' for Kindergeld and Wohngeld forms
 - Sat 18:23 #282 #273: Proof: Add e2e test for Gradium voice stretch goal
