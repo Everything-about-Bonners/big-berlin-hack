@@ -271,6 +271,7 @@ NOISE = re.compile(r"^(Warning:|YOLO mode|Ripgrep|Loaded cached|Data collection|
 
 def run_agent(lane, prompt, cwd, tag):
     """Run the lane's engine headless, streaming its events to the dashboard. Returns (ok, text)."""
+    tag = re.sub(r"[^a-zA-Z0-9_-]", "_", str(tag))
     cfg = lanes_cfg()[lane]
     engine = cfg["engine"]
     task = threading.current_thread().name
@@ -281,7 +282,7 @@ def run_agent(lane, prompt, cwd, tag):
         elif engine == "codex":
             env["CODEX_HOME"] = os.path.join(cfg["home"], ".codex")
     stamp = int(time.time())
-    out_file = os.path.join(LOGS, f"{tag}-{stamp}.last.txt")
+    out_file = os.path.join(LOGS, os.path.basename(f"{tag}-{stamp}.last.txt"))
     log(f"{tag}: {engine} on lane {lane}")
     emit(task, "start", f"{tag} · {engine} · lane {lane}")
     p = subprocess.Popen(agent_cmd(engine, prompt, cwd, out_file), cwd=cwd, env=env, text=True,
@@ -289,7 +290,7 @@ def run_agent(lane, prompt, cwd, tag):
     killer = threading.Timer(TASK_TIMEOUT_MIN * 60, p.kill)
     killer.start()
     acc = {}
-    with open(os.path.join(LOGS, f"{tag}-{stamp}.log"), "w") as f:
+    with open(os.path.join(LOGS, os.path.basename(f"{tag}-{stamp}.log")), "w") as f:
         for line in p.stdout:
             f.write(line)
             line = line.strip()
