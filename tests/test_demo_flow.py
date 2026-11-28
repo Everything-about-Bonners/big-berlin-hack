@@ -1,0 +1,105 @@
+"""End-to-end demo slice against the stub integrations (BRIEF.md demo steps 1-4)."""
+
+import json
+from datetime import date
+from pathlib import Path
+
+from app import agent
+from app.integrations import vonage
+from app.models import AskRequest
+
+DEMO = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case.json").read_text())
+
+
+def test_health_reports_modes(client):
+    r = client.get("/api/health").json()
+    assert r["status"] == "ok"
+    assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage"}
+
+
+def test_frontend_served(client):
+    assert "Amtshelfer" in client.get("/").text
+
+
+def test_ask_returns_sourced_checklist_with_deadline(client):
+    r = client.post("/api/ask", json={"message": DEMO["message"], "move_in_date": DEMO["move_in_date"]})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["situation"]["from_city"] == "Bonn"
+    assert body["checklist"], "checklist must not be empty"
+    assert all(item["sources"] and item["sources"][0]["as_of"] for item in body["checklist"])
+    register = next(i for i in body["checklist"] if i["id"] == "register")
+    assert register["due"] == "2026-12-04"  # 20 Nov + 14 days
+
+
+def test_deadline_defaults_to_today():
+    resp = agent.ask(AskRequest(message="I moved to Berlin"), today=date(2026, 11, 28))
+    register = next(i for i in resp.checklist if i.id == "register")
+    assert register.due == "2026-12-12"
+
+
+def test_form_preview_pdf_and_sensitive_guard(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    schema = client.get("/api/forms/berlin-anmeldung").json()
+    assert any(f["sensitive"] for f in schema["fields"])
+
+    bad = client.post(f"/api/cases/{case_id}/form", json={"fields": {"id_number": "X123"}})
+    assert bad.status_code == 422, "sensitive fields must never be accepted on the normal form"
+
+    p = client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]}).json()
+    statuses = {f["key"]: f["status"] for f in p["fields"]}
+    assert statuses["family_name"] == "filled"
+    assert statuses["id_number"] == "secure_link"
+    assert statuses["signature"] == "signature"
+    assert p["missing"] == []
+    pdf = client.get(p["pdf_url"])
+    assert pdf.headers["content-type"] == "application/pdf" and pdf.content.startswith(b"%PDF")
+
+
+def test_verify_unlocks_case_page_and_secure_fields(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    assert client.get(f"/api/cases/{case_id}").status_code == 401
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    assert client.post("/api/verify/check", json={"request_id": req["request_id"], "code": "999999"}).json()[
+        "verified"] is False
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    assert ok["verified"] and ok["token"]
+    auth = {"Authorization": f"Bearer {ok['token']}"}
+    r = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"id_number": "C01X00T47"}},
+                    headers=auth)
+    assert r.status_code == 200
+    page = client.get(f"/api/cases/{case_id}", headers=auth).json()
+    assert page["secure_fields_set"] == ["id_number"]
+    assert "C01X00T47" not in json.dumps(page), "secure values are never echoed back"
+
+
+def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    r = client.post("/api/ask", json={"message": "hi"})
+    assert r.status_code == 503 and "GEMINI_API_KEY" in r.json()["detail"]
+
+
+def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
+    monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
+    for var in ("GEMINI_API_KEY", "TAVILY_API_KEY", "CLICKHOUSE_HOST"):
+        monkeypatch.delenv(var, raising=False)
+    assert client.post("/api/ask", json={"message": "I moved to Berlin"}).status_code == 200
+
+
+def test_form_is_partial_update_and_phone_is_bound(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
+    p = client.post(f"/api/cases/{case_id}/form", json={"fields": {"birth_date": "1991-01-01"}}).json()
+    assert {f["key"]: f["status"] for f in p["fields"]}["family_name"] == "filled"
+    client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"})
+    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49111111111"})
+    assert r.status_code == 409
+
+
+def test_validation_errors_do_not_echo_input(client):
+    r = client.post("/api/verify/start", json={"case_id": "x", "phone": "+49123456789012345678901"})
+    assert r.status_code == 422 and "+49123456789012345678901" not in r.text
