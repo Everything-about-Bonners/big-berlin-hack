@@ -1,4 +1,5 @@
 # Status
+- Sat 19:59 #340 #197: Aikido: Upgrade fpdf2 to 2.8.4
 - Sat 19:54 #333 #330: Update demo script and pitch for the new agreement interstitial step
 - Sat 19:53 #332 Path map: straight edges with a slight arc
 - Sat 19:51 #329 QA fix: remove external Google Fonts to fix CSP violation on main page
