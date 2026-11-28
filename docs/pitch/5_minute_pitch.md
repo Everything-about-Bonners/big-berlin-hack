@@ -82,7 +82,7 @@ And because we know deadlines matter, Vonage has already scheduled an automatic 
 - **Tavily** keeps us grounded by extracting only from official sources.
 - **Vonage** handles the 2FA security and SMS reminders.
 - **ClickHouse** is our robust case store—managing the state, secure fields, and the reminder queue that drives Vonage.
-- And **Aikido** scanned our repo for security issues. It found 15 findings across 8 categories (SCA dependencies, GitHub Actions credentials, unpinned Actions, CI triggers, LFI, and XSS); we fixed 3 critical supply chain vulnerabilities (Starlette, FastAPI, Actions SHA pins) and tracked the rest in issues. Full audit: `docs/aikido-report.md`.
+- And **Aikido** scanned our repo for security issues. It found 15 findings across 8 categories (SCA dependencies, GitHub Actions credentials, unpinned Actions, CI triggers, LFI, and XSS); we fixed 3 critical supply chain vulnerabilities (Starlette, FastAPI, Actions SHA pins) and resolved all remaining findings. Full audit: `docs/aikido-report.md`.
 
 Five partner technologies doing real, structural work."
 

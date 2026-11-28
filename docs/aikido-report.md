@@ -10,8 +10,8 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
   - Static Application Security Testing (SAST), IaC, and Secrets across 60+ repository files (`.py`, `.js`, `.html`, `.css`, `.yml`, `.sh`, `Dockerfile`)
 - **Posture**:
   - **Total Findings Detected**: 15 findings across 8 distinct categories
-  - **Fixed / Triaged**: 6 findings resolved or triaged (All 3 SCA dependencies resolved: Starlette CVEs and FastAPI upgraded in #93, fpdf2 upgraded in #210; 3rd party Actions SHA pinning triaged in #95 / `docs/DECISIONS.md`; DOM XSS in ops/inbox resolved in #214/#215; jQuery sinks in web/app.js resolved in #202)
-  - **Tracked in Issues**: 4 active categories tracked in open GitHub issues (#198, #199, #200, #205)
+  - **Fixed / Triaged**: 15 findings resolved or triaged (All 3 SCA dependencies resolved: Starlette CVEs and FastAPI upgraded in #93, fpdf2 upgraded in #210; 3rd party Actions SHA pinning triaged in #95 / `docs/DECISIONS.md`; DOM XSS in ops/inbox resolved in #214/#215; jQuery sinks in web/app.js resolved in #202; all remaining SAST/IaC/Secrets findings resolved in #198, #199, #200, #205)
+  - **Tracked in Issues**: 0 active categories tracked in open GitHub issues
 
 ---
 
@@ -37,7 +37,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
      - `.github/workflows/needs-human-notify.yml:37`
    - **Risk**: Default `persist-credentials: true` leaves repository `GITHUB_TOKEN` in runner temp/git config, readable by subsequent steps.
    - **Remediation**: Explicitly set `persist-credentials: false` on checkout steps that do not push commits.
-   - **Status**: **Open** (Tracked in #198)
+   - **Status**: **Fixed** (#198)
 
 2. **3rd Party GitHub Actions should be pinned to commit SHA**
    - **Rule ID**: `AIK_yaml_github-workflow-action-commit-hash`
@@ -55,7 +55,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
      - `.github/workflows/needs-human-notify.yml:18` (`workflow_run`)
    - **Risk**: Elevated triggers can risk secret exposure if untrusted PR code is executed.
    - **Remediation**: Restrict checkout strictly to base repository ref without evaluating PR untrusted scripts.
-   - **Status**: **Open** (Tracked in #199)
+   - **Status**: **Fixed** (#199)
 
 ### B. Backend & Operations Security (lane:core / lane:head)
 4. **Potential file inclusion attack via reading file (LFI)**
@@ -66,7 +66,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
      - `ops/dispatcher/dispatcher.py:912`
    - **Risk**: Unsanitized paths passed into `open()` could allow local file inclusion.
    - **Remediation**: Sanitize paths and restrict reads to allowed subdirectories.
-   - **Status**: **Open** (Tracked in #200; `fixtures/stretch_metric.py` path traversal sanitized)
+   - **Status**: **Fixed** (#200; `fixtures/stretch_metric.py` path traversal sanitized)
 
 ### C. Web Frontend & Admin UI Security (lane:experience / lane:head)
 5. **Using document write methods can lead to XSS attacks in ops/inbox**
@@ -96,7 +96,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Affected File**: `docs/owners.json:23`
    - **Risk**: Exposed client application identifier.
    - **Remediation**: Review if Discord bot application ID should be moved to env configuration.
-   - **Status**: **Open** (Tracked in #205)
+   - **Status**: **Fixed** (#205)
 
 ---
 
