@@ -4,6 +4,7 @@ Deadlines are computed here in code (never by the LLM) from the move-in date."""
 import re
 from datetime import date, timedelta
 
+from app.domains import OFFICIAL_DOMAINS
 from app.forms import FORM_FILES
 from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
@@ -11,13 +12,6 @@ from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse,
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
 ANMELDUNG_QUERY = "Anmeldung Wohnung {city} Bürgeramt Unterlagen Frist offizielle Seite"
-FEDERAL_DOMAINS = [
-    "verwaltung.bund.de", "id.bund.de", "fimportal.de", "gesetze-im-internet.de",
-    "arbeitsagentur.de", "familienportal.de", "bmfsfj.de", "bzst.de", "elster.de",
-    "rundfunkbeitrag.de", "bafög.de", "bafoeg-digital.de", "xn--bafg-7qa.de",
-    "l-bank.de", "ms.niedersachsen.de", "brandenburg.de", "schleswig-holstein.de",
-    "regierung-mv.de", "fs.egov.sachsen.de"
-]
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
     "berlin": ["service.berlin.de", "berlin.de"],
     "münchen": ["stadt.muenchen.de", "muenchen.de"],
@@ -43,7 +37,7 @@ def city_key(city: str) -> str:
 
 def city_domains(city: str) -> list[str] | None:
     """Return official city and federal domains to restrict search to official sources only."""
-    return CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
+    return OFFICIAL_DOMAINS
 
 
 def city_name(city: str) -> str:

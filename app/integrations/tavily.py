@@ -13,6 +13,7 @@ import httpx
 from pydantic import BaseModel
 
 from app.config import TIMEOUT_S, IntegrationError, allow_stubs, key_mode, require
+from app.domains import OFFICIAL_DOMAINS
 from app.integrations import stub_data
 
 log = logging.getLogger(__name__)
@@ -69,18 +70,6 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     ]
     return pages[:max_results]
 
-
-OFFICIAL_DOMAINS = [
-    "verwaltung.bund.de", "id.bund.de", "fimportal.de", "gesetze-im-internet.de",
-    "arbeitsagentur.de", "familienportal.de", "bmfsfj.de", "bzst.de", "elster.de",
-    "rundfunkbeitrag.de", "bafög.de", "bafoeg-digital.de",
-    "service.berlin.de", "berlin.de", "stadt.muenchen.de", "muenchen.de",
-    "hamburg.de", "fhh1.hamburg.de", "stadt-koeln.de", "frankfurt.de", "bonn.de",
-    "dortmund.de", "karlsruhe.de", "stadt-muenster.de",
-    "l-bank.de", "ms.niedersachsen.de", "brandenburg.de", "schleswig-holstein.de",
-    "regierung-mv.de", "fs.egov.sachsen.de", "dresden.de", "buergerservice.bremen.de",
-    "bielefeld.de", "xn--bafg-7qa.de"
-]
 
 def is_official(url: str) -> bool:
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0].lower()
