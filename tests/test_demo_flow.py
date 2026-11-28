@@ -12,12 +12,15 @@ DEMO = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case.json")
 
 
 def test_health_reports_modes(client, monkeypatch):
+    from app.integrations import gemini
+
     monkeypatch.delenv("APP_SECRET", raising=False)
     monkeypatch.delenv("PUBLIC_BASE_URL", raising=False)
     
     r = client.get("/api/health").json()
     assert r["status"] == "ok"
     assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage"}
+    assert r["gemini_model"] == gemini.MODEL
     
     assert r["config"]["app_secret"] == "random (APP_SECRET missing)"
     assert r["config"]["public_base_url"] == "missing"

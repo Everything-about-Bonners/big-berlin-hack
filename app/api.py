@@ -8,7 +8,7 @@ from fastapi.responses import Response
 
 from app import agent, auth, config, forms
 from app.forms import preview as fp
-from app.integrations import clickhouse, gradium, vonage
+from app.integrations import clickhouse, gemini, gradium, vonage
 from app.models import (
     AskRequest,
     AskResponse,
@@ -20,6 +20,7 @@ from app.models import (
     FormSchema,
     FormSubmit,
     FunnelMetrics,
+    HealthResponse,
     NextStep,
     Situation,
     Source,
@@ -48,13 +49,14 @@ def _token(authorization: str | None) -> str | None:
     return authorization.removeprefix("Bearer ").strip() if authorization else None
 
 
-@router.get("/health")
-def health() -> dict:
-    return {
-        "status": "ok",
-        "integrations": {**agent.integration_modes(), "vonage": vonage.mode()},
-        "config": config.readiness(),
-    }
+@router.get("/health", response_model=HealthResponse)
+def health() -> HealthResponse:
+    return HealthResponse(
+        status="ok",
+        integrations={**agent.integration_modes(), "vonage": vonage.mode()},
+        config=config.readiness(),
+        gemini_model=gemini.MODEL,
+    )
 
 
 @router.get("/metrics/funnel", response_model=FunnelMetrics)
