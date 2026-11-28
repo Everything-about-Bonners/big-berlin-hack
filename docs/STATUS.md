@@ -1,4 +1,5 @@
 # Status
+- Sat 17:24 #193 #189: Fix 503 error on POST /api/voice/stt
 - Sat 17:23 #125 #118: Add integration tests for multi-service chat capabilities
 - Sat 17:20 #128 #123: Head: backlog triage — dedupe multi-service issues, close fixed issues, record scope decision
 - Sat 17:19 #187 #166: Aikido MCP: Scan codebase and create GitHub security issues
