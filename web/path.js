@@ -111,7 +111,7 @@ function buildSteps(r) {
   const steps = [];
   layers.forEach((layer, li) => layer.forEach((n, j) => {
     const k = layer.length, off = j - (k - 1) / 2;
-    const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.07 : 0.06) : 0; // gentle zig-zag: near-straight edges clear the labels
+    const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.12 : 0.12) : 0; // gentle zig-zag: near-straight edges clear the labels
     steps.push({ ...n, r: RADIUS[n.type], t: li / (L - 1), wy: 0.5 + zig + off * Math.min(0.4, 0.8 / k),
       // narrow strip: single steps criss-cross left/right so a straight path stays spread out
       nx: k === 1 && li > 0 && li < L - 1 ? (li % 2 ? 0.28 : 0.72) : 0.5 + off * Math.min(0.46, 0.9 / k), deps: li ? layers[li - 1].map((p) => p.id) : [] });
