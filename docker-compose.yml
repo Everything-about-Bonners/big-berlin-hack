@@ -1,23 +1,37 @@
+# Blue/green (scripts/deploy.sh): "app" (blue) on 127.0.0.1:8000 is the live container at rest; "app-green" on
+# :8001 runs only during a deploy (profile "green"). Caddy proxies to both (lb_policy first, health check on
+# /api/ready), so traffic always goes to a ready container and a deploy never drops requests.
+x-app: &app
+  image: bureaucat:latest
+  restart: unless-stopped
+  env_file:
+    - path: /etc/bbh/app.env
+      required: false
+  # Hardening: non-root (Dockerfile), no privilege escalation, no Linux capabilities,
+  # read-only root fs. The app only writes to /tmp (PDFs are rendered in memory).
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  volumes:
+    - /srv/bbh/appconfig:/srv/app/config:ro   # live settings from the team app admin section
+  mem_limit: 1g          # 3 uvicorn workers (WEB_CONCURRENCY in the Dockerfile)
+  pids_limit: 256
+  stop_grace_period: 60s # uvicorn finishes in-flight answers on SIGTERM
+
 services:
   app:
+    <<: *app
     build: .
-    image: bureaucat:latest
-    restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:8000"   # Caddy on the VM proxies https://35-234-86-120.sslip.io -> here
-    env_file:
-      - path: /etc/bbh/app.env
-        required: false
-    # Hardening: non-root (Dockerfile), no privilege escalation, no Linux capabilities,
-    # read-only root fs. The app only writes to /tmp (PDFs are rendered in memory).
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    read_only: true
-    tmpfs:
-      - /tmp:size=64m
-    volumes:
-      - /srv/bbh/appconfig:/srv/app/config:ro   # live settings from the team app admin section
-    mem_limit: 512m
-    pids_limit: 256
+      - "127.0.0.1:${BLUE_PORT:-8000}:8000"   # Caddy on the VM proxies https://35-234-86-120.sslip.io -> here
+  app-green:
+    <<: *app
+    profiles: ["green"]
+    environment:
+      REMINDERS_ENABLED: "0"   # temporary container: the blue one sends the SMS reminders
+    ports:
+      - "127.0.0.1:${GREEN_PORT:-8001}:8000"
