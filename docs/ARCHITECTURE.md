@@ -26,7 +26,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Reminder worker | `app/reminders.py` (new) | lane:core | Background loop: due reminders → Vonage SMS |
 | Form library | `app/forms/` (`library/`, `schemas/`, `filler.py`, `preview.py`) | lane:core | real official city PDFs, filled from one canonical schema per service (see "Form library") |
 | Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify |
-| Frontend | `web/` (`index.html`, `app.js`, `style.css`, new pages) | lane:experience | Calls only the contracts below |
+| Frontend | `web/` (`index.html` + `path.js`/`path.css` = main page; `app.js` shared helpers + case page; `style.css` case page) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
 | Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
 | Demo data + simulator | `fixtures/` | lane:proof | Invented people only |
