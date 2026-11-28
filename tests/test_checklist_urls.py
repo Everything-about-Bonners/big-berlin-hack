@@ -41,6 +41,9 @@ def test_checklist_sources_are_official_and_dated(client):
         assert _is_official(source["url"]), f"{source['url']} is not on an official domain: {OFFICIAL_DOMAINS}"
 
 
+RATE_LIMITED = {429, 503}
+
+
 def test_checklist_urls_answer_200(client):
     urls = sorted({s["url"] for s in _checklist_sources(client)})
     statuses, unreachable = {}, {}
@@ -50,6 +53,10 @@ def test_checklist_urls_answer_200(client):
                 resp = http.head(url)
                 if resp.status_code != 200:  # some servers reject HEAD; GET is the real test
                     resp = http.get(url)
+                if resp.status_code in RATE_LIMITED:
+                    # Rate limiting (429/503 from CI runners) says nothing about the page existing.
+                    unreachable[url] = f"HTTP {resp.status_code} (rate limited)"
+                    continue
                 statuses[url] = resp.status_code
             except httpx.HTTPError as exc:
                 unreachable[url] = f"{type(exc).__name__}: {exc}"
