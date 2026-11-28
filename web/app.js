@@ -399,6 +399,14 @@ if ($("case-app")) {
     }
   }));
 
+  const qaInput = $("case-qa-input");
+  const qaBtn = $("case-qa-btn");
+  if (qaInput && qaBtn) {
+    qaInput.addEventListener("input", () => {
+      qaBtn.disabled = !qaInput.value.trim();
+    });
+  }
+
   $("case-qa-form").addEventListener("submit", guarded(async (ev) => {
     const input = $("case-qa-input");
     const question = input.value.trim();
@@ -406,24 +414,30 @@ if ($("case-app")) {
     const btn = $("case-qa-btn");
     btn.disabled = true;
 
+    const widget = $("case-qa-widget");
+    if (widget) widget.classList.add("expanded");
+
     const hist = $("case-qa-history");
-    const qEl = el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${question}`);
-    const aEl = el("div", { class: "hint qa-loading", style: "margin-bottom: 1rem;" });
+    const qEl = el("div", { class: "bc-chat-msg user" }, question);
+    const aEl = el("div", { class: "bc-chat-msg ai qa-loading" });
     const spinner = el("div", { class: "inline-spinner" });
-    const thinking = el("span", {}, "Agent is thinking...");
+    const thinking = el("span", { style: "color: var(--muted); font-size: 14px;" }, "Agent is thinking...");
     aEl.appendChild(spinner);
     aEl.appendChild(thinking);
     hist.appendChild(qEl);
     hist.appendChild(aEl);
+    hist.scrollTop = hist.scrollHeight;
 
     try {
       const r = await api(`/api/cases/${state.caseId}/followup`, {
         method: "POST",
         body: JSON.stringify({ message: question }),
       });
-      aEl.classList.remove("hint", "qa-loading");
-      aEl.textContent = `A: ${r.answer}`;
+      aEl.classList.remove("qa-loading");
+      aEl.textContent = r.answer;
       input.value = ""; // only clear on success so a failed question isn't lost
+      input.dispatchEvent(new Event("input"));
+      hist.scrollTop = hist.scrollHeight;
 
       const items = r.new_checklist_items || [];
       const list = $("case-checklist");
@@ -454,14 +468,20 @@ if ($("case-app")) {
     $("case-checklist").replaceChildren(...renderJourneyNodes(c.checklist));
 
     const hist = $("case-qa-history");
+    const widget = $("case-qa-widget");
     if (hist) {
-      hist.replaceChildren(...(c.history || []).map(msg => {
+      const msgs = c.history || [];
+      hist.replaceChildren(...msgs.map(msg => {
         if (msg.role === 'user') {
-          return el("div", { style: "margin-bottom: 0.5rem;" }, `Q: ${msg.text}`);
+          return el("div", { class: "bc-chat-msg user" }, msg.text);
         } else {
-          return el("div", { style: "margin-bottom: 1rem;" }, `A: ${msg.text}`);
+          return el("div", { class: "bc-chat-msg ai" }, msg.text);
         }
       }));
+      if (msgs.length > 0 && widget) {
+        widget.classList.add("expanded");
+      }
+      hist.scrollTop = hist.scrollHeight;
     }
 
     $("case-reminders").className = "reminder-list";
