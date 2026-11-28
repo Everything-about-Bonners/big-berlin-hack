@@ -1,0 +1,142 @@
+[
+  {
+    "id": "berlin_anmeldung",
+    "passed": true,
+    "feedback": "The agent provided accurate information for registering a residence in Berlin. All links used belong to allowed government domains (service.berlin.de), required documents like the Wohnungsgeberbest\u00e4tigung are correctly named, prerequisites are listed in the logical order, and the steps accurately reflect official procedures.",
+    "question": "Hi, I just moved to Berlin from Italy. How do I register my new address?",
+    "lane": "core"
+  },
+  {
+    "id": "munich_kindergeld",
+    "passed": true,
+    "feedback": "The response accurately follows all guidelines in amtshelfer.md: facts and deadlines (6 months retroactive for Kindergeld) are correct, proper form names (Wohnungsgeberbest\u00e4tigung, KG 1, Anlage Kind) are used, logical step order is preserved, local context for Munich is respected, and all source URLs belong strictly to the allowed domain list.",
+    "question": "Hallo, ich bin nach M\u00fcnchen gezogen und habe ein Baby bekommen. Wie beantrage ich Kindergeld?",
+    "lane": "core"
+  },
+  {
+    "id": "hamburg_wohngeld",
+    "passed": true,
+    "feedback": "The response accurately addresses applying for Wohngeld in Hamburg, uses official links matching the domain allowlist (hamburg.de, fhh1.hamburg.de, verwaltung.bund.de), maintains correct prerequisite ordering, and correctly notes the timing rules for Wohngeld.",
+    "question": "Merhaba, Hamburg'da ya\u015f\u0131yorum ve kiram \u00e7ok y\u00fcksek. Wohngeld (kira yard\u0131m\u0131) i\u00e7in nas\u0131l ba\u015fvurabilirim?",
+    "lane": "core"
+  },
+  {
+    "id": "cologne_elterngeld",
+    "passed": true,
+    "feedback": "The answer accurately follows all guidelines in amtshelfer.md: it uses official domains from the allowlist (stadt-koeln.de), correctly specifies the 3-month retroactive limit for Elterngeld, uses proper form names, maintains correct ordering (registration/birth certificate prior to applying), and adheres to the Cologne context.",
+    "question": "\u041f\u0440\u0438\u0432\u0456\u0442, \u043c\u0438 \u043e\u0447\u0456\u043a\u0443\u0454\u043c\u043e \u0434\u0438\u0442\u0438\u043d\u0443 \u0432 \u041a\u0435\u043b\u044c\u043d\u0456. \u042f\u043a\u0456 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0438 \u043f\u043e\u0442\u0440\u0456\u0431\u043d\u0456 \u0434\u043b\u044f \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u043d\u044f Elterngeld?",
+    "lane": "core"
+  },
+  {
+    "id": "leipzig_bank_account",
+    "passed": false,
+    "feedback": "The user asked how to open a blocked bank account (Sperrkonto) for a student, but the agent provided information and steps for opening a basic bank account (Basiskonto) under the Payment Accounts Act (ZKG), which is a different financial product and does not fulfill the blocked account requirement.",
+    "question": "I am a student in Leipzig and I need to open a blocked bank account. Where can I do that?",
+    "lane": "core"
+  },
+  {
+    "id": "berlin_residence_permit",
+    "passed": true,
+    "feedback": "The answer provides accurate information adhering to Berlin residence permit processes, uses only official URLs from the domain allowlist (service.berlin.de), presents prerequisites in the correct sequence, and contains no invented requirements or non-compliant domain links.",
+    "question": "Berlin'de \u00e7al\u0131\u015fma iznim bitmek \u00fczere. Oturum iznimi nas\u0131l uzatabilirim?",
+    "lane": "core"
+  },
+  {
+    "id": "munich_tax_id",
+    "passed": true,
+    "feedback": "The answer accurately follows all facts and constraints: registration deadline is 14 days, the landlord confirmation (Wohnungsgeberbest\u00e4tigung) is listed as a prerequisite before registration, Munich-specific official links from the allowlist domain (stadt.muenchen.de) are used, and the process of automatic Steuer-ID generation via BZSt post-registration is correctly explained.",
+    "question": "\u042f \u0449\u043e\u0439\u043d\u043e \u043f\u0440\u0438\u0431\u0443\u0432 \u0434\u043e \u041c\u044e\u043d\u0445\u0435\u043d\u0430, \u0456 \u043c\u0435\u043d\u0456 \u043f\u043e\u0442\u0440\u0456\u0431\u0435\u043d \u043f\u043e\u0434\u0430\u0442\u043a\u043e\u0432\u0438\u0439 \u043d\u043e\u043c\u0435\u0440 (Steuer-ID) \u0434\u043b\u044f \u0440\u043e\u0431\u043e\u0442\u0438. \u042f\u043a \u0439\u043e\u0433\u043e \u043e\u0442\u0440\u0438\u043c\u0430\u0442\u0438?",
+    "lane": "core"
+  },
+  {
+    "id": "hamburg_rundfunkbeitrag",
+    "passed": true,
+    "feedback": "The AI agent correctly addresses the user's question regarding Rundfunkbeitrag exemption for BAf\u00f6G recipients, provides accurate information, maintains the Hamburg city context, ensures logical task ordering, and uses valid official links strictly from the allowed domains list.",
+    "question": "Guten Tag, ich habe einen Brief vom Beitragsservice bekommen. Muss ich in Hamburg den Rundfunkbeitrag zahlen, wenn ich BAf\u00f6G bekomme?",
+    "lane": "core"
+  },
+  {
+    "id": "cologne_anmeldung",
+    "passed": false,
+    "feedback": "The answer mixes sources from Berlin (service.berlin.de) for an inquiry specifically about registration in Cologne (K\u00f6ln), violating the requirement to stick to the relevant city/state.",
+    "question": "K\u00f6ln'de yeni bir eve ta\u015f\u0131nd\u0131m ama ev sahibi onay\u0131 (Wohnungsgeberbest\u00e4tigung) yok. \u0130kametgah\u0131m\u0131 nas\u0131l alabilirim?",
+    "lane": "core"
+  },
+  {
+    "id": "leipzig_kindergeld",
+    "passed": false,
+    "feedback": "The answer includes a source for the Berlin-Brandenburg Familienkasse, which contradicts the specified city of Leipzig in Saxony.",
+    "question": "Can I claim Kindergeld retroactively if I have been living in Leipzig for 6 months?",
+    "lane": "core"
+  },
+  {
+    "id": "berlin_wohngeld",
+    "passed": true,
+    "feedback": "The AI agent's answer complies with all specified rules: it uses official government links from the allowlist (service.berlin.de, fimportal.de), correctly specifies the timeline and requirements for Berlin, orders prerequisites logically (address registration before applying), and adheres to the facts provided.",
+    "question": "Wo finde ich den Wohngeldrechner f\u00fcr Berlin und welche Nachweise muss ich einreichen?",
+    "lane": "core"
+  },
+  {
+    "id": "munich_elterngeld",
+    "passed": true,
+    "feedback": "The agent correctly acknowledges that specific information on splitting Elterngeld months is not available in the provided facts. It also correctly references residence registration facts for Munich, including the Wohnungsgeberbest\u00e4tigung and automatic deregistration, while using an official domain from the allowlist.",
+    "question": "My wife and I both work in Munich. Can we split the Elterngeld months? How does that work?",
+    "lane": "core"
+  },
+  {
+    "id": "hamburg_bank_account",
+    "passed": true,
+    "feedback": " The response accurately addresses the user's question about opening a bank account in Hamburg, correctly highlights the need for registration or the alternative of a Basiskonto, respects city context, and uses only allowed government domain URLs.",
+    "question": "Ich m\u00f6chte in Hamburg ein kostenloses Girokonto er\u00f6ffnen, habe aber noch keine Meldebescheinigung. Geht das?",
+    "lane": "core"
+  },
+  {
+    "id": "cologne_residence_permit",
+    "passed": true,
+    "feedback": "The answer accurately addresses the user's question regarding residence permit extension in Cologne. All provided links use official government domains (stadt-koeln.de) present in the allowlist, prerequisites (registration) are properly ordered before application, and legal specifics (\u00a7 81 Abs. 4 AufenthG) are correctly cited.",
+    "question": "\u042f \u0431\u0456\u0436\u0435\u043d\u0435\u0446\u044c \u0437 \u0423\u043a\u0440\u0430\u0457\u043d\u0438 \u0432 \u041a\u0435\u043b\u044c\u043d\u0456. \u041a\u043e\u043b\u0438 \u043c\u0435\u043d\u0456 \u043f\u043e\u0442\u0440\u0456\u0431\u043d\u043e \u043f\u0440\u043e\u0434\u043e\u0432\u0436\u0443\u0432\u0430\u0442\u0438 \u043c\u0456\u0439 \u0434\u043e\u0437\u0432\u0456\u043b \u043d\u0430 \u043f\u0440\u043e\u0436\u0438\u0432\u0430\u043d\u043d\u044f (Aufenthaltstitel)?",
+    "lane": "core"
+  },
+  {
+    "id": "leipzig_tax_id",
+    "passed": true,
+    "feedback": "The answer provides accurate instructions for re-requesting a missing tax ID (Steuer-ID) via BZSt, uses valid official links matching the allowlist (bzst.de), and presents logical steps without inventing requirements.",
+    "question": "Leipzig'de Anmeldung yapt\u0131m ama vergi numaram (Steuer-ID) hala gelmedi. Ne yapmal\u0131y\u0131m?",
+    "lane": "core"
+  },
+  {
+    "id": "berlin_rundfunkbeitrag",
+    "passed": false,
+    "feedback": "The answer fails to address the user's question. It provides a placeholder/summary line instead of explaining that the Rundfunkbeitrag is paid per household and that they do not need to pay separately if a flatmate is already paying for the residence.",
+    "question": "I live in a WG in Berlin and my flatmate already pays the TV tax. Do I still need to pay it?",
+    "lane": "core"
+  },
+  {
+    "id": "munich_anmeldung",
+    "passed": false,
+    "feedback": "The response includes sources and appointment instructions for Berlin (service.berlin.de) despite the question being specifically about registration in Munich.",
+    "question": "\u042f\u043a \u0448\u0432\u0438\u0434\u043a\u043e \u043c\u0435\u043d\u0456 \u043f\u043e\u0442\u0440\u0456\u0431\u043d\u043e \u0437\u0430\u0440\u0435\u0454\u0441\u0442\u0440\u0443\u0432\u0430\u0442\u0438\u0441\u044f \u043f\u0456\u0441\u043b\u044f \u043f\u0435\u0440\u0435\u0457\u0437\u0434\u0443 \u0434\u043e \u041c\u044e\u043d\u0445\u0435\u043d\u0430? \u0427\u0438 \u043c\u043e\u0436\u0443 \u044f \u0437\u0440\u043e\u0431\u0438\u0442\u0438 \u0446\u0435 \u043e\u043d\u043b\u0430\u0439\u043d?",
+    "lane": "core"
+  },
+  {
+    "id": "hamburg_kindergeld",
+    "passed": true,
+    "feedback": "The AI agent correctly answered the question in Turkish as requested, accurately cited the 6-month retroactive rule for Kindergeld, referenced proper forms (KG1, Anlage Kind), used Hamburg-specific links for registration matching the domain allowlist, ordered the checklist steps logically, and contained no invalid links or invented facts.",
+    "question": "\u00c7ocu\u011fum T\u00fcrkiye'de ya\u015f\u0131yor ama ben Hamburg'da \u00e7al\u0131\u015f\u0131yorum. Kindergeld alabilir miyim?",
+    "lane": "core"
+  },
+  {
+    "id": "cologne_wohngeld",
+    "passed": true,
+    "feedback": "The AI agent's response adheres to all criteria: it correctly states facts about Wohngeld (granted from the 1st of the month of application, requirement of Vermieterbescheinigung), references official allowlisted domains (stadt-koeln.de and verwaltung.bund.de), respects the city context (Cologne), and structures the checklist in a logical order.",
+    "question": "I am a freelancer in Cologne. Am I eligible for housing benefit (Wohngeld)?",
+    "lane": "core"
+  },
+  {
+    "id": "leipzig_elterngeld",
+    "passed": true,
+    "feedback": "The answer accurately states the retroactive payment limit of 3 months for Elterngeld, uses only official allowed domains (familienportal.de), and follows a logical order of steps.",
+    "question": "Ich bin alleinerziehend in Leipzig. Habe ich Anspruch auf zus\u00e4tzliche Elterngeld-Monate?",
+    "lane": "core"
+  }
+]

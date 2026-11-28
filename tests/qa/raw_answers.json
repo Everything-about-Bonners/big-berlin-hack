@@ -1,196 +1,1735 @@
 [
   {
-    "persona_id": "persona_1",
-    "request": {
-      "message": "I moved from Bonn to Berlin. How do I register?",
-      "move_in_date": "2026-11-20"
-    },
+    "id": "berlin_anmeldung",
+    "question": "Hi, I just moved to Berlin from Italy. How do I register my new address?",
+    "city": "Berlin",
+    "service": "Anmeldung",
     "status_code": 200,
-    "response": {
-      "case_id": "314e3fece80f",
-      "situation": {
-        "service": "anmeldung",
-        "topic": "Register address",
-        "from_city": "Bonn",
-        "from_country": "Germany",
-        "to_city": "Berlin",
-        "city_assumed": false,
-        "move_in_date": "2026-11-20",
-        "people": 1,
-        "language": "en"
+    "answer": "To register a new residence, you must complete the process either online or in person at a local authority office. Ensure you prepare the necessary documents and complete the registration within the required timeframe after moving in.",
+    "checklist": [
+      {
+        "id": "landlord",
+        "title": "Obtain confirmation from your housing provider",
+        "detail": "Get the confirmation of move-in (Einzugs-Bestätigung / Wohnungs-Geber-Bestätigung) from your landlord or housing provider.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
       },
-      "answer": "To register a residence for 1 person in Berlin, obtain your move-in confirmation, complete the registration form, and submit your application online via BundID or in person at a Bürgeramt within 14 days of moving in.",
-      "checklist": [
-        {
-          "id": "landlord",
-          "title": "Get the confirmation from your housing provider",
-          "detail": "You need to obtain a confirmation of move-in (Einzugs-Bestätigung / Wohnungsgeberbestätigung) from your landlord or housing provider.",
-          "due": "2026-12-04",
-          "due_label": "by 4 Dec",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "register",
-          "title": "Register your main residence in Berlin",
-          "detail": "Complete your registration within 14 days of moving in. You can apply online using a BundID account or in person by booking an appointment at any Bürgeramt in Berlin.",
-          "due": "2026-12-04",
-          "due_label": "by 4 Dec",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            },
-            {
-              "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - послуги - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686/standort/122304",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "appointment",
-          "title": "Book a Bürgeramt appointment (or call 115)",
-          "detail": "Appointments go fast; book as early as possible.",
-          "due": null,
-          "due_label": "now",
-          "sources": [
-            {
-              "title": "Termin buchen – Service Berlin",
-              "url": "https://service.berlin.de/terminvereinbarung",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "bring",
-          "title": "Bring passport/ID, the form and the landlord confirmation",
-          "detail": "Every person moving in must be registered.",
-          "due": null,
-          "due_label": "on the day",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        }
-      ],
-      "form_id": "berlin-anmeldung",
-      "mode": {
-        "gemini": "cached",
-        "tavily": "cached",
-        "clickhouse": "live"
+      {
+        "id": "prepare-docs",
+        "title": "Prepare required forms and proof of identity",
+        "detail": "Fill out the registration form (Anmelde-Formular) and gather your proof of identity. If you send a representative, you must also provide them with a signed written power of attorney (Vollmacht).",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "register",
+        "title": "Register your address",
+        "detail": "Book an appointment at a local Bürgeramt to attend in person (or send a representative), or complete the registration online using a BundID account if eligible.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "appointment",
+        "title": "Book a Bürgeramt appointment (or call 115)",
+        "detail": "Appointments go fast; book as early as possible.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Termin buchen – Service Berlin",
+            "url": "https://service.berlin.de/terminvereinbarung",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "bring",
+        "title": "Bring passport/ID, the form and the landlord confirmation",
+        "detail": "Every person moving in must be registered.",
+        "due": null,
+        "due_label": "on the day",
+        "sources": [
+          {
+            "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
       }
+    ],
+    "situation": {
+      "service": "anmeldung",
+      "topic": "register new address",
+      "from_city": "Italy",
+      "from_country": "Italy",
+      "to_city": "Berlin",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "en"
     }
   },
   {
-    "persona_id": "persona_2",
-    "request": {
-      "message": "Hello, I just moved to Berlin from Munich and need to do the Anmeldung. What do I need?",
-      "move_in_date": "2026-11-25"
-    },
+    "id": "munich_kindergeld",
+    "question": "Hallo, ich bin nach München gezogen und habe ein Baby bekommen. Wie beantrage ich Kindergeld?",
+    "city": "Munich",
+    "service": "Kindergeld",
     "status_code": 200,
-    "response": {
-      "case_id": "8107e2391349",
-      "situation": {
-        "service": "anmeldung",
-        "topic": "register address Anmeldung",
-        "from_city": "Munich",
-        "from_country": "Germany",
-        "to_city": "Berlin",
-        "city_assumed": false,
-        "move_in_date": "2026-11-25",
-        "people": 1,
-        "language": "en"
+    "answer": "Um Kindergeld für ein neugeborenes Kind zu beantragen, müssen Sie Ihren Wohnsitz registrieren, die erforderlichen Steuer-IDs bereithalten und den Antrag online oder per Post bei der zuständigen Familienkasse einreichen. Beachten Sie, dass Kindergeld nur für maximal 6 Monate rückwirkend ab dem Antragsmonat ausgezahlt wird.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Für die Beantragung von Leistungen und die Zuweisung der Steuer-ID ist eine Wohnsitzanmeldung erforderlich. Vorzulegen sind Ausweisdokumente sowie die Wohnungsgeberbestätigung. Eine Abmeldung am alten Wohnort ist nicht nötig.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
       },
-      "answer": "To register a residence for 1 person in Berlin, obtain your move-in confirmation, complete the registration form, and submit your application online via BundID or in person at a Bürgeramt within 14 days of moving in.",
-      "checklist": [
-        {
-          "id": "landlord",
-          "title": "Get the confirmation from your housing provider",
-          "detail": "You need to obtain a confirmation of move-in (Einzugs-Bestätigung / Wohnungsgeberbestätigung) from your landlord or housing provider.",
-          "due": "2026-12-09",
-          "due_label": "by 9 Dec",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "register",
-          "title": "Register your main residence in Berlin",
-          "detail": "Complete your registration within 14 days of moving in. You can apply online using a BundID account or in person by booking an appointment at any Bürgeramt in Berlin.",
-          "due": "2026-12-09",
-          "due_label": "by 9 Dec",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            },
-            {
-              "title": "Wohnsitz - Alleinige Wohnung oder Hauptwohnung anmelden - послуги - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686/standort/122304",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "appointment",
-          "title": "Book a Bürgeramt appointment (or call 115)",
-          "detail": "Appointments go fast; book as early as possible.",
-          "due": null,
-          "due_label": "now",
-          "sources": [
-            {
-              "title": "Termin buchen – Service Berlin",
-              "url": "https://service.berlin.de/terminvereinbarung",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        },
-        {
-          "id": "bring",
-          "title": "Bring passport/ID, the form and the landlord confirmation",
-          "detail": "Every person moving in must be registered.",
-          "due": null,
-          "due_label": "on the day",
-          "sources": [
-            {
-              "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
-              "url": "https://service.berlin.de/dienstleistung/120686",
-              "as_of": "2026-11-28",
-              "official": true
-            }
-          ]
-        }
-      ],
-      "form_id": "berlin-anmeldung",
-      "mode": {
-        "gemini": "cached",
-        "tavily": "cached",
-        "clickhouse": "live"
+      {
+        "id": "prepare",
+        "title": "Steuer-IDs und Unterlagen vorbereiten",
+        "detail": "Für den Antrag benötigen Sie Ihre eigene Steuer-ID sowie die Steuer-ID Ihres neugeborenen Kindes. Das BZSt versendet nach der Geburt automatisch ein Schreiben mit der Steuer-ID des Kindes und Zugangsdaten. Eine Geburtsbescheinigung ist bei in Deutschland geborenen Kindern meist nur auf Anfrage vorzulegen.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Antrag auf Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Merkblatt Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg2-merkblattkindergeld_ba034475.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "eServices der Familienkasse | Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Kindergeldantrag einreichen",
+        "detail": "paid retroactively only 6 months before the month the application arrives. Reichen Sie den Antrag (KG 1) und die Anlage Kind elektronisch über das BA-Portal / BundID ein oder senden Sie die ausgedruckten und unterschriebenen Formulardokumente per Post an die für Ihren Wohnort zuständige Familienkasse. Eine Beantragung per E-Mail oder Telefon ist nicht möglich.",
+        "due": null,
+        "due_label": "within 6 months",
+        "sources": [
+          {
+            "title": "Antrag auf Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Merkblatt Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg2-merkblattkindergeld_ba034475.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "eServices der Familienkasse | Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "title": "Fristen beachten und Angaben aktuell halten",
+        "detail": "Beachten Sie, dass das Kindergeld rückwirkend nur für die letzten 6 Monate vor dem Monat des Antragseingangs ausgezahlt wird. Nach der Antragstellung können Sie Adress- oder Bankdaten online im BA-Portal anpassen.",
+        "due": null,
+        "due_label": "after",
+        "sources": [
+          {
+            "title": "eServices der Familienkasse | Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
       }
+    ],
+    "situation": {
+      "service": "kindergeld",
+      "topic": "Apply for Kindergeld after having a baby",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "München",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "de"
+    }
+  },
+  {
+    "id": "hamburg_wohngeld",
+    "question": "Merhaba, Hamburg'da yaşıyorum ve kiram çok yüksek. Wohngeld (kira yardımı) için nasıl başvurabilirim?",
+    "city": "Hamburg",
+    "service": "Wohngeld",
+    "status_code": 200,
+    "answer": "Hamburg'da Wohngeld (kira yardımı) başvurusunda bulunabilirsiniz. Hak kazanıp kazanamayacağınız ve yardımın miktarı; hane halkı sayınıza, toplam gelirinize ve kiranızın üst sınırına bağlıdır. Başvurunuzu yapabilmek için gerekli belgeleri hazırlayıp formu teslim etmeniz gerekir.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "Adresiniz henüz kayıtlı değilse: Önce ikametgah kaydınızı yapın",
+        "detail": "Kural olarak Wohngeld makamlarının nüfus kayıt sistemine erişimi vardır, ancak kayıt olumsuz çıkarsa Meldebescheinigung talep edilebilir. Yeni bir eve taşındıysanız kayıt zorunludur.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Anmeldung der alleinigen Wohnung oder der Hauptwohnung - City Einwohnerangelegenheiten - hamburg.de",
+            "url": "https://www.hamburg.de/service/info/111202484",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeld FAQ 1 INHALT - Dokumente hamburg.de",
+            "url": "https://dokumente.hamburg.de/resource/blob/1119072/a7e7b17a140eaded8e349929f9fe3ea1/dl-wohngeld-faq-data.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare_docs",
+        "title": "Gerekli belgeleri hazırlayın",
+        "detail": "Kimlik veya pasaport/oturum izni, kira sözleşmesi (taraflar, kira dökümü ve imzaların bulunduğu sayfalar), son kira ödemesinin kanıtı (örn. banka dekontu), son soğuk su faturası (Hamburg Wasser) ve gelir belgelerini hazırlayın.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohngeld FAQ 1 INHALT - Dokumente hamburg.de",
+            "url": "https://dokumente.hamburg.de/resource/blob/1119072/a7e7b17a140eaded8e349929f9fe3ea1/dl-wohngeld-faq-data.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeldantrag für den Mietzuschuss - Hamburg.de",
+            "url": "https://fhh1.hamburg.de/Dibis/vordr/Wohngeldantrag_bei_Mietzuschuss_HH.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Wohngeld başvuru formunu doldurun ve imzalayın",
+        "detail": "paid only from the month you apply (not retroactively). Mietzuschuss başvuru formunu tam olarak doldurup imzalayarak hazırladığınız belgelerle birlikte Wohngeld makamına sunun. Ek belgelerinizi PDF formatında iletmeniz sürecin hızlı ilerlemesini sağlar.",
+        "due": null,
+        "due_label": "this month",
+        "sources": [
+          {
+            "title": "Wohngeldantrag für den Mietzuschuss - Hamburg.de",
+            "url": "https://fhh1.hamburg.de/Dibis/vordr/Wohngeldantrag_bei_Mietzuschuss_HH.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeld FAQ 1 INHALT - Dokumente hamburg.de",
+            "url": "https://dokumente.hamburg.de/resource/blob/1119072/a7e7b17a140eaded8e349929f9fe3ea1/dl-wohngeld-faq-data.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "after_submit",
+        "title": "Sonucu bekleyin ve değişiklikleri bildirin",
+        "detail": "paid only from the month you apply (not retroactively). Başvurunuz incelendikten sonra Wohngeld hakkı ve miktarı karara bağlanır. Başvuru sürecinde veya sonrasında gelir veya kira durumunuzda bir değişiklik olursa bunu derhal yetkili makama bildirmelisiniz.",
+        "due": null,
+        "due_label": "this month",
+        "sources": [
+          {
+            "title": "Bundesportal | Wohngeld; Beantragung eines Miet- oder Lastenzuschusses",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107023037000/herausgeber/BY-24752/region/097620000000",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeld FAQ 1 INHALT - Dokumente hamburg.de",
+            "url": "https://dokumente.hamburg.de/resource/blob/1119072/a7e7b17a140eaded8e349929f9fe3ea1/dl-wohngeld-faq-data.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "wohngeld",
+      "topic": "apply for Wohngeld in Hamburg",
+      "from_city": "Hamburg",
+      "from_country": "Germany",
+      "to_city": "Hamburg",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "tr"
+    }
+  },
+  {
+    "id": "cologne_elterngeld",
+    "question": "Привіт, ми очікуємо дитину в Кельні. Які документи потрібні для оформлення Elterngeld?",
+    "city": "Cologne",
+    "service": "Elterngeld",
+    "status_code": 200,
+    "answer": "Checklist for preparing and applying for Elterngeld in Cologne, including prerequisite residence registration and required documents.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Register your address in Cologne online or in person at a Kundenzentrum. Ensure you have the Wohnungsgeberbescheinigung from your landlord, as a lease contract is not sufficient.",
+        "due": null,
+        "due_label": "before applying",
+        "sources": [
+          {
+            "title": "Anmeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00415/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "birth-certificate",
+        "title": "Obtain the birth certificate for Elterngeld",
+        "detail": "After the child is born, the registry office issues a fee-free birth certificate specifically intended to be submitted to the Elterngeldstelle.",
+        "due": null,
+        "due_label": "after birth",
+        "sources": [
+          {
+            "title": "Beurkundung von Geburten - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00466/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-documents",
+        "title": "Prepare income proof and documents",
+        "detail": "Gather 12 salary slips from the year prior to birth (or the tax assessment notice/proof of income and expenses from the previous year if receiving income from self-employment), along with the birth certificate.",
+        "due": null,
+        "due_label": "before applying",
+        "sources": [
+          {
+            "title": "Elterngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00793/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Eltern-Geld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/artikel/65180/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Submit the Elterngeld application",
+        "detail": "paid retroactively at most 3 months before application. Apply online (retrieving submission confirmation via BundID postbox) or download the paper form. Both parents must sign the application form (or signature page). Submit it to the Elterngeld-Stelle Köln by post or email as a PDF.",
+        "due": null,
+        "due_label": "within 3 months",
+        "sources": [
+          {
+            "title": "Elterngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00793/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Eltern-Geld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/artikel/65180/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "deadline-notice",
+        "title": "Mind the retroactive payment limit",
+        "detail": "Elterngeld can only be applied for after the birth of the child. Be aware that retroactive payments are only granted for up to 3 months prior to the month the application is received.",
+        "due": null,
+        "due_label": "within 3 months after birth",
+        "sources": [
+          {
+            "title": "Elterngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00793/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "documents needed for Elterngeld",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Cologne",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 2,
+      "language": "uk"
+    }
+  },
+  {
+    "id": "leipzig_bank_account",
+    "question": "I am a student in Leipzig and I need to open a blocked bank account. Where can I do that?",
+    "city": "Leipzig",
+    "service": "bank account",
+    "status_code": 200,
+    "answer": "Information on opening a basic bank account in Germany and the required documents.",
+    "checklist": [
+      {
+        "id": "prepare_documents",
+        "title": "Prepare your identity documents and address details",
+        "detail": "Prepare a valid identity document required by law. If you have a permanent address, you must provide your residential address; if not, a postal address (such as that of relatives, friends, or an advisory center) is sufficient.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Basiskonto - Basiskonto - Bafin",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto.html?nn=160014",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Submit the application form for a basic bank account",
+        "detail": "Obtain and fill out the official application form for a basic bank account (Basiskonto) directly at the bank in person, by post, or on their website. Explicitly request the account as a basic account under the Payment Accounts Act (ZKG).",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Basiskonto - Bafin",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "await_decision",
+        "title": "Wait for the bank to process your application",
+        "detail": "The bank must confirm receipt of your application. Once completely filled out, the bank has ten business days to review your application and offer you a basic account.",
+        "due": null,
+        "due_label": "within 10 business days",
+        "sources": [
+          {
+            "title": "Basiskonto - Bafin",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "bank_account",
+      "topic": "open a blocked bank account",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Leipzig",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "en"
+    }
+  },
+  {
+    "id": "berlin_residence_permit",
+    "question": "Berlin'de çalışma iznim bitmek üzere. Oturum iznimi nasıl uzatabilirim?",
+    "city": "Berlin",
+    "service": "residence permit",
+    "status_code": 200,
+    "answer": "To extend your residence permit for employment in Berlin, you must first ensure your address is registered. You can then prepare the required documents and submit an application to the Berlin Immigration Office.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Make sure your residence in Berlin is registered at the Bürgeramt, as proof of residence is required for residence permit applications.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Residence permit for qualified skilled workers with an academic education - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/329328",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-docs",
+        "title": "Prepare required documents and payment",
+        "detail": "Gather your university degree/evaluation, the completed form 'Erklärung zum Beschäftigungsverhältnis' signed by your employer, proof of residence, and an electronic payment method (Credit card or PayPal). Ensure documents are in PDF, JPG, JPEG, or PNG format.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Residence permit for a freelance employment - Issuance - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/328332",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Residence permit for qualified skilled workers with an academic education - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/329328",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply-online",
+        "title": "Submit the online application",
+        "detail": "Upload your prepared files, pay the service fee, and submit your application online to the Berlin Immigration Office.",
+        "due": null,
+        "due_label": "before current permit expires",
+        "sources": [
+          {
+            "title": "Residence permit for qualified skilled workers with an academic education - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/329328",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "await-and-attend",
+        "title": "Wait for review and attend in-person appointment",
+        "detail": "The Berlin Immigration Office will check your application, request further documents by email if needed, and invite you to an in-person interview. Bring original documents to your appointment.",
+        "due": null,
+        "due_label": "after application submission",
+        "sources": [
+          {
+            "title": "Residence permit for a freelance employment - Issuance - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/328332",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Residence permit for qualified skilled workers with an academic education - Services - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/329328",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "extend residence permit",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Berlin",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "tr"
+    }
+  },
+  {
+    "id": "munich_tax_id",
+    "question": "Я щойно прибув до Мюнхена, і мені потрібен податковий номер (Steuer-ID) для роботи. Як його отримати?",
+    "city": "Munich",
+    "service": "tax ID",
+    "status_code": 200,
+    "answer": "To get a tax ID (Steuer-ID) after arriving in Munich, you must first register your address. The Federal Central Tax Office (BZSt) will then automatically create and send your tax ID by post.",
+    "checklist": [
+      {
+        "id": "landlord",
+        "title": "Obtain the landlord confirmation (Wohnungsgeberbestätigung)",
+        "detail": "Before registering your residence, make sure you receive a confirmation of move-in signed by your landlord.",
+        "due": null,
+        "due_label": "before registering",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "register",
+        "title": "Register your address in Munich",
+        "detail": "Register your new residence with the Munich city authorities. This must be done within 14 days of moving in.",
+        "due": null,
+        "due_label": "within 14 days",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "wait",
+        "title": "Wait for the tax ID letter by post",
+        "detail": "After your initial registration, the Federal Central Tax Office (BZSt) automatically sends your tax ID by mail within approximately 2 to 4 weeks.",
+        "due": null,
+        "due_label": "2-4 weeks after registration",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "request_again",
+        "title": "Request a re-send online if it does not arrive",
+        "detail": "If you do not receive the letter or lose it, you can request to have your tax ID re-sent using the online form provided by the BZSt.",
+        "due": null,
+        "due_label": "if needed",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "Get tax ID Steuer-ID for work",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Munich",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "uk"
+    }
+  },
+  {
+    "id": "hamburg_rundfunkbeitrag",
+    "question": "Guten Tag, ich habe einen Brief vom Beitragsservice bekommen. Muss ich in Hamburg den Rundfunkbeitrag zahlen, wenn ich BAföG bekomme?",
+    "city": "Hamburg",
+    "service": "Rundfunkbeitrag",
+    "status_code": 200,
+    "answer": "Wer BAföG bezieht, kann sich auf Antrag vom Rundfunkbeitrag befreien lassen. Die Befreiung erfolgt jedoch nicht automatisch, sondern erfordert das Ausfüllen eines Antrags sowie das Einreichen des entsprechenden Leistungsbescheids in Kopie.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Wenn Sie in eine neue Wohnung gezogen sind, müssen Sie Ihre Wohnsitzanmeldung beim Hamburg Service vornehmen.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Anmeldung der alleinigen Wohnung oder der Hauptwohnung - City Einwohnerangelegenheiten - hamburg.de",
+            "url": "https://www.hamburg.de/service/info/111202484",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-documents",
+        "title": "BAföG-Bescheid vorbereiten",
+        "detail": "Für den Befreiungsantrag benötigen Sie eine Kopie Ihres aktuellen BAföG-Leistungsbescheids als Nachweis.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Beitragsmythen – Teil 4: „Wenn ich Bürgergeld beziehe, muss ich automatisch keinen Rundfunkbeitrag zahlen, oder?“ - Rundfunkbeitrag",
+            "url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/servicethemen/beitragsmythen-teil-4-wenn-ich-buergergeld-beziehe-muss-ich-automatisch-keinen-rundfunkbeitrag-zahlen-oder",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply-exemption",
+        "title": "Befreiungsantrag ausfüllen und abschicken",
+        "detail": "Füllen Sie den Antrag auf Befreiung online aus oder nutzen Sie das Schreiben, drucken Sie ihn aus und senden Sie ihn zeitnah zusammen mit dem BAföG-Bescheid per Post an den Beitragsservice. Bei Schreiben des Beitragsservice geben Sie das Aktenzeichen oder die Beitragsnummer an.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Beitragsmythen – Teil 4: „Wenn ich Bürgergeld beziehe, muss ich automatisch keinen Rundfunkbeitrag zahlen, oder?“ - Rundfunkbeitrag",
+            "url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/servicethemen/beitragsmythen-teil-4-wenn-ich-buergergeld-beziehe-muss-ich-automatisch-keinen-rundfunkbeitrag-zahlen-oder",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Muss mein Verein den Rundfunkbeitrag zahlen? - Rundfunkbeitrag",
+            "url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/servicethemen/muss-mein-verein-den-rundfunkbeitrag-zahlen",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "follow-up",
+        "title": "Rechtzeitig Folgeantrag stellen",
+        "detail": "Die Befreiung gilt nur für den Zeitraum des Nachweises. Stellen Sie rechtzeitig einen Folgeantrag und legen Sie den neuen Bescheid vor, da Sie andernfalls voll beitragspflichtig werden.",
+        "due": null,
+        "due_label": "later",
+        "sources": [
+          {
+            "title": "Beitragsmythen – Teil 4: „Wenn ich Bürgergeld beziehe, muss ich automatisch keinen Rundfunkbeitrag zahlen, oder?“ - Rundfunkbeitrag",
+            "url": "https://www.rundfunkbeitrag.de/presse-und-aktuelles/servicethemen/beitragsmythen-teil-4-wenn-ich-buergergeld-beziehe-muss-ich-automatisch-keinen-rundfunkbeitrag-zahlen-oder",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "Rundfunkbeitrag exemption with BAföG",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Hamburg",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "de"
+    }
+  },
+  {
+    "id": "cologne_anmeldung",
+    "question": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?",
+    "city": "Cologne",
+    "service": "Anmeldung",
+    "status_code": 200,
+    "answer": "To register a new residence, a landlord confirmation (Wohnungsgeberbestätigung) is legally required alongside your registration document and identity papers. A rental agreement alone is not accepted by the registration office.\n\nNote: Köln's registration form itself is not in our library yet: pick it up at the Bürgeramt or download it from stadt-koeln.de. We pre-fill the official Wohnungsgeberbescheinigung from stadt-koeln.de for your landlord.",
+    "checklist": [
+      {
+        "id": "landlord",
+        "title": "Obtain the landlord confirmation (Wohnungsgeberbestätigung)",
+        "detail": "Request the signed confirmation form directly from your landlord. Landlords are legally required to provide this document within two weeks of move-in. A rental contract alone is not accepted.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Anmeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00415/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohnsitz zum ersten Mal in Köln anmelden - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/artikel/07795/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "register",
+        "title": "Register your address at the customer centre (Kundenzentrum)",
+        "detail": "Submit your completed application form, identity documents, and landlord confirmation either online or in person by booking an appointment at a customer centre in Cologne.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Anmeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00415/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Ummeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00437/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "appointment",
+        "title": "Book a Bürgeramt appointment (or call 115)",
+        "detail": "Appointments go fast; book as early as possible.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Termin buchen – Service Berlin",
+            "url": "https://service.berlin.de/terminvereinbarung",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "bring",
+        "title": "Bring passport/ID, the form and the landlord confirmation",
+        "detail": "Every person moving in must be registered.",
+        "due": null,
+        "due_label": "on the day",
+        "sources": [
+          {
+            "title": "Anmeldung einer Wohnung – Dienstleistungen – Service Berlin",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "anmeldung",
+      "topic": "Anmeldung without landlord confirmation in Cologne",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Cologne",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "tr"
+    }
+  },
+  {
+    "id": "leipzig_kindergeld",
+    "question": "Can I claim Kindergeld retroactively if I have been living in Leipzig for 6 months?",
+    "city": "Leipzig",
+    "service": "Kindergeld",
+    "status_code": 200,
+    "answer": "You can request Kindergeld retroactively, but be aware that it is only paid retroactively for up to 6 months prior to the month your application is received. You can complete and submit the application process online or via mail.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Make sure your residence is properly registered, as official correspondence and requirements rely on your registered address.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Kindergeld online beantragen | Bundesagentur für Arbeit",
+            "url": "https://arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-docs",
+        "title": "Gather tax IDs and required personal information",
+        "detail": "Collect your tax identification number and your child's tax identification number, which are needed to process the claim.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Kindergeld online beantragen | Bundesagentur für Arbeit",
+            "url": "https://arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply-online",
+        "title": "Submit the Kindergeld application",
+        "detail": "paid retroactively only 6 months before the month the application arrives. Fill out and submit the application online using BundID or submit the paper application. Note that Kindergeld is paid retroactively for only 6 months before the month the application is received.",
+        "due": null,
+        "due_label": "within 6 months",
+        "sources": [
+          {
+            "title": "Kindergeld online beantragen | Bundesagentur für Arbeit",
+            "url": "https://arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Bundesportal | Kindergeld beantragen",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99041008017000/herausgeber/LeiKa-576986/region/000000000000",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Familienkasse Berlin-Brandenburg - 12057 Berlin | Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/vor-ort/familienkasse/familienkasse-berlin-brandenburg-berlin.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "await-decision",
+        "title": "Await verification and decision from the Familienkasse",
+        "detail": "The Familienkasse will process your application and verify whether all conditions are met. Longer processing times do not affect the total payout amount.",
+        "due": null,
+        "due_label": "after applying",
+        "sources": [
+          {
+            "title": "Kindergeld online beantragen | Bundesagentur für Arbeit",
+            "url": "https://arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "kindergeld",
+      "topic": "Claim Kindergeld retroactively",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Leipzig",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "en"
+    }
+  },
+  {
+    "id": "berlin_wohngeld",
+    "question": "Wo finde ich den Wohngeldrechner für Berlin und welche Nachweise muss ich einreichen?",
+    "city": "Berlin",
+    "service": "Wohngeld",
+    "status_code": 200,
+    "answer": "Um Wohngeld in Berlin zu beantragen, bereiten Sie die erforderlichen Dokumente wie Miet- und Einkommensnachweise vor, reichen Sie den Antrag bei der zuständigen Behörde ein und warten Sie auf den Bescheid. Sie sind möglicherweise berechtigt.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Für administrative Anträge wird eine registrierte Adresse benötigt. Buchen Sie bei Bedarf einen Termin im Bürgeramt, um Ihre Wohnung anzumelden.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitz - Wohnung anmelden - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "title": "Unterlagen vorbereiten",
+        "detail": "Sammeln Sie die notwendigen Nachweise in Kopie: Ausweisdokumente, Einkommensnachweise (z. B. Gehalts- oder Rentenbescheide), Nachweise über Mietzahlungen der letzten drei Monate sowie Nachweise über eventuelle Transferleistungen oder Aufenthaltsrechte.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohngeld - Mietzuschuss beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120656",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Wohngeldantrag einreichen",
+        "detail": "paid only from the month you apply (not retroactively). Füllen Sie das Antragsformular aus und senden Sie es zusammen mit den Nachweisen per Post an Ihr zuständiges bezirkliches Wohnungsamt bzw. Bürgeramt, reichte es dort persönlich ein oder nutzen Sie die Online-Abwicklung.",
+        "due": null,
+        "due_label": "this month",
+        "sources": [
+          {
+            "title": "Wohngeld - Mietzuschuss beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+            "url": "https://service.berlin.de/dienstleistung/120656",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "title": "Entscheidung abwarten",
+        "detail": "Die zuständige Wohngeldbehörde prüft Ihren Antrag und die eingereichten Unterlagen und sendet Ihnen anschließend einen schriftlichen Bescheid zu.",
+        "due": null,
+        "due_label": "after submission",
+        "sources": [
+          {
+            "title": "Wohngelderhöhung als Mietzuschuss beantragen • Leistungen • FIM Portal",
+            "url": "https://fimportal.de/leistung-stammtexte/L100027/124307558/primary",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "wohngeld",
+      "topic": "Wohngeldrechner and required documents Berlin",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Berlin",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "de"
+    }
+  },
+  {
+    "id": "munich_elterngeld",
+    "question": "My wife and I both work in Munich. Can we split the Elterngeld months? How does that work?",
+    "city": "Munich",
+    "service": "Elterngeld",
+    "status_code": 200,
+    "answer": "Information on how to split Elterngeld months between parents is not available in the provided sources. However, if your address in Munich is not registered yet, you must register it with the city.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "You must register your residence in Munich either online or in person at a Bürgerbüro after moving in. You will need a valid ID for all family members and a signed confirmation from your landlord (Wohnungsgeberbestätigung). Deregistration from your previous German address happens automatically.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "splitting Elterngeld months",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Munich",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 2,
+      "language": "en"
+    }
+  },
+  {
+    "id": "hamburg_bank_account",
+    "question": "Ich möchte in Hamburg ein kostenloses Girokonto eröffnen, habe aber noch keine Meldebescheinigung. Geht das?",
+    "city": "Hamburg",
+    "service": "bank account",
+    "status_code": 200,
+    "answer": "Um ein Girokonto zu eröffnen, benötigen Sie in der Regel eine Meldebescheinigung über Ihren Wohnsitz in Deutschland sowie ein gültiges Ausweisdokument. Registrieren Sie daher erst Ihren Wohnsitz, um die Bescheinigung zu erhalten. Falls eine Neueröffnung als reguläres Girokonto nicht möglich ist, haben Sie gesetzlichen Anspruch auf ein Basiskonto.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Für die Kontoeröffnung wird in der Regel eine Meldebescheinigung über Ihren aktuellen Wohnsitz in Deutschland verlangt. Melden Sie Ihren Wohnsitz beim Hamburg Service an, um diese Bescheinigung zu erhalten.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Ein Bankkonto eröffnen – Hamburg Welcome Center",
+            "url": "https://welcome.hamburg.de/leben-in-hamburg/bankkonto-416936",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Anmeldung der alleinigen Wohnung oder der Hauptwohnung - City Einwohnerangelegenheiten - hamburg.de",
+            "url": "https://www.hamburg.de/service/info/111202484",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare_docs",
+        "title": "Erforderliche Dokumente vorbereiten",
+        "detail": "Bereiten Sie Ihr gültiges Ausweisdokument (Personalausweis oder Reisepass) sowie Ihre Meldebescheinigung vor. Je nach Kontoart kann auch eine Lohnbescheinigung verlangt werden.",
+        "due": null,
+        "due_label": "before applying",
+        "sources": [
+          {
+            "title": "Ein Bankkonto eröffnen – Hamburg Welcome Center",
+            "url": "https://welcome.hamburg.de/leben-in-hamburg/bankkonto-416936",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply_account",
+        "title": "Konto beantragen oder Basiskonto-Antrag nutzen",
+        "detail": "Sie können die Bank frei wählen. Falls die Eröffnung eines normalen Girokontos abgelehnt wird, beantragen Sie ausdrücklich ein Basiskonto mit dem entsprechenden Antragsformular der Bank.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Krieg in der Ukraine - FAQ für Schutzsuchende in Hamburg - hamburg.de",
+            "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/senatskanzlei/901368-901368",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Basiskonto - Bafin",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "await_decision",
+        "title": "Prüfung durch die Bank abwarten",
+        "detail": "Nachdem Sie den Antrag für ein Basiskonto vollständig eingereicht haben, hat die Bank zehn Geschäftstage Zeit, Ihren Antrag zu prüfen und Ihnen ein Konto anzubieten.",
+        "due": null,
+        "due_label": "within 10 business days",
+        "sources": [
+          {
+            "title": "Basiskonto - Bafin",
+            "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/konten-zahlungen/konten/basiskonto/basiskonto_node.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "bank_account",
+      "topic": "open a free bank account without registration certificate",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Hamburg",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "de"
+    }
+  },
+  {
+    "id": "cologne_residence_permit",
+    "question": "Я біженець з України в Кельні. Коли мені потрібно продовжувати мій дозвіл на проживання (Aufenthaltstitel)?",
+    "city": "Cologne",
+    "service": "residence permit",
+    "status_code": 200,
+    "answer": "Checklist for extending a residence permit (Aufenthaltstitel) in Cologne, including prerequisites, application procedures, and post-application status.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "If you have not done so, register your address in Cologne. You must register personally or online, bringing all required documents and powers of attorney if applicable.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Anmeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00415/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-documents",
+        "title": "Prepare required documents for upload",
+        "detail": "Prepare all required documents and certificates as PDF or JPEG files to upload during the online application process.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Antrag auf Verlängerung des Aufenthaltstitels - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/20320/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "submit-online-application",
+        "title": "Submit the online extension application before your permit expires",
+        "detail": "Apply online for the extension of your Aufenthaltstitel while your current residence permit is still valid. Fill out the application completely, upload your documents, and send it online.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Antrag auf Verlängerung des Aufenthaltstitels - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/20320/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Aufenthaltstitel beantragen - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/onlinedienste/auslaenderamt/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "fiktionsbescheinigung",
+        "title": "Maintain legal status during the processing period",
+        "detail": "If you apply for an extension before your current title expires, your stay remains legal and the validity of your current permit is extended via a Fiktionsbescheinigung (§ 81 Abs. 4 AufenthG) until a decision is made.",
+        "due": null,
+        "due_label": "after applying",
+        "sources": [
+          {
+            "title": "Informationen zu Fiktionsbescheinigungen - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/artikel/71447/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "attend-appointment",
+        "title": "Attend the in-person appointment, sign, and pay fees",
+        "detail": "After processing, you will receive a written invitation for an in-person appointment. At the appointment, sign the application form and pay the fee (usually 93 to 96 Euros for adults, unless exempt due to receiving social benefits).",
+        "due": null,
+        "due_label": "on appointment day",
+        "sources": [
+          {
+            "title": "Antrag auf Verlängerung des Aufenthaltstitels - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/20320/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "residence permit extension",
+      "from_city": "Kyiv",
+      "from_country": "Ukraine",
+      "to_city": "Cologne",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "uk"
+    }
+  },
+  {
+    "id": "leipzig_tax_id",
+    "question": "Leipzig'de Anmeldung yaptım ama vergi numaram (Steuer-ID) hala gelmedi. Ne yapmalıyım?",
+    "city": "Leipzig",
+    "service": "tax ID",
+    "status_code": 200,
+    "answer": "Almanya'da ilk residence kaydından (Anmeldung) sonra Steuer-ID otomatik olarak atanır ve mektupla gönderilir. Eğer kayıttan sonraki 3 ay içinde mektup ulaşmazsa veya belgenizi kaybettiyseniz, BZSt online formu üzerinden numaranızı tekrar talep edebilirsiniz.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Almanya'da ilk kez ikamet kaydı yaptırdığınızda Steuer-ID tarafınıza otomatik olarak atanır ve adresinize gönderilir.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Steueridentifikationsnummer erhalten - BZSt online.portal",
+            "url": "https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "check_existing_docs",
+        "title": "Mevcut belgelerinizi kontrol edin",
+        "detail": "Steuer-ID numaranızı daha önce aldıysanız, bu numarayı gelir vergisi bildiriminizde (Einkommensteuerbescheid) veya maaş bordronuzda (Lohnsteuerbescheinigung) da bulabilirsiniz.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Steueridentifikationsnummer erhalten - BZSt online.portal",
+            "url": "https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "request_bzst_online",
+        "title": "BZSt online formu üzerinden vergi numarasını tekrar talep edin",
+        "detail": "Kayıttan sonraki 3 ay içinde vergi numaranızı içeren mektup ulaşmadıysa, Bundeszentralamt für Steuern (BZSt) web sitesindeki giriş formunu kullanarak numaranızın yeniden gönderilmesini isteyebilirsiniz. Datenschutz nedeniyle telefon veya e-posta ile bilgilendirme yapılmaz.",
+        "due": null,
+        "due_label": "after 3 months",
+        "sources": [
+          {
+            "title": "Steueridentifikationsnummer erhalten - BZSt online.portal",
+            "url": "https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "wait_for_letter",
+        "title": "Mektubun posta ile gelmesini bekleyin",
+        "detail": "Yeniden talep edilen vergi numarası güvenlik ve veri koruma kuralları gereği tarafınıza posta yoluyla iletilecektir.",
+        "due": null,
+        "due_label": "soon",
+        "sources": [
+          {
+            "title": "Steueridentifikationsnummer erhalten - BZSt online.portal",
+            "url": "https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/erneute_mitteilung_der_ID-Nr.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "tax ID missing after Anmeldung",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Leipzig",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "tr"
+    }
+  },
+  {
+    "id": "berlin_rundfunkbeitrag",
+    "question": "I live in a WG in Berlin and my flatmate already pays the TV tax. Do I still need to pay it?",
+    "city": "Berlin",
+    "service": "Rundfunkbeitrag",
+    "status_code": 200,
+    "answer": "Information on the broadcast fee for households where a flatmate is already paying.",
+    "checklist": [],
+    "situation": {
+      "service": "other",
+      "topic": "Rundfunkbeitrag exemption for flatmates",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Berlin",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "en"
+    }
+  },
+  {
+    "id": "munich_anmeldung",
+    "question": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?",
+    "city": "Munich",
+    "service": "Anmeldung",
+    "status_code": 200,
+    "answer": "Після переїзду ви зобов'язані зареєструвати своє нове місце проживання впродовж 14 днів. Зареєструватися можна онлайн або особисто в одному з офісів обслуговування громадян (Bürgerbüro).\n\nNote: we don't have München's official registration form yet. Pick up the form at the Bürgeramt or download it from stadt.muenchen.de and bring it filled in; we never hand out an unofficial copy.",
+    "checklist": [
+      {
+        "id": "landlord",
+        "title": "Отримайте підтвердження від власника житла (Wohnungsgeberbestätigung)",
+        "detail": "Отримайте від власника або орендодавця підтвердження про вселення. Документ повинен містити адресу житла, ім'я та адресу орендодавця (і власника), а також точну дату вселення.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare_docs",
+        "title": "Підготуйте необхідні документи",
+        "detail": "Підготуйте свій чинний паспорт або посвідчення особи, а також заповнений і підписаний бланк заяви (Meldeschein), якщо ви подаєте документи особисто або через уповноважену особу.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Meldeschein Landeshauptstadt (Anmeldung bei der Meldebehörde) München",
+            "url": "https://stadt.muenchen.de/dam/jcr:15cee8cc-bd9a-46f0-9c4b-052766dc547f/Anmeldung_Meldeschein_20220622.pdf/1000",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "register",
+        "title": "Зареєструйте своє місце проживання",
+        "detail": "Подайте заяву про реєстрацію місця проживання онлайн або особисто в Bürgerbüro (сам або через уповноважену особу за довіреністю). Зняття з обліку за попередньою адресою в Німеччині відбувається автоматично.",
+        "due": "2026-12-12",
+        "due_label": "by 12 Dec",
+        "sources": [
+          {
+            "title": "Wohnsitzanmeldung – Landeshauptstadt München",
+            "url": "https://stadt.muenchen.de/service/info/wohnsitzanmeldung/1063475/n0",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "appointment",
+        "title": "Book a Bürgeramt appointment (or call 115)",
+        "detail": "Appointments go fast; book as early as possible.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Termin buchen – Service Berlin",
+            "url": "https://service.berlin.de/terminvereinbarung",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "bring",
+        "title": "Bring passport/ID, the form and the landlord confirmation",
+        "detail": "Every person moving in must be registered.",
+        "due": null,
+        "due_label": "on the day",
+        "sources": [
+          {
+            "title": "Anmeldung einer Wohnung – Dienstleistungen – Service Berlin",
+            "url": "https://service.berlin.de/dienstleistung/120686",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "anmeldung",
+      "topic": "Registration deadline and online options",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Munich",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "uk"
+    }
+  },
+  {
+    "id": "hamburg_kindergeld",
+    "question": "Çocuğum Türkiye'de yaşıyor ama ben Hamburg'da çalışıyorum. Kindergeld alabilir miyim?",
+    "city": "Hamburg",
+    "service": "Kindergeld",
+    "status_code": 200,
+    "answer": "Kindergeld başvurusu yapabilmek için Almanya'daki adres kayıt süreçlerini tamamlamanız ve gerekli formlar ile tanımlama numaralarını hazırlayarak yetkili Familienkasse'ye iletmeniz gerekmektedir. Kindergeld başvurusu geriye dönük olarak yalnızca başvurunun yapıldığı aydan önceki 6 ay için ödenmektedir.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Almanya'daki resmi işlemleriniz ve Steuer-ID ediniminiz için öncelikle yetkili nüfus dairesinde (Hamburg Service) ikametgah kaydınızı tamamlamalısınız.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Anmeldung der alleinigen Wohnung oder der Hauptwohnung - City Einwohnerangelegenheiten - hamburg.de",
+            "url": "https://www.hamburg.de/service/info/111202484",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare-docs",
+        "title": "Gerekli belgeleri ve vergi kimlik numaralarını hazırlayın",
+        "detail": "Başvuru için kendinizin ve çocuğunuzun vergi kimlik numaralarını (Steuerliche Identifikationsnummer) temin edin. Ayrıca ana başvuru formu (KG1) ve her çocuk için doldurulması gereken 'Anlage Kind' formunu hazırlayın.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Wie wird Kindergeld beantragt und ausgezahlt? | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/kindergeld/faq/wie-wird-kindergeld-beantragt-und-ausgezahlt--124954",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Antrag auf Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Kindergeld başvurusunu yapın",
+        "detail": "paid retroactively only 6 months before the month the application arrives. Başvurunuzu BundID kullanarak çevrim içi olarak veya belgeleri doldurup imzalayarak ikamet ettiğiniz bölgeden sorumlu Familienkasse'ye posta yoluyla iletin. Kindergeld geriye dönük olarak sadece başvurunun ulaştığı aydan önceki 6 ay için ödenir.",
+        "due": null,
+        "due_label": "within 6 months",
+        "sources": [
+          {
+            "title": "Wie wird Kindergeld beantragt und ausgezahlt? | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/kindergeld/faq/wie-wird-kindergeld-beantragt-und-ausgezahlt--124954",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Antrag auf Kindergeld",
+            "url": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Merkblatt Kindergeld - Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/datei/kg2-merkblattkindergeld_ba034475.pdf",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "after-apply",
+        "title": "Kararı ve ödemeyi takip edin",
+        "detail": "paid retroactively only 6 months before the month the application arrives. Başvurunuz onaylandıktan sonra ödemeler belirtilen hesaba aktarılır. Çocuğunuzla aynı hanede yaşamıyorsanız veya nafaka sağlamıyorsanız, ödemelerin doğrudan çocuğu geçindiren kişiye yapılması ('abzweigen') talep edilebilir.",
+        "due": null,
+        "due_label": "within 6 months",
+        "sources": [
+          {
+            "title": "Wie wird Kindergeld beantragt und ausgezahlt? | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/kindergeld/faq/wie-wird-kindergeld-beantragt-und-ausgezahlt--124954",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "kindergeld",
+      "topic": "Claim Kindergeld while child lives in Turkey",
+      "from_city": "Turkey",
+      "from_country": "Turkey",
+      "to_city": "Hamburg",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "tr"
+    }
+  },
+  {
+    "id": "cologne_wohngeld",
+    "question": "I am a freelancer in Cologne. Am I eligible for housing benefit (Wohngeld)?",
+    "city": "Cologne",
+    "service": "Wohngeld",
+    "status_code": 200,
+    "answer": "As a resident, you may be eligible for Wohngeld as a rent subsidy depending on your household members, total income, and rent amount. The exact benefit amount cannot be guaranteed in advance, and you must file an application to receive it.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Make sure your residence is properly registered with the city, as Wohngeld is granted for self-occupied living space.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Anmeldung Ihres Wohnsitzes - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00415/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00704/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "landlord",
+        "title": "Obtain the landlord confirmation (Vermieterbescheinigung)",
+        "detail": "Get the filled-out landlord confirmation (Bescheinigung des Vermieters) as required by the Wohngeld office.",
+        "due": null,
+        "due_label": "before applying",
+        "sources": [
+          {
+            "title": "Wohngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00704/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "title": "Prepare required documents and proof of income",
+        "detail": "Gather a copy of the relevant pages of your rental contract (showing landlord, rent amount, size, start date, and signatures) and proof of all income for all household members.",
+        "due": null,
+        "due_label": "before applying",
+        "sources": [
+          {
+            "title": "Wohngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00704/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply",
+        "title": "Submit the Wohngeld application",
+        "detail": "paid only from the month you apply (not retroactively). Submit your completed application for Wohngeld (Mietzuschuss) to the responsible housing benefit authority. Wohngeld is granted starting from the 1st of the month in which the application is received.",
+        "due": null,
+        "due_label": "this month",
+        "sources": [
+          {
+            "title": "Bundesportal | Wohngeld - Mietzuschuss beantragen",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99107023037001/herausgeber/BE-L100108_120656/region/110000000000",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Wohngeld - Stadt Köln",
+            "url": "https://www.stadt-koeln.de/service/produkte/00704/index.html",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "reapply",
+        "title": "Submit a re-application after the approval period",
+        "detail": "paid only from the month you apply (not retroactively). Wohngeld is usually approved for 12 months. To continue receiving it after this period, you will need to submit a new application (Weiterleistungsantrag).",
+        "due": null,
+        "due_label": "this month",
+        "sources": [
+          {
+            "title": "Bundesportal | Wohngeld - Mietzuschuss beantragen",
+            "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99107023037001/herausgeber/BE-L100108_120656/region/110000000000",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "wohngeld",
+      "topic": "Housing benefit eligibility as a freelancer",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Cologne",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "en"
+    }
+  },
+  {
+    "id": "leipzig_elterngeld",
+    "question": "Ich bin alleinerziehend in Leipzig. Habe ich Anspruch auf zusätzliche Elterngeld-Monate?",
+    "city": "Leipzig",
+    "service": "Elterngeld",
+    "status_code": 200,
+    "answer": "Alleinerziehende Personen können unter bestimmten Voraussetzungen zusätzliche Monate Elterngeld erhalten. Zu beachten ist, dass Elterngeld rückwirkend für maximal 3 Monate vor dem Monat der Antragstellung gezahlt wird.",
+    "checklist": [
+      {
+        "id": "register",
+        "title": "If your address is not registered yet: register it first",
+        "detail": "Für behördliche Anträge wird in der Regel ein Nachweis über den eingetragenen Wohnsitz benötigt.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Elterngeld | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/elterngeld",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "prepare_documents",
+        "title": "Voraussetzungen für Alleinerziehende prüfen und Nachweise vorbereiten",
+        "detail": "Informationen über die Bezugsdauer und spezielle Regelungen für Alleinerziehende sind im Familienportal einsehbar. Bereiten Sie alle notwendigen Nachweise zum Einkommen und Sorgerecht bzw. alleineigen Wohnsitz vor.",
+        "due": null,
+        "due_label": "now",
+        "sources": [
+          {
+            "title": "Elterngeld | Familienportal des Bundes",
+            "url": "https://www.familienportal.de/familienportal/familienleistungen/elterngeld",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Elterngeld | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/elterngeld",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      },
+      {
+        "id": "apply_elterngeld",
+        "title": "Elterngeld beantragen",
+        "detail": "paid retroactively at most 3 months before application. Reichen Sie den Antrag auf Elterngeld baldmöglichst ein. Beachten Sie zwingend, dass Elterngeld rückwirkend nur für maximal 3 Monate vor dem Monat der Antragstellung gezahlt wird.",
+        "due": null,
+        "due_label": "within 3 months",
+        "sources": [
+          {
+            "title": "Elterngeld | Familienportal des Bundes",
+            "url": "https://www.familienportal.de/familienportal/familienleistungen/elterngeld",
+            "as_of": "2026-11-28",
+            "official": true
+          },
+          {
+            "title": "Elterngeld | Familienportal des Bundes",
+            "url": "https://familienportal.de/familienportal/familienleistungen/elterngeld",
+            "as_of": "2026-11-28",
+            "official": true
+          }
+        ]
+      }
+    ],
+    "situation": {
+      "service": "other",
+      "topic": "Elterngeld months for single parents",
+      "from_city": null,
+      "from_country": null,
+      "to_city": "Leipzig",
+      "city_assumed": false,
+      "move_in_date": null,
+      "people": 1,
+      "language": "de"
     }
   }
 ]
