@@ -927,6 +927,12 @@ def refresh_snapshot():
     snapshot["prs"] = gh_json("pr", "list", "-R", REPO, "--state", "open",
                               "--json", "number,title,url,labels,author", "--limit", "50") or []
     snapshot["updated"] = f"{datetime.now():%H:%M:%S}"
+    try:
+        req = urllib.request.Request("http://127.0.0.1:8000/api/metrics/funnel")
+        with urllib.request.urlopen(req, timeout=2) as r:
+            snapshot["funnel"] = json.loads(r.read())
+    except Exception:
+        snapshot["funnel"] = None
 
 
 def render_dashboard():
@@ -1016,9 +1022,18 @@ def render_board():
                       f'<span class="meta">{e(", ".join(sorted(names(p))))}</span></li>' for p in prs)
     nh_rows = "".join(f'<li><a href="{e(i["url"])}" target="_blank">#{i["number"]}</a> {e(i["title"])}</li>' for i in nh)
     app = f'<a href="{e(APP_URL)}" target="_blank">{e(APP_URL)}</a>' if APP_URL else "—"
+
+    funnel = snapshot.get("funnel")
+    if funnel:
+        f_rows = "".join(f'<li style="display:flex;justify-content:space-between"><span class="meta">{e(k)}</span> <strong>{e(str(v))}</strong></li>' for k, v in funnel.items())
+        funnel_html = f'<section><h2>Funnel</h2><ul style="list-style:none;padding:0">{f_rows}</ul></section>'
+    else:
+        funnel_html = '<section><h2>Funnel</h2><ul style="list-style:none;padding:0"><li class="meta">unavailable</li></ul></section>'
+
     return (f'<p class="meta">App: {app} · deploy: {e(snapshot["deploy"])} · QA: {e(snapshot["qa"])} · board updated {e(snapshot["updated"])} · '
             f'<span style="color:var(--warn)">in progress</span> · <span style="color:var(--bad)">needs human</span></p>'
             f'<div class="grid">{"".join(cols)}</div><div class="grid">'
+            f'{funnel_html}'
             f'<section><h2>Needs human ({len(nh)})</h2><ul>{nh_rows or "<li class=meta>nothing</li>"}</ul></section>'
             f'<section><h2>Open PRs ({len(prs)})</h2><ul>{pr_rows or "<li class=meta>none</li>"}</ul></section></div>')
 
