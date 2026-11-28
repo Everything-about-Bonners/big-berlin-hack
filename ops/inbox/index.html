@@ -71,7 +71,7 @@ try { if (TOKEN) localStorage.setItem('u', TOKEN); else TOKEN = localStorage.get
 const api = (p, body) => fetch('/team/api/' + p + '?u=' + encodeURIComponent(TOKEN),
   body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {})
   .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || r.status); return j; }));
-const esc = s => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean = q => (q || '').replace(/^#+\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').trim();
 let me = null, vapid = '', drafts = {}, railPos = 0;
 const openReq = new Set();
@@ -82,7 +82,7 @@ function reqCard(r) {
   const who = r.who !== me.login ? `<span class="upd"> · ${esc(r.who)}</span>` : '';
   return `<details class="req rq" id="${id}" ${openReq.has(id) ? 'open' : ''}><summary style="color:var(--fg)">
     <div class="row"><h4>${esc(r.title)}${who}</h4>
-      <span class="st ${r.waiting_on_human ? 'ask' : r.status}">${r.waiting_on_human ? 'Needs answer' : ST[r.status]}</span></div>
+      <span class="st ${r.waiting_on_human ? 'ask' : esc(r.status)}">${r.waiting_on_human ? 'Needs answer' : ST[r.status]}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="upd">${r.total ? `${r.done}/${r.total} tasks done` : ''}${r.total && r.update ? ' · ' : ''}${esc(r.update.slice(0, 110))}${r.update.length > 110 ? '…' : ''}</div>
   </summary>
@@ -100,7 +100,7 @@ async function reply(n, reopen) {
 }
 
 function hotCard(it) {
-  const id = it.kind + it.n;
+  const id = esc(it.kind) + it.n;
   if (it.waiting_for_brain) return `<div class="hot" id="${id}" style="opacity:.7">
       <div class="top"><span>#${it.n} · ${esc(it.lane)}</span><span>answered</span></div>
       <h3>${esc(it.title)}</h3><div class="sent">✓ “${esc(it.last_answer.replace(/^\*\*.*?\*\* \(team app\): /, ''))}” The brain is on it.</div></div>`;
