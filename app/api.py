@@ -150,6 +150,7 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
                     checklist=[ChecklistItem(**i) for i in case["checklist"]],
                     preview=_preview(case) if case["form"] else None,
                     secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
+                    history=case.get("history", []),
                     updated_at=case["updated_at"])
 
 

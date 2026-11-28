@@ -122,7 +122,7 @@ def _write_reminders(case_id: str, reminders: list[dict], updated_at: str,
 
 def create_case(data: dict[str, Any], client: httpx.Client | None = None) -> str:
     case_id = uuid.uuid4().hex[:12]
-    case = {**data, "case_id": case_id, "form": {}, "secure": {}, "reminders": [],
+    case = {**data, "case_id": case_id, "form": {}, "secure": {}, "reminders": [], "history": [],
             "phone": None, "updated_at": _now()}
     if _live():
         _write_case(case, client)
@@ -143,10 +143,13 @@ def get_case(case_id: str, client: httpx.Client | None = None) -> dict[str, Any]
 
 
 def update_case(case_id: str, client: httpx.Client | None = None, **changes: Any) -> dict[str, Any]:
+    append_history = changes.pop("append_history", None)
     if _live():
         case = get_case(case_id, client)
         if case is None:
             raise KeyError(case_id)
+        if append_history:
+            case.setdefault("history", []).extend(append_history)
         case.update(changes, updated_at=_now())
         _write_case(case, client)
         if "reminders" in changes:
@@ -155,6 +158,8 @@ def update_case(case_id: str, client: httpx.Client | None = None, **changes: Any
     with _lock:
         if case_id not in _cases:
             raise KeyError(case_id)
+        if append_history:
+            _cases[case_id].setdefault("history", []).extend(append_history)
         _cases[case_id].update(changes, updated_at=_now())
         return {**_cases[case_id]}
 

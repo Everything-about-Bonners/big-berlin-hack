@@ -8,6 +8,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - (now) #77 User journey checklist now renders as a connected steps graph with visual distinctions for user vs. system actions and completed steps.
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
 - #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
+- (now) #81 ClickHouse case store tracks and returns follow-up Q&A history on the case page.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 - 15:45 #83 Form refactored to a step-by-step wizard (auto-saves each section).
 

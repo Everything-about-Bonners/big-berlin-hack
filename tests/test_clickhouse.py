@@ -61,11 +61,22 @@ def test_case_round_trip_and_updates(fake):
     assert len(fake.ddl) == 2 and fake.headers["x-clickhouse-key"] == "pw"
     case = clickhouse.get_case(cid, client=client)
     assert case["situation"] == {"to_city": "Berlin"} and case["form"] == {}
+    assert case["history"] == []
 
     clickhouse.update_case(cid, client=client, form={"surname": "Muster"})
     clickhouse.update_case(cid, client=client, verify_request="req-1", phone="+49000")
+    clickhouse.update_case(
+        cid, client=client, append_history=[{"role": "user", "text": "Hi", "timestamp": "2026"}]
+    )
+    clickhouse.update_case(
+        cid, client=client, append_history=[{"role": "assistant", "text": "Hello", "timestamp": "2026"}]
+    )
     case = clickhouse.get_case(cid, client=client)
     assert case["form"] == {"surname": "Muster"} and case["phone"] == "+49000"
+    assert case["history"] == [
+        {"role": "user", "text": "Hi", "timestamp": "2026"},
+        {"role": "assistant", "text": "Hello", "timestamp": "2026"},
+    ]
     assert clickhouse.find_by_verify_request("req-1", client=client) == cid
     assert clickhouse.find_by_verify_request("nope", client=client) is None
     assert clickhouse.get_case("missing", client=client) is None
