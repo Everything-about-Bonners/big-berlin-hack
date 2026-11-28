@@ -471,3 +471,10 @@ $("fill-demo-case")?.addEventListener("click", async () => {
     alert("Could not load demo case: " + e.message);
   }
 });
+
+$("print-checklist-btn")?.addEventListener("click", () => {
+  window.print();
+});
+$("case-print-checklist-btn")?.addEventListener("click", () => {
+  window.print();
+});

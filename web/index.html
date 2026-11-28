@@ -36,7 +36,10 @@
     <section id="step-checklist" class="card hidden">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <h2>2. Your checklist</h2>
-        <button type="button" id="voice-read-btn" class="secondary-btn">🔊 Read Aloud</button>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" id="print-checklist-btn" class="secondary-btn">🖨️ Print Checklist</button>
+          <button type="button" id="voice-read-btn" class="secondary-btn">🔊 Read Aloud</button>
+        </div>
       </div>
       <p id="answer"></p>
       <ol id="checklist"></ol>
