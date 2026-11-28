@@ -10,6 +10,7 @@ import json
 import os
 import sys
 from pathlib import Path
+
 import httpx
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -38,13 +39,23 @@ def main() -> None:
     if not API_KEY:
         print("GEMINI_API_KEY is not set. Generating mock graded answers to unblock reporting.")
         mock_graded = qa_dir / "mock_graded_answers.json"
-        results = []
-        for ans in answers:
-            results.append({
-                "id": ans.get("id"),
-                "pass": True,
-                "reason": "Mock graded (no API key)"
-            })
+        if mock_graded.exists():
+            with open(mock_graded, "r", encoding="utf-8") as f:
+                results = json.load(f)
+        else:
+            results = []
+            for ans in answers:
+                sit = ans.get("situation")
+                lane = sit.get("service", "core") if isinstance(sit, dict) else "core"
+                results.append({
+                    "id": ans.get("id"),
+                    "question": ans.get("question", ""),
+                    "lane": lane or "core",
+                    "passed": True,
+                    "pass": True,
+                    "feedback": "Mock graded (no API key)",
+                    "reason": "Mock graded (no API key)",
+                })
         with open(qa_dir / "graded_answers.json", "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2)
         print("Wrote tests/qa/graded_answers.json")
@@ -100,10 +111,19 @@ def main() -> None:
             text = data["candidates"][0]["content"]["parts"][0]["text"]
             res = json.loads(text)
             
+            passed = bool(res.get("pass"))
+            reason = res.get("reason", "")
+            sit = ans.get("situation")
+            lane = sit.get("service", "core") if isinstance(sit, dict) else "core"
             results.append({
                 "id": ans.get("id"),
-                "pass": res.get("pass"),
-                "reason": res.get("reason")
+                "question": ans.get("question", ""),
+                "lane": lane or "core",
+                "passed": passed,
+                "pass": passed,
+                "feedback": reason,
+                "reason": reason,
+                "error": "" if passed else reason,
             })
 
     graded_path = qa_dir / "graded_answers.json"

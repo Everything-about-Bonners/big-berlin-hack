@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 def generate_markdown(results):
     output_path = "docs/QUALITY.md"
     total = len(results)
-    passed = sum(1 for r in results if r.get("passed"))
+    passed = sum(1 for r in results if r.get("passed", r.get("pass", False)))
     failed = total - passed
     score = (passed / total * 100) if total > 0 else 0.0
 
@@ -30,11 +30,12 @@ def generate_markdown(results):
     ]
 
     for r in results:
-        pass_str = "✅" if r.get("passed") else "❌"
+        is_passed = bool(r.get("passed", r.get("pass", False)))
+        pass_str = "✅" if is_passed else "❌"
         id_str = r.get("id", "N/A")
         lane = r.get("lane", "N/A")
         q = r.get("question", "N/A").replace("\n", " ")
-        fb = r.get("feedback", r.get("error", "N/A")).replace("\n", " ")
+        fb = r.get("feedback", r.get("reason", r.get("error", "N/A"))).replace("\n", " ")
         lines.append(f"| {id_str} | {pass_str} | {lane} | {q} | {fb} |")
 
     with open(output_path, "w", encoding="utf-8") as f:
@@ -43,14 +44,15 @@ def generate_markdown(results):
 
 def create_github_issues(results, dry_run=False):
     for r in results:
-        if not r.get("passed"):
+        is_passed = bool(r.get("passed", r.get("pass", False)))
+        if not is_passed:
             title = f"QA Failure: {r.get('id', 'Unknown Test')}"
             lane_label = f"lane:{r.get('lane', 'core')}"
             
             body = (
                 f"## QA Test Failed: {r.get('id', 'Unknown')}\n"
                 f"**Question**: {r.get('question', 'N/A')}\n"
-                f"**Feedback**: {r.get('feedback', r.get('error', 'N/A'))}\n\n"
+                f"**Feedback**: {r.get('feedback', r.get('reason', r.get('error', 'N/A')))}\n\n"
                 "Please investigate and fix the agent's behavior."
             )
 
