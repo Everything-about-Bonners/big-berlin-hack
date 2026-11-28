@@ -1,4 +1,5 @@
 # Status
+- Sat 18:01 #127 #119: fix(experience): make secure case page reachable and reuse token
 - Sat 18:00 #260 #239: Degrade gracefully on external API failures
 - Sat 17:58 #219 #217: Experience Polish: Show a loading state for the PDF preview iframe
 - Sat 17:55 #231 #229: Create a visual architecture diagram (slide) for the pitch
