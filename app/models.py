@@ -32,6 +32,7 @@ class Situation(BaseModel):
     move_in_date: str | None = None
     people: int = 1
     language: str = "en"
+    search_queries: list[str] = []  # German search queries for the real goal (understand step), for "other"
 
 
 class AskRequest(BaseModel):

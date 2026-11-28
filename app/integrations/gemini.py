@@ -167,7 +167,13 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                             "description": "City the user is moving to, in English (e.g. Berlin, Munich)"},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
-                "language": {"type": "STRING", "description": "ISO language code, e.g. en"}
+                "language": {"type": "STRING", "description": "ISO language code, e.g. en"},
+                "search_queries": {"type": "ARRAY", "items": {"type": "STRING"},
+                                   "description": "2-3 short German web search queries with official terms that "
+                                                  "cover the user's REAL goal and every part of it (e.g. a non-EU "
+                                                  "student moving: 'Visum Studium Deutschland Voraussetzungen', "
+                                                  "'Aufenthaltserlaubnis Studium Ausländerbehörde Bonn'). "
+                                                  "Use the city when it matters."}
             },
             "required": ["service", "people", "language"]
         }
@@ -426,6 +432,11 @@ _CHECKLIST_RULES = (
     "moving or arriving. Otherwise, phrase its title as 'If your address is not registered yet: register it first' "
     "with NO deadline label. "
     "Other items should have short intuitive ids like 'landlord' or 'bring'. "
+    "Cover the user's WHOLE goal, not only address registration. Moving from outside the EU/EEA/Switzerland: "
+    "include the entry visa (if needed for their nationality) and the residence permit at the "
+    "Ausländerbehörde, plus purpose-specific steps the pages support (students: university admission, "
+    "blocked account / proof of funds, health insurance; workers: job offer, recognition of qualifications). "
+    "Registration is usually just one step of such a plan. "
     "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
     "For Wohngeld, say she may be eligible, never name an amount. "
     "For Rundfunkbeitrag, explain that it is paid per household. "

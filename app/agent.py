@@ -11,6 +11,7 @@ from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, timedelta
+from itertools import zip_longest
 from typing import Any
 
 from app import forms, live_config, metrics, providers, safety, singleflight, store
@@ -627,6 +628,9 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                 and city_key(city) == city_key(guessed_city)):
             topic = req.message.split("\n\n" + ABOUT_ME)[0].strip()[:150]
         queries = search_plan(situation.service, city, topic)
+        if situation.service == "other" and situation.search_queries:
+            # the understand step wrote German queries for every part of the goal (e.g. visa + residence permit)
+            queries = [q.strip()[:200] for q in situation.search_queries[:2] if q.strip()] + queries[-1:]
         for q in queries:
             step("search", f"Searching official sources: “{q}”")
         futures = [speculative.get((q, city_key(city)))
@@ -661,7 +665,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             ))
             results.append(filtered_res)
         registration = results[-1]
-        topic_pages = results[0]
+        topic_pages = [p for r in zip_longest(*results[:-1]) for p in r if p]   # interleave the goal searches
         found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
         step("found", f"Found {sum(len(r) for r in results)} pages on {', '.join(sorted(found)[:5])}")
         if situation.service == "anmeldung":

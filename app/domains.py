@@ -28,6 +28,13 @@ FEDERAL_DOMAINS = [
     "bafög.de",
     "bafoeg-digital.de",
     "xn--bafg-7qa.de",
+    # immigration: visa, residence permit, study, work, recognition
+    "make-it-in-germany.com",
+    "bamf.de",
+    "daad.de",
+    "study-in-germany.de",
+    "digital.diplo.de",
+    "anerkennung-in-deutschland.de",
 ]
 
 STATE_DOMAINS = [
@@ -77,6 +84,12 @@ DEFAULT_OFFICIAL_DOMAINS = [
     "stadt.muenchen.de",
     "verwaltung.bund.de",
     "xn--bafg-7qa.de",
+    "make-it-in-germany.com",
+    "bamf.de",
+    "daad.de",
+    "study-in-germany.de",
+    "digital.diplo.de",
+    "anerkennung-in-deutschland.de",
 ]
 
 
