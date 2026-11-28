@@ -256,7 +256,8 @@ def escalate():
             continue
         age = (now - since).total_seconds() / 60
         if age >= ESCALATE_MIN[1]:
-            discord(f"@here STILL WAITING {int(age)} min — needs human: {it['title']}\n{it['url']}")
+            who = mention(owners, backup) if backup else "@here"
+            discord(f"{who} STILL WAITING {int(age)} min — needs human: {it['title']}\n{it['url']}")
             sh("gh", "issue", "edit", str(n), "-R", REPO, "--add-label", "esc-2", check=False)
         elif age >= ESCALATE_MIN[0] and "esc-1" not in labels:
             who = mention(owners, backup) if backup else "@here"

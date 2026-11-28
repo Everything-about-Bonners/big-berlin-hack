@@ -1,13 +1,11 @@
 # How to join (Big Berlin Hack team)
 
 Everything happens in one GitHub repo. A dispatcher on our team server runs AI agents
-for everyone 24/7, with shared API keys. **You don't need any accounts or keys of your own.**
+for everyone 24/7, with shared API keys. Repo: https://github.com/Everything-about-Bonners/big-berlin-hack **You don't need any accounts or keys of your own.**
 
 ## Required (5 min)
-1. **Send Ricards your GitHub username and Discord user ID**
-   (Discord: Settings → Advanced → Developer Mode on, then right-click your name → Copy User ID).
-2. **Accept the GitHub org invite** (github.com/notifications or email).
-3. **Turn on Discord notifications** for the team channel. You only get pinged for things assigned to you.
+1. **Send Ricards your GitHub username** and accept the GitHub org invite (github.com/notifications or email).
+2. **Watch the repo** on GitHub (Watch → All activity) so you see PRs to review.
 
 That's it. You can now work.
 
@@ -17,9 +15,8 @@ That's it. You can now work.
 - **Get something planned:** for a big chunk ("Fusion engine"), add `agent-plan` instead. An agent splits it
   into small issues, and the ones that need no human are already marked `agent-ready`.
 - **Review PRs** in your module. Merge captain merges.
-- **When Discord pings you** (`needs-human`, assigned to you): open the link, do the step
-  (e.g. test a real call on your phone), comment the result, remove the label.
-  No reaction in 20 min → backup gets pinged; 45 min → everyone.
+- **Things only a human can do** (real phone test, keys, decisions) are flagged `needs-human`
+  and routed to Ricards, who hands them out. If he asks you, do the step, comment the result, remove the label.
 
 ## Optional: drive your own agent too
 Use any tool (Claude Code, Codex, Jules, Gemini CLI, Antigravity, Cursor). It reads `AGENTS.md` automatically.
