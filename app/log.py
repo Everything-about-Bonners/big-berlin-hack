@@ -5,7 +5,7 @@ import time
 from datetime import datetime, timezone
 from typing import Literal
 
-IntegrationName = Literal["gemini", "tavily", "clickhouse", "vonage", "null"]
+IntegrationName = Literal["gemini", "tavily", "clickhouse", "vonage", "gradium", "null"]
 
 class RequestContext:
     def __init__(self, request_id: str, method: str, path: str):

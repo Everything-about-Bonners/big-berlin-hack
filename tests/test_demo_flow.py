@@ -156,6 +156,42 @@ def test_voice_endpoints_report_503_on_not_implemented(client, monkeypatch):
     assert "Gradium" in r.json()["detail"]
 
 
+def test_expected_503_logs_at_warning_severity(client, capsys, monkeypatch):
+    import json
+
+    # 1. Gradium STT: 503 logged as warning, not error
+    r = client.post("/api/voice/stt", content=b"\x00\x01", headers={"Content-Type": "audio/webm"})
+    assert r.status_code == 503
+    out = capsys.readouterr().out
+    stt_log = [json.loads(line) for line in out.splitlines() if line.startswith("{")][-1]
+    assert stt_log["level"] == "warning"
+    assert stt_log["status"] == 503
+    assert stt_log["integration"] == "gradium"
+    assert "Gradium STT is stub" in stt_log["detail"]
+
+    # 2. Gradium TTS: 503 logged as warning, not error
+    r = client.post("/api/voice/tts", json={"text": "Test"})
+    assert r.status_code == 503
+    out = capsys.readouterr().out
+    tts_log = [json.loads(line) for line in out.splitlines() if line.startswith("{")][-1]
+    assert tts_log["level"] == "warning"
+    assert tts_log["status"] == 503
+    assert tts_log["integration"] == "gradium"
+
+    # 3. MissingKey with stubs off: 503 logged as warning, not error
+    from app.integrations import gemini
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    r = client.post("/api/ask", json={"message": "hi"})
+    assert r.status_code == 503
+    out = capsys.readouterr().out
+    mk_log = [json.loads(line) for line in out.splitlines() if line.startswith("{")][-1]
+    assert mk_log["level"] == "warning"
+    assert mk_log["status"] == 503
+    assert "GEMINI_API_KEY" in mk_log["detail"]
+
+
 def test_followup_answers_with_sources_and_contract_shape(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     r = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"})

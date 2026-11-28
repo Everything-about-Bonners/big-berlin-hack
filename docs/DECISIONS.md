@@ -51,6 +51,9 @@ would make a case vanish mid-flow. Errors never include row data.
 ## 2026-11-28 — Voice endpoints answer 503 while Gradium is a stub (#21)
 Why: no silent mocks. `POST /api/voice/stt` (raw audio body → `{text}`) and `POST /api/voice/tts` (`{text}` → audio/wav) return 503 while Gradium is a stub, instead of a canned transcript. The read-aloud button then falls back to the browser's `speechSynthesis` (not Gradium, not counted as partner tech). `/api/health` is unchanged (no `gradium` key) to avoid a silent contract change; adding it and listing the voice endpoints in ARCHITECTURE.md is a separate contract PR.
 
+## 2026-11-28 — Expected 503s logged at warning severity instead of error (#189)
+Why: `log_errors` middleware logged all status >= 500 as `level: "error"`, triggering production alerts on expected 503s from unimplemented stretch integrations (Gradium voice STT/TTS) and missing optional keys (`MissingKey`). Expected 503s are now logged at `level: "warning"` with their integration name (`gradium`), while unexpected 5xx failures continue to log at `level: "error"`. The HTTP 503 contract with `web/voice.js` is preserved.
+
 ## 2026-11-28 #35 Container runs with a read-only root filesystem
 The app container is read-only except a 64 MB tmpfs at `/tmp` (`HOME` and `TMPDIR` point there).
 Any new code that writes files (caches, generated PDFs, uploads) must write to `/tmp` or stay in
