@@ -105,22 +105,27 @@ document.addEventListener('DOMContentLoaded', () => {
                         readBtn.textContent = '🔊 Read Aloud';
                     });
                     readBtn.textContent = '🔊 Playing...';
-                } else if (response.status === 503 && 'speechSynthesis' in window) {
-                    // Gradium not live: fall back to the browser's built-in voice (not Gradium).
-                    console.warn('Gradium TTS unavailable, using browser speechSynthesis');
-                    const utterance = new SpeechSynthesisUtterance(textToRead);
-                    utterance.onend = utterance.onerror = () => {
+                } else if (!response.ok) {
+                    console.warn('Gradium TTS unavailable or failed');
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(textToRead);
+                        utterance.onend = utterance.onerror = () => {
+                            readBtn.disabled = false;
+                            readBtn.textContent = '🔊 Read Aloud';
+                        };
+                        window.speechSynthesis.cancel();
+                        window.speechSynthesis.speak(utterance);
+                        readBtn.textContent = '🔊 Playing...';
+                    } else {
+                        console.error('TTS failed', response.status);
+                        if (window.showError) {
+                            window.showError('Voice synthesis is not available on this device. Please read the text instead.', document.getElementById('step-checklist'));
+                        } else {
+                            alert('Voice synthesis is not available on this device. Please read the text instead.');
+                        }
                         readBtn.disabled = false;
                         readBtn.textContent = '🔊 Read Aloud';
-                    };
-                    window.speechSynthesis.cancel();
-                    window.speechSynthesis.speak(utterance);
-                    readBtn.textContent = '🔊 Playing...';
-                } else {
-                    console.error('TTS failed', response.status);
-                    if (window.showError) window.showError('Voice playback failed.', document.getElementById('step-checklist'));
-                    readBtn.disabled = false;
-                    readBtn.textContent = '🔊 Read Aloud';
+                    }
                 }
             } catch (err) {
                 console.error('Error playing TTS', err);

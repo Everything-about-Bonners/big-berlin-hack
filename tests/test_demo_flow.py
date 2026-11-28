@@ -401,7 +401,7 @@ def test_gemini_timeout_is_within_budget(client, monkeypatch):
     assert "You moved from Bonn to Berlin" in r.json()["answer"]
 
     # No single request may exceed the overall budget (ASK_BUDGET_S, default 60 s)
-    # Actually, because time is shared, we ensure none of the timeouts exceed 25.0
+    # Actually, because time is shared, we ensure none of the timeouts exceed 60.0
     assert max(timeouts_requested) <= 60.0
 
 
@@ -475,7 +475,6 @@ def test_official_pdf_stretch_goal(client):
     assert res_with_token.content.startswith(b"%PDF")
 
 
-
 def test_ask_stream_sends_steps_then_result(client, monkeypatch):
     import json as _json
 
@@ -489,3 +488,18 @@ def test_ask_stream_sends_steps_then_result(client, monkeypatch):
     kinds = [e.get("kind") for e in events if e["type"] == "step"]
     assert "understand" in kinds and "write" in kinds
     assert events[-1]["type"] == "result" and events[-1]["data"]["checklist"]
+
+
+def test_voice_endpoints_graceful_degradation_on_timeout(client, monkeypatch):
+    def _raise_timeout(*args, **kwargs):
+        raise TimeoutError("connection timed out")
+
+    monkeypatch.setattr("app.integrations.gradium.stt", _raise_timeout)
+    r = client.post("/api/voice/stt", content=b"\x00\x01", headers={"Content-Type": "audio/webm"})
+    assert r.status_code == 503
+    assert "Gradium STT is not available" in r.json()["detail"]
+
+    monkeypatch.setattr("app.integrations.gradium.tts", _raise_timeout)
+    r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
+    assert r.status_code == 503
+    assert "Gradium TTS is not available" in r.json()["detail"]
