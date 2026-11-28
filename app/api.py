@@ -11,6 +11,8 @@ from app.models import (
     AskResponse,
     CasePage,
     ChecklistItem,
+    FollowUpRequest,
+    FollowUpResponse,
     FormPreview,
     FormSchema,
     FormSubmit,
@@ -149,6 +151,15 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
                     preview=_preview(case) if case["form"] else None,
                     secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
                     updated_at=case["updated_at"])
+
+
+@router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
+def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
+    _case(case_id)
+    return FollowUpResponse(
+        answer="stub answer",
+        new_checklist_items=[]
+    )
 
 
 @router.post("/voice/stt", response_model=VoiceSTTResponse)

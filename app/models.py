@@ -44,6 +44,15 @@ class AskResponse(BaseModel):
     mode: dict[str, str] = Field(description='per integration: "live" or "stub (...)"')
 
 
+class FollowUpRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class FollowUpResponse(BaseModel):
+    answer: str
+    new_checklist_items: list[ChecklistItem]
+
+
 class FormField(BaseModel):
     key: str
     label: str

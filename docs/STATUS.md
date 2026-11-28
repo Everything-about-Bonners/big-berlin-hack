@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- #79 API contract defined for POST /api/cases/{case_id}/followup (returning stub response).
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 The demo owner reads this every hour to decide what goes into the demo.
 
