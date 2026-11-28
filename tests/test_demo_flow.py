@@ -18,19 +18,19 @@ def test_health_reports_modes(client, monkeypatch):
 
     monkeypatch.delenv("APP_SECRET", raising=False)
     monkeypatch.delenv("PUBLIC_BASE_URL", raising=False)
-    
+
     r = client.get("/api/health").json()
     assert r["status"] == "ok"
     assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage"}
     assert r["gemini_model"] == gemini.MODEL
-    
+
     assert r["config"]["app_secret"] == "random (APP_SECRET missing)"
     assert r["config"]["public_base_url"] == "missing"
     assert isinstance(r["config"]["allow_stubs"], bool)
-    
+
     monkeypatch.setenv("APP_SECRET", "supersecret123")
     monkeypatch.setenv("PUBLIC_BASE_URL", "https://example.com")
-    
+
     r_configured = client.get("/api/health").json()
     assert r_configured["config"]["app_secret"] == "set"
     assert r_configured["config"]["public_base_url"] == "set"
@@ -86,13 +86,14 @@ def test_verify_unlocks_case_page_and_secure_fields(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     assert client.get(f"/api/cases/{case_id}").status_code == 401
     req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
-    assert client.post("/api/verify/check", json={"request_id": req["request_id"], "code": "999999"}).json()[
-        "verified"] is False
+    assert (
+        client.post("/api/verify/check", json={"request_id": req["request_id"], "code": "999999"}).json()["verified"]
+        is False
+    )
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     assert ok["verified"] and ok["token"]
     auth = {"Authorization": f"Bearer {ok['token']}"}
-    r = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"id_number": "C01X00T47"}},
-                    headers=auth)
+    r = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"id_number": "C01X00T47"}}, headers=auth)
     assert r.status_code == 200
     page = client.get(f"/api/cases/{case_id}", headers=auth).json()
     assert page["secure_fields_set"] == ["id_number"]
@@ -104,18 +105,17 @@ def test_sms_reminder_is_scheduled(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     # Form submission is part of the demo flow before verification
     client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
-    
+
     req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     assert ok["verified"] and ok["token"]
-    
+
     auth = {"Authorization": f"Bearer {ok['token']}"}
     page = client.get(f"/api/cases/{case_id}", headers=auth).json()
-    
+
     reminders = page.get("reminders", [])
     assert reminders, "a reminder should be scheduled in the case"
     assert any(r.get("status") == "scheduled" for r in reminders), "there should be a scheduled reminder"
-
 
 
 def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
@@ -138,8 +138,9 @@ def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch
 
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     monkeypatch.setenv("TAVILY_API_KEY", "test-key")
-    monkeypatch.setattr(tavily, "_live_search", lambda *a, **k: [
-        tavily.Page(as_of="2026-11-28", **p) for p in stub_data.OFFICIAL_PAGES])
+    monkeypatch.setattr(
+        tavily, "_live_search", lambda *a, **k: [tavily.Page(as_of="2026-11-28", **p) for p in stub_data.OFFICIAL_PAGES]
+    )
     monkeypatch.setattr(tavily, "_cache", {})
     for var in ("GEMINI_API_KEY", "CLICKHOUSE_HOST"):
         monkeypatch.delenv(var, raising=False)
@@ -209,6 +210,7 @@ def test_expected_503_logs_at_warning_severity(client, capsys, monkeypatch):
 
     # 3. MissingKey with stubs off: 503 logged as warning, not error
     from app.integrations import gemini
+
     monkeypatch.setattr(gemini, "IMPLEMENTED", True)
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
@@ -239,7 +241,9 @@ def test_followup_is_stored_in_case_history(client):
     page = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {ok['token']}"}).json()
     history = page["history"]
     assert [(m["role"], m["text"]) for m in history] == [
-        ("user", "Do I need my rental contract?"), ("assistant", answer["answer"])]
+        ("user", "Do I need my rental contract?"),
+        ("assistant", answer["answer"]),
+    ]
     assert all(m["timestamp"] for m in history)
 
 
@@ -284,6 +288,8 @@ def test_classify_keywords():
     assert classify("I have a new baby, how do I get kindergeld?") == "kindergeld"
     assert classify("I need help with rent") == "wohngeld"
     assert classify("Where do I get a library card?") == "other"
+
+
 def test_city_domains_follow_the_city():
     from app.agent import city_domains, city_name
 
@@ -328,52 +334,73 @@ def test_gemini_timeout_is_within_budget(client, monkeypatch):
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setattr(gemini, "_call_model", fake_call_model)
-    
+
     # We also mock time.monotonic to simulate time passing during the requests
     real_monotonic = time.monotonic
     time_calls = 0
+
     def fake_monotonic():
         nonlocal time_calls
         time_calls += 1
         # Advance clock by 10s on each call to time.monotonic()
         # This will quickly exhaust the budget
         return real_monotonic() + time_calls * 10.0
-        
+
     monkeypatch.setattr(time, "monotonic", fake_monotonic)
-    
+
     r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?"})
     assert r.status_code == 200
     # It should fallback
     assert "You moved from Bonn to Berlin" in r.json()["answer"]
-    
+
     # No single request may exceed the overall budget (ASK_BUDGET_S, default 60 s)
     # Actually, because time is shared, we ensure none of the timeouts exceed 25.0
     assert max(timeouts_requested) <= 60.0
 
+
 def test_funnel_metrics_increments(client):
     initial_metrics = client.get("/api/metrics/funnel").json()
-    
+
     # 1. Create a case (total_cases should go up)
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     metrics_after_case = client.get("/api/metrics/funnel").json()
     assert metrics_after_case["total_cases"] == initial_metrics["total_cases"] + 1
     assert metrics_after_case["forms_started"] == initial_metrics["forms_started"]
     assert metrics_after_case["verified_users"] == initial_metrics["verified_users"]
-    
+
     # 2. Start a form (forms_started should go up)
     client.post(f"/api/cases/{case_id}/form", json={"fields": {"family_name": "Koval"}})
     metrics_after_form = client.get("/api/metrics/funnel").json()
     assert metrics_after_form["total_cases"] == initial_metrics["total_cases"] + 1
     assert metrics_after_form["forms_started"] == initial_metrics["forms_started"] + 1
     assert metrics_after_form["verified_users"] == initial_metrics["verified_users"]
-    
+
     # 3. Verify phone (verified_users should go up)
     req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49999999999"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     assert ok["verified"]
-    
+
     metrics_after_verify = client.get("/api/metrics/funnel").json()
     assert metrics_after_verify["total_cases"] == initial_metrics["total_cases"] + 1
     assert metrics_after_verify["forms_started"] == initial_metrics["forms_started"] + 1
     assert metrics_after_verify["verified_users"] == initial_metrics["verified_users"] + 1
 
+
+def test_kindergeld_and_wohngeld_fixtures(client):
+    kg1_fixture = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case_kg1.json").read_text())
+    r_kg1 = client.post(
+        "/api/ask", json={"message": kg1_fixture["message"], "move_in_date": kg1_fixture.get("move_in_date")}
+    )
+    assert r_kg1.status_code == 200
+    kg1_body = r_kg1.json()
+    assert kg1_body["situation"]["service"] == "kindergeld"
+    assert kg1_body["form_id"] == "kg1"
+
+    wohngeld_fixture = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case_wohngeld.json").read_text())
+    r_wohngeld = client.post(
+        "/api/ask", json={"message": wohngeld_fixture["message"], "move_in_date": wohngeld_fixture.get("move_in_date")}
+    )
+    assert r_wohngeld.status_code == 200
+    wohngeld_body = r_wohngeld.json()
+    assert wohngeld_body["situation"]["service"] == "wohngeld"
+    assert wohngeld_body["form_id"] == "wohngeld"
