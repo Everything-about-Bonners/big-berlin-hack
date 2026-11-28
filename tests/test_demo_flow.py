@@ -4,6 +4,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from app import agent
 from app.integrations import vonage
 from app.models import AskRequest
@@ -87,6 +89,25 @@ def test_verify_unlocks_case_page_and_secure_fields(client):
     page = client.get(f"/api/cases/{case_id}", headers=auth).json()
     assert page["secure_fields_set"] == ["id_number"]
     assert "C01X00T47" not in json.dumps(page), "secure values are never echoed back"
+
+
+@pytest.mark.xfail(reason="Blocked by Core #73 (reminder scheduling)")
+def test_sms_reminder_is_scheduled(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    # Form submission is part of the demo flow before verification
+    client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
+    
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    assert ok["verified"] and ok["token"]
+    
+    auth = {"Authorization": f"Bearer {ok['token']}"}
+    page = client.get(f"/api/cases/{case_id}", headers=auth).json()
+    
+    reminders = page.get("reminders", [])
+    assert reminders, "a reminder should be scheduled in the case"
+    assert any(r.get("status") == "scheduled" for r in reminders), "there should be a scheduled reminder"
+
 
 
 def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
