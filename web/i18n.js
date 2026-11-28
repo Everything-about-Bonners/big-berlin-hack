@@ -7,6 +7,7 @@
   const RTL = new Set(["ar"]);
   const ATTRS = ["placeholder", "aria-label", "title", "alt"];
   const origText = new WeakMap();   // text node -> English original
+  const written = new WeakMap();    // text node -> the value we wrote (so our own writes are not taken as new source text)
   let dict = {}, uiLang = "en", applying = false;
 
   const stored = () => { try { return localStorage.getItem("bc-lang") || "auto"; } catch (_) { return "auto"; } };
@@ -36,6 +37,7 @@
       if (!origText.has(n)) origText.set(n, n.nodeValue);
       const src = origText.get(n), out = tr(src) ?? src;
       if (n.nodeValue !== out) n.nodeValue = out;
+      written.set(n, out);
     }
     const els = root.querySelectorAll ? [root, ...root.querySelectorAll("*")] : [];
     for (const el of els) {
@@ -78,9 +80,12 @@
     picker();
     setLang(stored());
     new MutationObserver((muts) => {
-      if (applying || uiLang === "en") return;
+      if (applying) return;
       for (const m of muts) {
-        if (m.type === "characterData") { origText.delete(m.target); }
+        if (m.type === "characterData") {
+          if (m.target.nodeValue === written.get(m.target)) continue;   // our own translation, not new app text
+          origText.delete(m.target);
+        }
         for (const n of m.addedNodes || []) apply(n.nodeType === 3 ? n.parentElement || document.body : n);
         if (m.type === "characterData" && m.target.parentElement) apply(m.target.parentElement);
       }
