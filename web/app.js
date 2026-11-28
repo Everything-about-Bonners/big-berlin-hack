@@ -113,10 +113,13 @@ async function loadForm() {
     form.replaceChildren();
     const secKey = sectionKeys[currentIdx];
     const fieldset = el("fieldset");
-    fieldset.append(el("legend", {}, secKey.replace("_", " ")));
-    
+    const sectionName = secKey.replace(/_/g, " ");
+    fieldset.append(el("legend", {}, sectionName.charAt(0).toUpperCase() + sectionName.slice(1)));
+
     sectionsData[secKey].forEach((f) => {
-      const label = el("label", {}, `${f.label} (${f.label_de})${f.required ? " *" : ""}`);
+      const label = el("label", {});
+      label.append(el("span", {}, `${f.label} (${f.label_de})`));
+      if (f.required) label.append(el("span", { class: "required-indicator", title: "Required field" }, " *"));
       const attrs = { name: f.key };
       if (f.required) attrs.required = "required";
       let input;
@@ -164,6 +167,9 @@ async function loadForm() {
     form.append(controls);
   };
   
+  // Re-render hook for "Fill demo case": the wizard shows one section at a time, so the
+  // demo values go into state.formValues and the current section is redrawn from them.
+  state.renderSection = renderSection;
   renderSection();
   show("step-form");
 }
@@ -358,3 +364,17 @@ if ($("case-app")) {
 }
 
 api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});
+
+$("fill-demo-case")?.addEventListener("click", async () => {
+  try {
+    // Static copy of fixtures/demo_case.json served from web/ (keep in sync; tests/test_web_demo_case.py checks it).
+    const demoData = await api("/demo_case.json");
+    if (demoData && demoData.fields) {
+      const typed = Object.fromEntries([...new FormData($("anmeldung-form"))]);
+      state.formValues = { ...(state.formValues || {}), ...typed, ...demoData.fields };
+      if (state.renderSection) state.renderSection();
+    }
+  } catch (e) {
+    alert("Could not load demo case: " + e.message);
+  }
+});

@@ -90,3 +90,6 @@ pin to `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78
   verified, the iframe loads the PDF via a Bearer fetch (blob URL) so it doesn't show a 401.
 - `tests/test_checklist_urls.py`: HTTP 429/503 counts as "not verified" (with a warning), not a failure;
   service.berlin.de rate-limits CI runners and that turned unrelated PRs red.
+
+## #14 "Fill demo case" reads a static copy of the fixture
+`web/demo_case.json` is a copy of `fixtures/demo_case.json` (owned by lane:proof), served by the existing static mount. That keeps the button in lane:experience: no new API endpoint, no contract change, and no Dockerfile change (the image only ships `app/` and `web/`). `tests/test_web_demo_case.py` fails if the two copies drift. If you edit the fixture, copy it to `web/` too.
