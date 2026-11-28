@@ -2,6 +2,7 @@
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
 import re
+import time
 from datetime import date, timedelta
 
 from app.forms import FORM_FILES
@@ -123,8 +124,14 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
 
 
 def ask(req: AskRequest, today: date | None = None) -> AskResponse:
+    start_time = time.monotonic()
+    budget_s = 25.0
+    
+    def rem() -> float:
+        return max(1.0, budget_s - (time.monotonic() - start_time))
+
     today = today or date.today()
-    situation = gemini.understand(req.message)
+    situation = gemini.understand(req.message, timeout=rem())
     if situation.service == "out_of_scope":      # no search, no checklist, no case
         return AskResponse(case_id="", situation=situation, answer=OUT_OF_SCOPE, checklist=[], form_id="",
                            mode=integration_modes())
@@ -162,11 +169,10 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
                 combined.append(p)
         pages = combined
 
-    summary, items = gemini.write_checklist(situation, pages, question=req.message)
+    summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
     
     if form_id == "not-supported" and situation.service == "anmeldung" and city.lower() != "berlin":
         summary += f"\n\nNote: Only the Berlin form is supported yet. Please follow the sourced steps for {city}."
-        
     items = [i for i in items if i.sources]  # no source, no claim
     items = dedupe_sources(items)
     items = apply_deadlines(items, situation, today)

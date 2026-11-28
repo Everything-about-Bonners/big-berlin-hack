@@ -114,3 +114,5 @@ accepted because the head owner requested it. Rules:
 Backlog: #105 closed as duplicate of #106. Of the two splits, #114–#117 (from #106) are kept, plus
 #110, which was already `in-progress`. #111–#113 were folded into #116/#117 and closed. #114 is on hold
 (no `agent-ready`) until #110 merges. BRIEF "Out of scope" was updated to match.
+## 2026-11-28 #108 /api/ask timeout budget bounded below the 30s UI timeout
+To prevent the UI from aborting `/api/ask` after 30s (which hides the fallback checklist from the user), `/api/ask` now enforces a 25s overall time budget. This budget is dynamically shared across both Gemini calls (understanding + writing). If Gemini hangs or uses the whole budget, `gemini.py` aborts early and gracefully returns the deterministic sourced checklist. The UI timeout remains at 30s as a safety net.
