@@ -23,6 +23,11 @@
     <section id="step-ask" class="card">
       <h2>1. Describe your situation</h2>
       <form id="ask-form">
+        <div class="preset-pills" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="preset-pill" data-prompt="I moved from Bonn to Berlin. How do I register?">Berlin Anmeldung</button>
+          <button type="button" class="preset-pill" data-prompt="I just had a baby and want to apply for child benefit.">Kindergeld</button>
+          <button type="button" class="preset-pill" data-prompt="My rent is too high for my income. Can I get housing benefit?">Wohngeld</button>
+        </div>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
           <textarea id="message" rows="3" style="margin-bottom: 0;">I moved from Bonn to Berlin. How do I register?</textarea>
           <button type="button" id="voice-input-btn" class="secondary-btn" title="Speak your situation">🎤</button>

@@ -323,6 +323,17 @@ async function loadForm() {
   show("step-form");
 }
 
+document.querySelectorAll(".preset-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const msg = $("message");
+    if (msg) {
+      msg.value = btn.dataset.prompt;
+      // Focus the textarea so the user sees the update clearly
+      msg.focus();
+    }
+  });
+});
+
 if ($("ask-form")) {
   $("ask-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
