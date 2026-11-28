@@ -14,6 +14,19 @@ def test_classify_fallback():
     assert gemini.classify("I want to open a bank account") == "bank_account"
     assert gemini.classify("Just asking about weather") == "other"
 
+
+def test_classify_registration_not_misrouted_by_substrings():
+    # Regression (PR #130 review): "rent" inside other words and "child" must not steal Anmeldung.
+    for q in ["I moved to a different flat, how do I register?",
+              "My current address changed, how do I register?",
+              "I moved in with my parents, how do I register my address?",
+              "I moved to Berlin with my child. How do I register?",
+              "I moved from Bonn to Berlin. How do I register?"]:
+        assert gemini.classify(q) == "anmeldung", q
+    assert gemini.classify("My parents moved to a different flat") == "anmeldung"
+    assert gemini.classify("We are renting and the rent went up") == "wohngeld"
+    assert gemini.classify("We have two children") == "kindergeld"
+
 def test_stub_cites_live_tavily_urls_and_falls_back_to_checked_pages():
     live = [Page(title="Wohnung anmelden", url="https://service.berlin.de/dienstleistung/120686/de_plain",
                  content="...", as_of="2026-11-29")]

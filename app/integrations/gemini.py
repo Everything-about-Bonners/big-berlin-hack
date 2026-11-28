@@ -112,11 +112,15 @@ def classify(message: str) -> str:
     t = message.lower()
     if re.search(r"bank|konto|account", t):
         return "bank_account"
-    if re.search(r"kindergeld|newborn|twin|baby|child", t):
+    # An explicit registration question wins over family/rent words ("with my child, how do I register?").
+    if re.search(r"regist|anmeld|ummeld", t):
+        return "anmeldung"
+    # Whole words only: "rent" must not match "different", "current" or "parents".
+    if re.search(r"\b(kindergeld|newborns?|twins?|bab(y|ies)|child(ren)?)\b", t):
         return "kindergeld"
-    if re.search(r"wohngeld|rent|pension|housing|miete", t):
+    if re.search(r"\b(wohngeld|rent|renting|pension|housing|miete)\b", t):
         return "wohngeld"
-    if re.search(r"regist|anmeld|address|adresse|moved|umzug|ummeld", t):
+    if re.search(r"address|adresse|moved|umzug", t):
         return "anmeldung"
     return "other"
 
