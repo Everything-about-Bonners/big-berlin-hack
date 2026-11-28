@@ -1,4 +1,5 @@
 # Status
+- Sat 16:56 #162 #155: Experience: Polish the reminders list on the case page
 - Sat 16:50 #186 #173: Create docs/amtshelfer.md with official sources and form library
 - Sat 16:49 #184 #168: Core: Enforce strict government domain allowlist for searches
 - Sat 16:48 #178 #156: Add loading state to form wizard and secure buttons
