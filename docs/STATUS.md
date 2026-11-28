@@ -1,4 +1,5 @@
 # Status
+- Sat 23:19 #477 Fix scrolling in the follow-up chat
 - Sat 23:19 #496 QA fix: Prevent title overflow on mobile
 - Sat 23:12 #469 Refine language selector arrow
 - Sat 22:53 #467 #466: Bug: Account creation form overflows horizontally on mobile
