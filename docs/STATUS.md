@@ -1,4 +1,5 @@
 # Status
+- Sat 20:46 #432 #423: Experience: Add slogan HTML to intro screen
 - Sat 20:41 #389 #352: Proof: Execute QA sweep and triage bugs
 - Sat 20:41 #410 #398: Experience: Implement localStorage wrapper for privacy policy acceptance
 - Sat 20:40 #406 #393 Apply industrial styling to BureauCat
