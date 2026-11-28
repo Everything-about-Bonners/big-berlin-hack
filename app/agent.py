@@ -8,8 +8,37 @@ from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse,
 
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
 ANMELDUNG_QUERY = "Anmeldung einer Wohnung {city} Unterlagen Frist"
-TOPIC_DOMAINS = ["service.berlin.de", "berlin.de", "bundesportal.de", "gesetze-im-internet.de", "bafin.de",
-                 "verbraucherzentrale.de", "bundesregierung.de", "make-it-in-germany.com", "bamf.de", "bundesbank.de"]
+FEDERAL_DOMAINS = ["bundesportal.de", "gesetze-im-internet.de", "bundesregierung.de", "make-it-in-germany.com",
+                   "bamf.de", "verbraucherzentrale.de", "bafin.de", "bundesbank.de"]
+CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
+    "berlin": ["service.berlin.de", "berlin.de"],
+    "münchen": ["muenchen.de", "stadt.muenchen.de"],
+    "hamburg": ["hamburg.de"],
+    "köln": ["stadt-koeln.de"],
+    "frankfurt": ["frankfurt.de"],
+    "stuttgart": ["stuttgart.de"],
+    "düsseldorf": ["duesseldorf.de"],
+    "leipzig": ["leipzig.de"],
+    "dresden": ["dresden.de"],
+    "bonn": ["bonn.de"],
+}
+CITY_ALIASES = {"munich": "münchen", "muenchen": "münchen", "cologne": "köln", "koeln": "köln",
+                "frankfurt am main": "frankfurt", "duesseldorf": "düsseldorf", "dusseldorf": "düsseldorf"}
+
+
+def city_key(city: str) -> str:
+    c = (city or "Berlin").strip().lower()
+    return CITY_ALIASES.get(c, c)
+
+
+def city_domains(city: str) -> list[str]:
+    return CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
+
+
+def city_name(city: str) -> str:
+    """German spelling for search queries (Munich -> München)."""
+    k = city_key(city)
+    return k.title() if k in CITY_DOMAINS else (city or "Berlin")
 SERVICE_QUERIES = {"bank_account": "Basiskonto eröffnen Voraussetzungen Unterlagen Ausweis Meldebescheinigung"}
 FORM_ID = "berlin-anmeldung"
 
@@ -39,12 +68,13 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     if req.move_in_date:
         situation.move_in_date = req.move_in_date
     city = situation.to_city or "Berlin"
-    registration = tavily.search_official(ANMELDUNG_QUERY.format(city=city))
+    domains = city_domains(city)
+    registration = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
     if situation.service == "anmeldung":
         pages = registration
     else:  # answer the real question; keep registration pages as the usual prerequisite
-        query = SERVICE_QUERIES.get(situation.service) or f"{situation.topic or req.message} {city}"
-        topic_pages = tavily.search_official(query, domains=TOPIC_DOMAINS)
+        query = SERVICE_QUERIES.get(situation.service) or f"{situation.topic or req.message} {city_name(city)}"
+        topic_pages = tavily.search_official(f"{query} {city_name(city)}", domains=domains)
         seen, pages = set(), []
         for p in topic_pages + registration[:2]:
             if p.url not in seen:
@@ -65,7 +95,7 @@ def handle_followup(case: dict, message: str) -> FollowUpResponse:
     situation = Situation(**case["situation"])
     city = situation.to_city or "Berlin"
     query = f"{message} {city} {situation.service}"
-    pages = tavily.search_official(query)
+    pages = tavily.search_official(query, domains=city_domains(city))
     answer, sources = gemini.answer_followup(situation, message, pages)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)

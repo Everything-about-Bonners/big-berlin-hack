@@ -201,3 +201,12 @@ def test_classify_keywords():
     assert classify("How do I open a bank account?") == "bank_account"
     assert classify("I moved to Berlin, how do I register?") == "anmeldung"
     assert classify("Where do I get a library card?") == "other"
+
+
+def test_city_domains_follow_the_city():
+    from app.agent import city_domains, city_name
+
+    assert "muenchen.de" in city_domains("Munich") and "service.berlin.de" not in city_domains("Munich")
+    assert city_name("Munich") == "München"
+    assert "service.berlin.de" in city_domains("Berlin")
+    assert "bundesportal.de" in city_domains("Kleinstadt")
