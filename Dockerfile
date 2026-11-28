@@ -8,7 +8,7 @@ RUN pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 COPY app ./app
 COPY web ./web
-COPY docs ./docs
+COPY docs/amtshelfer.md ./docs/amtshelfer.md
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health',timeout=2)"

@@ -14,3 +14,4 @@ fixtures
 scripts
 .claude
 *.md
+!docs/amtshelfer.md
