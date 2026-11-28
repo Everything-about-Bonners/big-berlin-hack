@@ -689,7 +689,7 @@ def test_ask_search_transparency_populated_and_cached(
     assert isinstance(st, SearchTransparency)
     assert "Anmeldung" in st.query or "Berlin" in st.query
     assert len(st.pages) == 1
-    assert st.pages[0].url == "https://service.berlin.de/dienstleistung/120686/"
+    assert st.pages[0].url == "https://service.berlin.de/dienstleistung/120686"
 
     # Second call should be served from cache and preserve search_transparency
     cached_resp = ask(req)

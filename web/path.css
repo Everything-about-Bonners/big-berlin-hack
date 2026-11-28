@@ -262,6 +262,7 @@ a { color: var(--ink); }
 
 /* Phones: the graph stays vertical and the pane covers the map. */
 @media (max-width: 760px) {
+  .bc-pane { width: 100%; }
   .bc-header { padding: 0 16px; gap: 12px; }
   .bc-goalbar, #modes { display: none !important; }
   .bc-nav { gap: 8px; }
