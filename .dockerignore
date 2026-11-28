@@ -8,7 +8,6 @@
 .env
 .env.*
 tests
-docs
 ops
 fixtures
 scripts
