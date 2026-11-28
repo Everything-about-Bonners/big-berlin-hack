@@ -79,8 +79,18 @@ def test_has_agreed_to_terms_and_set_agreed_to_terms():
     results.push(hasAgreedToTerms());
     global.localStorage.setItem('bc-agreed', '1');
     results.push(hasAgreedToTerms());
+    setAgreedToTerms(false);
+    global.localStorage.setItem('bureaucat:agreed', 'true');
+    results.push(hasAgreedToTerms());
     process.stdout.write(JSON.stringify(results));
     """
     res = json.loads(subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout)
-    assert res == [False, True, False, True]
+    assert res == [False, True, False, True, True]
+
+
+def test_agree_continue_button_wiring_in_path_js():
+    path_js = (ROOT / "web" / "path.js").read_text(encoding="utf-8")
+    assert "setAgreedToTerms(true)" in path_js
+    assert "hasAgreedToTerms()" in path_js
+    assert 'const agreeStep = $("step-agree");' in path_js
 

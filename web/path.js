@@ -8,7 +8,9 @@ const APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/";
 
 function hasAgreedToTerms() {
   try {
-    return localStorage.getItem(TERMS_KEY) === "true" || localStorage.getItem("bc-agreed") === "1";
+    return localStorage.getItem(TERMS_KEY) === "true" ||
+      localStorage.getItem("bc-agreed") === "1" ||
+      localStorage.getItem("bureaucat:agreed") === "true";
   } catch (e) {
     return false;
   }
@@ -19,9 +21,11 @@ function setAgreedToTerms(value) {
     if (value) {
       localStorage.setItem(TERMS_KEY, "true");
       localStorage.setItem("bc-agreed", "1");
+      localStorage.setItem("bureaucat:agreed", "true");
     } else {
       localStorage.removeItem(TERMS_KEY);
       localStorage.removeItem("bc-agreed");
+      localStorage.removeItem("bureaucat:agreed");
     }
   } catch (e) {
     // catch exceptions silently
@@ -141,7 +145,7 @@ if (typeof document !== "undefined" && $("stage")) {
   const agreeStep = $("step-agree");
   if (agreeStep) {
     const cb = agreeStep.querySelector("input[type=\"checkbox\"]");
-    const btn = agreeStep.querySelector("button");
+    const btn = agreeStep.querySelector("#agree-continue-btn") || agreeStep.querySelector("button");
     if (cb && btn) {
       cb.addEventListener("change", (e) => { btn.disabled = !e.target.checked; });
       btn.addEventListener("click", () => {
