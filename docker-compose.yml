@@ -2,7 +2,7 @@
 # :8001 runs only during a deploy (profile "green"). Caddy proxies to both (lb_policy first, health check on
 # /api/ready), so traffic always goes to a ready container and a deploy never drops requests.
 x-app: &app
-  image: bureaucat:latest
+  image: ${APP_IMAGE:-bureaucat:latest}
   restart: unless-stopped
   env_file:
     - path: /etc/bbh/app.env
@@ -26,6 +26,8 @@ services:
   app:
     <<: *app
     build: .
+    environment:
+      REMINDERS_ENABLED: "${REMINDERS_ENABLED:-1}"
     ports:
       - "127.0.0.1:${BLUE_PORT:-8000}:8000"   # Caddy on the VM proxies https://35-234-86-120.sslip.io -> here
   app-green:

@@ -1,17 +1,82 @@
 #!/usr/bin/env bash
-# Idempotent deploy on the VM: build + (re)start the app, then wait until it answers on :8000.
+# Zero-downtime blue/green deploy on the VM (run by the brain from its checkout after merges).
+#
+#   blue  = compose service "app"       on 127.0.0.1:8000  (the live container at rest)
+#   green = compose service "app-green" on 127.0.0.1:8001  (only runs during a deploy)
+# Caddy proxies to both (lb_policy first, active health check on /api/ready), so requests always go to a
+# ready container. Steps:
+#   1. build the new image (the previous one is kept for rollback)
+#   2. start green with it, wait until ready, smoke test: POST /api/ask with the demo question must return
+#      >= 3 sourced steps. On failure: remove green, restore the previous image tag, blue keeps serving, exit 1.
+#   3. drain blue (/api/ready -> 409, Caddy moves traffic to green), stop it gracefully (in-flight answers
+#      finish), recreate blue with the new image, wait until ready.
+#   4. drain and remove green. Live is back on :8000 (the brain's log watcher reads that container).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-docker compose up -d --build --remove-orphans
+export BLUE_PORT=${BLUE_PORT:-8000} GREEN_PORT=${GREEN_PORT:-8001} APP_IMAGE=${APP_IMAGE:-bureaucat:latest}
+DRAIN_WAIT=${DRAIN_WAIT:-5}          # > Caddy health_interval (2 s): time for Caddy to see the drain
+DRAIN_FILE=/tmp/bureaucat-draining   # same path as app/api.py DRAIN_FILE
+SMOKE_MESSAGE='{"message": "I moved from Bonn to Berlin. How do I register?", "move_in_date": "2026-11-20"}'
+compose() { docker compose --profile green "$@"; }
+log() { echo "[deploy $(date +%H:%M:%S)] $*"; }
 
-for i in $(seq 1 60); do
-  if curl -fsS --max-time 2 http://localhost:8000/api/health >/dev/null; then
-    echo "deploy ok: http://localhost:8000 answers (after ${i}s)"
-    exit 0
+wait_ready() {   # port, seconds
+  for i in $(seq 1 "$2"); do
+    if curl -fsS --max-time 2 "http://127.0.0.1:$1/api/ready" >/dev/null 2>&1; then
+      log "ready on :$1 after ${i}s"; return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+smoke() {        # port: the demo question must give >= 3 steps that each have a source
+  local out n
+  out=$(curl -fsS --max-time 90 -H 'Content-Type: application/json' -d "$SMOKE_MESSAGE" \
+        "http://127.0.0.1:$1/api/ask") || { log "smoke: /api/ask failed on :$1"; return 1; }
+  n=$(printf '%s' "$out" | jq '[.checklist[] | select((.sources | length) > 0)] | length') || return 1
+  log "smoke on :$1: $n sourced steps"
+  [ "$n" -ge 3 ]
+}
+
+drain_and_stop() {   # service
+  if [ -n "$(compose ps -q --status running "$1" 2>/dev/null)" ]; then
+    compose exec -T "$1" touch "$DRAIN_FILE" 2>/dev/null || true
+    sleep "$DRAIN_WAIT"
+    compose stop "$1"     # SIGTERM: uvicorn finishes in-flight requests (stop_grace_period 60 s)
   fi
-  sleep 1
-done
-echo "deploy FAILED: http://localhost:8000/api/health did not answer within 60s" >&2
-docker compose logs --tail 50 app >&2 || true
-exit 1
+  compose rm -f "$1" >/dev/null 2>&1 || true
+}
+
+prev_image=$(docker image inspect -f '{{.Id}}' "$APP_IMAGE" 2>/dev/null || true)
+rollback() {
+  log "FAILED: $1. Keeping the old container live."
+  compose logs --tail 60 app-green >&2 || true
+  compose rm -sf app-green >/dev/null 2>&1 || true
+  if [ -n "$prev_image" ]; then docker tag "$prev_image" "$APP_IMAGE"; fi
+  exit 1
+}
+
+log "1/4 build"
+compose build app
+
+log "2/4 start green on :$GREEN_PORT"
+compose rm -sf app-green >/dev/null 2>&1 || true
+compose up -d --no-build app-green || rollback "green did not start"
+wait_ready "$GREEN_PORT" 90 || rollback "green not ready within 90s"
+smoke "$GREEN_PORT" || rollback "smoke test failed on green"
+
+log "3/4 replace blue on :$BLUE_PORT (traffic is on green meanwhile)"
+drain_and_stop app
+compose up -d --no-build app
+if ! wait_ready "$BLUE_PORT" 90 || ! curl -fsS --max-time 5 "http://127.0.0.1:$BLUE_PORT/api/health" >/dev/null; then
+  log "FAILED: new blue not ready; green (same, smoke-tested image) keeps serving on :$GREEN_PORT"
+  compose logs --tail 60 app >&2 || true
+  exit 1
+fi
+
+log "4/4 retire green"
+drain_and_stop app-green
+docker image prune -f >/dev/null 2>&1 || true
+log "deploy ok: http://localhost:$BLUE_PORT serves the new version"

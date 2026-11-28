@@ -157,3 +157,13 @@ friendly 429 with `Retry-After`; counters in the shared SQLite store, so per con
 413. Client IP = last `X-Forwarded-For` entry when the peer is private (Caddy is the only way in; it overwrites
 the header); internal requests without it (deploy smoke test) are not limited.
 
+## 2026-11-28 — Blue/green deploys with Caddy `lb_policy first` (infra)
+`scripts/deploy.sh` never stops the live container before a smoke-tested replacement serves: green (:8001)
+starts with the new image and must pass `/api/ready` + the demo-question smoke test; then blue (:8000) drains
+via `/api/ready` → 409 (a 4xx on purpose, so the brain's log watcher does not ticket it), is recreated, and green
+is removed. Caddy (`/etc/caddy/Caddyfile`, VM-only) proxies to both with active health checks every 2 s. Live
+ends on :8000 at rest because the brain's error watcher reads the container publishing port 8000.
+Rejected: switching the Caddy upstream by rewriting the Caddyfile on every deploy (needs root, more moving parts).
+Measured with a load test against a test Caddy during a deploy: 0 failed health checks out of ~1,400 and
+0 failed streamed answers caused by the switch.
+

@@ -5,7 +5,8 @@ Counters live in the shared store (app/store.py): one limit per container, share
 Limits: RATE_LIMIT_PER_MIN (default 10) and RATE_LIMIT_PER_DAY (default 100); RATE_LIMIT_ENABLED=0 turns it off.
 Client IP: Caddy is the only way in (the port is bound to 127.0.0.1) and it sets X-Forwarded-For to the real
 remote address, so the last X-Forwarded-For entry is trusted when the direct peer is a private address.
-Requests from a private address without X-Forwarded-For (deploy smoke test, health checks) are not limited."""
+Requests from inside (private address, with or without X-Forwarded-For: deploy smoke test, health checks,
+tools on the VM) are not limited."""
 
 import ipaddress
 import json
@@ -38,7 +39,7 @@ def client_ip(scope) -> str | None:
     for name, value in scope.get("headers") or []:
         if name == b"x-forwarded-for":
             last = value.decode("latin-1").split(",")[-1].strip()
-            return last or None
+            return None if not last or _is_private(last) else last   # private = from inside the VM
     return None
 
 

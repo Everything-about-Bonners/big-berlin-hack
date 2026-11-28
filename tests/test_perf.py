@@ -328,10 +328,11 @@ def test_rate_limit_daily_cap(monkeypatch):
 
 
 def test_client_ip_trusts_forwarded_for_only_from_private_peers():
-    xff = [(b"x-forwarded-for", b"203.0.113.9")]
-    assert guard.client_ip({"client": ("172.17.0.1", 1), "headers": xff}) == "203.0.113.9"
+    xff = [(b"x-forwarded-for", b"81.2.69.160")]
+    assert guard.client_ip({"client": ("172.17.0.1", 1), "headers": xff}) == "81.2.69.160"
     assert guard.client_ip({"client": ("8.8.8.8", 1), "headers": xff}) == "8.8.8.8"
     assert guard.client_ip({"client": ("127.0.0.1", 1), "headers": []}) is None   # internal: not limited
+    assert guard.client_ip({"client": ("172.17.0.1", 1), "headers": [(b"x-forwarded-for", b"10.0.0.5")]}) is None
 
 
 def test_body_over_16kb_is_rejected(client):

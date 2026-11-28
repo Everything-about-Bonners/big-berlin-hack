@@ -184,10 +184,19 @@ Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = T
 
 ## Deployment
 - **Public URL:** https://35-234-86-120.sslip.io. Caddy on the VM sends `/brain*` to the dashboard,
-  answers `/health` itself, and proxies everything else to `localhost:8000`.
-- **How to deploy:** the brain runs `scripts/deploy.sh` on every new `main`. The script runs
-  `docker compose up -d --build`, then waits for `http://localhost:8000/api/health`.
-- **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000`.
+  `/team*` to the team app, answers `/health` itself, and proxies everything else to the app on
+  `localhost:8000` (blue) / `localhost:8001` (green) with `lb_policy first` and an active health check on
+  `/api/ready`. Caddy also sets HSTS, `nosniff`, Referrer-Policy and a CSP (`script-src 'self'`: no inline
+  scripts in `web/`), compresses responses (zstd/gzip; not `/api/ask/stream`), and caches assets requested as
+  `name?v=<hash>` for a year (the HTML is served with these hashed URLs by `app/main.py`).
+- **How to deploy (zero downtime):** the brain runs `scripts/deploy.sh` on every new `main`. Blue/green: build the
+  image, start `app-green` on :8001, wait for `/api/ready`, smoke test (`POST /api/ask` with the demo question must
+  return ≥ 3 sourced steps). On failure green is removed, the old image tag restored, blue keeps serving and the
+  script exits 1 (the brain tickets it). On success blue drains (`/api/ready` → 409, Caddy moves traffic to green),
+  stops gracefully (in-flight answers finish), is recreated with the new image, and green is drained and removed.
+  At rest the live container is always `app` on :8000.
+- **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000` with 3 workers
+  (`WEB_CONCURRENCY`), `mem_limit: 1g`, graceful shutdown.
 - **Env:** compose reads `env_file: /etc/bbh/app.env` (optional) on the VM.
 - **Who can deploy:** only the brain (lane:head). Nobody deploys by hand. Key changes go via `needs-human` `nh:keys`.
 - **Local:** `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/uvicorn app.main:app --reload --port 8000`
