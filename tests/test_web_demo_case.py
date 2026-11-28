@@ -114,3 +114,19 @@ def test_case_html_unlock_form_fields():
     assert 'btn-case-verify-back' in app_js
 
 
+def test_case_html_industrial_styling_and_button_text():
+    """Verify that case.html links path.css and style.css, and app.js resets button to Create / Log in."""
+    case_html = (ROOT / "web" / "case.html").read_text(encoding="utf-8")
+    assert '<link rel="stylesheet" href="path.css">' in case_html
+    assert '<link rel="stylesheet" href="style.css">' in case_html
+    assert case_html.index('href="path.css"') < case_html.index('href="style.css"')
+    assert '<header class="bc-header">' in case_html
+    assert 'class="bc-brand"' in case_html
+    assert 'class="bc-nav"' in case_html
+    assert 'id="btn-case-verify-start"' in case_html
+    assert '>Create / Log in<' in case_html
+
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert 'btn.textContent = "Create / Log in";' in app_js
+
+

@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Case - BureauCat</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="path.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1 class="brand"><a href="/"><img src="logo.svg" alt="" width="68" height="68">Bureau<span>Cat</span></a></h1>
-    <h2>Case Page</h2>
-    <p class="tag">Secure personal case page.</p>
-    <div id="modes" class="modes"></div>
+  <header class="bc-header">
+    <a class="bc-brand" href="/"><img src="logo.svg" alt="" width="56" height="56">BureauCat</a>
+    <nav class="bc-nav">
+      <span id="modes"></span>
+    </nav>
   </header>
 
   <main id="case-app">
@@ -29,8 +30,8 @@
           <label class="bc-field bc-col-span-2"><span>Mobile number (for 2FA)</span><input id="case-phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
         </div>
         <div class="bc-row" style="margin-top: 1.5rem">
-          <button id="btn-case-verify-start" class="bc-pill" type="submit">Send code</button>
           <button type="button" class="bc-ghost" id="case-back-to-graphs-start">Back to graphs</button>
+          <button id="btn-case-verify-start" class="bc-pill" type="submit">Create / Log in</button>
         </div>
       </form>
       <form id="case-verify-check" class="hidden">
@@ -73,7 +74,7 @@
 
       <h3 style="margin-top: 2rem;">Secure Fields</h3>
       <p class="hint">Enter sensitive information here. It is never sent to the AI.</p>
-      <form id="case-secure-form"></form>
+      <form id="case-secure-form" class="bc-form"></form>
       <p id="case-save-status"></p>
 
       <h3 style="margin-top: 2rem;">Follow-up questions</h3>
