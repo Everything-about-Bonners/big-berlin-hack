@@ -127,7 +127,7 @@ async function load() {
   document.querySelectorAll('details.rq[open]').forEach(x => openReq.add(x.id));
   document.querySelectorAll('details.rq:not([open])').forEach(x => openReq.delete(x.id));
   let d, reqs = {mine: [], team: []};
-  try { [d, reqs] = await Promise.all([api('inbox'), api('requests').catch(() => ({mine: [], team: []}))]); } catch (e) { document.getElementById('app').innerHTML = `<p class="banner">${esc(e.message)}</p>`; return; }
+  try { [d, reqs] = await Promise.all([api('inbox'), api('requests').catch(() => ({mine: [], team: []}))]); } catch (e) { const p = document.createElement('p'); p.className = 'banner'; p.textContent = e.message; document.getElementById('app').replaceChildren(p); return; }
   const open = d.mine.filter(i => !i.waiting_for_brain).length;
   const pushOk = 'serviceWorker' in navigator && 'PushManager' in window;
   const ios = /iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
@@ -140,7 +140,7 @@ async function load() {
     funnelHtml = '<ul style="list-style:none;padding:0;margin:0;font-size:14px">' + Object.entries(funnelData).map(([k, v]) => `<li style="display:flex;justify-content:space-between;margin:4px 0"><span style="color:var(--mut)">${esc(k)}</span><strong>${esc(String(v))}</strong></li>`).join('') + '</ul>';
   }
 
-  document.getElementById('app').outerHTML = `<div id="app">
+  const doc = new DOMParser().parseFromString(`<div id="app">
     <div class="pad"><header>
       <div><h1>Hi ${esc(me.name)}</h1><span class="chip">${esc(me.lane)} lane</span></div>
       ${pushOk && Notification.permission !== 'granted' ? `<button class="bell" onclick="enablePush()">🔔 Notify me</button>` : ''}
@@ -179,7 +179,9 @@ async function load() {
           <button onclick="addKey()">Save on the server</button><div id="keyok" class="sent"></div>
         </div>
       </details>
-    </div></div>`;
+    </div></div>`, 'text/html');
+  const appEl = document.getElementById('app');
+  appEl.parentNode.replaceChild(doc.body.firstChild, appEl);
   const r2 = document.querySelector('.rail');
   if (r2) {
     r2.scrollLeft = railPos;
@@ -232,9 +234,9 @@ async function enablePush() {
 
 (async () => {
   const app = document.getElementById('app');
-  if (!TOKEN) { app.innerHTML = '<p class="banner">Open your personal link from Ricards.</p>'; return; }
+  if (!TOKEN) { const p = document.createElement('p'); p.className = 'banner'; p.textContent = 'Open your personal link from Ricards.'; app.replaceChildren(p); return; }
   try { const r = await api('me'); me = r.user; vapid = r.vapid; }
-  catch (e) { app.innerHTML = '<p class="banner">This link is not valid. Ask Ricards for yours.</p>'; return; }
+  catch (e) { const p = document.createElement('p'); p.className = 'banner'; p.textContent = 'This link is not valid. Ask Ricards for yours.'; app.replaceChildren(p); return; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/team/sw.js', {scope: '/team/'}).catch(() => {});
   await load();
   setInterval(load, 20000);
