@@ -31,6 +31,7 @@ from app.models import (
     FormSubmit,
     FunnelMetrics,
     HealthResponse,
+    InsightsMetrics,
     NextStep,
     OfficialDocument,
     Situation,
@@ -82,10 +83,9 @@ def health() -> HealthResponse:
 def ready() -> JSONResponse:
     """Load-balancer readiness (Caddy active health check). 409 while draining for a blue/green deploy,
     so Caddy moves traffic away before the container stops (4xx on purpose: it is expected, not an error)."""
-    streams = metrics.open_streams()       # scripts/deploy.sh waits for 0 before stopping a draining container
+    streams = metrics.open_streams()  # scripts/deploy.sh waits for 0 before stopping a draining container
     if os.path.exists(DRAIN_FILE):
-        return JSONResponse({"ready": False, "detail": "draining for deploy", "open_streams": streams},
-                            status_code=409)
+        return JSONResponse({"ready": False, "detail": "draining for deploy", "open_streams": streams}, status_code=409)
     return JSONResponse({"ready": True, "open_streams": streams})
 
 
@@ -132,9 +132,12 @@ async def ask_stream(req: AskRequest):
     def run():
         global _ask_active
         try:
-            res = agent.ask(req, progress=lambda kind, text: put({"type": "step", "kind": kind, "text": text}),
-                            on_item=lambda item: put({"type": "item", "data": item.model_dump()}),
-                            defer=deferred.append)
+            res = agent.ask(
+                req,
+                progress=lambda kind, text: put({"type": "step", "kind": kind, "text": text}),
+                on_item=lambda item: put({"type": "item", "data": item.model_dump()}),
+                defer=deferred.append,
+            )
             put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
             put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
@@ -143,7 +146,7 @@ async def ask_stream(req: AskRequest):
             put({"type": "error", "status": 500, "detail": str(e)[:300]})
         finally:
             put(None)
-            for fn in deferred:     # case write after the answer is out (never blocks it)
+            for fn in deferred:  # case write after the answer is out (never blocks it)
                 fn()
             with _ask_mu:
                 _ask_active -= 1
@@ -153,8 +156,13 @@ async def ask_stream(req: AskRequest):
         queued = max(0, _ask_active - ASK_THREADS)
     if queued:
         metrics.inc("bbh_provider_queued_total", provider="ask_pool")
-        q.put_nowait({"type": "step", "kind": "queue",
-                      "text": f"High demand right now: your answer starts in about {max(2, queued * 4 // 3)} s…"})
+        q.put_nowait(
+            {
+                "type": "step",
+                "kind": "queue",
+                "text": f"High demand right now: your answer starts in about {max(2, queued * 4 // 3)} s…",
+            }
+        )
     _ask_pool.submit(contextvars.copy_context().run, run)
     start = time.perf_counter()
 
@@ -175,8 +183,9 @@ async def ask_stream(req: AskRequest):
         finally:
             metrics.stream_closed()
 
-    return StreamingResponse(events(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return StreamingResponse(
+        events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+    )
 
 
 @router.get("/metrics", include_in_schema=False)
@@ -223,11 +232,20 @@ def _documents(case: dict, form_id: str) -> list[OfficialDocument]:
     for fid in forms.documents_for(form_id, case["form"]):
         meta = filler.get(fid).meta
         url = f"/api/cases/{case['case_id']}/pdf" + ("" if fid == form_id else f"?doc={fid}")
-        out.append(OfficialDocument(
-            form_id=fid, title=f"{meta['title_en']} ({meta['city']})", title_de=meta["title_de"],
-            audience="landlord" if meta["service"] == "wohnungsgeber" else "you", pdf_url=url,
-            source_url=meta["source_url"], source_domain=forms.source_domain(fid), stand=meta.get("stand"),
-            label=forms.official_label(fid), thumbnail_url=f"/api/forms/{fid}/thumbnail.png"))
+        out.append(
+            OfficialDocument(
+                form_id=fid,
+                title=f"{meta['title_en']} ({meta['city']})",
+                title_de=meta["title_de"],
+                audience="landlord" if meta["service"] == "wohnungsgeber" else "you",
+                pdf_url=url,
+                source_url=meta["source_url"],
+                source_domain=forms.source_domain(fid),
+                stand=meta.get("stand"),
+                label=forms.official_label(fid),
+                thumbnail_url=f"/api/forms/{fid}/thumbnail.png",
+            )
+        )
     return out
 
 
@@ -244,26 +262,42 @@ def _preview(case: dict) -> FormPreview:
     fields = fp.build_fields(form_id, case["form"], set(case["secure"]))
     as_of = forms.load_schema(form_id).as_of
     appointment_url = _appointment(form_id)
-    src = (Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
-           if appointment_url == APPOINTMENT_URL else Source(title="Official city portal", url=appointment_url,
-                                                              as_of=as_of))
+    src = (
+        Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
+        if appointment_url == APPOINTMENT_URL
+        else Source(title="Official city portal", url=appointment_url, as_of=as_of)
+    )
     documents = _documents(case, form_id)
     steps = [
         NextStep(title="Review the form", detail="Check every field. We never submit anything for you."),
-        NextStep(title="Enter passport/ID number on the secure page",
-                 detail="Unlocked by an SMS code; this number never goes to the AI."),
+        NextStep(
+            title="Enter passport/ID number on the secure page",
+            detail="Unlocked by an SMS code; this number never goes to the AI.",
+        ),
         NextStep(title="Book a Bürgeramt appointment", detail="Or call 115.", url=appointment_url, source=src),
-        NextStep(title="Bring passport/ID, the signed form and the landlord confirmation",
-                 detail="Sign the form by hand. ID numbers and religion stay blank in the PDF: write them in by hand."),
+        NextStep(
+            title="Bring passport/ID, the signed form and the landlord confirmation",
+            detail="Sign the form by hand. ID numbers and religion stay blank in the PDF: write them in by hand.",
+        ),
     ]
     if any(d.audience == "landlord" for d in documents):
-        steps.insert(1, NextStep(title="Give the landlord confirmation to your landlord",
-                                 detail="We pre-filled the official form; your landlord checks, completes "
-                                        "and signs it."))
-    return FormPreview(case_id=case["case_id"], form_id=form_id, fields=fields,
-                       missing=fp.missing_required(form_id, fields),
-                       pdf_url=f"/api/cases/{case['case_id']}/pdf", appointment_url=appointment_url,
-                       next_steps=steps, documents=documents)
+        steps.insert(
+            1,
+            NextStep(
+                title="Give the landlord confirmation to your landlord",
+                detail="We pre-filled the official form; your landlord checks, completes " "and signs it.",
+            ),
+        )
+    return FormPreview(
+        case_id=case["case_id"],
+        form_id=form_id,
+        fields=fields,
+        missing=fp.missing_required(form_id, fields),
+        pdf_url=f"/api/cases/{case['case_id']}/pdf",
+        appointment_url=appointment_url,
+        next_steps=steps,
+        documents=documents,
+    )
 
 
 @router.post("/cases/{case_id}/form", response_model=FormPreview)
@@ -277,7 +311,8 @@ def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Head
         raise HTTPException(422, f"sensitive fields must use the secure page: {sorted(leaked)}")
     known = {f.key for f in forms.load_schema(form_id).fields}
     merged = {**case["form"], **{k: v for k, v in body.fields.items() if k in known}}
-    case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v})
+    missing = fp.missing_required(form_id, fp.build_fields(form_id, merged, set(case["secure"])))
+    case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v}, missing_documents=missing)
     return _preview(case)
 
 
@@ -326,8 +361,11 @@ def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header
     except filler.FormIntegrityError as e:
         log.error("official form integrity check failed: %s", e)
         raise HTTPException(503, "the official form file failed its integrity check; please try again later") from e
-    return Response(data, media_type="application/pdf",
-                    headers={"Content-Disposition": f'inline; filename="{form_id}-{case_id}.pdf"'})
+    return Response(
+        data,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{form_id}-{case_id}.pdf"'},
+    )
 
 
 @router.post("/verify/start", response_model=VerifyStartResponse)
@@ -391,22 +429,27 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
     case = _case(case_id)
     form_id = case.get("form_id")
     has_form = forms.is_fillable(form_id)
-    return CasePage(case_id=case_id, situation=Situation(**case["situation"]),
-                    checklist=[ChecklistItem(**i) for i in case["checklist"]],
-                    preview=_preview(case) if (has_form and case["form"]) else None,
-                    secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
-                    history=case.get("history", []),
-                    updated_at=case["updated_at"])
+    return CasePage(
+        case_id=case_id,
+        situation=Situation(**case["situation"]),
+        checklist=[ChecklistItem(**i) for i in case["checklist"]],
+        preview=_preview(case) if (has_form and case["form"]) else None,
+        secure_fields_set=sorted(case["secure"]),
+        reminders=case["reminders"],
+        history=case.get("history", []),
+        updated_at=case["updated_at"],
+    )
 
 
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
 def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
     asked_at = datetime.now(timezone.utc).isoformat()
     result = agent.handle_followup(_case(case_id), body.message)
-    history = [{"role": "user", "text": body.message, "timestamp": asked_at},
-               {"role": "assistant", "text": result.answer,
-                "timestamp": datetime.now(timezone.utc).isoformat()}]
-    
+    history = [
+        {"role": "user", "text": body.message, "timestamp": asked_at},
+        {"role": "assistant", "text": result.answer, "timestamp": datetime.now(timezone.utc).isoformat()},
+    ]
+
     case = _case(case_id)
     form_id = case.get("form_id")
     form_data = {}
@@ -451,3 +494,9 @@ def voice_tts(body: VoiceTTSRequest) -> Response:
         msg = f"Gradium TTS is not available: {e}" if str(e) else "Gradium TTS is not available"
         raise HTTPException(503, msg) from e
     return Response(audio, media_type="audio/wav")
+
+
+@router.get("/insights", response_model=InsightsMetrics)
+def insights() -> InsightsMetrics:
+    data = clickhouse.get_insights()
+    return InsightsMetrics(**data)

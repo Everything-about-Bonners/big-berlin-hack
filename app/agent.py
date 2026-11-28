@@ -17,6 +17,7 @@ from app import forms, metrics, providers, safety, singleflight, store
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, official_domains
 from app.forms import FORM_FILES
+from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
 from app.integrations.gemini import classify, demo_checklist
@@ -368,7 +369,7 @@ def _merge_pages(*groups: list[Page], limit: int = 4) -> list[Page]:
 
 
 def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, defer,
-                     situation: Situation | None = None) -> AskResponse:
+                     answer_time_ms: int = 0, situation: Situation | None = None) -> AskResponse:
     """situation: the freshly understood one (situation-cache hit); the cached one is used for exact hits."""
     if not allow_stubs():
         require("GEMINI_API_KEY", "Gemini", gemini.IMPLEMENTED)
@@ -381,6 +382,7 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
     step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
 
     case_id = _create_case(cached_situation, cached_items, entry.form_id, defer,
+                           answer_time_ms=answer_time_ms,
                            form_fn=lambda: _prefill_form(req.message, entry.form_id))
     cached_st = [t.model_copy(deep=True) for t in entry.search_transparency] if entry.search_transparency else None
     return AskResponse(
@@ -410,7 +412,9 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
     metrics.inc("bbh_cache_total", cache="map_fields", result="miss")
     try:
         fields = gemini.map_fields(message, form_id)
-        if isinstance(fields, dict) and is_cache_enabled():
+        if not isinstance(fields, dict):
+            return {}
+        if is_cache_enabled():
             # Empty = nothing to prefill (or a failed call, which map_fields swallows): remember it briefly too,
             # otherwise every repeat of a question without personal details costs a Gemini call.
             store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
@@ -424,7 +428,7 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
 
 
 def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str, defer,
-                 form_fn: Callable[[], dict[str, Any]] | None = None) -> str:
+                 answer_time_ms: int = 0, form_fn: Callable[[], dict[str, Any]] | None = None) -> str:
     """Store the case. With defer (a background-task runner), the form prefill (a Gemini call) and the
     ClickHouse write happen after the answer is sent; the case id is generated here so the response does not
     wait for them. Without defer, both run inline."""
@@ -432,7 +436,14 @@ def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str,
 
     def with_form() -> dict[str, Any]:
         form = form_fn() if form_fn else {}
-        return {**data, "form": form} if form else data
+        if not isinstance(form, dict):
+            form = {}
+        if form_id and form_id != "not-supported":
+            missing = fp.missing_required(form_id, fp.build_fields(form_id, form, set()))
+        else:
+            missing = []
+        base = {**data, "missing_documents": missing, "answer_time_ms": answer_time_ms}
+        return {**base, "form": form} if form else base
 
     if defer is None:
         return clickhouse.create_case(with_form())
@@ -485,15 +496,17 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
                 on_wait=lambda: step("queue", "Someone just asked the same question: sharing that answer…"))
             metrics.inc("bbh_cache_total", cache="answer", result="hit" if entry else "miss")
             if entry:
-                return _cached_response(entry, req, today, step, defer)
-        return _ask_live(req, today, step, on_item, defer, rem, cacheable_message)
+                return _cached_response(entry, req, today, step, defer, int((time.monotonic() - start_time) * 1000))
+        return _ask_live(req, today, step, on_item, defer, rem, cacheable_message, start_time)
     finally:
         if lease:
             lease.release()
         providers.on_queue.reset(token)
 
 
-def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool) -> AskResponse:
+def _ask_live(
+    req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool, start_time: float
+) -> AskResponse:
     # Speculative search: start the likely Tavily searches from the raw message while Gemini reads it.
     speculative: dict[tuple[str, str], Future] = {}
     guessed_service, guessed_city = classify(req.message), guess_city(req.message)
@@ -536,9 +549,10 @@ def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable
                 _cache_put(_cache_key(req.message), _CacheEntry(
                     situation=own, summary=entry.summary, items=[i.model_copy(deep=True) for i in entry.items],
                     form_id=entry.form_id, created_at=time.monotonic()), SITUATION_TTL_S)
-            return _cached_response(entry, req, today, step, defer, situation=situation)
+            ans_time = int((time.monotonic() - start_time) * 1000)
+            return _cached_response(entry, req, today, step, defer, ans_time, situation=situation)
     try:
-        return _answer(req, today, step, on_item, defer, rem, cacheable_message, situation, city, skey,
+        return _answer(req, today, step, on_item, defer, rem, cacheable_message, situation, start_time, city, skey,
                        guessed_service, guessed_city, speculative)
     finally:
         if sit_lease:
@@ -546,7 +560,8 @@ def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable
 
 
 def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool,
-            situation: Situation, city: str, skey: str | None, guessed_service: str, guessed_city: str,
+            situation: Situation, start_time: float, city: str, skey: str | None,
+            guessed_service: str, guessed_city: str,
             speculative: dict) -> AskResponse:
     form_id = determine_form_id(city, situation.service, situation.topic, req.message)
     if form_id == "not-supported" and situation.from_city:
@@ -684,7 +699,11 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     items = apply_deadlines(items, situation, today)
     step("done", f"Done: {len(items)} steps, every one linked to its source")
 
-    case_id = _create_case(situation, items, form_id, defer, form_fn=lambda: _prefill_form(req.message, form_id))
+    ans_time = int((time.monotonic() - start_time) * 1000)
+    case_id = _create_case(
+        situation, items, form_id, defer, answer_time_ms=ans_time,
+        form_fn=lambda: _prefill_form(req.message, form_id)
+    )
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
 

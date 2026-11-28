@@ -201,3 +201,9 @@ class FunnelMetrics(BaseModel):
     total_cases: int
     forms_started: int
     verified_users: int
+
+class InsightsMetrics(BaseModel):
+    questions_per_service: dict[str, int]
+    questions_per_city: dict[str, int]
+    median_answer_time_ms: int
+    top_missing_documents: dict[str, int]

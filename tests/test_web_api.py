@@ -78,3 +78,24 @@ def test_insights_js_dom_security():
     # Polling & API endpoint
     assert "fetch('/api/insights')" in insights_js or 'fetch("/api/insights")' in insights_js
     assert "setInterval(fetchInsights, 5000)" in insights_js
+
+
+def test_get_insights_endpoint(monkeypatch):
+    client = TestClient(app)
+    monkeypatch.setattr(
+        "app.integrations.clickhouse.get_insights",
+        lambda: {
+            "questions_per_service": {"anmeldung": 5},
+            "questions_per_city": {"Berlin": 5},
+            "median_answer_time_ms": 1420,
+            "top_missing_documents": {"passport": 3},
+        },
+    )
+    res = client.get("/api/insights")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["questions_per_service"] == {"anmeldung": 5}
+    assert data["questions_per_city"] == {"Berlin": 5}
+    assert data["median_answer_time_ms"] == 1420
+    assert data["top_missing_documents"] == {"passport": 3}
+
