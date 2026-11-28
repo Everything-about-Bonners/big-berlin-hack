@@ -1,4 +1,5 @@
 # Status
+- Sat 20:32 #367 #348: Proof: Write LLM grading script for QA answers
 - Sat 20:26 #404 #386: Fix bare 5xx on /pdf endpoint when ClickHouse is unreachable
 - Sat 20:24 #368 #346: Proof: Write live fetcher script for QA personas
 - Sat 20:21 #370 #343: Add search transparency data to AskResponse (Tavily)
