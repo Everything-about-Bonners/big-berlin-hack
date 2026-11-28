@@ -1,4 +1,5 @@
 # Status
+- Sat 20:56 #375 #347: Core: Add ClickHouse Insights API
 - Sat 20:55 #426 #414: Experience: Add a Back to graphs button to the SMS Verify screen
 - Sat 20:53 #391 #383: Fix QA failure for berlin_rundfunkbeitrag
 - Sat 20:51 #411 #400: Experience: Skip the agreement interstitial step if user previously accepted
