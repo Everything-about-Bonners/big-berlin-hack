@@ -4,7 +4,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 The demo owner reads this every hour to decide what goes into the demo.
 
-- 14:58 #27 Source-check test verifies that checklist URLs answer 200, use official domains, and have valid as_of dates.
+- 15:20 #27 Source-check test validates official domains and `as_of` dates for every checklist source, and asserts HTTP 200 per URL where the network reaches it (service.berlin.de verified 200 from the VM; www.gesetze-im-internet.de times out from the VM, so its 200 is not verified).
 - 15:00 #12 Chat-style progressive loading state is shown while the agent processes the input.
 - #16 Protected `/form` and `/pdf` endpoints with a Verify token once a phone is bound.
 - 14:45 #31 README.md rewritten with Amtshelfer details, architecture diagram, and partner tech descriptions for final submission.

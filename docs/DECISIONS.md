@@ -57,5 +57,10 @@ Any new code that writes files (caches, generated PDFs, uploads) must write to `
 memory, otherwise it fails in production with "Read-only file system". `.dockerignore` keeps
 tests, docs, ops, fixtures, scripts and all `*.md` out of the image.
 
-## #27 — Source-check test handles sandbox network timeouts with skips
-Why: The CI environment may block or timeout on official domains (like `gesetze-im-internet.de`). The test uses `pytest.skip` when `httpx.TimeoutException` or `httpx.ConnectError` occurs, so the test doesn't fail CI if the external service blocks the runner, but still verifies network connectivity when possible.
+## #27 — Source-check test checks reachability per URL
+Why: some official hosts (`www.gesetze-im-internet.de`) time out from the VM/CI. Per #49 ("decide in code"),
+the HTTP-200 check tries each URL separately: any `httpx.HTTPError` marks only that URL unreachable
+(with a warning naming it), every reached URL must answer 200, and the test skips only if no URL at all
+is reachable. Domain and `as_of` checks are a separate offline test that always runs. `service.berlin.de`
+is reachable, so the 200 check really runs in practice. Swapping the BMG §17 source for a
+service.berlin.de page is a lane:core content choice, not done here.
