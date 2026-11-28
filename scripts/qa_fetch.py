@@ -21,14 +21,17 @@ def main():
 
     for persona in personas:
         payload = {
-            "message": persona.get("message"),
+            "message": persona.get("question") or persona.get("message"),
             "move_in_date": persona.get("move_in_date")
         }
         
         # Omit None values
         payload = {k: v for k, v in payload.items() if v is not None}
         
-        print(f"Fetching answer for persona '{persona.get('id', 'unknown')}'...")
+        city_slug = str(persona.get("city", "unknown")).lower().replace(" ", "_")
+        service_slug = str(persona.get("service", "unknown")).lower().replace(" ", "_")
+        persona_id = persona.get("id") or f"{city_slug}_{service_slug}"
+        print(f"Fetching answer for persona '{persona_id}'...")
         
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(LIVE_URL, data=data, headers={"Content-Type": "application/json"}, method="POST")
@@ -38,15 +41,20 @@ def main():
                 with urllib.request.urlopen(req, timeout=60.0) as response:
                     status_code = response.getcode()
                     resp_body = response.read()
+                    resp_json = json.loads(resp_body)
                     
                     result_entry = {
-                        "persona_id": persona.get("id"),
-                        "request": payload,
+                        "id": persona_id,
+                        "question": persona.get("question") or persona.get("message"),
+                        "city": persona.get("city"),
+                        "service": persona.get("service"),
                         "status_code": status_code,
-                        "response": json.loads(resp_body)
+                        "answer": resp_json.get("answer"),
+                        "checklist": resp_json.get("checklist"),
+                        "situation": resp_json.get("situation")
                     }
                     results.append(result_entry)
-                    print(f"Successfully fetched answer for '{persona.get('id', 'unknown')}'.")
+                    print(f"Successfully fetched answer for '{persona_id}'.")
                     
                     # Be nice to the rate limit (10/min) and wait a bit
                     time.sleep(2)
@@ -60,19 +68,19 @@ def main():
                     continue
                 else:
                     err_body = e.read().decode("utf-8")
-                    print(f"HTTP Error for persona '{persona.get('id', 'unknown')}': {e.code} - {err_body}")
+                    print(f"HTTP Error for persona '{persona_id}': {e.code} - {err_body}")
                     results.append({
-                        "persona_id": persona.get("id"),
-                        "request": payload,
+                        "id": persona_id,
+                        "question": persona.get("question") or persona.get("message"),
                         "status_code": e.code,
                         "error": err_body
                     })
                     break
             except Exception as e:
-                print(f"Request Error for persona '{persona.get('id', 'unknown')}': {e}")
+                print(f"Request Error for persona '{persona_id}': {e}")
                 results.append({
-                    "persona_id": persona.get("id"),
-                    "request": payload,
+                    "id": persona_id,
+                    "question": persona.get("question") or persona.get("message"),
                     "error": str(e)
                 })
                 break
