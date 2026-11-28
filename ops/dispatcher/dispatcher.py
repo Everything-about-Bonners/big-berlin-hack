@@ -20,6 +20,7 @@ import collections, html, http.server, json, os, re, subprocess, threading, time
 from datetime import datetime, timezone
 
 REPO = os.environ["REPO"]
+os.environ["PATH"] = os.path.expanduser("~/.local/bin") + os.pathsep + os.environ.get("PATH", "")
 WORKDIR = os.environ.get("WORKDIR", "/srv/bbh")
 TASK_TIMEOUT_MIN = int(os.environ.get("TASK_TIMEOUT_MIN", "45"))
 POLL_SEC = int(os.environ.get("POLL_SEC", "60"))
