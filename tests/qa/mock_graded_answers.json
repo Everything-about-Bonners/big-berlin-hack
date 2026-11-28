@@ -1,17 +1,21 @@
 [
   {
     "id": "q1",
-    "question": "How do I register?",
-    "passed": true,
+    "question": "I moved from Bonn to Berlin. How do I register?",
     "lane": "core",
-    "feedback": "Perfect answer."
+    "passed": true,
+    "pass": true,
+    "feedback": "The answer correctly identifies the 14-day deadline, names the Wohnungsgeberbestätigung, uses an official source (berlin.de), lists prerequisites first, and does not invent requirements.",
+    "reason": "The answer correctly identifies the 14-day deadline, names the Wohnungsgeberbestätigung, uses an official source (berlin.de), lists prerequisites first, and does not invent requirements."
   },
   {
     "id": "q2",
-    "question": "Can I bring my dog?",
-    "passed": false,
+    "question": "I had a baby in Munich. How do I get Kindergeld?",
     "lane": "core",
-    "feedback": "Failed to mention dog registration.",
-    "error": "Missing dog keyword"
+    "passed": false,
+    "pass": false,
+    "feedback": "The answer fails to mention that the application must be submitted to the Familienkasse and is missing a specific deadline (uses 'soon' instead of correctly stating it is paid retroactively only 6 months before the month the application arrives).",
+    "reason": "The answer fails to mention that the application must be submitted to the Familienkasse and is missing a specific deadline (uses 'soon' instead of correctly stating it is paid retroactively only 6 months before the month the application arrives).",
+    "error": "The answer fails to mention that the application must be submitted to the Familienkasse and is missing a specific deadline (uses 'soon' instead of correctly stating it is paid retroactively only 6 months before the month the application arrives)."
   }
 ]

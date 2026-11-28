@@ -13,3 +13,7 @@ build/
 
 # forms library: unreviewed Gemini proposals are never committed (scripts/forms/propose_mapping.py)
 mapping.proposed.json
+
+# QA grading output
+tests/qa/raw_answers.json
+tests/qa/graded_answers.json

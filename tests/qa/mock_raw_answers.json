@@ -1,0 +1,57 @@
+[
+  {
+    "id": "q1",
+    "question": "I moved from Bonn to Berlin. How do I register?",
+    "situation": {
+      "service": "anmeldung",
+      "from_city": "Bonn",
+      "to_city": "Berlin",
+      "people": 1,
+      "language": "en"
+    },
+    "answer": "You moved from Bonn to Berlin. You must register your new address within 14 days. Here is what to do.",
+    "checklist": [
+      {
+        "id": "landlord",
+        "title": "Ask your landlord for the move-in confirmation",
+        "detail": "The Wohnungsgeberbestätigung is required for the registration.",
+        "due_label": "now",
+        "sources": [
+          {"url": "https://service.berlin.de/dienstleistung/120686/", "official": true}
+        ]
+      },
+      {
+        "id": "register",
+        "title": "Register your new address (Anmeldung)",
+        "detail": "Required within 14 days of moving in.",
+        "due_label": "within 14 days",
+        "sources": [
+          {"url": "https://service.berlin.de/dienstleistung/120686/", "official": true}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "question": "I had a baby in Munich. How do I get Kindergeld?",
+    "situation": {
+      "service": "kindergeld",
+      "from_city": null,
+      "to_city": "Munich",
+      "people": 2,
+      "language": "en"
+    },
+    "answer": "Here is what to do to get Kindergeld.",
+    "checklist": [
+      {
+        "id": "apply",
+        "title": "Apply for Kindergeld",
+        "detail": "Submit KG1. It is paid retroactively only 6 months.",
+        "due_label": "soon",
+        "sources": [
+          {"url": "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld", "official": true}
+        ]
+      }
+    ]
+  }
+]
