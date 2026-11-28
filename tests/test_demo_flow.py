@@ -503,3 +503,103 @@ def test_voice_endpoints_graceful_degradation_on_timeout(client, monkeypatch):
     r = client.post("/api/voice/tts", json={"text": "Register within 14 days."})
     assert r.status_code == 503
     assert "Gradium TTS is not available" in r.json()["detail"]
+
+
+def test_repeated_simple_question_is_cached(client, monkeypatch):
+    import json as _json
+
+    from app.agent import clear_cache
+    from app.integrations import gemini, tavily
+    from app.models import ChecklistItem, Situation, Source
+
+    clear_cache()
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("TAVILY_API_KEY", "test-key")
+
+    gemini_calls = 0
+
+    def fake_understand(msg, timeout=None):
+        nonlocal gemini_calls
+        gemini_calls += 1
+        return Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
+
+    def fake_write(situation, pages, question=None, timeout=None):
+        nonlocal gemini_calls
+        gemini_calls += 1
+        return "Checklist for your move to Berlin", [
+            ChecklistItem(
+                id="register",
+                title="Register your new address (Anmeldung)",
+                detail="Within 14 days",
+                due_label="within 14 days",
+                sources=[
+                    Source(
+                        title="Anmeldung",
+                        url="https://service.berlin.de/dienstleistung/120686/",
+                        as_of="2026-11-20",
+                    )
+                ],
+            )
+        ]
+
+    tavily_calls = 0
+
+    def fake_search(query, domains=None):
+        nonlocal tavily_calls
+        tavily_calls += 1
+        return [
+            tavily.Page(
+                title="Anmeldung",
+                url="https://service.berlin.de/dienstleistung/120686/",
+                content="Official info",
+                as_of="2026-11-20",
+            )
+        ]
+
+    monkeypatch.setattr(gemini, "understand", fake_understand)
+    monkeypatch.setattr(gemini, "write_checklist", fake_write)
+    monkeypatch.setattr(tavily, "search_official", fake_search)
+
+    # First request: live pipeline runs and populates cache
+    req1 = {"message": "I moved from Bonn to Berlin. How do I register?", "move_in_date": "2026-11-20"}
+    r1 = client.post("/api/ask", json=req1)
+    assert r1.status_code == 200
+    b1 = r1.json()
+    assert b1["mode"]["gemini"] == "live"
+    assert b1["mode"]["tavily"] == "live"
+    assert gemini_calls == 2
+    assert tavily_calls >= 1
+    reg1 = next(i for i in b1["checklist"] if i["id"] == "register")
+    assert reg1["due"] == "2026-12-04"
+
+    # Second request: repeated simple question with new move_in_date hits cache
+    req2 = {"message": "  i moved from bonn to berlin. how do i register?  ", "move_in_date": "2026-11-25"}
+    r2 = client.post("/api/ask", json=req2)
+    assert r2.status_code == 200
+    b2 = r2.json()
+    assert b2["mode"]["gemini"] == "cached"
+    assert b2["mode"]["tavily"] == "cached"
+
+    # Gemini and Tavily call counts must NOT increase on cache hit
+    assert gemini_calls == 2
+    assert tavily_calls == 1
+
+    # Unique case_id generated per request to avoid cross-request data collisions
+    assert b2["case_id"] != b1["case_id"]
+
+    # Dynamic deadline calculation: recalculated for new move_in_date (25 Nov + 14 days = 9 Dec)
+    reg2 = next(i for i in b2["checklist"] if i["id"] == "register")
+    assert reg2["due"] == "2026-12-09"
+    # Source as_of is preserved from the original live result
+    assert reg2["sources"][0]["as_of"] == "2026-11-20"
+
+    # Demo path: streaming endpoint /api/ask/stream also benefits from cache
+    r_stream = client.post("/api/ask/stream", json={"message": "I moved from Bonn to Berlin. How do I register?"})
+    assert r_stream.status_code == 200
+    assert gemini_calls == 2
+
+    events = [_json.loads(line[6:]) for line in r_stream.text.splitlines() if line.startswith("data: ")]
+    assert events[-1]["type"] == "result"
+    assert events[-1]["data"]["mode"]["gemini"] == "cached"
+    assert events[-1]["data"]["mode"]["tavily"] == "cached"
+
