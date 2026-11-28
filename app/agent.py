@@ -40,8 +40,18 @@ CITY_DOMAINS = {  # official city portals; other cities fall back to federal sou
     "bremen": ["buergerservice.bremen.de"],
     "bielefeld": ["bielefeld.de"],
 }
-CITY_ALIASES = {"munich": "münchen", "muenchen": "münchen", "cologne": "köln", "koeln": "köln",
-                "frankfurt am main": "frankfurt", "duesseldorf": "düsseldorf", "dusseldorf": "düsseldorf"}
+CITY_ALIASES = {
+    "munich": "münchen", "muenchen": "münchen",
+    "мюнхен": "münchen", "мюнхена": "münchen", "мюнхені": "münchen",
+    "cologne": "köln", "koeln": "köln",
+    "кельн": "köln", "кельна": "köln", "кельні": "köln", "кёльн": "köln", "кёльна": "köln", "кёльне": "köln",
+    "frankfurt am main": "frankfurt",
+    "duesseldorf": "düsseldorf", "dusseldorf": "düsseldorf",
+    "дюссельдорф": "düsseldorf", "дюссельдорфа": "düsseldorf",
+    "hamburg": "hamburg", "гамбург": "hamburg", "гамбурга": "hamburg",
+    "берлін": "berlin", "берліна": "berlin", "берліні": "berlin",
+    "берлин": "berlin", "берлина": "berlin", "берлине": "berlin",
+}
 
 
 def city_key(city: str) -> str:
@@ -162,6 +172,8 @@ def ensure_demo_items(items: list[ChecklistItem], situation: Situation,
     """Guarantee the 4 demo items for an Anmeldung, using the hand-checked items from
     gemini.demo_checklist (real pages, their own as_of). Gemini's items win when present."""
     if situation.service != "anmeldung":
+        return items
+    if city_key(situation.to_city or "berlin") != "berlin":
         return items
     checked = {i.id: i for i in demo_checklist(pages)}
     by_id = {i.id: i for i in items}
@@ -337,7 +349,10 @@ def _cache_put(key: str, entry: _CacheEntry, ttl_s: float) -> None:
 
 # Searches run on a shared pool so a speculative search can outlive the request that started it.
 _search_pool = ThreadPoolExecutor(max_workers=16, thread_name_prefix="search")
-_CITY_HINT = re.compile(r"\b(?:to|in|nach|into)\s+([A-ZÄÖÜ][\wäöüß-]+(?:\s+am\s+Main)?)")
+_CITY_HINT = re.compile(
+    r"\b(?:to|in|nach|into|до|в|у)\s+([A-ZÄÖÜА-ЯЁІЇЄҐ][\wäöüßа-яёіїєґ-]+(?:\s+am\s+Main)?)",
+    re.IGNORECASE,
+)
 
 
 def guess_city(message: str) -> str:
@@ -635,7 +650,8 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             if not item.sources:
                 return
             shown = item.model_copy(deep=True)
-            if situation.service == "anmeldung" and shown.id == "bring":
+            is_berlin = city_key(situation.to_city or "berlin") == "berlin"
+            if situation.service == "anmeldung" and is_berlin and shown.id == "bring":
                 text = f"{shown.title} {shown.detail}".lower()
                 if "passport" not in text and "id card" not in text and "ausweis" not in text:
                     checked_bring[:] = checked_bring or [i for i in demo_checklist(pages) if i.id == "bring"]

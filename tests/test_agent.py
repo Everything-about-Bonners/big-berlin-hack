@@ -11,10 +11,12 @@ from app.agent import (
     apply_deadlines,
     ask,
     city_domains,
+    city_key,
     clear_cache,
     dedupe_sources,
     determine_form_id,
     ensure_demo_items,
+    guess_city,
     is_simple_question,
 )
 from app.config import MissingKey
@@ -190,10 +192,51 @@ def test_ask_munich_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     assert resp.form_id == "not-supported"
     assert "we don't have München's official registration form yet" in resp.answer
     assert "stadt.muenchen.de" in resp.answer
+    assert "service.berlin.de" not in resp.answer
+    assert not any("service.berlin.de" in s.url for item in resp.checklist for s in item.sources)
     mock_tavily.search_official.assert_called_with(
         "Anmeldung Wohnung München Bürgeramt Unterlagen Frist offizielle Seite", domains=city_domains("Munich")
     )
     mock_get_city_documents.assert_called_with("Munich", "anmeldung")
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_munich_anmeldung_ukrainian_query(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
+    ukrainian_q = "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?"
+    assert city_key(guess_city(ukrainian_q)) == "münchen"
+    assert "stadt.muenchen.de" in city_domains("Мюнхена")
+    assert "service.berlin.de" not in city_domains("Мюнхена")
+
+    munich_page = Page(title="Anmeldung einer Wohnung", url="https://stadt.muenchen.de/service/info/anmeldung/1063468/",
+                       content="Online-Anmeldung möglich.", as_of="2026-11-28")
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Munich", language="uk")
+    mock_get_city_documents.return_value = []
+    mock_tavily.search_official.return_value = [munich_page]
+    mock_gemini.write_checklist.return_value = (
+        "Зареєструйтеся протягом 14 днів.",
+        [ChecklistItem(
+            id="register", title="Anmeldung in München", detail="Online möglich",
+            due_label="within 14 days",
+            sources=[Source(title="Stadt München", url=munich_page.url, as_of="2026-11-28")]
+        )]
+    )
+    mock_clickhouse.create_case.return_value = "case_uk123"
+    mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
+    mock_tavily.mode.return_value = "stub"
+    mock_clickhouse.mode.return_value = "stub"
+
+    req = AskRequest(message=ukrainian_q)
+    resp = ask(req, date(2026, 11, 28))
+
+    assert resp.form_id == "not-supported"
+    assert "stadt.muenchen.de" in resp.answer
+    assert "service.berlin.de" not in resp.answer
+    assert all("service.berlin.de" not in s.url for item in resp.checklist for s in item.sources)
+    assert any("stadt.muenchen.de" in s.url for item in resp.checklist for s in item.sources)
 
 
 @patch("app.agent.tavily")
