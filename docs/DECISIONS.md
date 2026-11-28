@@ -32,3 +32,10 @@ Why: to show form status at a glance without reading.
 - Red: missing
 - Blue: secure_link
 - Orange: signature
+
+## 15:00 — Tavily failure policy: fall back to hand-checked pages (#20)
+If the live Tavily call errors, times out, or returns no official result, `search_official`
+returns the hand-checked pages from `stub_data` (with their own `as_of` date) so `/api/ask`
+still shows a sourced checklist, and `mode.tavily` reads "live (last call fell back ...)".
+With `AMTSHELFER_ALLOW_STUBS=0` it raises `IntegrationError` instead, which `main.py` maps to
+HTTP 502. Only live results are cached, per (query, max_results, day).

@@ -3,6 +3,7 @@
 One line per merged PR: what now works end to end. Newest on top.
 The demo owner reads this every hour to decide what goes into the demo.
 
+- 14:40 #20 Tavily live search on official domains (include_domains, per-day cache, falls back to hand-checked pages on error/empty).
 - 14:19 #26 PDF generation for Berlin Anmeldung using official layout with status colours works.
 - (now) #37 `GET /api/health` now reports `APP_SECRET` and `PUBLIC_BASE_URL` readiness.
 - 14:07 #36 Form field share per persona metric calculation (stretch metric) script works in fixtures/.
