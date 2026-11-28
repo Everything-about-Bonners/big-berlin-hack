@@ -27,6 +27,10 @@ function getToken() {
 
 const token = getToken();
 if (!token) {
+  if (process.env.CI) {
+    console.warn('Warning: AIKIDO_API_KEY environment variable not set in CI, skipping Aikido scan.');
+    process.exit(0);
+  }
   console.error('Error: AIKIDO_API_KEY environment variable not set.');
   process.exit(1);
 }
@@ -151,6 +155,32 @@ async function run() {
   console.log(`SAST/IaC/Secrets Scan Found: ${sastData.issues.length} issue(s)`);
   for (const issue of sastData.issues) {
     console.log(` - [Sev ${issue.issue_severity}] ${issue.issue_title} (${issue.issue_file}:${issue.issue_start_line})`);
+  }
+
+  const allIssues = [...ossIssues, ...sastData.issues];
+  function normalizeSeverity(sev) {
+    if (typeof sev === 'number') return sev;
+    if (typeof sev === 'string') {
+      const num = Number(sev);
+      if (!isNaN(num)) return num;
+      const lower = sev.toLowerCase();
+      if (lower.includes('critical')) return 100;
+      if (lower.includes('high')) return 70;
+      if (lower.includes('medium')) return 50;
+      if (lower.includes('low')) return 25;
+    }
+    return 0;
+  }
+
+  // Filter out findings accepted and documented in docs/DECISIONS.md (#40)
+  const triagedRules = new Set(['AIK_yaml_github-workflow-action-commit-hash']);
+  const untriagedIssues = allIssues.filter(issue => !triagedRules.has(issue.issue_rule_id));
+  const maxSev = untriagedIssues.reduce((max, issue) => Math.max(max, normalizeSeverity(issue.issue_severity)), 0);
+
+  if (maxSev >= 50) {
+    console.error(`\nError: Found untriaged vulnerabilities with severity 50 or higher (max found: ${maxSev}). Failing build.`);
+    child.kill();
+    process.exit(1);
   }
 
   child.kill();
