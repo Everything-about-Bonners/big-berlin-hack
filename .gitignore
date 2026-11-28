@@ -17,3 +17,15 @@ mapping.proposed.json
 # QA grading output
 tests/qa/raw_answers.json
 tests/qa/graded_answers.json
+
+# Scratch & ad-hoc test/agent scripts
+fix_*.py
+patch_*.py
+format_*.py
+*_tests.py
+test_mock.py
+mcp_client.py
+issues.txt
+*scratch*
+*.tmp
+*.bak
