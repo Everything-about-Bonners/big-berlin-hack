@@ -33,6 +33,7 @@ URL_KINDS = {"online_service", "account", "booking"}
 TEXT_KINDS = {"phone", "address", "hours"}
 STEP_OF_KIND = {"booking": "appointment", "phone": "appointment", "address": "appointment", "hours": "appointment",
                 "account": "account"}
+MAX_LEN = {"online_service": 300, "account": 300, "booking": 300, "phone": 40, "address": 150, "hours": 220}
 KIND_ORDER = ["online_service", "account", "booking", "phone", "address", "hours"]
 # Service -> German search term. Other services have no city office lookup (yet): empty result, no credits spent.
 SERVICE_TERMS = {
@@ -67,7 +68,8 @@ def _links(page: tavily.Page) -> set[str]:
 def _flat(text: str) -> str:
     """Whitespace collapsed, markdown emphasis and escapes removed (text kinds only, never URLs)."""
     text = text.replace(" ", " ").replace("\\", "").replace("**", "").replace("__", "")
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r": : ", ": ", text)                 # markdown definition lists ("Montag:\n:   08:00")
 
 
 def _text_on_page(value: str, page_text: str) -> bool:
@@ -104,12 +106,14 @@ def verify(candidates: list[dict], pages: list[tavily.Page], titles: dict[str, s
                 or not isinstance(value, str) or not isinstance(label, str)):
             continue
         value, label = value.strip(), _flat(label)[:80]
-        if not value or not label or len(value) > 300:
+        if not value or not label or len(_flat(value)) > MAX_LEN[kind]:
             continue
         if kind in URL_KINDS:
             value = urljoin(page.url, value)              # a relative link as written on the page
-            if not value.startswith("https://") or not is_official(value) or _norm_url(value) not in links[page.url]:
+            on_page = _norm_url(value) in links[page.url] or (value.startswith("http") and value in page.content)
+            if not value.startswith(("https://", "http://")) or not is_official(value) or not on_page:
                 continue
+            value = "https://" + value.split("://", 1)[1]    # same link, secure scheme (official sites serve https)
         else:
             if kind == "phone" and (not _PHONE.match(value) or sum(ch.isdigit() for ch in value) < 3):
                 continue
@@ -177,9 +181,11 @@ def discover(city: str, service: str) -> CityActions:
     base = checked(ck, service)
     if service not in SERVICE_TERMS:
         return CityActions(city=city, service=service, actions=[], mode="live (no lookup for this service)")
+    if base:      # hand-checked set (Berlin, the demo city): stable, no credits spent
+        return CityActions(city=city, service=service, actions=base, mode="live (hand-checked)")
     if not env("TAVILY_API_KEY") or not env("GEMINI_API_KEY"):
-        mode = "stub (hand-checked Berlin set)" if allow_stubs() else "failed (TAVILY_API_KEY/GEMINI_API_KEY missing)"
-        return CityActions(city=city, service=service, actions=base if allow_stubs() else [], mode=mode)
+        mode = "stub (hand-checked Berlin set only)" if allow_stubs() else "failed (Tavily/Gemini key missing)"
+        return CityActions(city=city, service=service, actions=[], mode=mode)
     slug = re.sub(r"[^a-z0-9äöüß-]", "", ck.replace(" ", "-"))
     if not slug:
         return CityActions(city=city, service=service, actions=[], mode="live (no official city site)")

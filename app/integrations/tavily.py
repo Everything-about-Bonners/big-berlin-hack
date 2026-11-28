@@ -220,7 +220,15 @@ def search_domains(query: str, domains: list[str], max_results: int = 5) -> list
         raise IntegrationError("Tavily: TAVILY_API_KEY is not set")
     if not domains:
         return []
-    return [p for p in _live_search(key, query, max_results, None, domains) if is_official(p.url)]
+    from app import store
+    cache_key = "tavily-dom:" + hashlib.sha256(json.dumps([query, max_results, sorted(domains)]).encode()).hexdigest()
+    raw = store.get(cache_key)
+    if raw is not None:
+        return [Page(**p) for p in raw]
+    pages = [p for p in _live_search(key, query, max_results, None, domains) if is_official(p.url)]
+    if pages:
+        store.put(cache_key, [p.model_dump() for p in pages], PAGE_TTL_S)
+    return pages
 
 
 def extract(urls: list[str]) -> list[Page]:

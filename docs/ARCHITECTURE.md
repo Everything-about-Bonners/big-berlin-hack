@@ -118,7 +118,8 @@ city + service for 24 h.
 - `service`: `anmeldung` and `wohngeld` are looked up; any other service → `[]`. Unknown city / no official city
   site → `[]`.
 - Never 5xx: Tavily/Gemini failure, timeout (20 s budget) or the `direct_actions` flag off → 200 with `"actions": []`.
-  Stub mode (no Tavily/Gemini key): the hand-checked Berlin set for Berlin, `[]` for other cities.
+  Berlin always gets the hand-checked set (`stub_data.BERLIN_ACTIONS`, mode `live (hand-checked)`); other cities are
+  looked up live; stub mode (no Tavily/Gemini key): `[]` for them.
 
 ### `POST /api/ask/stream`: same request, server-sent events
 Same request body, limits and final answer as `/api/ask`, streamed as `text/event-stream`; each event is one

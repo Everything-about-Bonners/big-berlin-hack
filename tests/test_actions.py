@@ -12,7 +12,8 @@ PAGE = Page(title="Anmeldung", url=HAMBURG, as_of="2026-11-29", content=(
     "# Wohnung anmelden\n[Termin online buchen](https://serviceportal.hamburg.de/termin/anmeldung)\n"
     "[Online-Dienst](/service/online/anmelden/)\n[Fremdseite](https://example.com/termin)\n"
     "Telefon: **040 115** \n Adresse: Kundenzentrum Mitte\nMusterstraße 1\n20095 Hamburg\n"
-    "Öffnungszeiten: Mo–Fr 7:00–19:00 Uhr"))
+    "Öffnungszeiten: Mo–Fr 7:00–19:00 Uhr\n[Servicekonto](http://www.hamburg.de/servicekonto/)\n"
+    "place Adresse\n:   **Stadthaus**\n\n    Otto-Schill-Straße 2\n\n    04109 Leipzig\n"))
 
 
 def cand(kind, value, url=HAMBURG, step="appointment"):
@@ -43,6 +44,13 @@ def test_verify_keeps_only_values_on_the_official_page():
         ("hours", "Mo–Fr 7:00–19:00 Uhr", "appointment"),
     ]
     assert all(a.source.url == HAMBURG and a.source.as_of == "2026-11-29" for a in kept)
+
+
+def test_verify_multiline_address_and_http_link():
+    kept = actions.verify([cand("address", "Stadthaus\n\n    Otto-Schill-Straße 2\n\n    04109 Leipzig"),
+                           cand("account", "http://www.hamburg.de/servicekonto/", step="account")], [PAGE])
+    assert [(a.kind, a.value) for a in kept] == [("account", "https://www.hamburg.de/servicekonto/"),
+                                                 ("address", "Stadthaus Otto-Schill-Straße 2 04109 Leipzig")]
 
 
 def test_verify_step_follows_kind_and_cap():
@@ -111,7 +119,7 @@ def test_provider_failure_is_empty_with_200(live, client, monkeypatch, where):
 def test_stub_mode_berlin_checked_set_other_cities_empty(monkeypatch, client):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     b = client.get("/api/actions", params={"city": "Berlin", "service": "anmeldung"}).json()
-    assert b["mode"].startswith("stub")
+    assert b["mode"] == "live (hand-checked)"
     kinds = {a["kind"]: a for a in b["actions"]}
     assert kinds["booking"]["value"] == "https://service.berlin.de/terminvereinbarung/"
     assert kinds["phone"]["value"] == "(030) 115" and kinds["account"]["step"] == "account"
@@ -155,3 +163,9 @@ def test_tavily_extract_sends_only_official_urls_and_caches(monkeypatch):
     assert [p.url for p in pages] == ["https://service.berlin.de/terminvereinbarung/"]
     assert sent[0]["urls"] == ["https://service.berlin.de/terminvereinbarung/"] and sent[0]["format"] == "markdown"
     assert tavily.extract(urls) == pages and len(sent) == 1                            # cached
+
+
+def test_berlin_live_uses_hand_checked_set_without_credits(live, client):
+    b = client.get("/api/actions", params={"city": "Berlin", "service": "anmeldung"}).json()
+    assert b["mode"] == "live (hand-checked)" and len(b["actions"]) == 5
+    assert live == {"search": 0, "extract": 0, "gemini": 0}

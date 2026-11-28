@@ -164,6 +164,7 @@ service.berlin.de, berlin.de, stadt.muenchen.de, muenchen.de, hamburg.de, fhh1.h
 stadt-koeln.de, frankfurt.de, bonn.de, dortmund.de, karlsruhe.de, stadt-muenster.de,
 l-bank.de, ms.niedersachsen.de, brandenburg.de, schleswig-holstein.de, regierung-mv.de,
 fs.egov.sachsen.de, dresden.de, buergerservice.bremen.de, bielefeld.de, serviceportal.gemeinsamonline.de,
+wohnsitzanmeldung.gov.de, wohnsitzanmeldung.de, service-bw.de,
 make-it-in-germany.com, bamf.de, daad.de, study-in-germany.de, digital.diplo.de, anerkennung-in-deutschland.de
 ```
 Rule: answer links must match this list (or another `*.bund.de` / city / Land domain added after review). Anything else → drop it.

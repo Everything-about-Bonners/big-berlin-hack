@@ -264,7 +264,11 @@ top 3 pages → Gemini proposes candidates → **code keeps only what is provabl
 allowlist and a link on that page, or the page itself; phone/address/hours as exact strings). Shared per
 city + service (no personal data), cached 24 h (failures 15 min), ~3 Tavily credits per new lookup, max 60 new
 lookups/day. Only `anmeldung` and `wohngeld` are looked up. Nothing is booked or submitted; forms stay PDFs.
-Stub mode: a hand-checked Berlin set (`stub_data.BERLIN_ACTIONS`), which live Berlin results are merged into.
+Berlin (the demo city) always uses the hand-checked set (`stub_data.BERLIN_ACTIONS`: online Anmeldung, BundID,
+booking page, 115 and its hours), live or stub, so the demo is stable and costs no credits; other cities are
+looked up live (stub mode: `[]`).
 Live-config flag `direct_actions` (default on) turns it off without a deploy.
 `serviceportal.gemeinsamonline.de` (Dataport's "Gemeinsam Online" portal, linked as "Jetzt online erledigen" from
-service.berlin.de for the online Anmeldung) is added to the official-domain allowlist after review.
+service.berlin.de for the online Anmeldung), `wohnsitzanmeldung.gov.de` / `wohnsitzanmeldung.de` (the Federal
+Ministry of the Interior's electronic residence registration, linked from Köln/Leipzig/Stuttgart) and
+`service-bw.de` (Baden-Württemberg's state service portal) are added to the official-domain allowlist after review.
