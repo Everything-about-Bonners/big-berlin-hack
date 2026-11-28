@@ -2,15 +2,19 @@
 official pages. Owner: lane:core.
 PRIVACY RULE: never pass a field marked sensitive in the form schema to any function here."""
 
+import json
 import re
 
-from app.config import key_mode, require
+import httpx
+from fastapi import HTTPException
+
+from app.config import TIMEOUT_S, key_mode, require
 from app.integrations import stub_data
 from app.integrations.tavily import Page
 from app.models import ChecklistItem, Situation, Source
 
-IMPLEMENTED = False
-MODEL = "gemini-2.5-flash"
+IMPLEMENTED = True
+MODEL = "gemini-3.8-flash"
 
 _CITY = r"([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)?)"
 
@@ -19,11 +23,58 @@ def mode() -> str:
     return key_mode(IMPLEMENTED, "GEMINI_API_KEY")
 
 
+def _call_gemini(key: str, payload: dict) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={key}"
+    try:
+        with httpx.Client(timeout=TIMEOUT_S) as client:
+            resp = client.post(url, json=payload)
+            if resp.status_code != 200:
+                raise HTTPException(status_code=503, detail=f"Gemini API error: {resp.status_code} {resp.text}")
+            data = resp.json()
+            if "candidates" not in data or not data["candidates"]:
+                raise HTTPException(status_code=503, detail="Gemini API returned no candidates")
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+    except httpx.RequestError as e:
+        raise HTTPException(status_code=503, detail=f"Gemini API request failed: {e}") from e
+    except json.JSONDecodeError as e:
+        raise HTTPException(status_code=503, detail=f"Gemini API returned invalid JSON: {e}") from e
+    except KeyError as e:
+        raise HTTPException(status_code=503, detail=f"Gemini API returned unexpected structure: {e}") from e
+
+
 def understand(message: str) -> Situation:
-    """Turn free text (any language) into a Situation. Stub: regex for 'from X to Y'."""
+    """Turn free text (any language) into a Situation."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
-        raise NotImplementedError  # TODO(core): structured output (response_schema=Situation)
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "service": {"type": "STRING", "enum": ["anmeldung"]},
+                "from_city": {"type": "STRING", "nullable": True},
+                "to_city": {"type": "STRING", "nullable": True},
+                "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
+                "people": {"type": "INTEGER"},
+                "language": {"type": "STRING", "description": "ISO language code, e.g. en"}
+            },
+            "required": ["service", "people", "language"]
+        }
+        payload = {
+            "contents": [{"parts": [{"text": message}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseSchema": schema
+            },
+            "systemInstruction": {
+                "parts": [{"text": "Extract the situation details from the user's message. "
+                                   "Set to_city to Berlin if not specified but they are registering in Berlin. "
+                                   "Extract the move_in_date if present. Determine the user's language. "
+                                   "If people is not specified, default to 1."}]
+            }
+        }
+        data = _call_gemini(key, payload)
+        return Situation(**data)
+
     m = re.search(rf"from {_CITY} to {_CITY}", message)
     return Situation(from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
 
@@ -43,7 +94,99 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
-        raise NotImplementedError  # TODO(core): prompt with pages, JSON output, drop uncited items
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "summary": {
+                    "type": "STRING",
+                    "description": "Short plain-language summary shown above the checklist"
+                },
+                "items": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "id": {"type": "STRING", "description": "Short unique ID like 'register' or 'landlord'"},
+                            "title": {"type": "STRING"},
+                            "detail": {"type": "STRING"},
+                            "due_label": {
+                                "type": "STRING", 
+                                "description": "Human label: 'within 14 days', 'now', 'on the day', etc."
+                            },
+                            "source_urls": {
+                                "type": "ARRAY",
+                                "items": {"type": "STRING", "description": "The exact URL of the source page"}
+                            }
+                        },
+                        "required": ["id", "title", "detail", "due_label", "source_urls"]
+                    }
+                }
+            },
+            "required": ["summary", "items"]
+        }
+        
+        pages_context = []
+        for p in pages:
+            pages_context.append(f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---")
+            
+        system_instruction = (
+            "You are Amtshelfer. Write a personalized checklist for the user based ONLY on the provided pages. "
+            "Each checklist item must cite at least one of the provided page URLs in source_urls. "
+            "If an item cannot be sourced from the provided pages, omit it. "
+            "Do NOT compute the exact 'due' date; only provide a qualitative "
+            "'due_label' like 'within 14 days' or 'now'. "
+            "CRITICAL: The main step for registering the address MUST use the exact id 'register'. "
+            "Other items should have short intuitive ids like 'landlord' or 'bring'."
+        )
+        
+        user_prompt = (
+            f"User situation:\n"
+            f"Service: {situation.service}\n"
+            f"From: {situation.from_city}\n"
+            f"To: {situation.to_city}\n"
+            f"People: {situation.people}\n"
+            f"Language: {situation.language}\n\n"
+            f"Pages:\n"
+            f"{''.join(pages_context)}\n"
+        )
+        
+        payload = {
+            "contents": [{"parts": [{"text": user_prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseSchema": schema
+            },
+            "systemInstruction": {
+                "parts": [{"text": system_instruction}]
+            }
+        }
+        
+        data = _call_gemini(key, payload)
+        
+        by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
+        
+        checklist = []
+        for item_data in data.get("items", []):
+            sources = []
+            for url in item_data.get("source_urls", []):
+                if url in by_url:
+                    sources.append(by_url[url])
+            
+            if not sources:
+                continue
+                
+            checklist.append(
+                ChecklistItem(
+                    id=item_data["id"],
+                    title=item_data["title"],
+                    detail=item_data["detail"],
+                    due_label=item_data["due_label"],
+                    sources=sources
+                )
+            )
+            
+        return data.get("summary", ""), checklist
+
     reg = _cite(pages, "/dienstleistung/120686")
     law = _cite(pages, "/bmg/__17")
     appt = _cite(pages, "/terminvereinbarung")

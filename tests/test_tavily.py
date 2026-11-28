@@ -96,6 +96,9 @@ def test_ask_returns_502_when_stubs_disallowed(client, monkeypatch):
     def boom(*a, **kw):
         raise IntegrationError("Tavily search failed: test")
 
+    from app.integrations import gemini
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)  # isolate the Tavily failure
     monkeypatch.setattr(tavily, "_live_search", boom)
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin"})

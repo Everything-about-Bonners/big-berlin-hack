@@ -100,12 +100,12 @@ def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
 
 
 def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
-    # Tavily is implemented (#20), so it gets a key and a canned live answer. Gemini is not
-    # implemented yet and must stay a stub even with stubs disabled. ClickHouse (#22) is
-    # implemented; force its unimplemented path here so this test needs no database.
-    from app.integrations import clickhouse, stub_data, tavily
+    # Gemini (#18), Tavily (#20) and ClickHouse (#22) are implemented; force Gemini and ClickHouse
+    # onto their unimplemented paths so this test needs no network or database.
+    from app.integrations import clickhouse, gemini, stub_data, tavily
 
     monkeypatch.setattr(clickhouse, "IMPLEMENTED", False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
 
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     monkeypatch.setenv("TAVILY_API_KEY", "test-key")
