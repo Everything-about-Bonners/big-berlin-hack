@@ -285,6 +285,8 @@ if ($("ask-form")) {
     if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
     state.token = r.token;
     const form = $("secure-form");
+    $("verify-start").classList.add("hidden");
+    $("verify-check").classList.add("hidden");
     form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
       const label = el("label", {}, `${f.label} (${f.label_de})`);
       label.append(el("input", { name: f.key, autocomplete: "off" }));
@@ -304,6 +306,7 @@ if ($("ask-form")) {
       const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
       const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
       $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+      $("secure-form").classList.add("hidden");
     } finally {
       if (btn) btn.disabled = false;
     }
