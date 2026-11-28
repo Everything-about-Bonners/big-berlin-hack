@@ -4,6 +4,7 @@ One line per merged PR: what now works end to end. Newest on top.
 - 15:30 #18 Gemini structured extraction and checklist generation from official pages
 The demo owner reads this every hour to decide what goes into the demo.
 
+- 14:45 #31 README.md rewritten with Amtshelfer details, architecture diagram, and partner tech descriptions for final submission.
 - 14:20 #35 Container hardened: non-root UID 10001, read-only root fs (+tmpfs /tmp), cap_drop ALL, no-new-privileges, 512m mem limit; health + PDF download verified in the hardened container.
 - 14:07 #17 Implemented `web/case.html`, a dedicated secure case page that unlocks via Verify (stub tested with code 123456; live SMS needs-human).
 - 14:55 #9 Checklist stays sourced with live Tavily (stub Gemini now matches live URLs, falls back to hand-checked pages).
