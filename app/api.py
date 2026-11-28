@@ -1,11 +1,11 @@
 """HTTP API. Every endpoint here is listed in docs/ARCHITECTURE.md "Contracts"."""
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import Response
 
 from app import agent, auth, config, forms
 from app.forms import preview as fp
-from app.integrations import clickhouse, vonage
+from app.integrations import clickhouse, gradium, vonage
 from app.models import (
     AskRequest,
     AskResponse,
@@ -21,6 +21,8 @@ from app.models import (
     VerifyCheckResponse,
     VerifyStart,
     VerifyStartResponse,
+    VoiceSTTResponse,
+    VoiceTTSRequest,
 )
 from app.models import SecureFields as SecureFieldsIn
 
@@ -144,3 +146,21 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
                     secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
                     updated_at=case["updated_at"])
 
+
+@router.post("/voice/stt", response_model=VoiceSTTResponse)
+async def voice_stt(request: Request) -> VoiceSTTResponse:
+    audio = await request.body()
+    try:
+        text = gradium.stt(audio)
+    except gradium.GradiumUnavailable as e:
+        raise HTTPException(503, str(e)) from e
+    return VoiceSTTResponse(text=text)
+
+
+@router.post("/voice/tts")
+def voice_tts(body: VoiceTTSRequest) -> Response:
+    try:
+        audio = gradium.tts(body.text)
+    except gradium.GradiumUnavailable as e:
+        raise HTTPException(503, str(e)) from e
+    return Response(audio, media_type="audio/wav")
