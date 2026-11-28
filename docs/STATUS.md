@@ -1,4 +1,5 @@
 # Status
+- Sat 18:11 #259 #247: Update Gemini model to 3.5-flash for faster responses
 - Sat 18:10 #271 #268: Experience Polish: Replace alert() with graceful in-page error messages
 - Sat 18:08 #121 #107: Bug: demo checklist sometimes has no 'Book an appointment' item
 - Sat 18:07 #267 #264: Proof: Create test fixtures for Kindergeld and Wohngeld cases
