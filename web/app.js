@@ -224,6 +224,49 @@ function renderOfficialDocs(containerId, legacyBtnId, docs) {
   if (legacy) legacy.parentElement.classList.toggle("hidden", docs.length > 0);
 }
 
+function renderNextSteps(containerId, steps) {
+  const container = $(containerId);
+  if (!container) return;
+  if (!steps || steps.length === 0) {
+    container.replaceChildren();
+    return;
+  }
+  
+  const title = el("h3", { style: "margin-top: 1.5rem; margin-bottom: 0.5rem;" }, "Next Steps");
+  const ul = el("ul", { class: "journey-graph", style: "margin-top: 0; padding-left: 0;" });
+  
+  steps.forEach((step, i) => {
+    const li = el("li", { class: "journey-node upcoming" });
+    const icon = el("div", { class: "journey-icon" }, i + 1);
+    const content = el("div", { class: "journey-content" });
+    
+    const titleDiv = el("div", { class: "journey-title" });
+    titleDiv.append(el("strong", {}, step.title));
+    content.append(titleDiv);
+    
+    content.append(el("div", { class: "journey-detail detail" }, step.detail));
+    
+    if (step.url) {
+      const link = el("a", { href: step.url, target: "_blank", rel: "noopener", class: "bc-link" }, "Open link ↗");
+      content.append(el("div", { style: "margin-top: 0.5rem;" }, link));
+    }
+    
+    if (step.source) {
+       const src = el("div", { class: "source-chips", style: "margin-top: 0.5rem;" });
+       const chip = el("a", { class: "source-chip", href: step.source.url, target: "_blank", rel: "noopener" });
+       chip.append(el("span", { class: "source-title" }, step.source.title), el("span", { class: "source-date" }, `as of ${step.source.as_of}`));
+       if (step.source.official === false) chip.append(el("span", { class: "source-date" }, " · not an official site"));
+       src.append(chip);
+       content.append(src);
+    }
+    
+    li.append(icon, content);
+    ul.append(li);
+  });
+  
+  container.replaceChildren(title, ul);
+}
+
 function protectPdfLink(id) {
   const link = $(id);
   if (!link) return;
@@ -442,7 +485,9 @@ if ($("case-app")) {
       }));
       $("case-pdf-link").href = c.preview.pdf_url;
       renderOfficialDocs("case-official-docs", "case-official-pdf-btn", c.preview.documents);
-      $("case-appt-link").href = c.preview.appointment_url;
+      renderNextSteps("case-next-steps", c.preview.next_steps);
+      $("case-appt-link").href = c.preview.appointment_url || "#";
+      $("case-appt-link").style.display = c.preview.appointment_url ? "" : "none";
       
       if (!state.schema) {
         state.schema = await api(`/api/forms/${state.formId}`);
