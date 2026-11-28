@@ -70,11 +70,12 @@ if ($("ask-form")) {
       $("answer").textContent = r.answer;
       $("checklist").replaceChildren(...r.checklist.map((item) => {
         const li = el("li");
-        li.append(el("span", { class: "due" }, item.due_label), el("strong", {}, item.title), el("div", {}, item.detail));
-        const src = el("div", { class: "src" }, "Source: ");
-        item.sources.forEach((s, i) => {
-          if (i) src.append(" · ");
-          src.append(el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title), ` (as of ${s.as_of})`);
+        li.append(el("span", { class: "due badge" }, item.due_label), el("strong", {}, item.title), el("div", { class: "detail" }, item.detail));
+        const src = el("div", { class: "source-chips" });
+        item.sources.forEach((s) => {
+          const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
+          chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+          src.append(chip);
         });
         li.append(src);
         return li;
