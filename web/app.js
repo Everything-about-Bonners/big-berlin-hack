@@ -639,6 +639,26 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
       const d = document.createElement("div"); d.className = `bc-chat-msg ${cls}`; d.textContent = text;
       hist.append(d); d.scrollIntoView({ block: "nearest" }); return d;
     };
+    // Keep the conversation across refreshes (per tab and case, like the saved case itself).
+    const KEY = "bc-pane-chat";
+    const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (_) { return null; } };
+    const remember = (cls, text) => {
+      if (!state.caseId) return;
+      const cur = load(); const msgs = cur && cur.caseId === state.caseId ? cur.msgs : [];
+      msgs.push([cls, text]);
+      try { sessionStorage.setItem(KEY, JSON.stringify({ caseId: state.caseId, msgs: msgs.slice(-40) })); } catch (_) { /* full */ }
+    };
+    let tries = 0;
+    const restore = setInterval(() => {      // the case id is restored asynchronously by path.js
+      if (++tries > 40 || hist.childElementCount) { clearInterval(restore); return; }
+      if (!state.caseId) return;
+      clearInterval(restore);
+      const cur = load();
+      if (cur && cur.caseId === state.caseId && cur.msgs.length) {
+        cur.msgs.forEach(([cls, text]) => add(cls, text));
+        document.getElementById("pane-chat-widget")?.classList.add("expanded");
+      }
+    }, 250);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const q = input.value.trim();
@@ -652,6 +672,7 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
         const r = await api(`/api/cases/${state.caseId}/followup`, { method: "POST",
           body: JSON.stringify({ message: q, context: step ? `the step "${step}"` : null }) });
         wait.textContent = r.answer || "Sorry, I have no answer to that.";
+        remember("user", q); remember("ai", wait.textContent);
       } catch (err) {
         wait.textContent = `Sorry, that did not work: ${err.message || err}`; wait.classList.add("bc-error");
       } finally { btn.disabled = false; input.focus(); }
