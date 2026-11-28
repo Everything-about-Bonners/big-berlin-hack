@@ -79,6 +79,10 @@ function buildSteps(r) {
 if (typeof module !== "undefined") module.exports = { buildSteps }; // for tests/test_path_steps.py
 
 if (typeof document !== "undefined" && $("stage")) {
+  if (new URLSearchParams(window.location.search).has("reset_terms")) {
+    try { localStorage.removeItem("bc-agreed"); } catch (_) {}
+  }
+
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const anim = (node, frames, opts) => (RM || !node?.animate ? null : node.animate(frames, opts));
   const P = { phase: "intro", goal: "", r: null, steps: [], cur: 1, active: 0, open: false, o: 0, raf: 0, preview: null };
