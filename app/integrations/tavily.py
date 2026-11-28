@@ -207,3 +207,47 @@ def _search_live(key: str, query: str, max_results: int, client: httpx.Client | 
     _cache_local(cache_key, pages)
     store.put(f"tavily:{cache_key}", [p.model_dump() for p in pages], PAGE_TTL_S)
     return pages
+
+
+EXTRACT_URL = "https://api.tavily.com/extract"
+
+
+def search_domains(query: str, domains: list[str], max_results: int = 5) -> list[Page]:
+    """Live search restricted to the given official domains, official results only. No stub fallback and no
+    open-web fill-up (used by app/actions.py, which caches the whole lookup). Raises IntegrationError."""
+    key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
+    if not key:
+        raise IntegrationError("Tavily: TAVILY_API_KEY is not set")
+    if not domains:
+        return []
+    return [p for p in _live_search(key, query, max_results, None, domains) if is_official(p.url)]
+
+
+def extract(urls: list[str]) -> list[Page]:
+    """Full page text (markdown, links kept) of official pages via Tavily Extract (1 credit per 5 pages).
+    Non-official URLs are never sent. Raises IntegrationError on failure; pages that failed are left out.
+    Cached in the shared store for PAGE_TTL_S like search results."""
+    from app import store
+    key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
+    if not key:
+        raise IntegrationError("Tavily: TAVILY_API_KEY is not set")
+    urls = [u for u in dict.fromkeys(urls) if is_official(u)][:5]
+    if not urls:
+        return []
+    cache_key = "tavily-extract:" + hashlib.sha256(json.dumps(sorted(urls)).encode()).hexdigest()
+    raw = store.get(cache_key)
+    if raw is not None:
+        return [Page(**p) for p in raw]
+    try:
+        r = _client.post(EXTRACT_URL, headers={"Authorization": f"Bearer {key}"},
+                         json={"urls": urls, "format": "markdown", "extract_depth": "basic"})
+        r.raise_for_status()
+        data = r.json()
+    except (httpx.HTTPError, ValueError) as e:
+        raise IntegrationError(f"Tavily extract failed: {type(e).__name__}") from e
+    today = date.today().isoformat()
+    pages = [Page(title=item["url"], url=item["url"], content=item.get("raw_content") or "", as_of=today)
+             for item in data.get("results") or [] if item.get("url") and is_official(item["url"])]
+    if pages:
+        store.put(cache_key, [p.model_dump() for p in pages], PAGE_TTL_S)
+    return pages

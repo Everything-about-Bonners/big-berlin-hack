@@ -67,3 +67,25 @@ OFFICIAL_PAGES = [
         ),
     },
 ]
+
+
+# "Do it directly" (GET /api/actions): hand-checked on 2026-11-29 against the live pages. Every URL is a link on
+# (or is) its source page; the phone and hours strings are copied exactly from the source page.
+ACTIONS_AS_OF = "2026-11-29"
+_B120686 = ("Anmeldung einer Wohnung – Dienstleistungen – Service Berlin", "https://service.berlin.de/dienstleistung/120686/")
+_BTERMIN = ("Termin buchen – Service Berlin", "https://service.berlin.de/terminvereinbarung/")
+BERLIN_ACTIONS = {
+    "anmeldung": [
+        {"kind": "online_service", "label": "Register online (Online-Anmeldung, needs BundID and eID)",
+         "value": "https://serviceportal.gemeinsamonline.de/Onlinedienste/Service/Entry/EWA", "step": "register",
+         "source": _B120686},
+        {"kind": "account", "label": "Create or log in to your BundID account",
+         "value": "https://service.berlin.de/nutzerkonten/bundid/", "step": "account", "source": _B120686},
+        {"kind": "booking", "label": "Book a Bürgeramt appointment",
+         "value": "https://service.berlin.de/terminvereinbarung/", "step": "appointment", "source": _BTERMIN},
+        {"kind": "phone", "label": "Bürgertelefon 115", "value": "(030) 115", "step": "appointment",
+         "source": _B120686},
+        {"kind": "hours", "label": "Bürgertelefon 115 hours", "value": "Montag - Freitag, 08:00 - 18:00 Uhr",
+         "step": "appointment", "source": _B120686},
+    ],
+}

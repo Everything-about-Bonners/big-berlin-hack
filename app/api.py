@@ -10,12 +10,13 @@ import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import agent, auth, config, forms, live_config, metrics, safety, store
+from app import actions, agent, auth, config, forms, live_config, metrics, safety, store
 from app.forms import filler
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, gradium, vonage
@@ -233,6 +234,10 @@ async def ask_stream(req: AskRequest):
     )
 
 
+ACTIONS_BUDGET_S = 20.0
+_actions_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="actions")
+
+
 @router.get("/actions", response_model=CityActions)
 def city_actions(city: str = Query(min_length=1, max_length=80),
                  service: str = Query(min_length=1, max_length=30, pattern=r"^[a-z_]+$")) -> CityActions:
@@ -241,7 +246,14 @@ def city_actions(city: str = Query(min_length=1, max_length=80),
     returns an empty list (the UI then shows the steps exactly as before)."""
     if not live_config.flag("direct_actions"):
         return CityActions(city=city, service=service, actions=[], mode="off")
-    return CityActions(city=city, service=service, actions=[], mode="stub (not implemented yet)")
+    fut = _actions_pool.submit(contextvars.copy_context().run, actions.discover, city, service)
+    try:
+        return fut.result(timeout=ACTIONS_BUDGET_S)
+    except FutureTimeout:   # the lookup keeps running and fills the cache for the next request
+        return CityActions(city=city, service=service, actions=[], mode="failed (timeout)")
+    except Exception as e:  # noqa: BLE001 - never a 5xx for the UI
+        log.warning("direct actions failed: %s", type(e).__name__)
+        return CityActions(city=city, service=service, actions=[], mode=f"failed ({type(e).__name__})")
 
 
 @router.get("/metrics", include_in_schema=False)

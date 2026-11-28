@@ -79,6 +79,7 @@ DEFAULT_OFFICIAL_DOMAINS = [
     "rundfunkbeitrag.de",
     "schleswig-holstein.de",
     "service.berlin.de",
+    "serviceportal.gemeinsamonline.de",
     "stadt-koeln.de",
     "stadt-muenster.de",
     "stadt.muenchen.de",

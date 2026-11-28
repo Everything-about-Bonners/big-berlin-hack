@@ -255,3 +255,16 @@ missing or broken file, or any invalid value, falls back to today's defaults (en
 the app down. Every flag defaults to on. Models are restricted to a known list. The UI reads the public subset via
 `GET /api/config` (no secrets). Flag-off and maintenance responses are 503 with `X-Planned-Unavailable: 1` and are
 logged as info with a `planned-unavailable` marker, so the brain's error watcher does not open bug tickets for them.
+
+## 2026-11-29 — "Do it directly": direct actions per city, verified against the official page
+Each step used to link only to a general official page. `GET /api/actions?city=&service=` (lazy, after the map
+is shown, never inside `/api/ask`) finds the booking page, online service, account step (BundID/Servicekonto),
+office phone, address and opening hours: 2 Tavily searches on the city's official domains → Tavily Extract of the
+top 3 pages → Gemini proposes candidates → **code keeps only what is provably on the page** (URL host on the
+allowlist and a link on that page, or the page itself; phone/address/hours as exact strings). Shared per
+city + service (no personal data), cached 24 h (failures 15 min), ~3 Tavily credits per new lookup, max 60 new
+lookups/day. Only `anmeldung` and `wohngeld` are looked up. Nothing is booked or submitted; forms stay PDFs.
+Stub mode: a hand-checked Berlin set (`stub_data.BERLIN_ACTIONS`), which live Berlin results are merged into.
+Live-config flag `direct_actions` (default on) turns it off without a deploy.
+`serviceportal.gemeinsamonline.de` (Dataport's "Gemeinsam Online" portal, linked as "Jetzt online erledigen" from
+service.berlin.de for the online Anmeldung) is added to the official-domain allowlist after review.

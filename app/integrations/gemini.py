@@ -903,3 +903,64 @@ def clarify(message: str, language: str = "message_language (the language the us
         if text:
             qs.append((str(q.get("id") or f"q{len(qs) + 1}")[:40], text[:200], opts))
     return tuple(qs)
+
+
+ACTION_PAGE_CHARS = 12000      # characters per page given to extract_actions (main content first)
+_ACTIONS_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "kind": {"type": "STRING", "enum": ["online_service", "account", "booking", "phone", "address", "hours"]},
+            "label": {"type": "STRING", "description": "Short English label, max 8 words"},
+            "value": {"type": "STRING", "description": "Copied EXACTLY from the page: full URL, phone, address or "
+                                                       "opening hours"},
+            "step": {"type": "STRING", "enum": ["register", "form", "appointment", "account"]},
+            "page": {"type": "INTEGER", "description": "Number of the page the value was copied from"},
+        },
+        "required": ["kind", "label", "value", "step", "page"],
+    },
+}
+_ACTIONS_RULES = (
+    "You find the places where a person can ACT for one official procedure in one German city: the online "
+    "service to apply, the account login it needs (BundID, Servicekonto), the appointment booking page, the "
+    "office phone number, the office address and the opening hours. Use ONLY the pages below. Copy every value "
+    "EXACTLY as it is written on the page (character for character); a URL must be a link target on that page "
+    "(markdown link in parentheses). Relative links: give them as written. Never invent, complete or reformat "
+    "a value; never guess. Skip general links (home page, contact form, privacy, language versions, PDF forms). "
+    "kind: online_service = start the procedure online; account = create or log in to the account the online "
+    "service needs; booking = appointment booking page; phone/address/hours = of the office that handles it. "
+    "step: booking, phone, address, hours -> appointment; online_service -> register; account -> account. "
+    "At most 8 items, the most useful first. No relevant action on the pages -> []."
+)
+
+
+def _action_page_text(content: str) -> str:
+    i = content.find("\n# ")                    # skip the navigation before the main heading
+    body = content[i + 1:] if 0 <= i < len(content) // 2 else content
+    return body[:ACTION_PAGE_CHARS]
+
+
+def extract_actions(city: str, service: str, pages: list[Page], budget: float = 15.0) -> list[dict]:
+    """Candidate direct actions from full official pages (Tavily Extract). Returns [{kind, label, value, step,
+    source_url}]. Candidates are NOT trusted: app/actions.py verifies every value against the page text.
+    Raises HTTPException(503) when Gemini fails; [] without a key."""
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
+    if not key or not pages:
+        return []
+    text = "\n\n".join(f"=== PAGE {i + 1}: {p.url}\n{_action_page_text(p.content)}" for i, p in enumerate(pages))
+    payload = {
+        "contents": [{"parts": [{"text": f"City: {city}\nProcedure: {service}\n\n{text}"}]}],
+        "generationConfig": {"responseMimeType": "application/json", "responseSchema": _ACTIONS_SCHEMA,
+                             "temperature": 0},
+        "systemInstruction": {"parts": [{"text": _ACTIONS_RULES}]},
+    }
+    data = _call_gemini(key, payload, budget=budget)
+    out = []
+    for c in data if isinstance(data, list) else []:
+        if not isinstance(c, dict):
+            continue
+        n = c.get("page")
+        if isinstance(n, int) and 1 <= n <= len(pages):
+            out.append({**{k: c.get(k) for k in ("kind", "label", "value", "step")}, "source_url": pages[n - 1].url})
+    return out
