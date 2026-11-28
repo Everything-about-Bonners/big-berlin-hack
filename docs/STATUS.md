@@ -1,4 +1,5 @@
 # Status
+- Sat 19:16 #316 #315: Experience: Link the BureauCat logo to the main page to allow returning for demo Step 8
 - Sat 19:14 #290 #284: Core Polish: Wire gemini.map_fields() into /api/ask and /api/cases/{case_id}/followup to pre-fill form fields
 - Sat 19:12 #310 #305: Registration step must be conditional when the user didn't say they moved
 - Sat 19:11 #308 #306: Wohngeld: show the key timing fact
