@@ -56,3 +56,6 @@ The app container is read-only except a 64 MB tmpfs at `/tmp` (`HOME` and `TMPDI
 Any new code that writes files (caches, generated PDFs, uploads) must write to `/tmp` or stay in
 memory, otherwise it fails in production with "Read-only file system". `.dockerignore` keeps
 tests, docs, ops, fixtures, scripts and all `*.md` out of the image.
+
+## #27 — Source-check test handles sandbox network timeouts with skips
+Why: The CI environment may block or timeout on official domains (like `gesetze-im-internet.de`). The test uses `pytest.skip` when `httpx.TimeoutException` or `httpx.ConnectError` occurs, so the test doesn't fail CI if the external service blocks the runner, but still verifies network connectivity when possible.
