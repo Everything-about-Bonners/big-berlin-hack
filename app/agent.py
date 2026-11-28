@@ -327,7 +327,25 @@ def situation_key(situation: Situation) -> str | None:
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
+# The admin dashboard's "clear answer cache" deletes the shared entries and bumps n:answer_gen in Redis; each worker
+# drops its in-memory copies when it sees a new generation (checked at most every GEN_CHECK_S seconds).
+GEN_CHECK_S = 5.0
+_gen = {"value": None, "checked": 0.0}
+
+
+def _sync_generation() -> None:
+    now = time.monotonic()
+    if now - _gen["checked"] < GEN_CHECK_S:
+        return
+    _gen["checked"] = now
+    g = store.count("answer_gen")
+    if _gen["value"] is not None and g != _gen["value"]:
+        _cache.clear()
+    _gen["value"] = g
+
+
 def _cache_get(key: str, ttl_s: float) -> _CacheEntry | None:
+    _sync_generation()
     entry = _cache.get(key)
     if entry and time.monotonic() - entry.created_at < ttl_s:
         return entry

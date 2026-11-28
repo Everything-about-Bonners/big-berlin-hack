@@ -125,3 +125,17 @@ def test_domains_still_read_from_the_same_file(settings):
     assert domains.is_official("https://example.gov.de/a") and domains.settings()["min_official"] == 1
     settings({"official_domains": "oops", "min_official": "3"})
     assert domains.settings() == {"official_domains": None, "web_fallback": True, "min_official": 3}
+
+
+def test_admin_cache_clear_drops_in_memory_answers(monkeypatch):
+    """The admin dashboard bumps n:answer_gen: workers then forget their in-memory answers too."""
+    from app import agent, store
+
+    monkeypatch.setattr(agent, "GEN_CHECK_S", 0.0)
+    agent._gen.update(value=None, checked=0.0)
+    entry = agent._CacheEntry(situation=agent.Situation(service="anmeldung"), summary="s", items=[], form_id="",
+                              created_at=agent.time.monotonic())
+    agent._cache["k"] = entry
+    assert agent._cache_get("k", 60) is entry
+    store.incr("answer_gen", 3600)
+    assert agent._cache_get("k", 60) is None and "k" not in agent._cache
