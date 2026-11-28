@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.agent import clear_cache
 from app.main import app
 
 
@@ -26,3 +27,9 @@ def no_live_vonage(monkeypatch):
     """Tests never send a real SMS or Verify code, even if the dev shell has Vonage keys exported."""
     monkeypatch.delenv("VONAGE_API_KEY", raising=False)
     monkeypatch.delenv("VONAGE_API_SECRET", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def clear_agent_cache():
+    """Ensure in-memory agent cache is cleared for each test."""
+    clear_cache()
