@@ -318,7 +318,7 @@ def summary() -> dict:
             "answer_p95_s": quantile(data, "bbh_ask_seconds", 0.95, phase="answer"),
             "open_streams_here": open_streams(),
         },
-        "cache_hit_rate": {c: hit_rate(c) for c in ("answer", "situation", "tavily", "map_fields")},
+        "cache_hit_rate": {c: hit_rate(c) for c in ("answer", "situation", "tavily", "map_fields", "pdf")},
         "coalesced": int(total(data, "bbh_coalesced_total")),
         "rate_limited": {s: int(total(data, "bbh_rate_limited_total", scope=s)) for s in ("ip", "global")},
         "providers": {p: {"calls": int(total(data, "bbh_integration_calls_total", provider=p)),

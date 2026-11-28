@@ -223,7 +223,7 @@ for Gemini/Tavily (5 failures = 5xx/429/network in 30 s → 60 s of skipped call
 (Tavily 300 calls/day for the ~1000/month free tier, Gemini 5000), and latency/error/token metrics. A skipped call
 raises `ProviderSkipped` (an `httpx.TransportError`) so each integration's existing fallback runs unchanged
 (regex parser, deterministic checklist, hand-checked pages). `/api/ask/stream` is async: the agent runs on a
-bounded pool per worker (`ASK_THREADS` 48) and events go through an `asyncio.Queue`, so an open stream no longer
+bounded pool per worker (`ASK_THREADS`, now 32) and events go through an `asyncio.Queue`, so an open stream no longer
 holds one of Starlette's 40 sync threads. ClickHouse: `async_insert=1`; new cases with
 `wait_for_async_insert=0` (the case endpoints already retry a missing case, now up to 8 s), updates with
 `wait_for_async_insert=1` because the next read-modify-write must see them; 8 s read / 3 s connect timeouts.
@@ -231,3 +231,11 @@ holds one of Starlette's 40 sync threads. ClickHouse: `async_insert=1`; new case
 Questions > 1000 chars → 413; a narrow prompt-injection pattern list answers without any provider call;
 global limit 600 asks/min on top of the per-IP limit. Deploys wait for open streams (max 60 s) before
 stopping a draining container.
+
+## 2026-11-28 — 5 workers, PDF cache, empty prefill cached (scale)
+Load test at 100 users: the app container ran at ~230 % CPU with 3 workers (one GIL each); filling an official
+PDF costs ~0.2 s CPU (pypdf parse + clone) and the UI asks for the same PDF several times per case. Now
+`WEB_CONCURRENCY=5` (~90 MB each, `mem_limit` stays 1g; provider semaphores per worker lowered to Gemini 8,
+Tavily 3; answer pool 32), filled PDFs are cached for 5 min in the store by (form id, values) hash (sensitive
+fields are never in them), and an empty `map_fields` result is cached for 10 min (before, every repeat of a
+question without personal details cost one Gemini call: ~500 of 700 Gemini calls in one load test).

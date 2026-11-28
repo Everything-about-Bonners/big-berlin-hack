@@ -2,6 +2,8 @@
 # Run the demo-flow load test at several user levels. Usage:
 #   LOCUST=/path/to/locust loadtest/run.sh <label> [host] [levels...]
 # Defaults: host http://127.0.0.1:8000 (the live container, each user with its own X-Forwarded-For), levels 10 50 100.
+# Through the VM's Caddy (follows blue/green deploys): host https://127.0.0.1 with LOADTEST_SNI_HOST=<public host>
+#   and WARMUP_HOST=http://127.0.0.1:8000. Requests from inside the VM are not rate limited (app/guard.py).
 # Env: LOADTEST_DURATION (default 75s), LOADTEST_NEW_MAX (new, uncached questions per level, default 3),
 #      LOADTEST_NEW_RATE (chance a question is new while budget lasts, default 0.1).
 set -euo pipefail
@@ -11,7 +13,7 @@ levels=${*:-10 50 100}
 LOCUST=${LOCUST:-locust}
 mkdir -p results
 echo "warm-up: asking each pool question once (fills the answer cache)"
-python3 - "$host" <<'PY'
+python3 - "${WARMUP_HOST:-$host}" <<'PY'
 import json, sys, urllib.request, concurrent.futures as cf
 sys.path.insert(0, ".")
 from questions import POOL

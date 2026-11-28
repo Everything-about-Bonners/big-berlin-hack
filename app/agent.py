@@ -401,8 +401,10 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
     except Exception as e:  # noqa: BLE001 - prefill is best effort
         log.warning("map_fields failed: %s", type(e).__name__)
         return {}
-    if isinstance(fields, dict) and fields and is_cache_enabled():
-        store.put(key, fields, MAP_FIELDS_TTL_S)
+    if isinstance(fields, dict) and is_cache_enabled():
+        # Empty = nothing to prefill (or a failed call, which map_fields swallows): remember it briefly too,
+        # otherwise every repeat of a question without personal details costs a Gemini call.
+        store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
     return fields
 
 

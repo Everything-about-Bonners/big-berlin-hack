@@ -1,7 +1,9 @@
 """HTTP API. Every endpoint here is listed in docs/ARCHITECTURE.md "Contracts"."""
 
 import asyncio
+import base64
 import contextvars
+import hashlib
 import json
 import logging
 import os
@@ -13,7 +15,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import agent, auth, config, forms, metrics, safety
+from app import agent, auth, config, forms, metrics, safety, store
 from app.forms import filler
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, gradium, vonage
@@ -95,7 +97,7 @@ def funnel_metrics() -> FunnelMetrics:
 
 # Answers run on a bounded pool per worker (not one raw thread per request, not Starlette's shared pool of 40):
 # a full pool queues the request and the stream tells the user so instead of failing.
-ASK_THREADS = int(os.environ.get("ASK_THREADS", "48"))
+ASK_THREADS = int(os.environ.get("ASK_THREADS", "32"))   # x 5 workers
 _ask_pool = ThreadPoolExecutor(max_workers=ASK_THREADS, thread_name_prefix="ask")
 _ask_active = 0
 _ask_mu = threading.Lock()
@@ -279,6 +281,25 @@ def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Head
     return _preview(case)
 
 
+PDF_CACHE_TTL_S = 300
+
+
+def _render_pdf_cached(form_id: str, form: dict) -> bytes:
+    """Filling an official PDF costs ~0.2 s of CPU (pypdf parses and clones it) and the UI asks for the same
+    PDF several times (preview frame, download, landlord copy). Same form + same values = same bytes, so keep it
+    for 5 minutes in the shared store. Sensitive fields are never in these PDFs (they stay blank)."""
+    digest = hashlib.sha256(json.dumps([form_id, form], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    key = f"pdf:{digest}"
+    cached = store.get(key)
+    if cached is not None:
+        metrics.inc("bbh_cache_total", cache="pdf", result="hit")
+        return base64.b64decode(cached)
+    metrics.inc("bbh_cache_total", cache="pdf", result="miss")
+    data = fp.render_pdf(form_id, form)
+    store.put(key, base64.b64encode(data).decode(), PDF_CACHE_TTL_S)
+    return data
+
+
 @router.get("/cases/{case_id}/pdf")
 def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
     """The case's official PDF, filled. `doc` picks a second document of the case (e.g. the landlord confirmation)."""
@@ -291,7 +312,7 @@ def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header
             raise HTTPException(404, "no such document for this case")
         form_id = doc
     try:
-        data = fp.render_pdf(form_id, case["form"])
+        data = _render_pdf_cached(form_id, case["form"])
     except filler.FormIntegrityError as e:
         log.error("official form integrity check failed: %s", e)
         raise HTTPException(503, "the official form file failed its integrity check; please try again later") from e

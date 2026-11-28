@@ -162,12 +162,12 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
-# Sizes are per uvicorn worker (3 workers). Gemini paid tier allows far more RPM than 3x12 concurrent calls of
-# ~1-5 s; Tavily's dev tier allows ~100 RPM, 3x4 concurrent ~1 s searches stays below it.
+# Sizes are per uvicorn worker (WEB_CONCURRENCY=5): Gemini 5x8 = 40 concurrent calls of ~1-5 s; Tavily 5x3 = 15
+# concurrent ~1 s searches stays below its ~100 RPM dev-tier limit only together with the page cache.
 PROVIDERS: dict[str, Provider] = {
-    "gemini": Provider("gemini", _env_int("GEMINI_MAX_CONCURRENT", 12), _env_int("GEMINI_DAILY_CAP", 5000),
+    "gemini": Provider("gemini", _env_int("GEMINI_MAX_CONCURRENT", 8), _env_int("GEMINI_DAILY_CAP", 5000),
                        avg_call_s=3.0),
-    "tavily": Provider("tavily", _env_int("TAVILY_MAX_CONCURRENT", 4), _env_int("TAVILY_DAILY_CAP", 300),
+    "tavily": Provider("tavily", _env_int("TAVILY_MAX_CONCURRENT", 3), _env_int("TAVILY_DAILY_CAP", 300),
                        avg_call_s=1.5),
     "clickhouse": Provider("clickhouse", _env_int("CLICKHOUSE_MAX_CONCURRENT", 16), 0, breaker=False,
                            avg_call_s=0.3),

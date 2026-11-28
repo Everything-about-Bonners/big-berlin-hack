@@ -1,8 +1,9 @@
 FROM python:3.12-slim
 WORKDIR /srv/app
 # HOME/TMPDIR point at the only writable path: the root fs is read-only in compose (tmpfs /tmp).
-# WEB_CONCURRENCY = uvicorn worker processes (uvicorn reads it as the --workers default).
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp TMPDIR=/tmp WEB_CONCURRENCY=3
+# WEB_CONCURRENCY = uvicorn worker processes (uvicorn reads it as the --workers default). 5: the app is CPU-bound
+# at ~100 users (PDF filling ~0.2 s CPU each, one GIL per process); ~90 MB per worker, mem_limit 1g.
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp TMPDIR=/tmp WEB_CONCURRENCY=5
 COPY requirements.txt .
 RUN pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
 # Fixed UID so volumes/scanners see a stable non-root user. App files stay root-owned (read-only for app).

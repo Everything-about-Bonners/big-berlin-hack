@@ -18,7 +18,7 @@ x-app: &app
     - /tmp:size=64m
   volumes:
     - /srv/bbh/appconfig:/srv/app/config:ro   # live settings from the team app admin section
-  mem_limit: 1g          # 3 uvicorn workers (WEB_CONCURRENCY in the Dockerfile)
+  mem_limit: 1g          # 5 uvicorn workers (WEB_CONCURRENCY in the Dockerfile), ~90 MB each
   pids_limit: 256
   stop_grace_period: 60s # uvicorn finishes in-flight answers on SIGTERM
 

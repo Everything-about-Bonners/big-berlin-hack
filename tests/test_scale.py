@@ -457,3 +457,21 @@ def test_only_one_worker_sends_reminders(redis, monkeypatch):
 
     asyncio.run(run())
     store.release("reminders", other)
+
+
+def test_filled_pdf_is_cached_by_form_values(redis, monkeypatch):
+    from app import api
+    calls = []
+    monkeypatch.setattr(api.fp, "render_pdf", lambda fid, form: calls.append(1) or b"%PDF-1")
+    assert api._render_pdf_cached("berlin-anmeldung", {"family_name": "A"}) == b"%PDF-1"
+    assert api._render_pdf_cached("berlin-anmeldung", {"family_name": "A"}) == b"%PDF-1"
+    api._render_pdf_cached("berlin-anmeldung", {"family_name": "B"})
+    assert len(calls) == 2
+
+
+def test_empty_prefill_is_cached_too(monkeypatch):
+    calls = []
+    monkeypatch.setattr(agent.gemini, "map_fields", lambda msg, fid: calls.append(1) or {})
+    agent._prefill_form("How do I register?", "berlin-anmeldung")
+    agent._prefill_form("How do I register?", "berlin-anmeldung")
+    assert len(calls) == 1

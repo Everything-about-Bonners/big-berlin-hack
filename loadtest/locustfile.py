@@ -24,6 +24,7 @@ import threading
 import time
 
 from locust import HttpUser, between, events, task
+from requests.adapters import HTTPAdapter
 
 from questions import CITIES, ORIGINS, POOL
 
@@ -56,10 +57,24 @@ def _metric(name: str, start: float, exc: Exception | None = None, length: int =
                         response_length=length, exception=exc, context={})
 
 
+class _SNIAdapter(HTTPAdapter):
+    """Connect to https://127.0.0.1 (the VM's Caddy) but speak TLS for the public hostname, so the test goes
+    through Caddy and its blue/green upstreams exactly like real users (LOADTEST_SNI_HOST=<hostname>)."""
+
+    def init_poolmanager(self, *args, **kwargs):
+        host = os.environ["LOADTEST_SNI_HOST"]
+        kwargs["server_hostname"] = host
+        kwargs["assert_hostname"] = host
+        super().init_poolmanager(*args, **kwargs)
+
+
 class Visitor(HttpUser):
     wait_time = between(2, 6)   # reading time between steps
 
     def on_start(self) -> None:
+        if os.environ.get("LOADTEST_SNI_HOST"):
+            self.client.mount("https://", _SNIAdapter())
+            self.client.headers["Host"] = os.environ["LOADTEST_SNI_HOST"]
         self.ip = f"{random.randint(11, 99)}.{random.randint(0, 255)}.{random.randint(0, 255)}.{random.randint(1, 254)}"
         self.headers = {"X-Forwarded-For": self.ip, "X-Loadtest-Client": self.ip}
         if os.environ.get("LOADTEST_TOKEN"):
@@ -111,7 +126,9 @@ class Visitor(HttpUser):
         case_id, form_id = res["case_id"], res["form_id"]
         time.sleep(random.uniform(2, 5))
         self.client.get(f"/api/forms/{form_id}", headers=self.headers, name="/api/forms/[id]")
-        with self.client.post(f"/api/cases/{case_id}/form", json={"fields": FORM_FIELDS}, headers=self.headers,
+        # Each visitor types their own data, so PDFs are really filled (no cache hit across users).
+        fields = {**FORM_FIELDS, "family_name": f"Muster{random.randint(1, 10**6)}"}
+        with self.client.post(f"/api/cases/{case_id}/form", json={"fields": fields}, headers=self.headers,
                               name="/api/cases/[id]/form", catch_response=True) as r:
             if r.status_code == 404:
                 r.failure("case not found (write not finished)")

@@ -262,11 +262,11 @@ offline), `thumbnail.py`. See README "Add a city form".
   metrics, for all workers and both containers, so caches survive deploys. If it is down the app logs a warning
   and uses a per-container SQLite store on `/tmp` (`app/store.py`); nothing fails.
 - **Scale (see `/srv/bbh/SCALE_REPORT.md` on the VM, `loadtest/`):** answers run on a bounded pool per worker
-  (`ASK_THREADS`); Gemini/Tavily calls go through `app/providers.py` (semaphore per provider, circuit breaker:
+  (`ASK_THREADS`); Gemini/Tavily calls go through `app/providers.py` (semaphore per provider and worker, circuit breaker:
   5 failures in 30 s → 60 s on the fallback path, daily caps → cached / hand-checked pages); identical
   questions asked at the same time share one Gemini/Tavily run (`app/singleflight.py`). Background jobs (SMS
   reminders) run once across all workers and containers via a Redis lock with TTL.
-- **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000` with 3 workers
+- **Container:** `Dockerfile`, python:3.12-slim, non-root, `uvicorn app.main:app --port 8000` with 5 workers
   (`WEB_CONCURRENCY`), `mem_limit: 1g`, graceful shutdown.
 - **Env:** compose reads `env_file: /etc/bbh/app.env` (optional) on the VM.
 - **Who can deploy:** only the brain (lane:head). Nobody deploys by hand. Key changes go via `needs-human` `nh:keys`.
@@ -292,14 +292,14 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `GEMINI_UNDERSTAND_MODEL` | gemini.py | model for `understand` (default `gemini-3.5-flash-lite`) |
 | `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY`, `RATE_LIMIT_ENABLED` | guard.py | per-IP limit on `/api/ask*` (10, 100, `1`) |
 | `AGENT_CACHE_TTL_S`, `AGENT_SITUATION_CACHE_TTL_S` | agent.py | exact-message cache (24 h), situation cache (6 h) |
-| `WEB_CONCURRENCY` | Dockerfile | uvicorn worker processes (3) |
+| `WEB_CONCURRENCY` | Dockerfile | uvicorn worker processes (5) |
 | `REMINDERS_ENABLED` | main.py | `0` on the temporary green container: SMS reminders go out once |
 | `REDIS_URL` | store.py | shared store (`redis://redis:6379/0` in compose); unset = per-container SQLite |
 | `GLOBAL_RATE_LIMIT_PER_MIN` | guard.py | all clients together on `/api/ask*` (600) |
 | `LOADTEST_TOKEN` | guard.py | optional: load tests through Caddy are limited per `X-Loadtest-Client` |
 | `ASK_MAX_CHARS` | safety.py | max question length (1000) |
-| `ASK_THREADS`, `SYNC_THREADS` | api.py, main.py | answer pool (48) and sync-endpoint pool (100) per worker |
-| `GEMINI_MAX_CONCURRENT`, `TAVILY_MAX_CONCURRENT` | providers.py | concurrent calls per worker (12, 4) |
+| `ASK_THREADS`, `SYNC_THREADS` | api.py, main.py | answer pool (32) and sync-endpoint pool (100) per worker |
+| `GEMINI_MAX_CONCURRENT`, `TAVILY_MAX_CONCURRENT` | providers.py | concurrent calls per worker (8, 3) |
 | `GEMINI_DAILY_CAP`, `TAVILY_DAILY_CAP` | providers.py | live calls per day before falling back (5000, 300) |
 | `BREAKER_FAILURES`, `BREAKER_WINDOW_S`, `BREAKER_OPEN_S` | providers.py | circuit breaker (5, 30, 60) |
 | `TAVILY_CACHE_TTL_S`, `AGENT_COALESCE_WAIT_S` | tavily.py, agent.py | page cache (24 h), max wait for an identical in-flight question (40 s) |
