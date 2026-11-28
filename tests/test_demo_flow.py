@@ -216,3 +216,16 @@ def test_official_pages_ranked_first():
     pages = [Page(url="https://blog.example.com/a", title="b", content="", as_of="x"),
              Page(url="https://service.berlin.de/dienstleistung/120686/", title="o", content="", as_of="x")]
     assert rank_official_first(pages)[0].url.startswith("https://service.berlin.de")
+
+
+def test_out_of_scope_question_is_refused(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask", json={"message": "Give me a cake recipe"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["situation"]["service"] == "out_of_scope"
+    assert body["checklist"] == [] and body["form_id"] == ""
+    assert "German bureaucracy" in body["answer"]

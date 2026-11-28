@@ -43,6 +43,9 @@ def city_name(city: str) -> str:
     return k.title() if k in CITY_DOMAINS else (city or "Berlin")
 SERVICE_QUERIES = {"bank_account": "Bankkonto eröffnen als Neuzuwanderer Basiskonto Voraussetzungen Unterlagen"}
 FORM_ID = "berlin-anmeldung"
+OUT_OF_SCOPE = ("I only help with German bureaucracy: registering an address, residence permits, bank accounts, "
+                "taxes, child benefit, housing benefit, insurance and other official procedures. "
+                "Try for example: “I moved from Bonn to Berlin. How do I register?”")
 
 
 def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
@@ -83,6 +86,9 @@ def integration_modes() -> dict[str, str]:
 def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     today = today or date.today()
     situation = gemini.understand(req.message)
+    if situation.service == "out_of_scope":      # no search, no checklist, no case
+        return AskResponse(case_id="", situation=situation, answer=OUT_OF_SCOPE, checklist=[], form_id="",
+                           mode=integration_modes())
     if req.move_in_date:
         situation.move_in_date = req.move_in_date
     city = situation.to_city or "Berlin"

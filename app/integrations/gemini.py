@@ -66,7 +66,7 @@ def understand(message: str) -> Situation:
         schema = {
             "type": "OBJECT",
             "properties": {
-                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld", "other"]},
+                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld", "other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True},
                 "to_city": {"type": "STRING", "nullable": True},
@@ -84,6 +84,9 @@ def understand(message: str) -> Situation:
             },
             "systemInstruction": {
                 "parts": [{"text": "Extract the situation details from the user's message. "
+                                   "Use 'out_of_scope' for anything that is not about German bureaucracy, authorities, official "
+                                   "procedures, residence, money/banking, taxes, benefits, insurance, work or housing paperwork "
+                                   "(e.g. recipes, jokes, trivia, coding, homework). "
                                    "service is what the user wants to get done: 'anmeldung' = register an address, "
                                    "'bank_account' = open a bank account, 'kindergeld' = child benefit "
                                    "(e.g. newborns, twins, kids), "
@@ -111,6 +114,8 @@ def understand(message: str) -> Situation:
 def classify(message: str) -> str:
     """Keyword fallback when Gemini is unavailable."""
     t = message.lower()
+    if re.search(r"\b(recipes?|cake|cook(ing)?|bake|joke|poem|song|weather|football|game)\b", t):
+        return "out_of_scope"
     if re.search(r"bank|konto|account", t):
         return "bank_account"
     # An explicit registration question wins over family/rent words ("with my child, how do I register?").

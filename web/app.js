@@ -217,6 +217,11 @@ if ($("ask-form")) {
         .forEach(([k, v]) => { if (v && !state.formValues[k]) state.formValues[k] = v; });
       renderModes(r.mode);
       $("answer").textContent = r.answer;
+      if (!r.form_id) {                       // out of scope: just the explanation, no checklist or form
+        $("checklist").replaceChildren();
+        show("step-checklist");
+        return;
+      }
       $("checklist").classList.add("journey-graph");
       $("checklist").replaceChildren(...renderJourneyNodes(r.checklist));
       show("step-checklist");
