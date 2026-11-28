@@ -1,4 +1,5 @@
 # Status
+- Sat 19:20 #311 QA fix: Strip language suffixes from service.berlin.de URLs to prevent 404s
 - Sat 19:17 #309 #304: Say which city is assumed when the user didn't name one
 - Sat 19:16 #316 #315: Experience: Link the BureauCat logo to the main page to allow returning for demo Step 8
 - Sat 19:14 #290 #284: Core Polish: Wire gemini.map_fields() into /api/ask and /api/cases/{case_id}/followup to pre-fill form fields
