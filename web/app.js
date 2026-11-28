@@ -175,12 +175,19 @@ async function loadForm() {
       nextBtn.addEventListener("click", async () => {
         if (!form.reportValidity()) return;
         Object.assign(state.formValues, Object.fromEntries([...new FormData(form)]));
+        nextBtn.disabled = true;
+        const originalText = nextBtn.textContent;
+        nextBtn.textContent = "Saving...";
         try {
           const fields = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
           await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
           currentIdx++;
           renderSection();
-        } catch (e) { alert(e.message); }
+        } catch (e) {
+          nextBtn.disabled = false;
+          nextBtn.textContent = originalText;
+          alert(e.message);
+        }
       });
       controls.append(nextBtn);
     } else {
@@ -236,6 +243,11 @@ if ($("ask-form")) {
 
   $("anmeldung-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    const btn = ev.target.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+    }
     const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
     try {
       const p = await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
@@ -249,7 +261,14 @@ if ($("ask-form")) {
       $("appt-link").href = p.appointment_url;
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
       show("step-preview"); show("step-secure");
-    } catch (e) { alert(e.message); }
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Prepare for review";
+      }
+    }
   });
 
   protectPdfLink("pdf-link");
@@ -279,9 +298,15 @@ if ($("ask-form")) {
   }));
 
   $("secure-form").addEventListener("submit", guarded(async (ev) => {
-    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-    const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-    $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+    const btn = ev.target.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    try {
+      const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+      const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
+      $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }));
 }
 
@@ -313,10 +338,16 @@ if ($("case-app")) {
   }));
   
   $("case-secure-form").addEventListener("submit", guarded(async (ev) => {
-    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-    const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-    $("case-save-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
-    await loadCaseDetails();
+    const btn = ev.target.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    try {
+      const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+      const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
+      $("case-save-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+      await loadCaseDetails();
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }));
 
   $("case-qa-form").addEventListener("submit", guarded(async (ev) => {
