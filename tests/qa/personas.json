@@ -1,0 +1,12 @@
+[
+  {
+    "id": "persona_1",
+    "message": "I moved from Bonn to Berlin. How do I register?",
+    "move_in_date": "2026-11-20"
+  },
+  {
+    "id": "persona_2",
+    "message": "Hello, I just moved to Berlin from Munich and need to do the Anmeldung. What do I need?",
+    "move_in_date": "2026-11-25"
+  }
+]
