@@ -1,4 +1,5 @@
 # Status
+- Sat 20:17 #359 #73: Core: create reminders for a case so the reminder worker has something to send
 - Sat 20:16 #374 #355: Proof: Update architecture slide with Gradium voice integration
 - Sat 20:16 #364 #200: Aikido: Potential file inclusion attack via reading file (LFI)
 - Sat 20:15 #366 #342: Experience: Add Gradium voice UI language and fallback
