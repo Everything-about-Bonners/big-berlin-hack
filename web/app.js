@@ -593,3 +593,81 @@ $("print-checklist-btn")?.addEventListener("click", () => {
 $("case-print-checklist-btn")?.addEventListener("click", () => {
   window.print();
 });
+
+$("start-over-btn")?.addEventListener("click", () => {
+  if (state.caseId) {
+    clearCaseToken(state.caseId);
+  }
+  state.caseId = null;
+  state.formId = null;
+  state.schema = null;
+  state.requestId = null;
+  state.token = null;
+  state.formValues = null;
+  state.renderSection = null;
+
+  // Reset ask step
+  if ($("message")) {
+    $("message").value = "I moved from Bonn to Berlin. How do I register?";
+    $("message").disabled = false;
+  }
+  if ($("move-in")) {
+    $("move-in").value = "";
+    $("move-in").disabled = false;
+  }
+  if ($("ask-btn")) {
+    $("ask-btn").disabled = false;
+  }
+  if ($("voice-read-btn")) {
+    $("voice-read-btn").disabled = false;
+    $("voice-read-btn").textContent = "🔊 Read Aloud";
+  }
+  if ($("voice-input-btn")) {
+    $("voice-input-btn").classList.remove("recording");
+    $("voice-input-btn").textContent = "🎤";
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  // Reset checklist step
+  if ($("answer")) $("answer").textContent = "";
+  if ($("checklist")) {
+    $("checklist").replaceChildren();
+    $("checklist").classList.remove("journey-graph");
+  }
+  if ($("case-page-link-wrap")) $("case-page-link-wrap").classList.add("hidden");
+  if ($("case-page-link")) $("case-page-link").removeAttribute("href");
+
+  // Reset form step
+  if ($("anmeldung-form")) $("anmeldung-form").replaceChildren();
+
+  // Reset preview step
+  if ($("preview")) $("preview").replaceChildren();
+  if ($("pdf-link")) $("pdf-link").removeAttribute("href");
+  if ($("appt-link")) $("appt-link").removeAttribute("href");
+  if ($("next-steps")) $("next-steps").replaceChildren();
+  if ($("pdf-loading")) $("pdf-loading").classList.add("hidden");
+  if ($("pdf-frame")) $("pdf-frame").removeAttribute("src");
+
+  // Reset secure step
+  if ($("verify-start")) $("verify-start").classList.remove("hidden");
+  if ($("phone")) $("phone").value = "";
+  if ($("verify-check")) $("verify-check").classList.add("hidden");
+  if ($("code")) $("code").value = "";
+  if ($("secure-form")) {
+    $("secure-form").classList.add("hidden");
+    $("secure-form").replaceChildren();
+  }
+  if ($("secure-status")) $("secure-status").textContent = "";
+
+  // Hide later steps and show initial ask step
+  ["step-loading", "step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => {
+    if ($(id)) $(id).classList.add("hidden");
+  });
+  if ($("step-ask")) $("step-ask").classList.remove("hidden");
+
+  if (typeof window.scrollTo === "function") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
