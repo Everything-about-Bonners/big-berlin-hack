@@ -452,7 +452,7 @@ if ($("case-app")) {
       $("case-verify-check").classList.remove("hidden");
       caseCodeBoxes(r.mode === "live" ? 4 : 6);
     } finally {
-      btn.textContent = "Send code";
+      btn.textContent = "Create / Log in";
       btn.disabled = false;
     }
   }));
