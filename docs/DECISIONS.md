@@ -19,3 +19,6 @@ On stage, set it to 0 so a missing key fails loudly instead of faking data.
 ## 14:30 — Privacy: sensitive form fields bypass the LLM (#3)
 Fields with `sensitive: true` in the form schema are rejected by `/form` and only accepted on
 `/secure-fields` after a Vonage Verify code. Deadlines are computed in code, not by Gemini.
+
+## 14:09 — Vonage Verify and SMS via Basic Auth and HTTPX (#24)
+Why: Both Verify v2 and Messages API SMS endpoints support Basic Auth using the API Key and Secret, which simplifies configuration without needing JWT. Used `httpx` instead of adding `requests` since we have `httpx` installed in `requirements.txt` already.
