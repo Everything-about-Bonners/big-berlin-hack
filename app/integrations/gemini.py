@@ -380,8 +380,10 @@ _CHECKLIST_RULES = (
     "Do not claim something is required unless a page says so; say 'usually' or 'often' when pages are vague. "
     "If the goal needs a registered address first (e.g. opening a bank account often needs the "
     "Meldebescheinigung), include that as an early step with the exact id 'register', "
-    "citing a registration page. "
-    "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
+    "citing a registration page. CRITICAL: any step for registering the address MUST use the exact id 'register'. "
+    "Only add a deadline (like 'within 14 days') to the registration step if the user explicitly mentions "
+    "moving or arriving. Otherwise, phrase its title as 'If your address is not registered yet: register it first' "
+    "with NO deadline label. "
     "Other items should have short intuitive ids like 'landlord' or 'bring'. "
     "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
     "For Wohngeld, say she may be eligible, never name an amount. "
@@ -523,16 +525,30 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
     items = []
     if reg:
         sources = [reg]
-        if situation.service == "bank_account" and bafin:
-            sources.append(bafin)
-            detail = ("You must register your address within 14 days of moving in. "
-                      "Banks often request a registration certificate (Meldebescheinigung) or proof of address.")
+        moved = bool(situation.from_city or situation.from_country or situation.move_in_date)
+        if moved:
+            title = "Register your main address"
+            due_label = "within 14 days"
+            if situation.service == "bank_account" and bafin:
+                sources.append(bafin)
+                detail = ("You must register your address within 14 days of moving in. "
+                          "Banks often request a registration certificate (Meldebescheinigung) or proof of address.")
+            else:
+                detail = ("You must register your address within 14 days of moving in. "
+                          "Banks and many offices ask for your registration certificate (Meldebescheinigung).")
         else:
-            detail = ("Banks and many offices ask for your registration certificate "
-                      "(Meldebescheinigung).")
-        items.append(ChecklistItem(id="register", title="Register your address first (Anmeldung)",
+            title = "If your address is not registered yet: register it first"
+            due_label = ""
+            if situation.service == "bank_account" and bafin:
+                sources.append(bafin)
+                detail = "Banks often request a registration certificate (Meldebescheinigung) or proof of address."
+            else:
+                detail = ("Banks and many offices ask for your registration certificate "
+                          "(Meldebescheinigung).")
+        
+        items.append(ChecklistItem(id="register", title=title,
                                    detail=detail,
-                                   due_label="within 14 days", sources=sources))
+                                   due_label=due_label, sources=sources))
     for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
                                    due_label="next", sources=[_src(p)]))

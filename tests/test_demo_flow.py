@@ -282,10 +282,30 @@ def test_bank_account_question_is_not_answered_as_anmeldung(client, monkeypatch)
     
     # Prerequisite registration step is present and conditional
     register_item = next(i for i in body["checklist"] if i["id"] == "register")
-    assert "Register your address first (Anmeldung)" in register_item["title"]
+    assert "Register your main address" in register_item["title"]
+    assert "within 14 days" == register_item["due_label"]
     assert "often" in register_item["detail"].lower() or "usually" in register_item["detail"].lower()
     
     # Sourced with BaFin and Berlin Anmeldung
+    source_urls = [s["url"] for s in register_item["sources"]]
+    assert any("service.berlin.de" in u for u in source_urls)
+    assert any("bafin.de" in u for u in source_urls)
+    assert all(tavily.is_official(s["url"]) for s in register_item["sources"])
+
+
+def test_bank_account_question_not_moved(client, monkeypatch):
+    from app.integrations import gemini, tavily
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask", json={"message": "How do I open a bank account in Berlin?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["situation"]["service"] == "bank_account"
+    
+    register_item = next(i for i in body["checklist"] if i["id"] == "register")
+    assert "If your address is not registered yet: register it first" in register_item["title"]
+    assert register_item["due_label"] == ""
     source_urls = [s["url"] for s in register_item["sources"]]
     assert any("service.berlin.de" in u for u in source_urls)
     assert any("bafin.de" in u for u in source_urls)
@@ -451,6 +471,11 @@ def test_kindergeld_and_wohngeld_fixtures(client):
     wohngeld_body = r_wohngeld.json()
     assert wohngeld_body["situation"]["service"] == "wohngeld"
     assert wohngeld_body["form_id"] == "wohngeld"
+    
+    # Wohngeld fixture message doesn't say they moved, so registration shouldn't have a due date
+    register_item = next(i for i in wohngeld_body["checklist"] if i["id"] == "register")
+    assert register_item["due_label"] == ""
+    assert "If your address is not registered yet: register it first" in register_item["title"]
 
 
 def test_official_pdf_stretch_goal(client):
