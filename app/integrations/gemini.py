@@ -319,7 +319,8 @@ def demo_checklist(pages: list[Page]) -> list[ChecklistItem]:
                       sources=[s for s in (appt,) if s]),
         ChecklistItem(id="bring", title="Bring passport/ID, the form and the landlord confirmation",
                       detail="Every person moving in must be registered.", due_label="on the day",
-                      sources=[s for s in (reg,) if s]),
+                      sources=[s for s in (reg,) if s], depends_on=["landlord", "appointment"],
+                      documents=["Passport or ID card", "Signed registration form", "Landlord confirmation"]),
     ]
     return items
 
@@ -443,7 +444,15 @@ def _to_item(item_data: dict, by_url: dict[str, Source]) -> ChecklistItem | None
         return None
     return ChecklistItem(id=str(item_data["id"]), title=str(item_data["title"]),
                          detail=str(item_data.get("detail") or ""), due_label=str(item_data.get("due_label") or ""),
-                         sources=sources)
+                         sources=sources, depends_on=_str_list(item_data.get("depends_on"), 6, 40),
+                         documents=_str_list(item_data.get("documents"), 8, 80))
+
+
+def _str_list(value, max_items: int, max_len: int) -> list[str]:
+    """Model output -> a short list of short, non-empty strings (anything else is dropped)."""
+    if not isinstance(value, list):
+        return []
+    return [str(v).strip()[:max_len] for v in value if isinstance(v, str | int) and str(v).strip()][:max_items]
 
 
 _CHECKLIST_RULES = (
@@ -466,6 +475,11 @@ _CHECKLIST_RULES = (
     "MUST use the exact id 'register'. Only add a deadline (like 'within 14 days') to the registration step if "
     "the user explicitly mentions moving or arriving; otherwise give it NO deadline label. "
     "Other items should have short intuitive ids like 'landlord' or 'bring'. "
+    "DEPENDENCIES: give every item 'depends_on', the ids of EARLIER items it cannot start without, or [] when it "
+    "can start right away. Steps the user can do at the same time must NOT depend on each other (e.g. getting the "
+    "landlord confirmation and booking the appointment can run in parallel). "
+    "DOCUMENTS: when a step is about getting, preparing or bringing papers, list each paper in 'documents' as a "
+    "short name (e.g. 'Passport or ID card', 'Landlord confirmation', 'Birth certificate'); otherwise []. "
     "LANGUAGE: write the summary and every title, detail and due_label in the answer language given in the "
     "user situation, never in English unless that is the answer language. Official German terms (Anmeldung, "
     "Ausländerbehörde, Jobcenter) may stay in German, ideally with a short explanation. "
@@ -493,7 +507,8 @@ _CHECKLIST_RULES = (
 _NDJSON_FORMAT = (
     "OUTPUT FORMAT (strict): NDJSON. One compact JSON object per line, no markdown, no code fences, no array. "
     "First one line per checklist item, in order: "
-    '{"id": "...", "title": "...", "detail": "...", "due_label": "...", "source_urls": ["<exact page URL>"]}. '
+    '{"id": "...", "title": "...", "detail": "...", "due_label": "...", "source_urls": ["<exact page URL>"], '
+    '"depends_on": ["<earlier id>"], "documents": ["<paper>"]}. '
     'Then as the LAST line: {"summary": "<short plain-language summary shown above the checklist>"}.\n\n'
 )
 
@@ -519,6 +534,14 @@ _CHECKLIST_SCHEMA = {
                     "source_urls": {
                         "type": "ARRAY",
                         "items": {"type": "STRING", "description": "The exact URL of the source page"}
+                    },
+                    "depends_on": {
+                        "type": "ARRAY",
+                        "items": {"type": "STRING", "description": "id of an EARLIER item this step needs first"}
+                    },
+                    "documents": {
+                        "type": "ARRAY",
+                        "items": {"type": "STRING", "description": "one paper to get or bring, short name"}
                     }
                 },
                 "required": ["id", "title", "detail", "due_label", "source_urls"]

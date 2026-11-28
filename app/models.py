@@ -20,6 +20,10 @@ class ChecklistItem(BaseModel):
     due: str | None = Field(None, description="ISO date or null")
     due_label: str = Field(description='Human label: "by 12 Dec", "now", "on the day"')
     sources: list[Source]
+    depends_on: list[str] = Field(default_factory=list,
+                                  description="ids of EARLIER items this step needs first; [] = can start right away")
+    documents: list[str] = Field(default_factory=list,
+                                 description="papers to gather or bring for this step, one per entry; [] = none")
 
 
 class Situation(BaseModel):
