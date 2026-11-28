@@ -1,4 +1,5 @@
 # Status
+- Sat 21:05 #427 #413: Experience: Theme the SMS Verify screen to match the BureauCat industrial styling
 - Sat 21:02 #397 #384: QA Failure: munich_anmeldung
 - Sat 21:00 #415 #399: Experience: Save privacy policy acceptance when user clicks Continue
 - Sat 20:59 #431 #422: Experience: Replace the basic Q&A form on the case page with the new chat widget
