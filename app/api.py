@@ -8,7 +8,7 @@ import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
@@ -317,7 +317,25 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
     case_id = clickhouse.find_by_verify_request(body.request_id)
     if case_id is None:
         return VerifyCheckResponse(verified=False)
-    clickhouse.update_case(case_id, phone_verified=True)
+    
+    case = _case(case_id)
+    reminders = list(case.get("reminders", []))
+    if not reminders:
+        for item in case.get("checklist", []):
+            if item.get("due"):
+                try:
+                    due_date = datetime.fromisoformat(item["due"]).replace(tzinfo=timezone.utc)
+                    send_at = (due_date - timedelta(days=3)).replace(hour=9, minute=0, second=0).isoformat()
+                    msg = "3 days left to register" if item["id"] == "register" else f"Reminder: '{item['title']}'"
+                    reminders.append({
+                        "send_at": send_at,
+                        "text": msg,
+                        "status": "scheduled"
+                    })
+                    break
+                except ValueError:
+                    pass
+    clickhouse.update_case(case_id, phone_verified=True, reminders=reminders)
     return VerifyCheckResponse(verified=True, token=auth.issue(case_id))
 
 

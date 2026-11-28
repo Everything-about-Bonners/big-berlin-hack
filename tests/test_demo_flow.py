@@ -4,8 +4,6 @@ import json
 from datetime import date
 from pathlib import Path
 
-import pytest
-
 from app import agent
 from app.integrations import vonage
 from app.models import AskRequest
@@ -100,7 +98,6 @@ def test_verify_unlocks_case_page_and_secure_fields(client):
     assert "C01X00T47" not in json.dumps(page), "secure values are never echoed back"
 
 
-@pytest.mark.xfail(reason="Blocked by Core #73 (reminder scheduling)")
 def test_sms_reminder_is_scheduled(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     # Form submission is part of the demo flow before verification
@@ -394,26 +391,20 @@ def test_gemini_timeout_is_within_budget(client, monkeypatch):
     from app.integrations import gemini
 
     timeouts_requested = []
+    real_monotonic = time.monotonic
+    simulated_elapsed = 0.0
 
     def fake_call_model(key, payload, model, timeout):
+        nonlocal simulated_elapsed
         timeouts_requested.append(timeout)
+        simulated_elapsed += 10.0
         raise HTTPException(status_code=503, detail="Timeout")
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setattr(gemini, "_call_model", fake_call_model)
 
     # We also mock time.monotonic to simulate time passing during the requests
-    real_monotonic = time.monotonic
-    time_calls = 0
-
-    def fake_monotonic():
-        nonlocal time_calls
-        time_calls += 1
-        # Advance clock by 10s on each call to time.monotonic()
-        # This will quickly exhaust the budget
-        return real_monotonic() + time_calls * 10.0
-
-    monkeypatch.setattr(time, "monotonic", fake_monotonic)
+    monkeypatch.setattr(time, "monotonic", lambda: real_monotonic() + simulated_elapsed)
 
     r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?"})
     assert r.status_code == 200
