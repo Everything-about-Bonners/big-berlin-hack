@@ -267,7 +267,10 @@ if ($("ask-form")) {
       return label;
     }), el("button", { type: "submit" }, "Save securely"));
     show("secure-form");
-    $("secure-status").textContent = "Unlocked.";
+    $("secure-status").replaceChildren(
+      "Unlocked. ",
+      el("a", { href: `/case.html?id=${state.caseId}` }, "Open personal case page")
+    );
   }));
 
   $("secure-form").addEventListener("submit", guarded(async (ev) => {
