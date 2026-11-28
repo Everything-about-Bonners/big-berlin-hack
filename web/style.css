@@ -72,6 +72,39 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .journey-title { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 0.25rem; }
 .journey-detail { margin-top: .25rem; color: #475569; }
 
+@media (prefers-reduced-motion: no-preference) {
+  #step-checklist:not(.hidden) #answer {
+    animation: journey-reveal 200ms ease-out;
+  }
+  .journey-node {
+    animation: journey-reveal 240ms cubic-bezier(.2, .7, .3, 1) var(--journey-delay, 0ms) backwards;
+  }
+  .journey-node::before {
+    transform-origin: top;
+    animation: journey-connect 200ms ease-out calc(var(--journey-delay, 0ms) + 70ms) backwards;
+  }
+  .journey-node::after {
+    animation: journey-arrow 120ms ease-out calc(var(--journey-delay, 0ms) + 200ms) backwards;
+  }
+  .journey-node:focus-within,
+  .journey-node:focus-within::before,
+  .journey-node:focus-within::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-text, .secondary-btn.recording { animation: none; }
+}
+
+@keyframes journey-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes journey-connect {
+  from { transform: scaleY(0); }
+}
+@keyframes journey-arrow {
+  from { opacity: 0; }
+}
+
 .required-indicator {
     color: var(--teal);
     font-weight: bold;

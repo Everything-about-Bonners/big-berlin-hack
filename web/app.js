@@ -52,6 +52,7 @@ function renderJourneyNodes(items, startIndex = 0) {
     const statusClass = isCompleted ? 'completed' : 'upcoming';
     
     const li = el("li", { class: `journey-node ${actorClass} ${statusClass}` });
+    li.style.setProperty("--journey-delay", `${Math.min(i, 5) * 45}ms`);
     const icon = el("div", { class: `journey-icon ${actorClass}` }, isCompleted ? '✓' : (startIndex + i + 1));
     const content = el("div", { class: "journey-content" });
     
