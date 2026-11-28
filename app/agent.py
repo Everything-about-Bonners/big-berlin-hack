@@ -1,12 +1,15 @@
 """The BureauCat agent: message -> situation -> official sources -> sourced checklist.
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
+import hashlib
 import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import date, timedelta
 
+from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, OFFICIAL_DOMAINS
 from app.forms import FORM_FILES
 from app.integrations import clickhouse, gemini, tavily
@@ -159,6 +162,56 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
     return "not-supported"
 
 
+@dataclass
+class _CacheEntry:
+    situation: Situation
+    summary: str
+    items: list[ChecklistItem]
+    form_id: str
+    created_at: float
+
+
+# Dynamic cache for repeated simple questions, keyed by query hash with TTL.
+# Live results only; stubs and fallback responses are never cached.
+_cache: dict[str, _CacheEntry] = {}
+CACHE_TTL_S = float(os.environ.get("AGENT_CACHE_TTL_S", "86400"))  # 24 hours
+
+
+def clear_cache() -> None:
+    """Clear the in-memory cache (used in tests)."""
+    _cache.clear()
+
+
+def is_cache_enabled() -> bool:
+    return os.environ.get("AGENT_CACHE_ENABLED", "1") != "0"
+
+
+SIMPLE_QUESTION_PATTERNS = [
+    re.compile(r"how (do|can) i register", re.IGNORECASE),
+    re.compile(r"i moved (from .+) to", re.IGNORECASE),
+    re.compile(r"i moved to", re.IGNORECASE),
+    re.compile(r"anmeldung", re.IGNORECASE),
+    re.compile(r"kindergeld", re.IGNORECASE),
+    re.compile(r"wohngeld", re.IGNORECASE),
+    re.compile(r"bank account|bankkonto", re.IGNORECASE),
+]
+
+
+def is_simple_question(message: str) -> bool:
+    """Identify frequent simple questions (e.g. standard Anmeldung queries)."""
+    msg = message.strip()
+    if not msg or len(msg) > 200:
+        return False
+    return any(p.search(msg) for p in SIMPLE_QUESTION_PATTERNS)
+
+
+def _cache_key(message: str) -> str:
+    """Deterministic hash for normalized simple query string."""
+    normalized = re.sub(r"[^\w\s]", "", message.strip().lower())
+    normalized = re.sub(r"\s+", " ", normalized)
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
 def ask(req: AskRequest, today: date | None = None, progress=None) -> AskResponse:
     """progress(kind, text) is called with live steps (understand/search/found/write/done) for the streaming UI."""
     step = progress or (lambda kind, text: None)
@@ -169,6 +222,35 @@ def ask(req: AskRequest, today: date | None = None, progress=None) -> AskRespons
         return max(1.0, budget_s - (time.monotonic() - start_time))
 
     today = today or date.today()
+
+    if is_cache_enabled() and is_simple_question(req.message):
+        key = _cache_key(req.message)
+        entry = _cache.get(key)
+        if entry and (time.monotonic() - entry.created_at < CACHE_TTL_S):
+            if not allow_stubs():
+                require("GEMINI_API_KEY", "Gemini", gemini.IMPLEMENTED)
+                require("TAVILY_API_KEY", "Tavily", tavily.IMPLEMENTED)
+
+            cached_situation = entry.situation.model_copy(deep=True)
+            if req.move_in_date:
+                cached_situation.move_in_date = req.move_in_date
+            cached_items = [i.model_copy(deep=True) for i in entry.items]
+            cached_items = apply_deadlines(cached_items, cached_situation, today)
+            step("done", f"Done: {len(cached_items)} steps, every one linked to its source")
+            case_id = clickhouse.create_case({
+                "situation": cached_situation.model_dump(),
+                "checklist": [i.model_dump() for i in cached_items],
+                "form_id": entry.form_id,
+            })
+            return AskResponse(
+                case_id=case_id,
+                situation=cached_situation,
+                answer=entry.summary,
+                checklist=cached_items,
+                form_id=entry.form_id,
+                mode={"gemini": "cached", "tavily": "cached", "clickhouse": clickhouse.mode()},
+            )
+
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
     step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
@@ -227,6 +309,31 @@ def ask(req: AskRequest, today: date | None = None, progress=None) -> AskRespons
     items = [i for i in items if i.sources]  # no source, no claim
     items = ensure_demo_items(items, situation, pages)
     items = dedupe_sources(items)
+
+    is_fallback = (
+        "Here is what to do, with the official source for each step." in summary
+        or summary.startswith("Here is what official sources say about:")
+    )
+    if (
+        is_cache_enabled()
+        and is_simple_question(req.message)
+        and situation.service != "out_of_scope"
+        and gemini.mode() == "live"
+        and tavily.mode().startswith("live")
+        and not is_fallback
+    ):
+        cache_situation = situation.model_copy(deep=True)
+        if req.move_in_date:
+            cache_situation.move_in_date = None
+        key = _cache_key(req.message)
+        _cache[key] = _CacheEntry(
+            situation=cache_situation,
+            summary=summary,
+            items=[i.model_copy(deep=True) for i in items],
+            form_id=form_id,
+            created_at=time.monotonic(),
+        )
+
     items = apply_deadlines(items, situation, today)
     step("done", f"Done: {len(items)} steps, every one linked to its source")
     case_id = clickhouse.create_case({"situation": situation.model_dump(),

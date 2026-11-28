@@ -1,14 +1,23 @@
+import time
 from datetime import date
 from unittest.mock import ANY, Mock, patch
 
+import pytest
+
 from app.agent import (
+    _cache,
+    _cache_key,
+    _CacheEntry,
     apply_deadlines,
     ask,
     city_domains,
+    clear_cache,
     dedupe_sources,
     determine_form_id,
     ensure_demo_items,
+    is_simple_question,
 )
+from app.config import MissingKey
 from app.integrations import stub_data
 from app.integrations.tavily import Page
 from app.models import AskRequest, ChecklistItem, Situation, Source
@@ -227,3 +236,183 @@ def test_ensure_demo_items_replaces_bring_without_passport_and_keeps_others():
 def test_ensure_demo_items_ignores_other_services():
     items = [_gemini_item("x", "Open a Basiskonto", "Bring your passport.")]
     assert ensure_demo_items(items, Situation(service="bank_account"), LIVE) == items
+
+
+def test_is_simple_question_identifies_patterns():
+    assert is_simple_question("I moved from Bonn to Berlin. How do I register?")
+    assert is_simple_question("How do I register in Berlin?")
+    assert is_simple_question("how can i register?")
+    assert is_simple_question("Anmeldung Unterlagen")
+    assert is_simple_question("How to apply for Kindergeld?")
+    assert is_simple_question("I need Wohngeld for my apartment")
+    assert is_simple_question("How do I open a bank account?")
+    assert is_simple_question("Bankkonto eröffnen")
+    # Non-simple / irrelevant queries
+    assert not is_simple_question("Give me a recipe for chocolate cake")
+    assert not is_simple_question("What is the weather today?")
+    assert not is_simple_question("")
+    assert not is_simple_question("a" * 250)
+
+
+def test_cache_key_normalization():
+    k1 = _cache_key("I moved from Bonn to Berlin. How do I register?")
+    k2 = _cache_key("  i moved from bonn to berlin. how do i register?  ")
+    k3 = _cache_key("i moved from bonn to berlin how do i register")
+    assert k1 == k2 == k3
+
+    k_other = _cache_key("I moved from Munich to Berlin. How do I register?")
+    assert k1 != k_other
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_caches_repeated_simple_questions(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
+    clear_cache()
+    mock_gemini.mode.return_value = "live"
+    mock_tavily.mode.return_value = "live"
+    mock_clickhouse.mode.return_value = "stub"
+    mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
+    mock_get_city_documents.return_value = []
+    page = Page(
+        title="Anmeldung",
+        url="https://service.berlin.de/dienstleistung/120686/",
+        content="Info",
+        as_of="2026-11-20",
+    )
+    mock_tavily.search_official.return_value = [page]
+    mock_gemini.write_checklist.return_value = (
+        "Checklist for your move to Berlin",
+        [
+            ChecklistItem(
+                id="register",
+                title="Register your new address (Anmeldung)",
+                detail="Within 14 days",
+                due_label="within 14 days",
+                sources=[
+                    Source(
+                        title="Anmeldung",
+                        url="https://service.berlin.de/dienstleistung/120686/",
+                        as_of="2026-11-20",
+                    )
+                ],
+            )
+        ],
+    )
+    mock_clickhouse.create_case.side_effect = ["case-1", "case-2", "case-3"]
+
+    # First call: live pipeline runs
+    req1 = AskRequest(message="I moved from Bonn to Berlin. How do I register?", move_in_date="2026-11-20")
+    resp1 = ask(req1, today=date(2026, 11, 28))
+
+    assert mock_gemini.understand.call_count == 1
+    assert mock_gemini.write_checklist.call_count == 1
+    assert resp1.case_id == "case-1"
+    assert resp1.mode["gemini"] == "live"
+    assert resp1.mode["tavily"] == "live"
+
+    reg1 = next(i for i in resp1.checklist if i.id == "register")
+    assert reg1.due == "2026-12-04"
+    assert reg1.sources[0].as_of == "2026-11-20"
+
+    # Second call: repeated simple question with new move_in_date and today
+    req2 = AskRequest(message="  i moved from bonn to berlin. how do i register?  ", move_in_date="2026-11-25")
+    resp2 = ask(req2, today=date(2026, 11, 29))
+
+    # Gemini and Tavily should NOT be called again
+    assert mock_gemini.understand.call_count == 1
+    assert mock_gemini.write_checklist.call_count == 1
+    assert resp2.case_id == "case-2"
+    assert resp2.mode["gemini"] == "cached"
+    assert resp2.mode["tavily"] == "cached"
+
+    # Due date is dynamically computed for the new date: 25 Nov + 14 days = 9 Dec
+    reg2 = next(i for i in resp2.checklist if i.id == "register")
+    assert reg2.due == "2026-12-09"
+    # Source as_of is preserved from original fetch, not faked
+    assert reg2.sources[0].as_of == "2026-11-20"
+
+    # Clear cache -> third call should run the live pipeline again
+    clear_cache()
+    resp3 = ask(req1, today=date(2026, 11, 28))
+    assert mock_gemini.understand.call_count == 2
+    assert resp3.case_id == "case-3"
+    assert resp3.mode["gemini"] == "live"
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_cache_respects_ttl(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily, monkeypatch):
+    clear_cache()
+    mock_gemini.mode.return_value = "live"
+    mock_tavily.mode.return_value = "live"
+    mock_clickhouse.mode.return_value = "stub"
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
+    mock_get_city_documents.return_value = []
+    page = Page(
+        title="Anmeldung",
+        url="https://service.berlin.de/dienstleistung/120686/",
+        content="Info",
+        as_of="2026-11-20",
+    )
+    mock_tavily.search_official.return_value = [page]
+    mock_gemini.write_checklist.return_value = (
+        "Checklist",
+        [
+            ChecklistItem(
+                id="register",
+                title="Register",
+                detail="x",
+                due_label="now",
+                sources=[
+                    Source(
+                        title="Anmeldung",
+                        url="https://service.berlin.de/dienstleistung/120686/",
+                        as_of="2026-11-20",
+                    )
+                ],
+            )
+        ],
+    )
+    mock_clickhouse.create_case.return_value = "c1"
+
+    req = AskRequest(message="I moved to Berlin. How do I register?")
+    ask(req, today=date(2026, 11, 28))
+    assert mock_gemini.understand.call_count == 1
+
+    # Within TTL: cached
+    ask(req, today=date(2026, 11, 28))
+    assert mock_gemini.understand.call_count == 1
+
+    # Advance time beyond TTL
+    monkeypatch.setattr("app.agent.CACHE_TTL_S", 10.0)
+    key = _cache_key(req.message)
+    _cache[key].created_at -= 100.0
+
+    ask(req, today=date(2026, 11, 28))
+    assert mock_gemini.understand.call_count == 2
+    clear_cache()
+
+
+def test_cache_hit_fails_loudly_when_stubs_disabled(monkeypatch):
+    clear_cache()
+    key = _cache_key("I moved to Berlin. How do I register?")
+    _cache[key] = _CacheEntry(
+        situation=Situation(service="anmeldung", to_city="Berlin"),
+        summary="Cached summary",
+        items=[],
+        form_id="berlin-anmeldung",
+        created_at=time.monotonic(),
+    )
+    monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+    req = AskRequest(message="I moved to Berlin. How do I register?")
+    with pytest.raises(MissingKey) as exc:
+        ask(req)
+    assert "GEMINI_API_KEY" in str(exc.value)
+    clear_cache()
+
