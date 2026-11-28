@@ -1,7 +1,7 @@
 from datetime import date
 from unittest.mock import Mock, patch
 
-from app.agent import apply_deadlines, ask, dedupe_sources, determine_form_id
+from app.agent import apply_deadlines, ask, city_domains, dedupe_sources, determine_form_id
 from app.models import AskRequest, ChecklistItem, Situation, Source
 
 
@@ -106,7 +106,7 @@ def test_ask_berlin_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     assert resp.form_id == "berlin-anmeldung"
     assert "Only the Berlin form is supported yet" not in resp.answer
     mock_tavily.search_official.assert_called_with(
-        "Anmeldung Wohnung Berlin Bürgeramt Unterlagen Frist offizielle Seite", domains=None
+        "Anmeldung Wohnung Berlin Bürgeramt Unterlagen Frist offizielle Seite", domains=city_domains("Berlin")
     )
     mock_get_city_documents.assert_called_with("Berlin", "anmeldung")
 
@@ -131,7 +131,7 @@ def test_ask_munich_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     assert resp.form_id == "not-supported"
     assert "Only the Berlin form is supported yet" in resp.answer
     mock_tavily.search_official.assert_called_with(
-        "Anmeldung Wohnung München Bürgeramt Unterlagen Frist offizielle Seite", domains=None
+        "Anmeldung Wohnung München Bürgeramt Unterlagen Frist offizielle Seite", domains=city_domains("Munich")
     )
     mock_get_city_documents.assert_called_with("Munich", "anmeldung")
 
