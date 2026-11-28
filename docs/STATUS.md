@@ -1,4 +1,5 @@
 # Status
+- Sat 23:24 #500 #497: fix: resolve graph node text overlapping on desktop
 - Sat 23:22 #495 #474: Fix secure fields form styling on case.html
 - Sat 23:20 #498 #472: Bug: Preset prompt pills (Berlin, Kindergeld, Wohngeld) were lost in the main page redesign
 - Sat 23:19 #477 Fix scrolling in the follow-up chat
