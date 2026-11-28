@@ -19,4 +19,5 @@ The demo owner reads this every hour to decide what goes into the demo.
 - 14:07 #36 Form field share per persona metric calculation (stretch metric) script works in fixtures/.
 - 14:09 #24 Vonage Verify v2 and Messages API SMS implemented (pending live human test).
 - 14:30 #3 Kickoff skeleton: FastAPI + static UI on :8000. The whole demo slice (ask → sourced checklist → form → PDF preview → stub SMS code → secure fields) runs end to end on stubs; no partner API is live yet.
+- #23 `scripts/smoke.sh <url>` checks the demo flow end to end (ask → form → PDF → verify). Curl calls time out after 30s. The verify step is skipped when Vonage is live unless `SMOKE_VERIFY_PHONE` is set.
 <!-- - 13:40 #14 Vonage Verify flow sends + checks OTP (tested by human on real phone) -->
