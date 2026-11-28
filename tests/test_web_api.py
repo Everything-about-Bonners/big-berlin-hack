@@ -1,5 +1,10 @@
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
+from app.config import IntegrationError
+from app.main import app
+
 ROOT = Path(__file__).parent.parent
 
 def test_api_retry_logic():
@@ -20,3 +25,18 @@ def test_api_retry_logic():
     assert "const errorDetail = cleanText || `Request failed`;" in app_js
     assert "throw new Error(`Error ${res.status}: ${errorDetail}${errorIdText}`);" in app_js
 
+
+
+
+def test_pdf_graceful_degradation(monkeypatch):
+    client = TestClient(app)
+    def mock_get_case(*args, **kwargs):
+        raise IntegrationError("ClickHouse unreachable: RemoteProtocolError")
+    
+    monkeypatch.setattr("app.integrations.clickhouse.get_case", mock_get_case)
+    
+    response = client.get("/api/cases/123/pdf")
+    
+    assert response.status_code == 503
+    assert response.headers["content-type"].startswith("text/html")
+    assert "temporarily unavailable" in response.text.lower()

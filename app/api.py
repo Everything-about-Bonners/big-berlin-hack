@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
-from fastapi.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
 from app import agent, auth, config, forms, metrics, safety, store
 from app.forms import filler
@@ -303,7 +303,17 @@ def _render_pdf_cached(form_id: str, form: dict) -> bytes:
 @router.get("/cases/{case_id}/pdf")
 def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
     """The case's official PDF, filled. `doc` picks a second document of the case (e.g. the landlord confirmation)."""
-    case = _case(case_id)
+    try:
+        case = _case(case_id)
+    except config.IntegrationError as e:
+        return HTMLResponse(
+            "<!DOCTYPE html><html><body style='font-family: sans-serif; padding: 2rem;'>"
+            "<h2>Document temporarily unavailable</h2>"
+            f"<p>{e}</p>"
+            "<p>Please try again in a few minutes.</p>"
+            "</body></html>",
+            status_code=503
+        )
     if case.get("phone") and not auth.valid(case_id, _token(authorization)):
         raise HTTPException(401, "verify by SMS code first")
     form_id = _require_supported_form(case)
