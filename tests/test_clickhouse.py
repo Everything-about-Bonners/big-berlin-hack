@@ -60,6 +60,41 @@ class FakeClickHouse:
                 "forms_started": str(forms),
                 "verified_users": str(verified)
             }) + "\n")
+        if "FROM cases FINAL GROUP BY service" in q:
+            svc_counts = {}
+            for c in self.cases.values():
+                s = json.loads(c["data"]).get("situation", {}).get("service")
+                if s:
+                    svc_counts[s] = svc_counts.get(s, 0) + 1
+            lines = [json.dumps({"service": k, "count": v}) for k, v in svc_counts.items()]
+            return httpx.Response(200, text="\n".join(lines) + "\n" if lines else "")
+        if "FROM cases FINAL WHERE city != '' GROUP BY city" in q:
+            city_counts = {}
+            for c in self.cases.values():
+                city = json.loads(c["data"]).get("situation", {}).get("to_city")
+                if city:
+                    city_counts[city] = city_counts.get(city, 0) + 1
+            lines = [json.dumps({"city": k, "count": v}) for k, v in city_counts.items()]
+            return httpx.Response(200, text="\n".join(lines) + "\n" if lines else "")
+        if "median(JSONExtractInt(data, 'answer_time_ms'))" in q:
+            times = []
+            for c in self.cases.values():
+                t = json.loads(c["data"]).get("answer_time_ms")
+                if t is not None:
+                    times.append(t)
+            if not times:
+                # ClickHouse returns nan when no rows match
+                return httpx.Response(200, text='{"med": nan}\n')
+            times.sort()
+            return httpx.Response(200, text=json.dumps({"med": times[len(times) // 2]}) + "\n")
+        if "arrayJoin(JSONExtractArrayRaw(data, 'missing_documents'))" in q:
+            doc_counts = {}
+            for c in self.cases.values():
+                docs = json.loads(c["data"]).get("missing_documents", [])
+                for d in docs:
+                    doc_counts[d] = doc_counts.get(d, 0) + 1
+            lines = [json.dumps({"doc": json.dumps(k), "count": v}) for k, v in doc_counts.items()]
+            return httpx.Response(200, text="\n".join(lines) + "\n" if lines else "")
         raise AssertionError(f"unexpected query {q}")
 
 
@@ -170,3 +205,78 @@ def test_funnel_metrics(fake):
 
     metrics = clickhouse.get_funnel_metrics(client=client)
     assert metrics == {"total_cases": 3, "forms_started": 2, "verified_users": 1}
+
+
+def test_insights_live_handles_nan_and_empty(fake):
+    client = httpx.Client(transport=httpx.MockTransport(fake))
+    # When fake has no cases, median returns nan
+    res = clickhouse.get_insights(client=client)
+    assert res == {
+        "questions_per_service": {},
+        "questions_per_city": {},
+        "median_answer_time_ms": 0,
+        "top_missing_documents": {},
+    }
+
+    # Add a case without answer_time_ms (historical case migration scenario)
+    cid = clickhouse.create_case({"situation": {"service": "anmeldung", "to_city": "Berlin"}}, client=client)
+    assert cid
+    res = clickhouse.get_insights(client=client)
+    assert res["questions_per_service"] == {"anmeldung": 1}
+    assert res["questions_per_city"] == {"Berlin": 1}
+    assert res["median_answer_time_ms"] == 0
+    assert res["top_missing_documents"] == {}
+
+
+def test_insights_live_populated(fake):
+    client = httpx.Client(transport=httpx.MockTransport(fake))
+    clickhouse.create_case(
+        {
+            "situation": {"service": "anmeldung", "to_city": "Berlin"},
+            "answer_time_ms": 1200,
+            "missing_documents": ["passport", "landlord_confirmation"],
+        },
+        client=client,
+    )
+    clickhouse.create_case(
+        {
+            "situation": {"service": "anmeldung", "to_city": "Hamburg"},
+            "answer_time_ms": 1800,
+            "missing_documents": ["passport"],
+        },
+        client=client,
+    )
+    res = clickhouse.get_insights(client=client)
+    assert res["questions_per_service"] == {"anmeldung": 2}
+    assert res["questions_per_city"] == {"Berlin": 1, "Hamburg": 1}
+    assert res["median_answer_time_ms"] == 1800
+    assert res["top_missing_documents"] == {"passport": 2, "landlord_confirmation": 1}
+
+
+def test_insights_stub(monkeypatch):
+    monkeypatch.delenv("CLICKHOUSE_HOST", raising=False)
+    monkeypatch.delenv("CLICKHOUSE_PASSWORD", raising=False)
+    with clickhouse._lock:
+        clickhouse._cases.clear()
+
+    res = clickhouse.get_insights()
+    assert res == {
+        "questions_per_service": {},
+        "questions_per_city": {},
+        "median_answer_time_ms": 0,
+        "top_missing_documents": {},
+    }
+
+    clickhouse.create_case(
+        {
+            "situation": {"service": "wohngeld", "to_city": "Berlin"},
+            "answer_time_ms": 950,
+            "missing_documents": ["income_proof"],
+        }
+    )
+    res = clickhouse.get_insights()
+    assert res["questions_per_service"] == {"wohngeld": 1}
+    assert res["questions_per_city"] == {"Berlin": 1}
+    assert res["median_answer_time_ms"] == 950
+    assert res["top_missing_documents"] == {"income_proof": 1}
+

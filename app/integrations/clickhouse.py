@@ -8,7 +8,9 @@ so the worker can query due ones. Any ClickHouse failure raises IntegrationError
 we never silently mix live and in-memory storage, because a case would then vanish mid-demo."""
 
 import json
+import math
 import os
+import re
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -109,7 +111,20 @@ def _ensure_schema(client: httpx.Client | None = None) -> None:
 def _select_rows(sql: str, params: dict[str, str], client: httpx.Client | None = None) -> list[dict]:
     _ensure_schema(client)
     text = _post(sql, params={**params, **_READ_SETTINGS, "default_format": "JSONEachRow"}, client=client)
-    return [json.loads(line) for line in text.splitlines() if line.strip()]
+    rows = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            # Handle non-standard unquoted lowercase nan / inf from ClickHouse
+            normalized = re.sub(r':\s*nan\b', ': NaN', line, flags=re.IGNORECASE)
+            normalized = re.sub(r':\s*inf\b', ': Infinity', normalized, flags=re.IGNORECASE)
+            normalized = re.sub(r':\s*-inf\b', ': -Infinity', normalized, flags=re.IGNORECASE)
+            rows.append(json.loads(normalized))
+    return rows
 
 
 # Async inserts: ClickHouse buffers small inserts server-side and writes them in batches (no "too many parts"
@@ -343,10 +358,48 @@ def get_insights(client: httpx.Client | None = None) -> dict[str, Any]:
         time_rows = _select_rows(sql_time, {}, client)
         docs_rows = _select_rows(sql_docs, {}, client)
 
-        services = {r["service"]: int(r["count"]) for r in services_rows if r["service"]}
-        cities = {r["city"]: int(r["count"]) for r in cities_rows if r["city"]}
-        median_time = int(time_rows[0]["med"]) if time_rows and time_rows[0].get("med") is not None else 0
-        docs = {json.loads(r["doc"]): int(r["count"]) for r in docs_rows if r["doc"]}
+        services = {}
+        for r in services_rows:
+            svc = r.get("service")
+            if svc:
+                try:
+                    services[str(svc)] = int(r.get("count", 0))
+                except (ValueError, TypeError):
+                    pass
+
+        cities = {}
+        for r in cities_rows:
+            c = r.get("city")
+            if c:
+                try:
+                    cities[str(c)] = int(r.get("count", 0))
+                except (ValueError, TypeError):
+                    pass
+
+        median_time = 0
+        if time_rows and time_rows[0].get("med") is not None:
+            raw_med = time_rows[0]["med"]
+            try:
+                val = float(raw_med)
+                if not math.isnan(val) and not math.isinf(val):
+                    median_time = int(val)
+            except (ValueError, TypeError, OverflowError):
+                median_time = 0
+
+        docs = {}
+        for r in docs_rows:
+            doc_str = r.get("doc")
+            if not doc_str:
+                continue
+            try:
+                parsed = json.loads(doc_str)
+                doc_name = str(parsed) if not isinstance(parsed, (dict, list)) else str(doc_str)
+            except (json.JSONDecodeError, TypeError):
+                doc_name = str(doc_str)
+            try:
+                docs[doc_name] = int(r.get("count", 0))
+            except (ValueError, TypeError):
+                pass
 
         return {
             "questions_per_service": services,
@@ -368,7 +421,13 @@ def get_insights(client: httpx.Client | None = None) -> dict[str, Any]:
             if city:
                 cities[city] = cities.get(city, 0) + 1
             if "answer_time_ms" in c:
-                times.append(c["answer_time_ms"])
+                t_val = c["answer_time_ms"]
+                try:
+                    t_float = float(t_val)
+                    if not math.isnan(t_float) and not math.isinf(t_float):
+                        times.append(int(t_float))
+                except (ValueError, TypeError, OverflowError):
+                    pass
             if "missing_documents" in c:
                 for d in c["missing_documents"]:
                     docs[d] = docs.get(d, 0) + 1
