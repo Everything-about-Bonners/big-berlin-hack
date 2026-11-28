@@ -1,4 +1,5 @@
 # Status
+- Sat 20:15 #366 #342: Experience: Add Gradium voice UI language and fallback
 - Sat 20:13 #371 #353: Experience: Polish Vonage 2FA flow in demo path
 - Sat 20:07 #365 #354: Experience: Add demo-mode URL parameter to preload cases
 - Sat 20:05 #369 #349: Proof: Write script to publish QA results and open bugs
