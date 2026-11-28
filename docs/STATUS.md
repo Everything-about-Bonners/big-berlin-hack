@@ -1,4 +1,5 @@
 # Status
+- Sat 19:44 #320 Main page redesign: goal prompt → path map → workspace pane
 - Sat 19:30 #318 QA fix: prevent source links from overflowing on mobile
 - Sat 19:26 #312 #303: Sources must match the user's city/state
 - Sat 19:21 #317 #314: Experience: Remove duplicate secure step from index.html to force demo step 6 to the case page
