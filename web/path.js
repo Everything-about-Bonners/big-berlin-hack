@@ -442,6 +442,42 @@ if (typeof document !== "undefined" && $("stage")) {
     $("understood").replaceChildren(...rows.filter(([, v]) => v).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
     $("voice-read-btn").dataset.text = [P.r.answer, ...P.steps.slice(1).map((s, k) => `${k + 1}. ${s.title}`)].join("\n");
     $("voice-read-btn").dataset.lang = sit.language || navigator.language || 'en-US';
+
+    const searchTrans = P.r.search_transparency;
+    const trans = P.r.transparency;
+    if (searchTrans && searchTrans.length > 0) {
+      $("transparency-box").classList.remove("hidden");
+      const queries = searchTrans.map(st => st.query).filter(Boolean);
+      $("transparency-queries").replaceChildren(...queries.map(q => el("li", {}, q)));
+      const seenUrls = new Set();
+      const sources = [];
+      for (const st of searchTrans) {
+        for (const p of (st.pages || [])) {
+          if (!seenUrls.has(p.url)) {
+            seenUrls.add(p.url);
+            sources.push(p);
+          }
+        }
+      }
+      $("transparency-sources").replaceChildren(...sources.map(s => {
+        const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
+        a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
+        return a;
+      }));
+    } else if (trans) {
+      $("transparency-box").classList.remove("hidden");
+      $("transparency-queries").replaceChildren(...(trans.queries || []).map(q => el("li", {}, q)));
+      $("transparency-sources").replaceChildren(...(trans.sources || []).map(s => {
+        const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
+        a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
+        return a;
+      }));
+    } else {
+      const box = $("transparency-box");
+      if (box) box.classList.add("hidden");
+    }
   }
 
   function fillItem(n) {
