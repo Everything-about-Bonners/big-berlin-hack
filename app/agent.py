@@ -172,9 +172,7 @@ def ensure_demo_items(items: list[ChecklistItem], situation: Situation,
                       pages: list[Page]) -> list[ChecklistItem]:
     """Guarantee the 4 demo items for an Anmeldung, using the hand-checked items from
     gemini.demo_checklist (real pages, their own as_of). Gemini's items win when present."""
-    if situation.service != "anmeldung":
-        return items
-    if city_key(situation.to_city or "berlin") != "berlin":
+    if situation.service != "anmeldung" or city_key(situation.to_city or "berlin") != "berlin":
         return items
     checked = {i.id: i for i in demo_checklist(pages)}
     by_id = {i.id: i for i in items}
@@ -667,7 +665,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                 return
             shown = item.model_copy(deep=True)
             is_berlin = city_key(situation.to_city or "berlin") == "berlin"
-            if situation.service == "anmeldung" and is_berlin and shown.id == "bring":
+            if situation.service == "anmeldung" and shown.id == "bring" and is_berlin:
                 text = f"{shown.title} {shown.detail}".lower()
                 if "passport" not in text and "id card" not in text and "ausweis" not in text:
                     checked_bring[:] = checked_bring or [i for i in demo_checklist(pages) if i.id == "bring"]

@@ -246,6 +246,44 @@ def test_ask_munich_anmeldung_ukrainian_query(mock_get_city_documents, mock_clic
 @patch("app.agent.gemini")
 @patch("app.agent.clickhouse")
 @patch("app.agent.get_city_documents")
+def test_ask_cologne_anmeldung_no_berlin_sources(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
+    from app.integrations import gemini
+    from app.integrations.tavily import Page
+
+    mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Köln")
+    mock_get_city_documents.return_value = []
+    koeln_page = Page(
+        title="Anmeldung einer Wohnung - Stadt Köln",
+        url="https://www.stadt-koeln.de/service/produkt/wohnsitzanmeldung",
+        content="Anmeldung in Köln innerhalb von 14 Tagen.",
+        as_of="2026-11-28",
+    )
+    mock_tavily.search_official.return_value = [koeln_page]
+    mock_gemini.write_checklist.side_effect = gemini.write_checklist
+    mock_clickhouse.create_case.return_value = "case_cologne"
+    mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
+    mock_tavily.mode.return_value = "stub"
+    mock_clickhouse.mode.return_value = "stub"
+
+    msg = (
+        "Köln'de yeni bir eve taşındım ama ev sahibi onayı "
+        "(Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?"
+    )
+    req = AskRequest(message=msg)
+    resp = ask(req, date(2026, 11, 28))
+
+    assert resp.situation.to_city == "Köln"
+    all_sources = [s.url for item in resp.checklist for s in item.sources]
+    assert len(all_sources) > 0
+    assert not any("service.berlin.de" in url for url in all_sources)
+    assert any("stadt-koeln.de" in url for url in all_sources)
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
 def test_ask_uses_local_data_when_available(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
     mock_page = Mock(url="http://mock-bank.com")
     mock_reg_page = Mock(url="http://mock-reg.com")
@@ -324,6 +362,13 @@ def test_ensure_demo_items_replaces_bring_without_passport_and_keeps_others():
 def test_ensure_demo_items_ignores_other_services():
     items = [_gemini_item("x", "Open a Basiskonto", "Bring your passport.")]
     assert ensure_demo_items(items, Situation(service="bank_account"), LIVE) == items
+
+
+def test_ensure_demo_items_ignores_other_cities():
+    items = [_gemini_item("x", "Register in Cologne", "Go to the Bürgeramt.")]
+    assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Köln"), LIVE) == items
+    assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Cologne"), LIVE) == items
+    assert ensure_demo_items(items, Situation(service="anmeldung", to_city="Munich"), LIVE) == items
 
 
 def test_is_simple_question_identifies_patterns():

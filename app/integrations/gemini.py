@@ -192,8 +192,23 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
 
     m = re.search(rf"from {_CITY} to {_CITY}", message)
     from_loc = m.group(1) if m else None
+    to_loc = m.group(2) if m else None
+    if not to_loc:
+        m_to = re.search(rf"\b(?:to|in|nach|into)\s+{_CITY}", message, re.IGNORECASE)
+        if m_to:
+            to_loc = m_to.group(1)
+    if not to_loc:
+        known_cities = [
+            "berlin", "münchen", "munich", "hamburg", "köln", "cologne", "frankfurt",
+            "bonn", "dortmund", "karlsruhe", "münster", "dresden", "bremen", "bielefeld", "düsseldorf",
+        ]
+        low = message.lower()
+        for c in known_cities:
+            if re.search(rf"\b{re.escape(c)}\b", low):
+                to_loc = c.title()
+                break
     return Situation(service=classify(message), topic=message[:120],
-                     from_city=from_loc, to_city=m.group(2) if m else None)
+                     from_city=from_loc, to_city=to_loc)
 
 
 def classify(message: str) -> str:
@@ -204,14 +219,14 @@ def classify(message: str) -> str:
     if re.search(r"bank|konto|account", t):
         return "bank_account"
     # An explicit registration question wins over family/rent words ("with my child, how do I register?").
-    if re.search(r"regist|anmeld|ummeld", t):
+    if re.search(r"regist|anmeld|ummeld|ikamet", t):
         return "anmeldung"
     # Whole words only: "rent" must not match "different", "current" or "parents".
     if re.search(r"\b(kindergeld|newborns?|twins?|bab(y|ies)|child(ren)?)\b", t):
         return "kindergeld"
     if re.search(r"\b(wohngeld|rent|renting|pension|housing|miete)\b", t):
         return "wohngeld"
-    if re.search(r"address|adresse|moved|umzug", t):
+    if re.search(r"address|adresse|moved|umzug|wohnungsgeber|taşın", t):
         return "anmeldung"
     return "other"
 
@@ -517,7 +532,7 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
             return data.get("summary", ""), checklist
 
     to_c = (situation.to_city or "berlin").strip().lower()
-    is_berlin = to_c in ("berlin", "берлін", "берлин", "")
+    is_berlin = to_c in ("berlin", "berlin.de", "берлін", "берлин", "")
     if situation.service != "anmeldung" or not is_berlin:
         return _generic_checklist(situation, pages)
     items = demo_checklist(pages)
@@ -530,14 +545,30 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
 def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Deterministic sourced answer for services without a hand-written checklist."""
     to_c = (situation.to_city or "berlin").strip().lower()
-    is_berlin = to_c in ("berlin", "берлін", "берлин", "")
-    reg = _cite(pages, "/dienstleistung/120686") if is_berlin else None
+    is_berlin = to_c in ("berlin", "berlin.de", "берлін", "берлин", "")
+    if is_berlin:
+        reg = _cite(pages, "/dienstleistung/120686")
+    elif situation.service == "anmeldung":
+        anm = [
+            p for p in pages
+            if any(w in p.url.lower() or w in p.title.lower() for w in ("anmeldung", "wohnsitz", "wohn", "melde"))
+        ]
+        reg = _src(anm[0]) if anm else (_src(pages[0]) if pages else None)
+    else:
+        # For other cities, pick the first Anmeldung-related page if available
+        anm = [p for p in pages if "anmeldung" in p.url.lower() or "wohnsitz" in p.url.lower()]
+        reg = _src(anm[0]) if anm else None
+    
     bafin = _cite(pages, "bafin.de") or _cite(pages, "basiskonto")
     items = []
     if reg:
         sources = [reg]
         moved = bool(situation.from_city or situation.from_country or situation.move_in_date)
-        if moved:
+        if situation.service == "anmeldung":
+            title = "Register your new address (Anmeldung)"
+            due_label = "within 14 days"
+            detail = "You must register your address within 14 days of moving in."
+        elif moved:
             title = "Register your main address"
             due_label = "within 14 days"
             if situation.service == "bank_account" and bafin:
@@ -560,7 +591,9 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
         items.append(ChecklistItem(id="register", title=title,
                                    detail=detail,
                                    due_label=due_label, sources=sources))
-    for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
+    used_urls = {reg.url} if reg else set()
+    filtered_pages = [p for p in pages if p.url not in used_urls and "/dienstleistung/120686" not in p.url]
+    for i, p in enumerate(filtered_pages[:4], 1):
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
                                    due_label="next", sources=[_src(p)]))
     goal = situation.topic or situation.service.replace("_", " ")
@@ -640,14 +673,16 @@ def answer_followup(
         }
         
         is_simple = len(message) < 150
+        city = (situation.to_city or "berlin").strip().lower()
+        is_berlin = city in ("berlin", "berlin.de", "берлін", "берлин", "")
+        fallback_src = _cite(pages, "/dienstleistung/120686") if is_berlin else (_src(pages[0]) if pages else None)
         try:
             data = _call_gemini(key, payload, budget=15.0 if is_simple else timeout, fast=is_simple)
         except HTTPException as e:
             from app.log import log_structured
             log_structured("warn", 200, f"fallback to stub answer: {e.detail}", "gemini")
             ans = "This is a stub answer to your follow-up question."
-            src = _cite(pages, "/dienstleistung/120686")
-            return ans, [src] if src else []
+            return ans, [fallback_src] if fallback_src else []
         
         by_url = {p.url: _src(p) for p in pages}
         sources = []
@@ -658,9 +693,11 @@ def answer_followup(
         return data.get("answer", ""), sources
 
     # Stub mode
+    city = (situation.to_city or "berlin").strip().lower()
+    is_berlin = city in ("berlin", "berlin.de", "берлін", "берлин", "")
+    fallback_src = _cite(pages, "/dienstleistung/120686") if is_berlin else (_src(pages[0]) if pages else None)
     ans = "This is a stub answer to your follow-up question."
-    src = _cite(pages, "/dienstleistung/120686")
-    return ans, [src] if src else []
+    return ans, [fallback_src] if fallback_src else []
 
 
 def map_fields(message: str, form_id: str) -> dict[str, str]:
