@@ -421,7 +421,7 @@ if (typeof document !== "undefined" && $("stage")) {
     if (st === "up") return openStep(P.cur);
     if (st === "done") return i < last ? openStep(i + 1) : closePane();
     if (P.steps[i].id === "secure" && state.requestId && !state.token) { // the number is already bound to the case
-      $("secure-status").textContent = "Enter the SMS code first: your number is now linked to this case.";
+      setSecureStatus("Enter the SMS code first: your number is now linked to this case.", "info");
       return;
     }
     if (P.steps[i].id === "form") { // keep what was typed: save before moving on
@@ -585,32 +585,68 @@ if (typeof document !== "undefined" && $("stage")) {
     };
     tick(); resendTimer = setInterval(tick, 1000);
   }
-  $("verify-start").addEventListener("submit", guarded(async () => {
-    const phone = $("phone").value.trim();
-    const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone }) });
-    state.requestId = r.request_id;
-    const live = r.mode === "live";
-    $("code-sent-to").textContent = `Code sent to ${phone.slice(0, 3)} ••• ••• ${phone.slice(-4)}`;
-    $("secure-status").textContent = live ? "" : "Stub mode: use code 123456.";
-    $("verify-start").classList.add("hidden");
-    $("verify-check").classList.remove("hidden");
-    codeBoxes(live ? 4 : 6); // Vonage Verify sends 4 digits; the stub accepts 123456
-    startResend();
-  }));
-  $("verify-check").addEventListener("submit", guarded(async () => {
-    const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
-    if (!r.verified) {
-      $("secure-status").textContent = "Wrong code. Try again.";
-      $("code-boxes").querySelectorAll("input").forEach((b) => { b.value = ""; b.classList.remove("filled"); });
-      $("code-boxes").querySelector("input")?.focus();
+  function setSecureStatus(text, type = "info") {
+    const container = $("secure-status-container");
+    const status = $("secure-status");
+    if (!text) {
+      container.classList.add("hidden");
+      status.textContent = "";
       return;
     }
-    clearInterval(resendTimer);
-    state.token = r.token;
-    saveCaseToken(state.caseId, r.token);
-    $("verify-check").classList.add("hidden");
-    $("secure-status").textContent = "Unlocked.";
-    showSecureForm();
+    container.className = type;
+    container.classList.remove("hidden");
+    status.textContent = text;
+  }
+
+  $("verify-start").addEventListener("submit", guarded(async () => {
+    const btn = $("btn-verify-start");
+    btn.textContent = "Sending…";
+    btn.disabled = true;
+    try {
+      const phone = $("phone").value.trim();
+      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone }) });
+      state.requestId = r.request_id;
+      const live = r.mode === "live";
+      $("code-sent-to").textContent = `Code sent to ${phone.slice(0, 3)} ••• ••• ${phone.slice(-4)}`;
+      if (!live) setSecureStatus("Stub mode: use code 123456.", "info");
+      else setSecureStatus("", "info");
+      $("verify-start").classList.add("hidden");
+      $("verify-check").classList.remove("hidden");
+      codeBoxes(live ? 4 : 6); // Vonage Verify sends 4 digits; the stub accepts 123456
+      startResend();
+    } finally {
+      btn.textContent = "Send code";
+      btn.disabled = false;
+    }
+  }));
+  $("verify-check").addEventListener("submit", guarded(async () => {
+    const btn = $("btn-verify-check");
+    btn.textContent = "Verifying…";
+    btn.disabled = true;
+    try {
+      const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
+      const lockBox = $("lock-box");
+      if (!r.verified) {
+        setSecureStatus("Wrong code. Try again.", "error");
+        lockBox.classList.remove("denied"); // Reset animation
+        void lockBox.offsetWidth; // Trigger reflow
+        lockBox.classList.add("denied");
+        $("code-boxes").querySelectorAll("input").forEach((b) => { b.value = ""; b.classList.remove("filled"); });
+        $("code-boxes").querySelector("input")?.focus();
+        return;
+      }
+      clearInterval(resendTimer);
+      state.token = r.token;
+      saveCaseToken(state.caseId, r.token);
+      $("verify-check").classList.add("hidden");
+      setSecureStatus("Access granted.", "success");
+      lockBox.classList.remove("denied");
+      lockBox.classList.add("granted");
+      showSecureForm();
+    } finally {
+      btn.textContent = "Unlock";
+      btn.disabled = false;
+    }
   }));
   function showSecureForm() {
     const form = $("secure-form");
@@ -633,7 +669,7 @@ if (typeof document !== "undefined" && $("stage")) {
     try {
       const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
       const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-      $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+      setSecureStatus(`Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`, "success");
       ev.target.reset();
     } finally { btn.disabled = false; }
   }));
