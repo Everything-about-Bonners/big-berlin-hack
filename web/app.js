@@ -326,7 +326,7 @@ async function loadForm() {
 if ($("ask-form")) {
   $("ask-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const body = { message: $("message").value, move_in_date: $("move-in").value || null };
+    const body = { message: $("message").value, move_in_date: null };  // the agent reads the date from the message
     const inputs = [$("ask-btn"), $("message"), $("move-in")];
     const setBusy = (busy) => inputs.forEach((i) => { if (i) i.disabled = busy; });
     clearError($("step-ask"));
