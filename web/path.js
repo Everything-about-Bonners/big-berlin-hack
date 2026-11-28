@@ -151,6 +151,15 @@ if (typeof document !== "undefined" && $("stage")) {
 
   // ---------- Stage 1: goal prompt ----------
   const msg = $("message");
+  document.querySelectorAll(".preset-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (msg) {
+        msg.value = btn.dataset.prompt;
+        msg.focus();
+        syncAsk();
+      }
+    });
+  });
   const syncAsk = () => { $("ask-btn").disabled = !msg.value.trim(); };
   msg.addEventListener("input", syncAsk);
   msg.addEventListener("keydown", (e) => {

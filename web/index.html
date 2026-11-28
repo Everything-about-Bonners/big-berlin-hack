@@ -29,6 +29,11 @@
         <p class="bc-slogan">German bureaucracy made easy.</p>
         <form class="bc-chat" id="ask-form">
           <label class="sr-only" for="message">Your goal</label>
+          <div class="preset-pills" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="preset-pill" data-prompt="I moved from Bonn to Berlin. How do I register?">Berlin Anmeldung</button>
+            <button type="button" class="preset-pill" data-prompt="I just had a baby and want to apply for child benefit.">Kindergeld</button>
+            <button type="button" class="preset-pill" data-prompt="My rent is too high for my income. Can I get housing benefit?">Wohngeld</button>
+          </div>
           <textarea id="message" rows="3" maxlength="1000" placeholder="I moved from Bonn to Berlin. How do I register?"></textarea>
           <div class="bc-chat-row">
             <button type="button" id="voice-input-btn" class="bc-mic" aria-label="Speak your goal" title="Speak your goal"><span></span></button>
