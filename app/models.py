@@ -136,6 +136,8 @@ class FormPreview(BaseModel):
 
 class VerifyStart(BaseModel):
     case_id: str
+    username: str = Field(min_length=3, max_length=50)
+    password: str = Field(min_length=8)
     phone: str = Field(min_length=6, max_length=20, description="E.164, e.g. +4915112345678")
 
 

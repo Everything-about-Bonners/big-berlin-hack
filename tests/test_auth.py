@@ -8,7 +8,8 @@ def test_auth_protection(client):
     assert r.status_code == 200
 
     # Start verify, binding the phone to the case
-    client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"})
+    client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"})
 
     # Now /form and /pdf need auth
     r = client.post(f"/api/cases/{case_id}/form", json={"fields": {"family_name": "Test2"}})

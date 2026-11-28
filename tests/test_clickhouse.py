@@ -110,7 +110,7 @@ def fake(monkeypatch):
 def test_case_round_trip_and_updates(fake):
     client = httpx.Client(transport=httpx.MockTransport(fake))
     cid = clickhouse.create_case({"situation": {"to_city": "Berlin"}}, client=client)
-    assert len(fake.ddl) == 2 and fake.headers["x-clickhouse-key"] == "pw"
+    assert len(fake.ddl) == 3 and fake.headers["x-clickhouse-key"] == "pw"
     case = clickhouse.get_case(cid, client=client)
     assert case["situation"] == {"to_city": "Berlin"} and case["form"] == {}
     assert case["history"] == []
@@ -132,7 +132,7 @@ def test_case_round_trip_and_updates(fake):
     assert clickhouse.find_by_verify_request("req-1", client=client) == cid
     assert clickhouse.find_by_verify_request("nope", client=client) is None
     assert clickhouse.get_case("missing", client=client) is None
-    assert len(fake.ddl) == 2, "schema is created once"
+    assert len(fake.ddl) == 3, "schema is created once"
 
 
 def test_reminders_are_written_to_queue_table(fake):

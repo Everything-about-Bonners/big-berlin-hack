@@ -368,9 +368,24 @@ def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header
     )
 
 
+def _hash_password(password: str) -> str:
+    salt = auth._SECRET
+    key = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)
+    return base64.b64encode(key).decode('utf-8')
+
 @router.post("/verify/start", response_model=VerifyStartResponse)
 def verify_start(body: VerifyStart) -> VerifyStartResponse:
     case = _case(body.case_id)
+    account = clickhouse.get_account(body.username)
+    phash = _hash_password(body.password)
+    if account:
+        if account["password_hash"] != phash:
+            raise HTTPException(401, "invalid username or password")
+        if account["phone"] != body.phone:
+            raise HTTPException(409, "username is registered with a different phone number")
+    else:
+        clickhouse.write_account(body.username, phash, body.phone)
+
     if case.get("phone") and case["phone"] != body.phone:
         raise HTTPException(409, "this case is already bound to another phone number")
     request_id = vonage.start_verify(body.phone)

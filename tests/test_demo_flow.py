@@ -83,7 +83,8 @@ def test_form_preview_pdf_and_sensitive_guard(client):
 def test_verify_unlocks_case_page_and_secure_fields(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     assert client.get(f"/api/cases/{case_id}").status_code == 401
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
     assert (
         client.post("/api/verify/check", json={"request_id": req["request_id"], "code": "999999"}).json()["verified"]
         is False
@@ -103,7 +104,8 @@ def test_sms_reminder_is_scheduled(client):
     # Form submission is part of the demo flow before verification
     client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
 
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     assert ok["verified"] and ok["token"]
 
@@ -149,13 +151,16 @@ def test_form_is_partial_update_and_phone_is_bound(client):
     client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
     p = client.post(f"/api/cases/{case_id}/form", json={"fields": {"birth_date": "1991-01-01"}}).json()
     assert {f["key"]: f["status"] for f in p["fields"]}["family_name"] == "filled"
-    client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"})
-    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49111111111"})
+    client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"})
+    r = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser2",
+                                          "password": "password123", "phone": "+49111111111"})
     assert r.status_code == 409
 
 
 def test_validation_errors_do_not_echo_input(client):
-    r = client.post("/api/verify/start", json={"case_id": "x", "phone": "+49123456789012345678901"})
+    r = client.post("/api/verify/start", json={"case_id": "x", "username": "testuser",
+                                     "password": "password123", "phone": "+49123456789012345678901"})
     assert r.status_code == 422 and "+49123456789012345678901" not in r.text
 
 
@@ -233,7 +238,8 @@ def test_followup_answers_with_sources_and_contract_shape(client):
 def test_followup_is_stored_in_case_history(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
     answer = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"}).json()
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     page = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {ok['token']}"}).json()
     history = page["history"]
@@ -329,7 +335,8 @@ def test_non_anmeldung_cases_guard_form_routes(client, monkeypatch):
     assert "no form" in r_pdf.json()["detail"]
 
     # Verify and check authenticated routes
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     token = ok["token"]
     headers = {"Authorization": f"Bearer {token}"}
@@ -434,7 +441,8 @@ def test_funnel_metrics_increments(client):
     assert metrics_after_form["verified_users"] == initial_metrics["verified_users"]
 
     # 3. Verify phone (verified_users should go up)
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49999999999"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser_funnel",
+                                          "password": "password123", "phone": "+49999999999"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     assert ok["verified"]
 
@@ -482,7 +490,8 @@ def test_official_pdf_stretch_goal(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
 
     # Bind phone number so verification is required for PDF
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
 
     # Verify sensitive data guard prevents access without token
     res_no_token = client.get(f"/api/cases/{case_id}/pdf?type=official")
@@ -669,7 +678,8 @@ def test_map_fields_wiring(client, monkeypatch):
     assert r.status_code == 200
     case_id = r.json()["case_id"]
 
-    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "testuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     token = ok["token"]
 
