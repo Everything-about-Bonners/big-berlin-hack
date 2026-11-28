@@ -137,6 +137,12 @@ class Reminder(BaseModel):
     status: Literal["scheduled", "sent", "failed"] = "scheduled"
 
 
+class HistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str
+    timestamp: str
+
+
 class CasePage(BaseModel):
     case_id: str
     situation: Situation
@@ -144,6 +150,7 @@ class CasePage(BaseModel):
     preview: FormPreview | None
     secure_fields_set: list[str]
     reminders: list[Reminder]
+    history: list[HistoryMessage] = Field(default_factory=list)
     updated_at: str
 
 

@@ -150,6 +150,18 @@ def test_followup_answers_with_sources_and_contract_shape(client):
     assert "https://" in body["answer"], "follow-up answer must cite an official source"
 
 
+def test_followup_is_stored_in_case_history(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    answer = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"}).json()
+    req = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    page = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {ok['token']}"}).json()
+    history = page["history"]
+    assert [(m["role"], m["text"]) for m in history] == [
+        ("user", "Do I need my rental contract?"), ("assistant", answer["answer"])]
+    assert all(m["timestamp"] for m in history)
+
+
 def test_followup_unknown_case_is_404(client):
     r = client.post("/api/cases/does-not-exist/followup", json={"message": "hi"})
     assert r.status_code == 404

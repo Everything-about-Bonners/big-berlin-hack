@@ -1,5 +1,8 @@
 """HTTP API. Every endpoint here is listed in docs/ARCHITECTURE.md "Contracts"."""
 
+import logging
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import Response
 
@@ -28,6 +31,7 @@ from app.models import (
 )
 from app.models import SecureFields as SecureFieldsIn
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/"
 
@@ -150,12 +154,22 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
                     checklist=[ChecklistItem(**i) for i in case["checklist"]],
                     preview=_preview(case) if case["form"] else None,
                     secure_fields_set=sorted(case["secure"]), reminders=case["reminders"],
+                    history=case.get("history", []),
                     updated_at=case["updated_at"])
 
 
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
 def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
-    return agent.handle_followup(_case(case_id), body.message)
+    asked_at = datetime.now(timezone.utc).isoformat()
+    result = agent.handle_followup(_case(case_id), body.message)
+    history = [{"role": "user", "text": body.message, "timestamp": asked_at},
+               {"role": "assistant", "text": result.answer,
+                "timestamp": datetime.now(timezone.utc).isoformat()}]
+    try:
+        clickhouse.update_case(case_id, append_history=history)
+    except Exception as e:  # history is best effort: the user still gets the answer
+        log.warning("could not store follow-up history for case %s: %s", case_id, type(e).__name__)
+    return result
 
 
 @router.post("/voice/stt", response_model=VoiceSTTResponse)

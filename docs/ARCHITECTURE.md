@@ -114,11 +114,14 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
 { "case_id": "...", "situation": { ... }, "checklist": [ ... ], "preview": { ...FormPreview } | null,
   "secure_fields_set": ["id_number"],
   "reminders": [ { "send_at": "2026-12-01T09:00:00+01:00", "text": "...", "status": "scheduled|sent|failed" } ],
+  "history": [ { "role": "user|assistant", "text": "...", "timestamp": "2026-11-28T15:00:00+00:00" } ],
   "updated_at": "..." }
 ```
+- `history` (additive, oldest first, `[]` if none): every `POST /api/cases/{case_id}/followup` appends the user question and the assistant answer. Stored in the case's ClickHouse `data` JSON.
 
 ### `POST /api/cases/{case_id}/followup`
 - Request: `{ "message": "Can I bring my dog to the appointment?" }`
+- Side effect: the question and answer are appended to the case `history` (see `GET /api/cases/{case_id}`). If storing fails, the answer is still returned.
 - Response:
 ```json
 { "answer": "Yes, but you must register the dog separately.",
@@ -134,7 +137,7 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
 - `vonage.send_sms(phone, text) -> bool`
 - `clickhouse.create_case(dict) -> case_id`
 - `clickhouse.get_case(id)`
-- `clickhouse.update_case(id, **changes)`
+- `clickhouse.update_case(id, **changes)` (special key `append_history=[...]` extends `history` instead of replacing it)
 - `clickhouse.find_by_verify_request(request_id)`
 
 Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = True` once live code exists.
