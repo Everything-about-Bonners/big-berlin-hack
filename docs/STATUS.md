@@ -1,4 +1,5 @@
 # Status
+- Sat 19:30 #318 QA fix: prevent source links from overflowing on mobile
 - Sat 19:26 #312 #303: Sources must match the user's city/state
 - Sat 19:21 #317 #314: Experience: Remove duplicate secure step from index.html to force demo step 6 to the case page
 - Sat 19:20 #311 QA fix: Strip language suffixes from service.berlin.de URLs to prevent 404s
