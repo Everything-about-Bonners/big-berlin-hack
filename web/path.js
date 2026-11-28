@@ -3,7 +3,29 @@
 
 const SAVE_KEY = "bureaucat:case";
 const DRAFT_KEY = "bureaucat:draft";
+const TERMS_KEY = "bureaucat:terms";
 const APPOINTMENT_URL = "https://service.berlin.de/terminvereinbarung/";
+
+function hasAgreedToTerms() {
+  try {
+    return localStorage.getItem(TERMS_KEY) === "true";
+  } catch (e) {
+    return false;
+  }
+}
+
+function setAgreedToTerms(value) {
+  try {
+    if (value) {
+      localStorage.setItem(TERMS_KEY, "true");
+    } else {
+      localStorage.removeItem(TERMS_KEY);
+    }
+  } catch (e) {
+    // catch exceptions silently
+  }
+}
+
 const TYPE_LABEL = { step: "STEP", document: "DOCUMENT", form: "FORM", secure: "SECURE", appointment: "APPOINTMENT", goal: "GOAL" };
 const RADIUS = { step: 32, document: 30, form: 34, secure: 30, appointment: 38, goal: 46 };
 
@@ -76,7 +98,7 @@ function buildSteps(r) {
   return steps;
 }
 
-if (typeof module !== "undefined") module.exports = { buildSteps }; // for tests/test_path_steps.py
+if (typeof module !== "undefined") module.exports = { buildSteps, hasAgreedToTerms, setAgreedToTerms }; // for tests/test_path_steps.py
 
 if (typeof document !== "undefined" && $("stage")) {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
