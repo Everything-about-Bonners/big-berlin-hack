@@ -78,7 +78,7 @@ Rules:
 ```
 
 ### `POST /api/cases/{case_id}/form`: demo step 4
-- Request: `{ "fields": { "family_name": "Koval", ... } }`. Only non-sensitive keys are allowed; unknown keys are ignored.
+- Request: `{ "fields": { "family_name": "Koval", ... } }`. Only non-sensitive keys are allowed; unknown keys are ignored. This is a **partial update**: sent keys are merged into the stored form, and an empty value clears a field.
 - A **sensitive key returns 422** and is never stored.
 
 Response (`FormPreview`):
@@ -99,6 +99,7 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
 - Start, request: `{ "case_id": "...", "phone": "+49..." }`. Response: `{ "request_id": "...", "mode": "live|stub (...)" }`
 - Check, request: `{ "request_id": "...", "code": "123456" }`. Response: `{ "verified": true, "token": "<case_id>.<hmac>" }`
 - In stub mode only, code `123456` is accepted.
+- A case is bound to the first phone number that starts Verify. A different number returns 409.
 
 ### `POST /api/cases/{case_id}/secure-fields` (header `Authorization: Bearer <token>`)
 - Request: `{ "fields": { "id_number": "..." } }`. Only keys with `sensitive: true` are allowed.
@@ -132,7 +133,9 @@ Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = T
    rejected by `/form`. They are accepted only by `/secure-fields` with a Verify token, and they are
    never passed to `gemini.*`.
 2. Phone numbers and sensitive values are never logged.
-3. Every external call has a timeout (`HTTP_TIMEOUT_S`, default 15 s) and a clear error. The live
+3. Validation errors (422) never echo submitted values. `MissingKey` becomes 503 everywhere.
+4. Known gap: `/form` and `/pdf` are not token-protected yet. They only need the unguessable `case_id`. Core decides whether to lock them after Verify.
+5. Every external call has a timeout (`HTTP_TIMEOUT_S`, default 15 s) and a clear error. The live
    demo must not hang.
 
 ## Deployment

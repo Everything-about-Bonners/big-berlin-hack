@@ -22,10 +22,11 @@ class MissingKey(RuntimeError):
         self.var = var
 
 
-def require(var: str, partner: str) -> str | None:
-    """Return the key, None if stubs are allowed, or raise MissingKey naming the variable."""
+def require(var: str, partner: str, implemented: bool = True) -> str | None:
+    """Return the key, None if stubs are allowed, or raise MissingKey naming the variable.
+    Not-yet-implemented integrations never raise: they are always the labelled stub."""
     value = env(var)
-    if value is None and not allow_stubs():
+    if value is None and implemented and not allow_stubs():
         raise MissingKey(var, partner)
     return value
 

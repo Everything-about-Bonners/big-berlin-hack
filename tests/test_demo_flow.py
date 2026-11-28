@@ -74,7 +74,32 @@ def test_verify_unlocks_case_page_and_secure_fields(client):
 
 
 def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     r = client.post("/api/ask", json={"message": "hi"})
     assert r.status_code == 503 and "GEMINI_API_KEY" in r.json()["detail"]
+
+
+def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
+    monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
+    for var in ("GEMINI_API_KEY", "TAVILY_API_KEY", "CLICKHOUSE_HOST"):
+        monkeypatch.delenv(var, raising=False)
+    assert client.post("/api/ask", json={"message": "I moved to Berlin"}).status_code == 200
+
+
+def test_form_is_partial_update_and_phone_is_bound(client):
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    client.post(f"/api/cases/{case_id}/form", json={"fields": DEMO["fields"]})
+    p = client.post(f"/api/cases/{case_id}/form", json={"fields": {"birth_date": "1991-01-01"}}).json()
+    assert {f["key"]: f["status"] for f in p["fields"]}["family_name"] == "filled"
+    client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49000000000"})
+    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+49111111111"})
+    assert r.status_code == 409
+
+
+def test_validation_errors_do_not_echo_input(client):
+    r = client.post("/api/verify/start", json={"case_id": "x", "phone": "+49123456789012345678901"})
+    assert r.status_code == 422 and "+49123456789012345678901" not in r.text

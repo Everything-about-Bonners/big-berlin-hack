@@ -15,8 +15,8 @@ def mode() -> str:
 
 
 def _live() -> bool:
-    key = require("VONAGE_API_KEY", "Vonage")
-    secret = require("VONAGE_API_SECRET", "Vonage")
+    key = require("VONAGE_API_KEY", "Vonage", IMPLEMENTED)
+    secret = require("VONAGE_API_SECRET", "Vonage", IMPLEMENTED)
     return IMPLEMENTED and bool(key and secret)
 
 

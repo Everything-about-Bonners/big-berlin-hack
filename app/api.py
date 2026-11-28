@@ -4,7 +4,6 @@ from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import Response
 
 from app import agent, auth, forms
-from app.config import MissingKey
 from app.forms import preview as fp
 from app.integrations import clickhouse, vonage
 from app.models import (
@@ -47,10 +46,7 @@ def health() -> dict:
 
 @router.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
-    try:
-        return agent.ask(req)
-    except MissingKey as e:
-        raise HTTPException(503, str(e)) from e
+    return agent.ask(req)  # MissingKey -> 503 via the handler in app/main.py
 
 
 @router.get("/forms/{form_id}", response_model=FormSchema)
@@ -87,7 +83,8 @@ def submit_form(case_id: str, body: FormSubmit) -> FormPreview:
     if leaked:
         raise HTTPException(422, f"sensitive fields must use the secure page: {sorted(leaked)}")
     known = {f.key for f in forms.load_schema(case["form_id"]).fields}
-    case = clickhouse.update_case(case_id, form={k: v for k, v in body.fields.items() if k in known})
+    merged = {**case["form"], **{k: v for k, v in body.fields.items() if k in known}}
+    case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v})
     return _preview(case)
 
 
@@ -101,7 +98,9 @@ def pdf(case_id: str) -> Response:
 
 @router.post("/verify/start", response_model=VerifyStartResponse)
 def verify_start(body: VerifyStart) -> VerifyStartResponse:
-    _case(body.case_id)
+    case = _case(body.case_id)
+    if case.get("phone") and case["phone"] != body.phone:
+        raise HTTPException(409, "this case is already bound to another phone number")
     request_id = vonage.start_verify(body.phone)
     clickhouse.update_case(body.case_id, phone=body.phone, verify_request=request_id)
     return VerifyStartResponse(request_id=request_id, mode=vonage.mode())

@@ -20,7 +20,7 @@ def mode() -> str:
 
 def understand(message: str) -> Situation:
     """Turn free text (any language) into a Situation. Stub: regex for 'from X to Y'."""
-    key = require("GEMINI_API_KEY", "Gemini")
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
         raise NotImplementedError  # TODO(core): structured output (response_schema=Situation)
     m = re.search(rf"from {_CITY} to {_CITY}", message)
@@ -30,7 +30,7 @@ def understand(message: str) -> Situation:
 def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards."""
-    key = require("GEMINI_API_KEY", "Gemini")
+    key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
         raise NotImplementedError  # TODO(core): prompt with pages, JSON output, drop uncited items
     by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}

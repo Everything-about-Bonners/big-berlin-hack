@@ -25,7 +25,7 @@ def mode() -> str:
 
 def search_official(query: str, max_results: int = 5) -> list[Page]:
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
-    key = require("TAVILY_API_KEY", "Tavily")
+    key = require("TAVILY_API_KEY", "Tavily", IMPLEMENTED)
     if not IMPLEMENTED or key is None:
         return [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES][:max_results]
     # TODO(core): httpx.post("https://api.tavily.com/search", timeout=TIMEOUT_S, json={...,

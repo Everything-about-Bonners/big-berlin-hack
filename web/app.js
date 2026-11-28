@@ -3,9 +3,12 @@ const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
 
 async function api(path, opts = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000); // the live demo must not hang
+  opts = { ...opts, signal: ctrl.signal };
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
-  const res = await fetch(path, { ...opts, headers });
+  const res = await fetch(path, { ...opts, headers }).finally(() => clearTimeout(timer));
   if (!res.ok) throw new Error(`${res.status}: ${(await res.text()).slice(0, 200)}`);
   return res.json();
 }
@@ -16,6 +19,10 @@ const el = (tag, attrs = {}, text = "") => {
   return e;
 };
 const show = (id) => $(id).classList.remove("hidden");
+const guarded = (fn) => async (ev) => {
+  ev.preventDefault();
+  try { await fn(ev); } catch (e) { $("secure-status").textContent = `Error: ${e.message}`; }
+};
 
 function renderModes(modes) {
   $("modes").replaceChildren(...Object.entries(modes).map(([k, v]) =>
@@ -49,6 +56,7 @@ $("ask-form").addEventListener("submit", async (ev) => {
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
+  form.replaceChildren();
   const sections = {};
   state.schema.fields.filter((f) => !f.sensitive && !f.signature).forEach((f) => {
     if (!sections[f.section]) {
@@ -89,16 +97,14 @@ $("anmeldung-form").addEventListener("submit", async (ev) => {
   } catch (e) { alert(e.message); }
 });
 
-$("verify-start").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+$("verify-start").addEventListener("submit", guarded(async (ev) => {
   const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
   state.requestId = r.request_id;
   $("secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
   show("verify-check");
-});
+}));
 
-$("verify-check").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+$("verify-check").addEventListener("submit", guarded(async (ev) => {
   const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
   if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
   state.token = r.token;
@@ -110,13 +116,12 @@ $("verify-check").addEventListener("submit", async (ev) => {
   }), el("button", { type: "submit" }, "Save securely"));
   show("secure-form");
   $("secure-status").textContent = "Unlocked.";
-});
+}));
 
-$("secure-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+$("secure-form").addEventListener("submit", guarded(async (ev) => {
   const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
   const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
   $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
-});
+}));
 
 api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});

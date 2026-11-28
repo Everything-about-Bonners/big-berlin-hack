@@ -19,7 +19,7 @@ def mode() -> str:
 
 
 def _live() -> bool:
-    host = require("CLICKHOUSE_HOST", "ClickHouse")
+    host = require("CLICKHOUSE_HOST", "ClickHouse", IMPLEMENTED)
     return IMPLEMENTED and bool(host)
 
 
