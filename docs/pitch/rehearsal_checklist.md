@@ -24,7 +24,7 @@ Use this checklist for the final preparation before the presentation. Ensure all
 - [ ] Check that each checklist item links to `service.berlin.de` with an "as of" date.
 - [ ] Click one link live to show it works.
 - [ ] Verify the pre-filled Berlin Anmeldung PDF is generated with Olena's details.
-- [ ] **Lock it down:** Enter the presenter's phone number, receive the Vonage SMS, and unlock the case page.
+- [ ] **Lock it down:** Create an account (username, password, phone number), receive the Vonage SMS, and unlock the case page.
 - [ ] Show the scheduled reminder SMS.
 
 ### Case 2: Twins Hamburg

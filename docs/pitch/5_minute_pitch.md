@@ -66,7 +66,7 @@ We don't submit anything on her behalf—she stays in control. The booking link 
 **[Screen: 2FA challenge and case page]**
 "Now, what about those sensitive fields we left blank? We lock them down.
 
-I enter a phone number. *[Enter phone number]*
+I create an account with a username, password, and phone number. *[Fill out account form]*
 **Vonage** sends a real-time SMS code. *[Show code on stage / presenter's phone]*
 
 This unlocks my personal, secure case page. This is where I enter my passport number—it stays locally secured and never goes to Gemini.
