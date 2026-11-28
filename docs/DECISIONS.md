@@ -39,3 +39,11 @@ returns the hand-checked pages from `stub_data` (with their own `as_of` date) so
 still shows a sourced checklist, and `mode.tavily` reads "live (last call fell back ...)".
 With `AMTSHELFER_ALLOW_STUBS=0` it raises `IntegrationError` instead, which `main.py` maps to
 HTTP 502. Only live results are cached, per (query, max_results, day).
+
+## 14:45 — ClickHouse: one JSON row per case version, failures are 502 (#22)
+`cases` is a ReplacingMergeTree keyed by `case_id`, versioned by `updated_at` (DateTime64(3), so
+two updates in the same second still order correctly), read with `FINAL` and
+`select_sequential_consistency=1` (read-your-writes on ClickHouse Cloud). The whole case is a
+JSON string in `data`. Reminders are also written to `reminders` for the worker. If ClickHouse
+fails we raise `IntegrationError` (HTTP 502) instead of falling back to memory: mixing stores
+would make a case vanish mid-flow. Errors never include row data.

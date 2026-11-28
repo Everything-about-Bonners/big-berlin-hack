@@ -11,7 +11,7 @@ Run locally: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev
 - **Gemini**: understands the user's message and writes the checklist only from the official pages it is given, citing each claim (`app/integrations/gemini.py`; stub in the skeleton).
 - **Tavily**: searches official Berlin and federal sources; every claim links to its source with an "as of" date (`app/integrations/tavily.py`; live Search API with `include_domains`, stub when `TAVILY_API_KEY` is unset).
 - **Vonage**: Verify SMS code unlocks the personal case page where sensitive numbers go, plus reminder SMS (`app/integrations/vonage.py`; stub in the skeleton).
-- **ClickHouse**: case store and the reminder queue (`app/integrations/clickhouse.py`; in-memory stub in the skeleton).
+- **ClickHouse**: case store and the reminder queue over the HTTP interface (`app/integrations/clickhouse.py`; tables `cases` and `reminders`, in-memory stub when `CLICKHOUSE_HOST` is unset).
 - **Aikido**: security scan of this repo (planned, lane:proof).
 
 ---
