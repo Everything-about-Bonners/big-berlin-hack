@@ -22,3 +22,4 @@ Fields with `sensitive: true` in the form schema are rejected by `/form` and onl
 
 ## 14:09 — Vonage Verify and SMS via Basic Auth and HTTPX (#24)
 Why: Both Verify v2 and Messages API SMS endpoints support Basic Auth using the API Key and Secret, which simplifies configuration without needing JWT. Used `httpx` instead of adding `requests` since we have `httpx` installed in `requirements.txt` already.
+- 2026-11-28 #24 Vonage failures raise `VonageError` (with the HTTP status to return), and `app/main.py` turns it into a JSON `{"detail"}` response next to `MissingKey`: timeout → 504, network → 503, 409 open request → cancel + retry once, then 409 "code already sent", 429 → 429, other 4xx/5xx → 502 with Vonage's title/detail. Messages never contain the phone number. `send_sms` returns False instead of raising, so the reminder worker can't crash.
