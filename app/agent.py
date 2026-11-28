@@ -20,6 +20,8 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
         if item.id == "register":
             item.due = deadline.isoformat()
             item.due_label = f"by {deadline.day} {deadline:%b}"
+    
+    items.sort(key=lambda x: (x.due is None, x.due or "", x.id))
     return items
 
 

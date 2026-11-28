@@ -1,6 +1,7 @@
 # Status
 
 One line per merged PR: what now works end to end. Newest on top.
+- (now) #98 Checklist items are now deterministically sorted so the computed deadline ("register") appears first.
 - 16:00 QA: Form wizard pre-fills move-in date, new city and previous city from the question (no retyping).
 - (now) #80 Follow-up questions endpoint uses Gemini and Tavily to answer user queries with official sources.
 - 15:07 #82 Case page has a follow-up Q&A box: asks POST /api/cases/{id}/followup, shows the answer and appends any new_checklist_items (backend still returns a stub answer).
