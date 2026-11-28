@@ -65,7 +65,7 @@ def understand(message: str) -> Situation:
         schema = {
             "type": "OBJECT",
             "properties": {
-                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "other"]},
+                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld", "other"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True},
                 "to_city": {"type": "STRING", "nullable": True},
@@ -84,8 +84,12 @@ def understand(message: str) -> Situation:
             "systemInstruction": {
                 "parts": [{"text": "Extract the situation details from the user's message. "
                                    "service is what the user wants to get done: 'anmeldung' = register an address, "
-                                   "'bank_account' = open a bank account, 'other' = anything else. Never force a "
-                                   "question into 'anmeldung'. from_city may be a city or a country. "
+                                   "'bank_account' = open a bank account, 'kindergeld' = child benefit "
+                                   "(e.g. newborns, twins, kids), "
+                                   "'wohngeld' = housing benefit (e.g. rent, pension, low income), "
+                                   "'other' = anything else. Never force a question into 'anmeldung'. "
+                                   "Extract the city (e.g., Bonn, Hamburg, Munich) from the user's message "
+                                   "for from_city or to_city. from_city may also be a country. "
                                    "Set to_city to Berlin if not specified but they are registering in Berlin. "
                                    "Extract the move_in_date if present. Determine the user's language. "
                                    "If people is not specified, default to 1."}]
@@ -108,6 +112,10 @@ def classify(message: str) -> str:
     t = message.lower()
     if re.search(r"bank|konto|account", t):
         return "bank_account"
+    if re.search(r"kindergeld|newborn|twin|baby|child", t):
+        return "kindergeld"
+    if re.search(r"wohngeld|rent|pension|housing|miete", t):
+        return "wohngeld"
     if re.search(r"regist|anmeld|address|adresse|moved|umzug|ummeld", t):
         return "anmeldung"
     return "other"

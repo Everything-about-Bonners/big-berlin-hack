@@ -5,6 +5,15 @@ from app.integrations.tavily import Page
 from app.models import Situation
 
 
+def test_classify_fallback():
+    assert gemini.classify("I just had a newborn baby") == "kindergeld"
+    assert gemini.classify("I have twins and need kindergeld") == "kindergeld"
+    assert gemini.classify("I can't pay my rent") == "wohngeld"
+    assert gemini.classify("I have a small pension") == "wohngeld"
+    assert gemini.classify("I want to register in Berlin") == "anmeldung"
+    assert gemini.classify("I want to open a bank account") == "bank_account"
+    assert gemini.classify("Just asking about weather") == "other"
+
 def test_stub_cites_live_tavily_urls_and_falls_back_to_checked_pages():
     live = [Page(title="Wohnung anmelden", url="https://service.berlin.de/dienstleistung/120686/de_plain",
                  content="...", as_of="2026-11-29")]
