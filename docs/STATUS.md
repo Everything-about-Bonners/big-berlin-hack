@@ -9,6 +9,7 @@
 - Sat 16:41 #180 #164: Aikido MCP: Add MCP server installation to environment scripts
 - (now) #154 On case page load, the saved Q&A history from the backend is rendered, styled like newly asked questions.
 - (now) #143 Added Funnel Metrics API (`GET /api/metrics/funnel`) that queries ClickHouse for total cases, forms started, and verified users for the pitch dashboard.
+- (now) #116 agent.ask handles multi-city and multi-service queries dynamically with local data and Tavily, choosing form_id appropriately.
 - (now) #134 Verified live API prompt mapping for new services and added fallback queries + tests.
 - (now) #144 Display the anonymised funnel metrics from ClickHouse on the dispatcher (brain) dashboard and team inbox.
 - (now) Rebrand: app is now BureauCat, with the cat logo + wordmark in the header and the icon as favicon.
