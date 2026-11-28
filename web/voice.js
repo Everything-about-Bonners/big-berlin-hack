@@ -3,62 +3,66 @@ document.addEventListener('DOMContentLoaded', () => {
     const readBtn = document.getElementById('voice-read-btn');
     const messageArea = document.getElementById('message');
 
-    let mediaRecorder = null;
-    let audioChunks = [];
+    // Gradium accepts WAV/PCM/Ogg, not the WebM most browsers record, so we capture raw PCM and build a WAV.
+    let rec = null;   // {ctx, stream, source, node, chunks}
+
+    function encodeWav(chunks, sampleRate) {
+        const len = chunks.reduce((n, c) => n + c.length, 0);
+        const buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+        const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+        w(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        w(36, 'data'); v.setUint32(40, len * 2, true);
+        let o = 44;
+        for (const c of chunks) for (let i = 0; i < c.length; i++, o += 2) {
+            const x = Math.max(-1, Math.min(1, c[i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+        }
+        return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function stopAndSend() {
+        const r = rec; rec = null;
+        r.node.disconnect(); r.source.disconnect(); r.stream.getTracks().forEach(t => t.stop());
+        const wav = encodeWav(r.chunks, r.ctx.sampleRate); r.ctx.close();
+        inputBtn.classList.remove('recording'); inputBtn.classList.add('busy');
+        inputBtn.setAttribute('aria-label', 'Speak your goal');
+        try {
+            const response = await fetch('/api/voice/stt', { method: 'POST', body: wav, headers: { 'Content-Type': 'audio/wav' } });
+            if (response.ok) {
+                const data = await response.json();
+                if (data.text) { messageArea.value = data.text; messageArea.dispatchEvent(new Event('input')); }
+                else if (window.showError) window.showError("I didn't catch that. Please try again or type.", document.getElementById('step-ask'));
+            } else if (response.status === 503) {
+                if (window.showError) window.showError('Voice input is not available right now. Please type instead.', document.getElementById('step-ask'));
+            } else if (window.showError) {
+                window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
+            }
+        } catch (err) {
+            console.error('Error during STT request', err);
+        } finally {
+            inputBtn.classList.remove('busy');
+        }
+    }
 
     if (inputBtn) {
         inputBtn.addEventListener('click', async () => {
             if (window.clearError) window.clearError(document.getElementById('step-ask'));
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-                inputBtn.classList.remove('recording');
-                inputBtn.setAttribute('aria-label', 'Speak your goal');
-                return;
-            }
-
+            if (rec) { await stopAndSend(); return; }
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                mediaRecorder = new MediaRecorder(stream);
-                audioChunks = [];
-
-                mediaRecorder.ondataavailable = (event) => {
-                    audioChunks.push(event.data);
-                };
-
-                mediaRecorder.onstop = async () => {
-                    inputBtn.classList.add('busy');
-                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                    
-                    try {
-                        const response = await fetch('/api/voice/stt', {
-                            method: 'POST',
-                            body: audioBlob,
-                            headers: { 'Content-Type': 'audio/webm' }
-                        });
-                        
-                        if (response.ok) {
-                            const data = await response.json();
-                            if (data.text) {
-                                messageArea.value = data.text;
-                                messageArea.dispatchEvent(new Event('input'));
-                            }
-                        } else if (response.status === 503) {
-                            if (window.showError) window.showError('Voice input is not live yet (Gradium not connected). Please type instead.', document.getElementById('step-ask'));
-                        } else {
-                            console.error('STT failed', response.status);
-                            if (window.showError) window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
-                        }
-                    } catch (err) {
-                        console.error('Error during STT request', err);
-                    }
-                    
-                    stream.getTracks().forEach(track => track.stop());
-                    inputBtn.classList.remove('busy');
-                };
-
-                mediaRecorder.start();
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                let ctx;
+                try { ctx = new Ctx({ sampleRate: 24000 }); } catch (_) { ctx = new Ctx(); }  // Gradium's native rate when allowed
+                const source = ctx.createMediaStreamSource(stream);
+                const node = ctx.createScriptProcessor(4096, 1, 1);
+                const chunks = [];
+                node.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+                source.connect(node); node.connect(ctx.destination);
+                rec = { ctx, stream, source, node, chunks };
                 inputBtn.classList.add('recording');
                 inputBtn.setAttribute('aria-label', 'Stop recording');
+                setTimeout(() => { if (rec && rec.chunks === chunks) stopAndSend(); }, 60000);  // max 1 minute
             } catch (err) {
                 console.error('Could not start recording', err);
                 if (window.showError) window.showError('Microphone access is required for voice input.', document.getElementById('step-ask'));

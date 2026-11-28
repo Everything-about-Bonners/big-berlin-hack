@@ -18,7 +18,7 @@ def generate_dummy_wav() -> bytes:
 
 
 def test_voice_stt_unavailable(client: TestClient, monkeypatch):
-    def mock_stt_fail(audio):
+    def mock_stt_fail(audio, *a, **k):
         raise RuntimeError("Gradium STT failed")
 
     monkeypatch.setattr(gradium, "stt", mock_stt_fail)
@@ -29,7 +29,7 @@ def test_voice_stt_unavailable(client: TestClient, monkeypatch):
 
 
 def test_voice_tts_unavailable(client: TestClient, monkeypatch):
-    def mock_tts_fail(text):
+    def mock_tts_fail(text, *a, **k):
         raise RuntimeError("Gradium TTS failed")
 
     monkeypatch.setattr(gradium, "tts", mock_tts_fail)
@@ -43,7 +43,7 @@ def test_voice_stt_mock(client: TestClient, monkeypatch):
     if gradium.mode() == "live":
         pytest.skip("Running mock test only when Gradium is not live")
 
-    monkeypatch.setattr(gradium, "stt", lambda audio: "mocked transcription")
+    monkeypatch.setattr(gradium, "stt", lambda audio, *a, **k: "mocked transcription")
 
     resp = client.post("/api/voice/stt", content=generate_dummy_wav())
     assert resp.status_code == 200
@@ -54,7 +54,7 @@ def test_voice_tts_mock(client: TestClient, monkeypatch):
     if gradium.mode() == "live":
         pytest.skip("Running mock test only when Gradium is not live")
 
-    monkeypatch.setattr(gradium, "tts", lambda text: generate_dummy_wav())
+    monkeypatch.setattr(gradium, "tts", lambda text, *a, **k: generate_dummy_wav())
 
     resp = client.post("/api/voice/tts", json={"text": "hello"})
     assert resp.status_code == 200

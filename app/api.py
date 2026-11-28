@@ -382,8 +382,12 @@ def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
 @router.post("/voice/stt", response_model=VoiceSTTResponse)
 async def voice_stt(request: Request) -> VoiceSTTResponse:
     audio = await request.body()
+    if len(audio) > 10 * 1024 * 1024:
+        raise HTTPException(413, "Recording too long (max ~1 minute).")
     try:
-        text = gradium.stt(audio)
+        text = gradium.stt(audio, request.headers.get("content-type", "audio/wav"))
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
     except Exception as e:
         msg = f"Gradium STT is not available: {e}" if str(e) else "Gradium STT is not available"
         raise HTTPException(503, msg) from e
@@ -393,7 +397,7 @@ async def voice_stt(request: Request) -> VoiceSTTResponse:
 @router.post("/voice/tts")
 def voice_tts(body: VoiceTTSRequest) -> Response:
     try:
-        audio = gradium.tts(body.text)
+        audio = gradium.tts(body.text, body.language)
     except Exception as e:
         msg = f"Gradium TTS is not available: {e}" if str(e) else "Gradium TTS is not available"
         raise HTTPException(503, msg) from e

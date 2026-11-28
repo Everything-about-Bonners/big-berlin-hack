@@ -183,6 +183,7 @@ class HealthResponse(BaseModel):
 
 class VoiceTTSRequest(BaseModel):
     text: str
+    language: str | None = None  # e.g. "de", "en"; guessed from the text when missing
 
 
 class VoiceSTTResponse(BaseModel):
