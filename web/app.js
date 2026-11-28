@@ -53,27 +53,72 @@ function protectPdfLink(id) {
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
-  form.replaceChildren();
-  const sections = {};
+  state.formValues = state.formValues || {};
+  
+  const sectionsData = {};
   state.schema.fields.filter((f) => !f.sensitive && !f.signature).forEach((f) => {
-    if (!sections[f.section]) {
-      sections[f.section] = el("fieldset");
-      sections[f.section].append(el("legend", {}, f.section.replace("_", " ")));
-      form.append(sections[f.section]);
-    }
-    const label = el("label", {}, `${f.label} (${f.label_de})${f.required ? " *" : ""}`);
-    let input;
-    if (f.type === "select") {
-      input = el("select", { name: f.key });
-      input.append(el("option", { value: "" }, "-"), ...f.options.map((o) => el("option", { value: o }, o)));
-    } else {
-      input = el("input", { name: f.key, type: f.type === "date" ? "date" : "text" });
-    }
-    label.append(input);
-    sections[f.section].append(label);
+    if (!sectionsData[f.section]) sectionsData[f.section] = [];
+    sectionsData[f.section].push(f);
   });
-  const btn = el("button", { type: "submit" }, "Prepare for review");
-  form.append(btn);
+  const sectionKeys = Object.keys(sectionsData);
+  let currentIdx = 0;
+
+  const renderSection = () => {
+    form.replaceChildren();
+    const secKey = sectionKeys[currentIdx];
+    const fieldset = el("fieldset");
+    fieldset.append(el("legend", {}, secKey.replace("_", " ")));
+    
+    sectionsData[secKey].forEach((f) => {
+      const label = el("label", {}, `${f.label} (${f.label_de})${f.required ? " *" : ""}`);
+      const attrs = { name: f.key };
+      if (f.required) attrs.required = "required";
+      let input;
+      if (f.type === "select") {
+        input = el("select", attrs);
+        input.append(el("option", { value: "" }, "-"), ...f.options.map((o) => el("option", { value: o }, o)));
+        if (state.formValues[f.key]) input.value = state.formValues[f.key];
+      } else {
+        input = el("input", { ...attrs, type: f.type === "date" ? "date" : "text" });
+        if (state.formValues[f.key]) input.value = state.formValues[f.key];
+      }
+      label.append(input);
+      fieldset.append(label);
+    });
+    form.append(fieldset);
+
+    const controls = el("div", { style: "display: flex; gap: 1rem; margin-top: 1rem;" });
+    if (currentIdx > 0) {
+      const prevBtn = el("button", { type: "button", class: "secondary-btn" }, "Previous");
+      prevBtn.addEventListener("click", () => {
+        Object.assign(state.formValues, Object.fromEntries([...new FormData(form)]));
+        currentIdx--;
+        renderSection();
+      });
+      controls.append(prevBtn);
+    }
+    
+    if (currentIdx < sectionKeys.length - 1) {
+      const nextBtn = el("button", { type: "button" }, "Next");
+      nextBtn.addEventListener("click", async () => {
+        if (!form.reportValidity()) return;
+        Object.assign(state.formValues, Object.fromEntries([...new FormData(form)]));
+        try {
+          const fields = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
+          await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
+          currentIdx++;
+          renderSection();
+        } catch (e) { alert(e.message); }
+      });
+      controls.append(nextBtn);
+    } else {
+      const submitBtn = el("button", { type: "submit" }, "Prepare for review");
+      controls.append(submitBtn);
+    }
+    form.append(controls);
+  };
+  
+  renderSection();
   show("step-form");
 }
 
