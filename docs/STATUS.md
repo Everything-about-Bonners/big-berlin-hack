@@ -1,4 +1,5 @@
 # Status
+- Sat 19:06 #298 #293: Proof: Add e2e test for form field pre-filling
 - Sat 18:59 #297 #291: Proof Polish: Update Aikido security report with final fixed findings
 - Sat 18:57 #295 #289: Add unit tests for 503 response on Gradium STT/TTS failures
 - Sat 18:54 #300 QA fix: prevent long source titles from overflowing on small screens
