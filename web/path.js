@@ -117,6 +117,7 @@ if (typeof document !== "undefined" && $("stage")) {
     if (cb && btn) {
       cb.addEventListener("change", (e) => { btn.disabled = !e.target.checked; });
       btn.addEventListener("click", () => {
+        try { localStorage.setItem("bc-agreed", "1"); } catch (_) {}
         agreeStep.classList.add("hidden");
         showGraph(true);
       });
@@ -153,7 +154,9 @@ if (typeof document !== "undefined" && $("stage")) {
       think.classList.add("hidden");
       save();
       const agreeStep = $("step-agree");
-      if (agreeStep) {
+      let agreed = false;
+      try { agreed = localStorage.getItem("bc-agreed") === "1"; } catch (_) {}
+      if (agreeStep && !agreed) {
         P.phase = "agree";
         agreeStep.classList.remove("hidden");
       } else {
