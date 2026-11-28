@@ -87,8 +87,25 @@ def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
     return items
 
 
+def is_application_step(item: ChecklistItem) -> bool:
+    text = f"{item.id} {item.title}".lower()
+    return any(w in text for w in ("apply", "submit", "application", "antrag", "beantragen"))
+
+
 def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: date) -> list[ChecklistItem]:
-    if situation.service == "anmeldung":
+    service = situation.service.lower()
+    if service == "other" and situation.topic:
+        topic = situation.topic.lower()
+        if "elterngeld" in topic:
+            service = "elterngeld"
+        elif "kinderzuschlag" in topic or "kiz" in topic:
+            service = "kinderzuschlag"
+        elif "kindergeld" in topic:
+            service = "kindergeld"
+        elif "wohngeld" in topic:
+            service = "wohngeld"
+
+    if service == "anmeldung":
         try:
             moved = date.fromisoformat(situation.move_in_date) if situation.move_in_date else today
         except ValueError:
@@ -98,6 +115,27 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
             if item.id in ("register", "landlord"):
                 item.due = deadline.isoformat()
                 item.due_label = f"by {deadline.day} {deadline:%b}"
+    elif service == "wohngeld":
+        for item in items:
+            if is_application_step(item):
+                item.due_label = "this month"
+                item.detail = f"paid only from the month you apply (not retroactively). {item.detail}".strip()
+    elif service == "kindergeld":
+        for item in items:
+            if is_application_step(item):
+                item.due_label = "within 6 months"
+                detail = f"paid retroactively only 6 months before the month the application arrives. {item.detail}"
+                item.detail = detail.strip()
+    elif service == "elterngeld":
+        for item in items:
+            if is_application_step(item):
+                item.due_label = "within 3 months"
+                item.detail = f"paid retroactively at most 3 months before application. {item.detail}".strip()
+    elif service == "kinderzuschlag":
+        for item in items:
+            if is_application_step(item):
+                item.due_label = "this month"
+                item.detail = f"paid from the month of application, granted for 6 months. {item.detail}".strip()
     
     return items
 
