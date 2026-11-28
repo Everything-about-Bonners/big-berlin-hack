@@ -86,7 +86,23 @@ const guarded = (fn) => async (ev) => {
   ev.preventDefault();
   try { await fn(ev); } catch (e) { 
     const errEl = $("secure-status") || $("case-secure-status") || $("case-save-status");
-    if (errEl) errEl.textContent = `Error: ${e.message}`; 
+    if (errEl) {
+      errEl.textContent = `Error: ${e.message}`;
+      if (errEl.id === "case-secure-status") {
+        const container = $("case-secure-status-container");
+        if (container) {
+          container.className = "error";
+          container.classList.remove("hidden");
+        }
+      }
+      if (errEl.id === "secure-status") {
+        const container = $("secure-status-container");
+        if (container) {
+          container.className = "error";
+          container.classList.remove("hidden");
+        }
+      }
+    }
   }
 };
 
@@ -341,7 +357,7 @@ if ($("case-app")) {
   const urlParams = new URLSearchParams(window.location.search);
   state.caseId = urlParams.get('id');
   if (!state.caseId) {
-    $("case-secure-status").textContent = "Error: No case ID in URL (?id=...).";
+    if (typeof setCaseSecureStatus === "function") setCaseSecureStatus("Error: No case ID in URL (?id=...).", "error"); else $("case-secure-status").textContent = "Error: No case ID in URL (?id=...).";
   }
 
   protectPdfLink("case-pdf-link");
@@ -350,7 +366,7 @@ if ($("case-app")) {
   const savedToken = loadCaseToken(state.caseId);
   if (savedToken && state.caseId) {
     state.token = savedToken;
-    $("case-secure-status").textContent = "Unlocked.";
+    setCaseSecureStatus("Unlocked.", "success");
     show("case-content");
     $("case-lock").classList.add("hidden");
     loadCaseDetails().catch(e => {
@@ -358,27 +374,92 @@ if ($("case-app")) {
       state.token = null;
       $("case-content").classList.add("hidden");
       $("case-lock").classList.remove("hidden");
-      $("case-secure-status").textContent = "Session expired, please unlock again.";
+      setCaseSecureStatus("Session expired, please unlock again.", "error");
     });
+  }
+
+
+  function caseCodeBoxes(len) {
+    const boxes = Array.from({ length: len }, (_, k) => el("input", { class: "bc-code", inputmode: "numeric",
+      autocomplete: k ? "off" : "one-time-code", "aria-label": `Digit ${k + 1} of ${len}` }));
+    const sync = () => {
+      $("case-code").value = boxes.map((b) => b.value).join("");
+      boxes.forEach((b) => b.classList.toggle("filled", Boolean(b.value)));
+      if ($("case-code").value.length === len) $("case-verify-check").requestSubmit();
+    };
+    boxes.forEach((b, k) => {
+      b.addEventListener("input", () => {
+        const digits = b.value.replace(/\D/g, "");
+        if (digits.length > 1) {
+          digits.slice(0, len - k).split("").forEach((d, j) => { boxes[k + j].value = d; });
+          boxes[Math.min(len, k + digits.length) - 1].focus();
+        } else { b.value = digits; if (digits && k < len - 1) boxes[k + 1].focus(); }
+        sync();
+      });
+      b.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !b.value && k) boxes[k - 1].focus(); });
+    });
+    $("case-code-boxes").replaceChildren(...boxes);
+    boxes[0].focus();
+  }
+
+
+  function setCaseSecureStatus(text, type = "info") {
+    const container = $("case-secure-status-container");
+    const status = $("case-secure-status");
+    if (!text) {
+      container.classList.add("hidden");
+      status.textContent = "";
+      return;
+    }
+    container.className = type;
+    container.classList.remove("hidden");
+    status.textContent = text;
   }
 
   $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
     if (!state.caseId) throw new Error("No case ID");
-    const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("case-phone").value }) });
-    state.requestId = r.request_id;
-    $("case-secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
-    show("case-verify-check");
+    const btn = $("btn-case-verify-start");
+    btn.textContent = "Sending…";
+    btn.disabled = true;
+    try {
+      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("case-phone").value }) });
+      state.requestId = r.request_id;
+      $("case-code-sent-to").textContent = r.mode === "live" ? `SMS sent to ${$("case-phone").value}` : "Stub mode: use code 123456";
+      $("case-verify-start").classList.add("hidden");
+      $("case-verify-check").classList.remove("hidden");
+      caseCodeBoxes(r.mode === "live" ? 4 : 6);
+    } finally {
+      btn.textContent = "Send code";
+      btn.disabled = false;
+    }
   }));
 
   $("case-verify-check").addEventListener("submit", guarded(async (ev) => {
-    const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("case-code").value }) });
-    if (!r.verified) { $("case-secure-status").textContent = "Wrong code."; return; }
-    state.token = r.token;
-    saveCaseToken(state.caseId, r.token);
-    $("case-secure-status").textContent = "Unlocked.";
-    show("case-content");
-    $("case-lock").classList.add("hidden");
-    await loadCaseDetails();
+    const btn = $("btn-case-verify-check");
+    btn.textContent = "Verifying…";
+    btn.disabled = true;
+    try {
+      const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("case-code").value }) });
+      if (!r.verified) { 
+        setCaseSecureStatus("Wrong code.", "error");
+        $("case-lock").classList.remove("denied");
+        void $("case-lock").offsetWidth;
+        $("case-lock").classList.add("denied");
+        return; 
+      }
+      state.token = r.token;
+      saveCaseToken(state.caseId, r.token);
+      $("case-lock").classList.remove("denied");
+      $("case-lock").classList.add("granted");
+      setTimeout(async () => {
+        show("case-content");
+        $("case-lock").classList.add("hidden");
+        await loadCaseDetails();
+      }, 500);
+    } finally {
+      btn.textContent = "Unlock";
+      btn.disabled = false;
+    }
   }));
   
   const caseBackStart = $("case-back-to-graphs-start");
