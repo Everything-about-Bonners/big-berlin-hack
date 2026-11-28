@@ -22,7 +22,9 @@ Ukraine has Diia.AI. Germany has hundreds of disconnected portals. We built the 
 "BureauCat is an AI agent for German bureaucracy. It works from public official pages and your own words.
 
 Watch this. I am going to act as Olena, who just moved. I type exactly one sentence into the app:
-*'I moved from Bonn to Berlin. How do I register?'*"
+*'I moved from Bonn to Berlin. How do I register?'*
+
+I then click the 'I agree' checkbox on the agreement screen and continue."
 
 ## 3. Sourced Checklist (0:45 - 1:45)
 
