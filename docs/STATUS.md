@@ -1,4 +1,5 @@
 # Status
+- Sat 20:41 #410 #398: Experience: Implement localStorage wrapper for privacy policy acceptance
 - Sat 20:40 #406 #393 Apply industrial styling to BureauCat
 - Sat 20:37 #405 #392: Experience: Save Terms of Service agreement to localStorage
 - Sat 20:36 #362 #202: Aikido DOM Cross-Site Scripting (XSS) via jQuery Execution Sinks in web/app.js
