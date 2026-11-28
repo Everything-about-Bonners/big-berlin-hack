@@ -570,7 +570,7 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
 
 
 def answer_followup(
-    situation: Situation, message: str, pages: list[Page], timeout: float = 25.0
+    situation: Situation, message: str, pages: list[Page], timeout: float = 25.0, context: str | None = None
 ) -> tuple[str, list[Source]]:
     """Answer a follow-up question based on the official pages."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
@@ -612,6 +612,10 @@ def answer_followup(
             f"To: {situation.to_city}\n"
             f"People: {situation.people}\n"
             f"Language: {situation.language}\n\n"
+        )
+        if context:
+            user_prompt += f"The user is currently viewing: {context}\n\n"
+        user_prompt += (
             f"Question: {message}\n\n"
             f"Pages:\n"
             f"{''.join(pages_context)}\n"
