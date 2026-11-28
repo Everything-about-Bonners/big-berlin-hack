@@ -1,4 +1,5 @@
 # Status
+- Sat 17:13 #213 #206: Fix potential file inclusion in dispatcher.py
 - Sat 17:07 #192 #175: Update Gemini understand() prompt to strictly refuse unrelated topics
 - Sat 17:06 #182 #137 Animate the checklist journey
 - Sat 17:03 #196 Bigger BureauCat logo and favicon
