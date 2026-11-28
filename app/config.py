@@ -31,6 +31,10 @@ class MissingKey(RuntimeError):
         self.var = var
 
 
+class IntegrationError(RuntimeError):
+    """A partner API call failed (HTTP error, timeout, bad response). Mapped to HTTP 502."""
+
+
 def require(var: str, partner: str, implemented: bool = True) -> str | None:
     """Return the key, None if stubs are allowed, or raise MissingKey naming the variable.
     Not-yet-implemented integrations never raise: they are always the labelled stub."""

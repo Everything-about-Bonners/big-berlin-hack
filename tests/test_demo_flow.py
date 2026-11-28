@@ -100,8 +100,16 @@ def test_missing_key_fails_loudly_when_stubs_disabled(client, monkeypatch):
 
 
 def test_stubs_off_does_not_break_unimplemented_integrations(client, monkeypatch):
+    # Tavily is implemented (#20), so it gets a key and a canned live answer; Gemini and
+    # ClickHouse are not implemented yet and must stay stubs even with stubs disabled.
+    from app.integrations import stub_data, tavily
+
     monkeypatch.setenv("AMTSHELFER_ALLOW_STUBS", "0")
-    for var in ("GEMINI_API_KEY", "TAVILY_API_KEY", "CLICKHOUSE_HOST"):
+    monkeypatch.setenv("TAVILY_API_KEY", "test-key")
+    monkeypatch.setattr(tavily, "_live_search", lambda *a, **k: [
+        tavily.Page(as_of="2026-11-28", **p) for p in stub_data.OFFICIAL_PAGES])
+    monkeypatch.setattr(tavily, "_cache", {})
+    for var in ("GEMINI_API_KEY", "CLICKHOUSE_HOST"):
         monkeypatch.delenv(var, raising=False)
     assert client.post("/api/ask", json={"message": "I moved to Berlin"}).status_code == 200
 
