@@ -72,6 +72,9 @@ def _live_search(key: str, query: str, max_results: int, client: httpx.Client | 
     return pages[:max_results]
 
 
+MIN_OFFICIAL = 3   # fewer official pages than this -> also search the open web
+
+
 def search_official(query: str, max_results: int = 5, client: httpx.Client | None = None,
                     domains: list[str] | None = None) -> list[Page]:
     """Return official pages for the query. Every page carries the date it was fetched (as_of)."""
@@ -81,19 +84,22 @@ def search_official(query: str, max_results: int = 5, client: httpx.Client | Non
         return _stub_pages(max_results)
 
     if domains is not None:
-        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)]
-        if not domains:
-            return []
+        domains = [d for d in domains if any(d == od or d.endswith("." + od) for od in OFFICIAL_DOMAINS)] or None
 
     cache_key = (query, max_results, date.today().isoformat(), tuple(domains or ()))
     if cache_key in _cache:
         return _cache[cache_key]
 
     try:
-        pages = _live_search(key, query, max_results, client, domains)
-        pages = [p for p in pages if is_official(p.url)]
+        # Official (government) pages first; the open web only fills gaps, labelled as unofficial in the UI.
+        pages = [p for p in _live_search(key, query, max_results, client, domains or OFFICIAL_DOMAINS)
+                 if is_official(p.url)]
+        if len(pages) < MIN_OFFICIAL:
+            seen = {p.url for p in pages}
+            extra = [p for p in _live_search(key, query, max_results, client, None) if p.url not in seen]
+            pages = (pages + extra)[:max_results]
         if not pages:
-            raise IntegrationError("Tavily returned no results on the official domains")
+            raise IntegrationError("Tavily returned no results")
     except IntegrationError as e:
         if not allow_stubs():
             raise

@@ -1,4 +1,3 @@
-from unittest.mock import MagicMock
 
 from app.agent import CITY_DOMAINS, city_domains
 from app.domains import DEFAULT_OFFICIAL_DOMAINS, OFFICIAL_DOMAINS, get_official_domains
@@ -63,12 +62,21 @@ def test_city_domains_scoping():
         assert all(d in OFFICIAL_DOMAINS for d in city_domains(city))
 
 
-def test_tavily_drops_unauthorized_domains(monkeypatch):
+def test_tavily_never_narrows_to_unauthorized_domains(monkeypatch):
+    import json as _json
+
+    import httpx
+
     monkeypatch.setenv("TAVILY_API_KEY", "test-key")
     tavily._cache.clear()
+    sent = []
 
-    # If only unauthorized domains are requested, Tavily returns [] and makes no API call
-    mock_client = MagicMock()
-    res = tavily.search_official("query", client=mock_client, domains=["malicious-scam.com", "fake.gov"])
-    assert res == []
-    mock_client.post.assert_not_called()
+    def handler(request):
+        sent.append(_json.loads(request.content).get("include_domains"))
+        return httpx.Response(200, json={"results": [{"title": "t", "url": "https://berlin.de/x", "content": "c"}]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    tavily.search_official("query", client=client, domains=["malicious-scam.com", "fake.gov"])
+    # Unauthorized narrowing is ignored: the official search uses the allowlist, the gap-filler is the open web.
+    assert sent[0] and "malicious-scam.com" not in sent[0]
+    assert all(d is None or "fake.gov" not in d for d in sent)

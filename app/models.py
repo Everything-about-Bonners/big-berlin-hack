@@ -10,6 +10,7 @@ class Source(BaseModel):
     title: str
     url: str
     as_of: str = Field(description="ISO date the page was fetched/checked, e.g. 2026-11-28")
+    official: bool = Field(default=True, description="False for non-government sources (shown with a label)")
 
 
 class ChecklistItem(BaseModel):

@@ -78,6 +78,7 @@ function renderJourneyNodes(items, startIndex = 0) {
       item.sources.forEach((s) => {
         const chip = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
         chip.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) chip.append(el("span", { class: "source-date" }, " · not an official site"));
         src.append(chip);
       });
       content.append(src);

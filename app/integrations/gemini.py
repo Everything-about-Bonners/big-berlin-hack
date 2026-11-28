@@ -11,6 +11,7 @@ import httpx
 from fastapi import HTTPException
 
 from app.config import TIMEOUT_S, key_mode, require
+from app.domains import is_official
 from app.forms import load_schema
 from app.integrations import stub_data
 from app.integrations.tavily import Page
@@ -32,6 +33,10 @@ def _get_amtshelfer_rules() -> str:
         from app.log import log_structured
         log_structured("warn", 200, f"Failed to read amtshelfer.md: {e}", "gemini")
         return ""
+
+
+def _src(p: Page) -> Source:
+    return Source(title=p.title, url=p.url, as_of=p.as_of, official=is_official(p.url))
 
 
 def mode() -> str:
@@ -107,11 +112,12 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             },
             "systemInstruction": {
                 "parts": [{"text": "Extract the situation details from the user's message. "
-                                   "The ONLY allowed topics are: Anmeldung, Kindergeld, Kinderzuschlag, "
-                                   "Elterngeld, Wohngeld, Grundsicherungsgeld, Gewerbeanmeldung, Tax, "
-                                   "Rundfunkbeitrag, Residence permit, BAföG. "
-                                   "If the user asks about ANY random topic not on this list, "
-                                   "you must classify the service as 'out_of_scope'. "
+                                   "In scope is ANY German bureaucracy or official procedure, "
+                                   "for example Anmeldung, Kindergeld, "
+                                   "Kinderzuschlag, Elterngeld, Wohngeld, Grundsicherungsgeld, Gewerbeanmeldung, tax, "
+                                   "Rundfunkbeitrag, residence permit, BAföG, bank account, health insurance, "
+                                   "driving licence. Use 'out_of_scope' ONLY for topics that are not bureaucracy "
+                                   "(recipes, jokes, trivia, coding, homework). "
                                    "service is what the user wants to get done: 'anmeldung' = register an address, "
                                    "'bank_account' = open a bank account, 'kindergeld' = child benefit "
                                    "(e.g. newborns, twins, kids), "
@@ -162,7 +168,7 @@ def _cite(pages: list[Page], marker: str) -> Source | None:
     checked = [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES]
     for p in [*pages, *checked]:
         if marker in p.url:
-            return Source(title=p.title, url=p.url, as_of=p.as_of)
+            return _src(p)
     return None
 
 
@@ -260,7 +266,7 @@ def write_checklist(situation: Situation, pages: list[Page],
             data = None       # Gemini unavailable: use the deterministic sourced checklist below
         if data is not None:
         
-            by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
+            by_url = {p.url: _src(p) for p in pages}
         
             checklist = []
             for item_data in data.get("items", []):
@@ -319,7 +325,7 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
                                    due_label="within 14 days", sources=[reg]))
     for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
-                                   due_label="next", sources=[Source(title=p.title, url=p.url, as_of=p.as_of)]))
+                                   due_label="next", sources=[_src(p)]))
     goal = situation.topic or situation.service.replace("_", " ")
     return (f"Here is what official sources say about: {goal}. Each step links to its source."), items
 
@@ -385,7 +391,7 @@ def answer_followup(
         
         data = _call_gemini(key, payload, budget=timeout)
         
-        by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
+        by_url = {p.url: _src(p) for p in pages}
         sources = []
         for url in data.get("source_urls", []):
             if url in by_url:

@@ -53,8 +53,9 @@ def test_live_results_are_cached():
 
     client = mock_client(handler)
     tavily.search_official("q", client=client)
+    first = len(calls)          # 1 official search, plus 1 open-web search when official pages are too few
     tavily.search_official("q", client=client)
-    assert len(calls) == 1
+    assert len(calls) == first
 
 
 @pytest.mark.parametrize("response", [
