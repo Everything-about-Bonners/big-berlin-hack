@@ -1,4 +1,5 @@
 # Status
+- Sat 23:37 #505 #502: Fix CSP violation (Google Fonts) in privacy.html and terms.html
 - Sat 23:37 #506 #504: Fix typo in chat widget bubble
 - Sat 23:37 #433 QA fix: Graceful degradation for ClickHouse failures
 - Sat 23:25 #499 Make follow-up chat closable
