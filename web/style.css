@@ -282,3 +282,11 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   display: inline-block;
   flex-shrink: 0;
 }
+
+/* Official form library documents (forms: real government PDFs) */
+.official-docs { display: grid; gap: .75rem; margin-top: 1rem; }
+.official-doc { display: flex; gap: .75rem; align-items: flex-start; padding: .6rem; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.official-doc img { width: 90px; height: auto; border: 1px solid #ccc; flex-shrink: 0; }
+.official-doc-info { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
+.official-source { color: #1a5e2a; font-size: .85rem; }
+.official-doc-info button { align-self: flex-start; margin-top: .3rem; }

@@ -49,6 +49,24 @@ We integrated multiple partner technologies, each doing real, essential work in 
 
 *(Stretch Goal)* **Gradium**: voice input (STT) for the situation and read-aloud (TTS) for the checklist (`app/integrations/gradium.py`; stub, not live yet).
 
+## 📄 Official form library: add a city form
+The app fills the **real** government PDFs in `app/forms/library/` (Berlin, Dortmund, Karlsruhe, Frankfurt,
+Hamburg, Bonn, Köln). To add one (needs `pip install -r requirements-dev.txt`):
+1. **Drop** the official PDF, unmodified, as `app/forms/library/<city_key>/<service>/form.pdf`
+   (`city_key` = lower-case ASCII, e.g. `muenchen`; service = `anmeldung|wohnungsgeber|beiblatt|abmeldung`).
+2. **Meta**: write `meta.json` like the others (source URL on the city's site, `stand` printed on the form,
+   `sha256sum form.pdf`, pages, `kind`, `encrypted`).
+3. **Scan**: `python scripts/forms/scan.py app/forms/library/<city>/<service>/form.pdf` → `fields.json`
+   (flat PDF: printed text boxes for overlay placement).
+4. **Propose**: `python scripts/forms/render_review.py <form dir> /tmp/rev` then
+   `GEMINI_API_KEY=... python scripts/forms/propose_mapping.py <form dir> --images /tmp/rev`
+   → `mapping.proposed.json` (git-ignored).
+5. **Review**: check every rule against the tooltips/rects and the numbered page images; write the final
+   `mapping.json` (or `overlay.json` for a flat PDF). Never map ID numbers, religion, signature or office fields.
+   Run `python scripts/forms/thumbnail.py <form dir>`.
+6. **Test**: add the form's expected values to `tests/test_forms_library.py`, run `./scripts/check.sh`, and eyeball
+   the fill with `render_review.py <form dir> /tmp/out --filled filled.pdf`.
+
 ## 🚀 Run Locally
 
 ```bash

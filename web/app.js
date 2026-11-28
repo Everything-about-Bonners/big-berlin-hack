@@ -231,6 +231,48 @@ function protectDownloadBtn(id) {
   });
 }
 
+// Official library forms: one card per document (main form, landlord confirmation, ...) with its source and version.
+async function downloadPdf(url, filename, btn) {
+  const original = btn.textContent;
+  btn.textContent = "Downloading..."; btn.disabled = true;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const headers = state.token ? { Authorization: `Bearer ${state.token}` } : {};
+    const res = await fetch(url, { headers, signal: ctrl.signal });
+    if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+    const objUrl = URL.createObjectURL(await res.blob());
+    const a = el("a", { href: objUrl, download: filename });
+    document.body.append(a); a.click(); a.remove();
+    URL.revokeObjectURL(objUrl);
+  } catch (e) { showError(e.message, btn.closest(".card")); } finally {
+    clearTimeout(timer); btn.textContent = original; btn.disabled = false;
+  }
+}
+
+function renderOfficialDocs(containerId, legacyBtnId, docs) {
+  const box = $(containerId);
+  if (!box) return;
+  docs = docs || [];
+  box.replaceChildren(...docs.map((d) => {
+    const card = el("div", { class: "official-doc" });
+    const img = el("img", { src: d.thumbnail_url, alt: `First page of ${d.title_de}`, loading: "lazy", width: "90" });
+    const info = el("div", { class: "official-doc-info" });
+    info.append(el("strong", {}, d.title_de),
+      el("div", { class: "hint" }, d.audience === "landlord" ? `${d.title} · for your landlord to check and sign` : d.title),
+      el("div", { class: "official-source" }, d.label));
+    const src = el("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "original");
+    info.append(src);
+    const btn = el("button", { type: "button", class: "btn-secondary" }, "Download filled PDF");
+    btn.addEventListener("click", () => downloadPdf(d.pdf_url, `${d.form_id}-${state.caseId}.pdf`, btn));
+    info.append(btn);
+    card.append(img, info);
+    return card;
+  }));
+  const legacy = $(legacyBtnId);
+  if (legacy) legacy.parentElement.classList.toggle("hidden", docs.length > 0);
+}
+
 function protectPdfLink(id) {
   const link = $(id);
   if (!link) return;
@@ -463,6 +505,7 @@ if ($("ask-form")) {
         return tr;
       }));
       $("pdf-link").href = p.pdf_url;
+      renderOfficialDocs("official-docs", "official-pdf-btn", p.documents);
       loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the preview
       $("appt-link").href = p.appointment_url;
       $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
@@ -624,6 +667,7 @@ if ($("case-app")) {
         return tr;
       }));
       $("case-pdf-link").href = c.preview.pdf_url;
+      renderOfficialDocs("case-official-docs", "case-official-pdf-btn", c.preview.documents);
       $("case-appt-link").href = c.preview.appointment_url;
       
       if (!state.schema) {
@@ -726,6 +770,7 @@ $("start-over-btn")?.addEventListener("click", () => {
 
   // Reset preview step
   if ($("preview")) $("preview").replaceChildren();
+  if ($("official-docs")) $("official-docs").replaceChildren();
   if ($("pdf-link")) $("pdf-link").removeAttribute("href");
   if ($("appt-link")) $("appt-link").removeAttribute("href");
   if ($("next-steps")) $("next-steps").replaceChildren();

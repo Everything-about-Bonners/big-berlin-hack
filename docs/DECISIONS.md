@@ -167,3 +167,26 @@ Rejected: switching the Caddy upstream by rewriting the Caddyfile on every deplo
 Measured with a load test against a test Caddy during a deploy: 0 failed health checks out of ~1,400 and
 0 failed streamed answers caused by the switch.
 
+## 2026-11-28 — Official form library: real government PDFs, originals untouched, sensitive fields blank (forms)
+- The app fills the real official PDFs (`app/forms/library/`, 11 forms from berlin.de, dortmund.de, karlsruhe.de,
+  frankfurt.de, hamburg.de, bonn.de, stadt-koeln.de) instead of generated forms. The generated Berlin template and
+  `berlin_anmeldung.json` are gone; `berlin-anmeldung` keeps its id and its field keys.
+- Originals are byte-identical to the download (sha256 in `meta.json`, verified before every fill; mismatch = 503,
+  never a fill of a modified file). Fill output is a new, still-editable PDF (AcroForm kept, `NeedAppearances` set,
+  not flattened; encrypted originals are written out unencrypted so any viewer can edit them). Display-only tweaks
+  (smaller font / multiline for too-small official fields) are applied to the output, never to the original.
+- Sensitive canonical fields (`id_number`, `religion`, `p2_religion`) are never pre-filled into any PDF and never
+  sent to the LLM; the user writes them by hand. The signature and "Ort, Datum" fields stay blank.
+- Mappings: Gemini proposed them once offline (`scripts/forms/propose_mapping.py`, with numbered page images); every
+  rule was then reviewed by hand against field rects/tooltips and rendered fills. Only reviewed `mapping.json` is
+  committed; `mapping.proposed.json` is git-ignored.
+- Flat PDFs (Bonn, Köln) get a text overlay drawn with fpdf2 (already a dependency) instead of adding reportlab.
+- Cities without their own registration form never get another city's form: Bonn/Köln get their landlord
+  confirmation, Hamburg its multi-flat Beiblatt, each with a note to pick up the registration form at the Bürgeramt;
+  other cities (e.g. München) get that note plus the city's official domain. This replaces the #123 notice
+  "Only the Berlin form is supported yet". The landlord confirmation of the same city is offered as a second
+  document ("for your landlord"); the Beiblatt when a previous flat is kept.
+- `cryptography` added to requirements: pypdf needs it to open the AES-encrypted Frankfurt and Hamburg forms.
+- Provenance: 9 files re-downloaded from the official URL on 2026-11-28 with identical sha256. Frankfurt's host
+  answered 403 to automated downloads (not re-verified); Köln offers only an online form, our PDF is a print of it
+  (`source_verified: false` in both meta.json files).

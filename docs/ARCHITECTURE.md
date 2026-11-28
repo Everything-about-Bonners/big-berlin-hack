@@ -24,7 +24,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Vonage | `app/integrations/vonage.py` | lane:core | Verify v2 plus Messages SMS. Never log phone numbers |
 | ClickHouse | `app/integrations/clickhouse.py` | lane:core | Tables `cases` and `reminders`; in-memory stub |
 | Reminder worker | `app/reminders.py` (new) | lane:core | Background loop: due reminders → Vonage SMS |
-| Form library | `app/forms/` (`*.json` schemas, `preview.py`) | lane:core | `berlin_anmeldung.json` = field structure of the official form |
+| Form library | `app/forms/` (`library/`, `schemas/`, `filler.py`, `preview.py`) | lane:core | real official city PDFs, filled from one canonical schema per service (see "Form library") |
 | Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify |
 | Frontend | `web/` (`index.html`, `app.js`, `style.css`, new pages) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
@@ -119,12 +119,26 @@ Response (`FormPreview`):
   "missing": ["birth_date"],
   "pdf_url": "/api/cases/<id>/pdf",
   "appointment_url": "https://service.berlin.de/terminvereinbarung/",
-  "next_steps": [ { "title": "...", "detail": "...", "url": "..." | null, "source": { ...Source } | null } ] }
+  "next_steps": [ { "title": "...", "detail": "...", "url": "..." | null, "source": { ...Source } | null } ],
+  "documents": [ { "form_id": "berlin-wohnungsgeber", "title": "Landlord confirmation (Berlin)",
+                   "title_de": "Wohnungsgeberbestätigung", "audience": "you|landlord",
+                   "pdf_url": "/api/cases/<id>/pdf?doc=berlin-wohnungsgeber", "source_url": "https://www.berlin.de/...",
+                   "source_domain": "berlin.de", "stand": "2016-11-02" | null,
+                   "label": "Official form from berlin.de, version 2016-11-02",
+                   "thumbnail_url": "/api/forms/berlin-wohnungsgeber/thumbnail.png" } ] }
 ```
+`documents` (additive, default `[]`): the official PDFs of the case, main form first; empty for the federal demo
+forms (`kg1`, `wohngeld`). `appointment_url` is the Berlin booking page for Berlin, else the city's official portal.
 
-### `GET /api/cases/{case_id}/pdf`
+### `GET /api/cases/{case_id}/pdf[?doc=<form_id>]`
 - Header `Authorization: Bearer <token>` is required once a phone is bound to the case. Returns 401 without a valid token.
-Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive values are masked.
+- Library forms: the **real official PDF**, filled (still an editable AcroForm; flat forms get a text overlay).
+  Sensitive fields (`id_number`, `religion`) and the signature are always blank. `doc` selects another document from
+  `documents` (404 if it is not one of the case's documents). 503 if the shipped original fails its sha256 check.
+- `kg1` / `wohngeld`: a generated copy stamped "DEMO COPY – NOT FOR SUBMISSION".
+
+### `GET /api/forms/{form_id}/thumbnail.png`
+Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-library forms.
 
 ### `POST /api/verify/start` and `POST /api/verify/check`: demo step 6 (Vonage 2FA)
 - Start, request: `{ "case_id": "...", "phone": "+49..." }`. Response: `{ "request_id": "...", "mode": "live|stub (...)" }`
@@ -172,9 +186,33 @@ Returns `application/pdf`, stamped "DEMO COPY – NOT FOR SUBMISSION". Sensitive
 
 Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = True` once live code exists.
 
+## Form library (official PDFs)
+`app/forms/library/<city_key>/<slug>/` holds one official form each (11 forms, 7 cities):
+- `form.pdf`: the original government download, **byte-identical** (sha256 in `meta.json`, checked before every fill).
+- `meta.json`: `form_id` (`<city_key>-<service>`, e.g. `dortmund-anmeldung`; Berlin keeps `berlin-anmeldung`),
+  `city`, `city_key`, `service` (`anmeldung|wohnungsgeber|beiblatt|abmeldung`), `title_de`, `title_en`, `source_url`,
+  `source_verified`, `stand` (version printed on the form, or null + `stand_note`), `sha256`, `pages`,
+  `kind` (`acroform|flat`), `encrypted` (Frankfurt, Hamburg: AES, empty user password), optional `thumbnail_page`.
+- `mapping.json` (acroform): reviewed rules `{pdf, value: "{template|transform}", when: {key: [values]}, export,
+  font_size, multiline}`. `overlay.json` (flat: Bonn, Köln): `{page, x, y, size, max_width, value | mark, when}` in
+  PDF points (origin bottom-left, y = baseline). `thumb.png`: page preview. `fields.json`: scan output (build only).
+
+Canonical schemas: `app/forms/schemas/fields.json` (one definition per key, `sensitive` flags, person keys:
+`persons[0]` = unprefixed keys, `persons[1]` = `p2_*`) and one file per service listing its keys and required flags.
+`GET /api/forms/<library form_id>` returns the service schema, so the UI asks each canonical field once and any
+city's form is filled from the same answers. `app/forms/filler.py` drops sensitive keys before any rule runs,
+decrypts, fills (DD.MM.YYYY dates, checkbox export values read from the PDF, radio exports, comb digits), sets
+`NeedAppearances` and never flattens. Selection: `forms.determine_form_id(city, service, text)` (city names
+normalised: München/Munich → `muenchen`, Köln/Cologne → `koeln`): the city's Anmeldung; else its
+Wohnungsgeberbestätigung (Bonn, Köln) or Beiblatt (Hamburg) plus a note to get the registration form at the
+Bürgeramt; else `not-supported` with that note and the city's official domain. `forms.documents_for` adds the
+landlord confirmation ("for your landlord") and, when a previous flat is kept, the Beiblatt.
+Build tools (`scripts/forms/`, not shipped): `scan.py`, `render_review.py`, `propose_mapping.py` (Gemini, once,
+offline), `thumbnail.py`. See README "Add a city form".
+
 ## Privacy rules (enforced in code and tests)
 1. Form fields with `sensitive: true` (`id_number`, `religion`, and later tax ID and IBAN) are
-   rejected by `/form`. They are accepted only by `/secure-fields` with a Verify token, and they are
+   rejected by `/form` and are never written into any official PDF (the user writes them by hand). They are accepted only by `/secure-fields` with a Verify token, and they are
    never passed to `gemini.*`.
 2. Phone numbers and sensitive values are never logged.
 3. Validation errors (422) never echo submitted values. `MissingKey` becomes 503 everywhere.
