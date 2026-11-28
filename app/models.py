@@ -39,6 +39,11 @@ class AskRequest(BaseModel):
     move_in_date: str | None = Field(None, description="optional ISO date if the UI already knows it")
 
 
+class SearchTransparency(BaseModel):
+    query: str
+    pages: list[Source]
+
+
 class AskResponse(BaseModel):
     case_id: str
     situation: Situation
@@ -46,6 +51,7 @@ class AskResponse(BaseModel):
     checklist: list[ChecklistItem]
     form_id: str | None = None
     mode: dict[str, str] = Field(description='per integration: "live" or "stub (...)"')
+    search_transparency: list[SearchTransparency] | None = None
 
 
 class FollowUpRequest(BaseModel):

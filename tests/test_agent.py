@@ -20,7 +20,7 @@ from app.agent import (
 from app.config import MissingKey
 from app.integrations import stub_data
 from app.integrations.tavily import Page
-from app.models import AskRequest, ChecklistItem, Situation, Source
+from app.models import AskRequest, ChecklistItem, SearchTransparency, Situation, Source
 
 
 def test_dedupe_sources_normalises_and_deduplicates():
@@ -528,3 +528,50 @@ def test_ask_filters_mixed_state_pages(mock_get_city_documents, mock_clickhouse,
     assert "https://schwedt.eu/wohngeld" not in urls
     assert "https://service.berlin.de/wohngeld" in urls
     assert "https://bmfsfj.de/wohngeld" in urls
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_search_transparency_populated_and_cached(
+    mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily
+):
+    clear_cache()
+    mock_get_city_documents.return_value = None
+    mock_clickhouse.mode.return_value = "stub"
+    mock_clickhouse.create_case.return_value = "case_st_123"
+
+    url = "https://service.berlin.de/dienstleistung/120686/"
+    page_berlin = Page(title="Anmeldung Berlin", url=url, content="", as_of="2026-11-28")
+    mock_gemini.understand.return_value = Situation(service="anmeldung", from_city="Bonn", to_city="Berlin", people=1)
+    mock_gemini.mode.return_value = "live"
+    mock_gemini.MAX_PAGES = 4
+    mock_gemini.write_checklist.return_value = ("Checklist summary", [
+        ChecklistItem(
+            id="reg", title="Register", detail="...", due=None, due_label="none",
+            sources=[Source(title="Anmeldung Berlin", url=url, as_of="2026-11-28")]
+        )
+    ])
+    mock_tavily.mode.return_value = "live"
+    mock_tavily.search_official.return_value = [page_berlin]
+
+    req = AskRequest(message="I moved to Berlin. How do I register?")
+    resp = ask(req)
+
+    assert resp.search_transparency is not None
+    assert len(resp.search_transparency) >= 1
+    st = resp.search_transparency[0]
+    assert isinstance(st, SearchTransparency)
+    assert "Anmeldung" in st.query or "Berlin" in st.query
+    assert len(st.pages) == 1
+    assert st.pages[0].url == "https://service.berlin.de/dienstleistung/120686/"
+
+    # Second call should be served from cache and preserve search_transparency
+    cached_resp = ask(req)
+    assert cached_resp.mode["gemini"] == "cached"
+    assert cached_resp.search_transparency is not None
+    assert len(cached_resp.search_transparency) == len(resp.search_transparency)
+    assert cached_resp.search_transparency[0].query == st.query
+    assert cached_resp.search_transparency[0].pages[0].url == st.pages[0].url
+
