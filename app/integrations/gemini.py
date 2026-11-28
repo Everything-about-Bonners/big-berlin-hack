@@ -390,6 +390,8 @@ _CHECKLIST_RULES = (
     "Other items should have short intuitive ids like 'landlord' or 'bring'. "
     "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
     "For Wohngeld, say she may be eligible, never name an amount. "
+    "For Rundfunkbeitrag, explain that it is paid per household. "
+    "If a flatmate already pays, you do not need to pay separately. "
     "The summary must fit anyone in the same situation (service, city, number of people): do not repeat "
     "dates, names or the city the user moved from.\n\n"
 )
@@ -556,6 +558,14 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
                                    due_label="next", sources=[_src(p)]))
     goal = situation.topic or situation.service.replace("_", " ")
+    topic_str = f"{situation.topic or ''} {situation.service or ''}".lower()
+    if any(k in topic_str for k in ("rundfunk", "tv tax", "beitrag", "broadcast")):
+        return (
+            "The Rundfunkbeitrag (broadcast fee) is paid per household (Wohnung), not per person. "
+            "If a flatmate in your shared flat (WG) already pays it for the residence, "
+            "you do not need to pay separately. "
+            f"Here is what official sources say about: {goal}. Each step links to its source."
+        ), items
     return (f"Here is what official sources say about: {goal}. Each step links to its source."), items
 
 
