@@ -21,7 +21,7 @@ def test_health_reports_modes(client, monkeypatch):
 
     r = client.get("/api/health").json()
     assert r["status"] == "ok"
-    assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage"}
+    assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage", "gradium"}
     assert r["gemini_model"] == gemini.MODEL
 
     assert r["config"]["app_secret"] == "random (APP_SECRET missing)"
