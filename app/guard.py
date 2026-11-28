@@ -11,7 +11,12 @@ is limited per X-Loadtest-Client value instead of per IP (each simulated user co
 Client IP: Caddy is the only way in (the port is bound to 127.0.0.1) and it sets X-Forwarded-For to the real
 remote address, so the last X-Forwarded-For entry is trusted when the direct peer is a private address.
 Requests from inside (private address, with or without X-Forwarded-For: deploy smoke test, health checks,
-tools on the VM) are not limited."""
+tools on the VM) are not limited.
+
+Other endpoints that cost money or protect an account get their own per-IP buckets (EXTRA_LIMITS: SMS codes,
+code checks, follow-up answers, clarify, voice; env RATE_LIMIT_<BUCKET>_PER_MIN / _PER_DAY override), and every
+POST under /api has a body cap (16 KB for questions, 10 MB for voice recordings, API_MAX_BODY_BYTES for the rest),
+so no endpoint buffers an unbounded upload."""
 
 import hmac
 import ipaddress
@@ -24,6 +29,34 @@ from app import live_config, metrics, store
 
 GUARDED_PATHS = ("/api/ask", "/api/ask/stream")
 MAX_BODY = int(os.environ.get("ASK_MAX_BODY_BYTES", str(16 * 1024)))
+API_MAX_BODY = int(os.environ.get("API_MAX_BODY_BYTES", str(128 * 1024)))
+STT_MAX_BODY = 10 * 1024 * 1024 + 64 * 1024   # app/api.py voice_stt allows 10 MB of audio
+
+# (path pattern, bucket, default per minute, default per day) for POST requests, per client IP.
+EXTRA_LIMITS = (
+    (re.compile(r"^/api/verify/start$"), "sms", 5, 30),             # every call sends an SMS (cost, SMS pumping)
+    (re.compile(r"^/api/verify/check$"), "code", 15, 150),          # code guessing
+    (re.compile(r"^/api/cases/[^/]+/followup$"), "followup", 20, 300),   # Gemini + Tavily per call
+    (re.compile(r"^/api/clarify$"), "clarify", 30, 300),            # Gemini per call
+    (re.compile(r"^/api/voice/(stt|tts)$"), "voice", 20, 300),      # Gradium per call
+)
+
+
+def _extra_bucket(path: str) -> tuple[str, int, int] | None:
+    for pattern, bucket, per_min, per_day in EXTRA_LIMITS:
+        if pattern.match(path):
+            env = f"RATE_LIMIT_{bucket.upper()}"
+            return (bucket, int(os.environ.get(f"{env}_PER_MIN", per_min)),
+                    int(os.environ.get(f"{env}_PER_DAY", per_day)))
+    return None
+
+
+def _max_body(path: str) -> int:
+    if path in GUARDED_PATHS:
+        return MAX_BODY
+    if path == "/api/voice/stt":
+        return STT_MAX_BODY
+    return API_MAX_BODY
 
 
 def _limits() -> tuple[int, int]:
@@ -75,12 +108,14 @@ def check_global(now: float | None = None) -> int | None:
     return None
 
 
-def check_rate(ip: str, now: float | None = None) -> int | None:
-    """Count one request for ip. Returns None if allowed, else the seconds to wait (Retry-After)."""
+def check_rate(ip: str, now: float | None = None, bucket: str | None = None,
+               limits: tuple[int, int] | None = None) -> int | None:
+    """Count one request for ip (in `bucket`, default: questions). None if allowed, else Retry-After seconds."""
     now = now or time.time()
-    per_min, per_day = _limits()
+    per_min, per_day = limits or _limits()
     minute, day = int(now // 60), int(now // 86400)
-    kmin, kday = f"rl:{ip}:m:{minute}", f"rl:{ip}:d:{day}"
+    prefix = f"rl:{ip}" if bucket is None else f"rl:{bucket}:{ip}"
+    kmin, kday = f"{prefix}:m:{minute}", f"{prefix}:d:{day}"
     if store.count(kday) >= per_day:
         return int(86400 - now % 86400) + 1
     # incr first, then compare: with Redis this is atomic, so parallel requests cannot all slip through
@@ -107,16 +142,29 @@ class AskGuard:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"] not in GUARDED_PATHS:
+        if scope["type"] != "http" or scope["method"] != "POST" or not scope["path"].startswith("/api/"):
             return await self.app(scope, receive, send)
+        path = scope["path"]
+        max_body = _max_body(path)
 
         length = next((v for k, v in scope.get("headers") or [] if k == b"content-length"), None)
-        if length is not None and length.isdigit() and int(length) > MAX_BODY:
+        if length is not None and length.isdigit() and int(length) > max_body:
             return await _send_json(send, 413, {"detail": "Your message is too long. Please keep it shorter "
                                                           "(a few sentences are enough)."})
 
         ip = loadtest_client(scope) or client_ip(scope)
-        if ip and os.environ.get("RATE_LIMIT_ENABLED", "1") != "0":
+        limited = ip and os.environ.get("RATE_LIMIT_ENABLED", "1") != "0"
+        extra = _extra_bucket(path) if limited else None
+        if extra:
+            bucket, per_min, per_day = extra
+            wait = check_rate(ip, bucket=bucket, limits=(per_min, per_day))
+            if wait is not None:
+                metrics.inc("bbh_rate_limited_total", scope=bucket)
+                return await _send_json(
+                    send, 429, {"detail": f"Too many requests in a short time. Please wait "
+                                          f"{'a minute' if wait <= 61 else 'until tomorrow'} and try again."},
+                    headers=[(b"retry-after", str(wait).encode())])
+        if limited and path in GUARDED_PATHS:
             wait = check_global()
             if wait is not None:
                 metrics.inc("bbh_rate_limited_total", scope="global")
@@ -142,7 +190,7 @@ class AskGuard:
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
-                if received > MAX_BODY:
+                if received > max_body:
                     raise BodyTooLarge()
             return message
 

@@ -1,7 +1,7 @@
 """API contract models. These mirror docs/ARCHITECTURE.md "Contracts".
 Changing a model = contract change = its own PR reviewed by core + experience."""
 
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -95,8 +95,12 @@ class FormSchema(BaseModel):
     fields: list[FormField]
 
 
+FieldValues = Annotated[dict[Annotated[str, Field(max_length=80)], Annotated[str, Field(max_length=500)]],
+                        Field(max_length=200)]   # bounded: values end up in ClickHouse and in the PDF
+
+
 class FormSubmit(BaseModel):
-    fields: dict[str, str]
+    fields: FieldValues
 
 
 FieldStatus = Literal["filled", "missing", "secure_link", "signature"]
@@ -143,11 +147,15 @@ class FormPreview(BaseModel):
                                               description="official PDFs to download; empty for demo forms")
 
 
+CASE_ID = r"^[A-Za-z0-9_-]{1,64}$"
+
+
 class VerifyStart(BaseModel):
-    case_id: str
+    case_id: str = Field(pattern=CASE_ID)
     username: str | None = Field(default=None, min_length=3, max_length=50)
-    password: str | None = Field(default=None, min_length=8)
-    phone: str = Field(min_length=6, max_length=20, description="E.164, e.g. +4915112345678")
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    phone: str = Field(min_length=6, max_length=20, pattern=r"^\+?[0-9 ()/.-]{6,20}$",
+                       description="E.164, e.g. +4915112345678")
 
     @model_validator(mode="after")
     def validate_credentials(self) -> Self:
@@ -162,7 +170,7 @@ class VerifyStartResponse(BaseModel):
 
 
 class VerifyCheck(BaseModel):
-    request_id: str
+    request_id: str = Field(pattern=r"^[A-Za-z0-9-]{1,64}$")   # Vonage UUID or stub-<hex>; goes into a Vonage URL
     code: str = Field(min_length=4, max_length=10)
 
 
@@ -172,7 +180,7 @@ class VerifyCheckResponse(BaseModel):
 
 
 class SecureFields(BaseModel):
-    fields: dict[str, str]
+    fields: FieldValues
 
 
 class Reminder(BaseModel):
@@ -213,7 +221,7 @@ class HealthResponse(BaseModel):
 
 
 class VoiceTTSRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=20000)   # gradium.tts reads the first MAX_TTS_CHARS
     language: str | None = None  # e.g. "de", "en"; guessed from the text when missing
 
 
