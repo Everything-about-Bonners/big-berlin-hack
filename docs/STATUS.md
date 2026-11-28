@@ -1,4 +1,5 @@
 # Status
+- Sat 18:23 #282 #273: Proof: Add e2e test for Gradium voice stretch goal
 - Sat 18:23 #280 #276: Experience Polish: Add loading state to follow-up Q&A on the case page
 - Sat 18:22 #278 #277: Experience Polish: Add preset prompt pills above the chat input for live demo
 - Sat 18:18 #257 #240: Optimize Gemini model response time
