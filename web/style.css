@@ -122,6 +122,24 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 .btn-secondary:hover {
     background: #cbd5e1;
 }
+
+/* Preset Pills */
+.preset-pill {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.preset-pill:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
 /* Split View for Preview */
 .split-view { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .pane-table { flex: 1; min-width: 300px; }
