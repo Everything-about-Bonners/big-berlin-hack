@@ -27,6 +27,7 @@
 - (now) #144 Display the anonymised funnel metrics from ClickHouse on the dispatcher (brain) dashboard and team inbox.
 - (now) Rebrand: app is now BureauCat, with the cat logo + wordmark in the header and the icon as favicon.
 - (now) #110 Situation model and gemini.understand stub updated to support kindergeld and wohngeld, and extract cities correctly.
+- (now) #108 /api/ask timeout budget is now bounded below the 30s UI timeout, falling back correctly if Gemini hangs.
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.

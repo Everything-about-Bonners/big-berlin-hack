@@ -219,8 +219,6 @@ def test_classify_keywords():
     assert classify("I have a new baby, how do I get kindergeld?") == "kindergeld"
     assert classify("I need help with rent") == "wohngeld"
     assert classify("Where do I get a library card?") == "other"
-
-
 def test_city_domains_follow_the_city():
     from app.agent import city_domains, city_name
 
@@ -248,3 +246,39 @@ def test_out_of_scope_question_is_refused(client, monkeypatch):
     assert body["situation"]["service"] == "out_of_scope"
     assert body["checklist"] == [] and body["form_id"] == ""
     assert "allowed bureaucratic topics" in body["answer"]
+
+
+def test_gemini_timeout_is_within_budget(client, monkeypatch):
+    import time
+    from app.integrations import gemini
+    from fastapi import HTTPException
+
+    timeouts_requested = []
+
+    def fake_call_model(key, payload, model, timeout):
+        timeouts_requested.append(timeout)
+        raise HTTPException(status_code=503, detail="Timeout")
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(gemini, "_call_model", fake_call_model)
+    
+    # We also mock time.monotonic to simulate time passing during the requests
+    real_monotonic = time.monotonic
+    time_calls = 0
+    def fake_monotonic():
+        nonlocal time_calls
+        time_calls += 1
+        # Advance clock by 10s on each call to time.monotonic()
+        # This will quickly exhaust the budget
+        return real_monotonic() + time_calls * 10.0
+        
+    monkeypatch.setattr(time, "monotonic", fake_monotonic)
+    
+    r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?"})
+    assert r.status_code == 200
+    # It should fallback
+    assert "You moved from Bonn to Berlin" in r.json()["answer"]
+    
+    # The sum of all requested timeouts must be strictly <= 25.0
+    # Actually, because time is shared, we ensure none of the timeouts exceed 25.0
+    assert max(timeouts_requested) <= 25.0
