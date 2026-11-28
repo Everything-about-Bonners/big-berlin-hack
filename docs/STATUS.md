@@ -1,4 +1,5 @@
 # Status
+- Sat 17:00 #157 Fix UI issues after Vonage verification
 - Sat 16:58 #135 #116: Core: Update agent.ask to use local data and dynamic form IDs
 - Sat 16:57 #188 #177: Update stub data with the recommended Hackathon set
 - Sat 16:56 #162 #155: Experience: Polish the reminders list on the case page
