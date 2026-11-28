@@ -19,7 +19,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 |---|---|---|---|
 | API routes + models (contract) | `app/api.py`, `app/models.py` | lane:core | Contract changes go through a separate PR, reviewed by core and experience |
 | Agent pipeline | `app/agent.py` | lane:core | Message → situation → sources → checklist. Deadlines are computed in code, never by the LLM. Loads `docs/amtshelfer.md` to define rules/sources. |
-| Gemini | `app/integrations/gemini.py` | lane:core | Uses `gemini-3.8-flash` (with fallback). Never receives a field with `sensitive: true` |
+| Gemini | `app/integrations/gemini.py` | lane:core | Uses `gemini-3.8-flash` (with fallback to `gemini-3.5-flash`; see `docs/SOURCES.md`). Never receives a field with `sensitive: true` |
 | Tavily | `app/integrations/tavily.py`, `app/integrations/stub_data.py` | lane:core | `include_domains` = official sites only |
 | Vonage | `app/integrations/vonage.py` | lane:core | Verify v2 plus Messages SMS. Never log phone numbers |
 | ClickHouse | `app/integrations/clickhouse.py` | lane:core | Tables `cases` and `reminders`; in-memory stub |
