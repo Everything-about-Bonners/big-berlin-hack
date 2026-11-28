@@ -905,7 +905,9 @@ def record_status(n, title):
             if os.path.isdir(wt):
                 sh("git", "worktree", "remove", "--force", wt, cwd=CLONE, check=False)
             sh("git", "worktree", "add", "--detach", wt, "origin/main", cwd=CLONE)
-            path = os.path.join(wt, "docs", "STATUS.md")
+            path = os.path.realpath(os.path.join(wt, "docs", "STATUS.md"))
+            if not path.startswith(os.path.realpath(wt) + os.sep):
+                raise ValueError("Path traversal detected")
             lines = open(path).read().splitlines() if os.path.exists(path) else ["# Status", ""]
             idx = next((i for i, l in enumerate(lines) if l.startswith("- ")), len(lines))
             lines.insert(idx, f"- {datetime.now():%a %H:%M} #{n} {title}")
