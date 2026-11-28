@@ -1,4 +1,5 @@
 # Status
+- Sat 18:15 #266 #262: Proof: Add e2e test for the official PDF download stretch goal
 - Sat 18:14 #126 #103: Fix bug: questions outside Anmeldung get an Anmeldung answer
 - Sat 18:11 #259 #247: Update Gemini model to 3.5-flash for faster responses
 - Sat 18:10 #271 #268: Experience Polish: Replace alert() with graceful in-page error messages
