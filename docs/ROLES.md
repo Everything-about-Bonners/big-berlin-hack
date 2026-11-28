@@ -30,7 +30,8 @@ its PRs. When your lane has no open issues, pick any `todo` issue from another l
 ## How a lane owner works (prompting only)
 1. Your lane's agents run on the VM non-stop. Watch your column on the brain dashboard.
 2. Steer by prompting: open an issue in your lane with what you want and label it `agent-ready`
-   (small task) or `agent-plan` (bigger chunk). Comment on a PR with `@claude <request>` to change it.
+   (small task) or `agent-plan` (bigger chunk). On any open issue or PR, write a comment that
+   mentions **`@brain`** (feedback, a bug, a change) and an agent acts on it.
 3. Answer `needs-human` items in your lane by commenting; the brain continues from your answer.
 4. Optional: drive your own agent (Codex, Claude, Jules…) on your lane's issues; it opens PRs and the brain
    reviews and merges them like any other. Open PRs as **draft** while your agent is still working.

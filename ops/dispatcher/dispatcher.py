@@ -377,7 +377,8 @@ that was not verified, missing README partner-tech entry for a partner API it to
 End your answer with exactly one final line: `VERDICT: APPROVE` or `VERDICT: CHANGES - <short reason>`.
 If CHANGES, list concrete fixes above that line."""
 
-FOLLOWUP_PROMPT = """A human answered a needs-human item on {repo}: {kind} #{n}. Act on the answer.
+FOLLOWUP_PROMPT = """A human wrote to you (an answer to a needs-human item, or a comment mentioning @brain) on {repo}: {kind} #{n}.
+Act on their latest comment.
 
 {thread}
 
@@ -632,22 +633,39 @@ def flag_time(n):
     return times[-1] if times else None
 
 
+def mentioned(items):
+    """Items whose newest human comment mentions @brain and is newer than the newest bot comment."""
+    for it in items:
+        human = [c for c in it["comments"] if not c["body"].startswith(BOT)]
+        bot = [ts(c["createdAt"]) for c in it["comments"] if c["body"].startswith(BOT)]
+        if human and "@brain" in human[-1]["body"].lower() and (not bot or ts(human[-1]["createdAt"]) > max(bot)):
+            yield it
+
+
 def followups(cfg):
     issues = gh_json("issue", "list", "-R", REPO, "-l", "needs-human", "--state", "open",
                      "--json", "number,labels,comments", "--limit", "50") or []
     prs = gh_json("pr", "list", "-R", REPO, "-l", "needs-human", "--state", "open",
                   "--json", "number,labels,comments,headRefName", "--limit", "50") or []
-    for is_pr, items in ((False, issues), (True, prs)):
-        for it in answered(items, flag_time):
-            n, lane = it["number"], lane_of(it["labels"])
-            key = f"f{n}"
-            with lock:
-                if key in running or f"pr{n}" in running or f"i{n}" in running:
-                    continue
-            if busy(lane) >= cfg[lane]["max"]:
+    all_issues = gh_json("issue", "list", "-R", REPO, "--state", "open",
+                         "--json", "number,labels,comments", "--limit", "100") or []
+    all_prs = gh_json("pr", "list", "-R", REPO, "--state", "open",
+                      "--json", "number,labels,comments,headRefName", "--limit", "50") or []
+    todo = {}
+    for is_pr, items in ((False, list(answered(issues, flag_time)) + list(mentioned(all_issues))),
+                         (True, list(answered(prs, flag_time)) + list(mentioned(all_prs)))):
+        for it in items:
+            todo[it["number"]] = (is_pr, it)
+    for n, (is_pr, it) in todo.items():
+        lane = lane_of(it["labels"])
+        key = f"f{n}"
+        with lock:
+            if key in running or f"pr{n}" in running or f"i{n}" in running:
                 continue
-            spawn(key, lane, it.get("headRefName", "") if is_pr else "", task_followup,
-                  n, is_pr, lane, it.get("headRefName", ""))
+        if busy(lane) >= cfg[lane]["max"]:
+            continue
+        spawn(key, lane, it.get("headRefName", "") if is_pr else "", task_followup,
+              n, is_pr, lane, it.get("headRefName", ""))
 
 
 def brief_ready():

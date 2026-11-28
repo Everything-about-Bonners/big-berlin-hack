@@ -19,7 +19,8 @@ review PRs in your lane, and take other lanes' `todo` issues when yours is empty
   `agent-ready`. The dispatcher picks it up within a minute, an agent implements it and opens a PR.
 - **Get something planned:** for a big chunk ("Fusion engine"), add `agent-plan` instead. An agent splits it
   into small issues, and the ones that need no human are already marked `agent-ready`.
-- **Review PRs** in your module. Merge captain merges.
+- **Give feedback or ask for a change:** comment on any open issue or PR and mention `@brain`.
+  The brain reviews and merges PRs itself; nobody merges by hand.
 - **Things only a human can do** (real phone test, keys, decisions) are flagged `needs-human`
   and routed to Ricards, who hands them out. If he asks you, do the step, comment the result, remove the label.
 
