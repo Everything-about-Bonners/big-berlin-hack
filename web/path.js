@@ -79,6 +79,7 @@ function buildSteps(r) {
   const typeOf = (i) => {
     const t = `${i.id} ${i.title}`;
     if (/appoint|termin|book/i.test(t)) return "appointment";
+    if ((i.documents || []).length) return "document";
     if (/landlord|wohnungsgeber|passport|\bid\b|document|bring|unterlagen|certificate|bescheinigung/i.test(t)) return "document";
     return "step";
   };
@@ -89,33 +90,98 @@ function buildSteps(r) {
     { id: "secure", type: "secure", title: "Secure fields", sub: "SMS code" },
     { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
   ].filter((n) => n.id !== "secure" || flag("sms_verify")) : [];
-  let placed = !hasForm;
-  const seen = new Set();
-  const placeOwn = () => { own.forEach((n) => layers.push([n])); placed = true; };
-  for (const item of r.checklist || []) {
-    if (hasForm && s.service === "anmeldung" && item.id === "register") continue; // the form step is the registration
+  // Each node lists the ids it depends on (deps). With the agent's depends_on we draw its real branches; without
+  // it (older or cached answers) we keep the list order and only run consecutive documents in parallel.
+  const nodes = [layers[0][0]];
+  nodes[0].deps = [];
+  const items = (r.checklist || []).filter((i) => !(hasForm && s.service === "anmeldung" && i.id === "register")); // the form step is the registration
+  const hasDeps = items.some((i) => (i.depends_on || []).length);
+  const byItem = new Map(), post = new Set(), seen = new Set(["goal"]);
+  let group = ["goal"], last = null, chainEnd = null;
+  const uid = (id) => { while (seen.has(id)) id += "_"; seen.add(id); return id; }; // edges and positions are keyed by id
+  const sinks = (list) => list.filter((n) => n.id !== "goal" && !list.some((m) => m.deps.includes(n.id))).map((n) => n.id);
+  const placeOwn = () => {
+    let deps = hasDeps ? (sinks(nodes).length ? sinks(nodes) : ["goal"]) : group;
+    own.forEach((n) => { nodes.push({ ...n, deps }); post.add(n.id); deps = [n.id]; });
+    chainEnd = deps[0] === "goal" ? null : deps[0];
+    group = deps; last = null;
+  };
+  for (const item of items) {
     const type = typeOf(item);
-    if (!placed && type === "appointment") placeOwn(); // fill in and sign before the appointment
-    let id = `c-${item.id}`;
-    while (seen.has(id)) id += "_"; // edges and positions are keyed by id
-    seen.add(id);
-    const node = { id, type, title: item.title, sub: item.due_label, item };
-    const last = layers[layers.length - 1];
-    if (type === "document" && last[0].type === "document" && last[0].item) last.push(node);
-    else layers.push([node]);
+    // Fill in and sign before the step that USES the form: with depends_on that is applying / submitting / going there
+    // (booking can run in parallel); without it, before the appointment as before.
+    const usesForm = hasDeps ? /apply|submit|antrag|einreich|application|bring|hand in/i.test(`${item.id} ${item.title}`)
+      || /on the day/i.test(item.due_label || "") : type === "appointment";
+    if (hasForm && !chainEnd && usesForm) placeOwn();
+    const node = { id: uid(`c-${item.id}`), type, title: item.title, sub: item.due_label, item };
+    if (hasDeps) {
+      node.deps = [...new Set((item.depends_on || []).map((d) => byItem.get(d)).filter(Boolean))];
+      if (chainEnd && !node.deps.some((d) => post.has(d))) node.deps.push(chainEnd); // after the form chain
+      if (!node.deps.length) node.deps = ["goal"];
+    } else if (type === "document" && last?.type === "document" && last.item) {
+      node.deps = last.deps; group.push(node.id);     // consecutive documents: same column
+    } else {
+      node.deps = group; group = [node.id];
+    }
+    if (chainEnd) post.add(node.id);
+    byItem.set(item.id, node.id);
+    nodes.push(node); last = node;
   }
-  if (!placed) placeOwn();
-  layers.push([{ id: "end", type: "goal", title: svc.end[0], sub: svc.end[1] }]);
+  if (hasForm && !chainEnd) placeOwn();
+  const endDeps = sinks(nodes);
+  nodes.push({ id: "end", type: "goal", title: svc.end[0], sub: svc.end[1], deps: endDeps.length ? endDeps : ["goal"] });
+
+  // Column = 1 + the deepest dependency (nodes come in dependency order).
+  const depth = {};
+  nodes.forEach((n) => { depth[n.id] = n.deps.length ? 1 + Math.max(...n.deps.map((d) => depth[d] ?? 0)) : 0; });
+  // Documents that can be gathered together (same column, same prerequisites) fold into one stack node,
+  // and so does a single step that names 2+ papers. The map fans a stack out into one node per paper.
+  const merged = new Map();     // member node id -> stack node id
+  const cols = [];
+  nodes.forEach((n) => {
+    if (n.deps.some((d) => merged.has(d))) n.deps = [...new Set(n.deps.map((d) => merged.get(d) || d))];
+    const col = (cols[depth[n.id]] = cols[depth[n.id]] || []);
+    const key = n.deps.join("|");
+    const twin = n.item && n.type === "document" && col.find((m) => m.type === "document" && m.item && m.deps.join("|") === key);
+    if (twin) {
+      if (!twin.merged) { twin.merged = true; twin.members = [{ title: twin.item.title, item: twin.item }]; } // one member per step
+      twin.members.push({ title: n.item.title, item: n.item });
+      twin.title = "Gather documents";
+      twin.sub = `${twin.members.length} papers`;
+      merged.set(n.id, twin.id);
+      return;
+    }
+    if (n.item && (n.item.documents || []).length >= 2) {
+      n.members = n.item.documents.map((d) => ({ title: d, item: n.item }));
+      n.sub = `${n.members.length} papers`;
+    }
+    col.push(n);
+  });
+  layers.length = 0;
+  cols.filter(Boolean).forEach((c) => layers.push(c));
+  // Drop arrows already implied by another dependency (a -> b -> c makes a -> c redundant): fewer, clearer edges.
+  const anc = {};
+  layers.flat().forEach((n) => {
+    n.deps = n.deps.filter((d) => !n.deps.some((e) => e !== d && anc[e]?.has(d)));
+    anc[n.id] = new Set(n.deps.flatMap((d) => [d, ...(anc[d] || [])]));
+  });
 
   const L = layers.length;
   const steps = [];
-  layers.forEach((layer, li) => layer.forEach((n, j) => {
+  // Narrow strip: a single step criss-crosses left/right; right after a parallel row it is centred instead, so it
+  // never lands in the same column (and on the label) of a branch above it.
+  let side = 0;
+  const single = (li) => {
+    if (li === 0 || li === L - 1) return 0.5;
+    side = layers[li - 1].length > 1 ? 0 : side === 0.28 ? 0.72 : 0.28;
+    return side || 0.5;
+  };
+  layers.forEach((layer, li) => { const sx = layer.length === 1 ? single(li) : 0; layer.forEach((n, j) => {
     const k = layer.length, off = j - (k - 1) / 2;
     const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.12 : 0.12) : 0; // gentle zig-zag: near-straight edges clear the labels
     steps.push({ ...n, r: RADIUS[n.type], t: li / (L - 1), wy: 0.5 + zig + off * Math.min(0.4, 0.8 / k),
-      // narrow strip: single steps criss-cross left/right so a straight path stays spread out
-      nx: k === 1 && li > 0 && li < L - 1 ? (li % 2 ? 0.28 : 0.72) : 0.5 + off * Math.min(0.46, 0.9 / k), deps: li ? layers[li - 1].map((p) => p.id) : [] });
-  }));
+      nx: k === 1 ? sx : 0.5 + off * Math.min(0.46, 0.9 / k) });
+  }); });
   return steps;
 }
 
@@ -408,18 +474,28 @@ if (typeof document !== "undefined" && $("stage")) {
     $("case-page-link").href = link;
 
     $("nodes").replaceChildren(...P.steps.map((n, i) => {
-      const b = el("button", { type: "button", class: `bc-node t-${n.type}`, "data-id": n.id, title: n.title });
+      // A stack (2+ papers) is a group: its shape button opens the step, its member buttons fan out on hover/focus/tap.
+      const stack = (n.members || []).length >= 2;
+      const b = el(stack ? "div" : "button", { class: `bc-node t-${n.type}${stack ? " is-stack" : ""}`, "data-id": n.id, title: n.title });
+      if (!stack) b.type = "button";
       const inner = el("span", { class: "bc-node-in" });
-      const wrap = el("span", { class: "bc-shape-wrap" });
+      const wrap = el(stack ? "button" : "span", { class: "bc-shape-wrap" });
       const shape = el("span", { class: "bc-shape" });
       shape.append(el("span", { class: "bc-glyph" }));
       wrap.append(shape);
+      if (stack) wrap.append(el("span", { class: "bc-count", "aria-hidden": "true" }, `×${n.members.length}`));
       const label = el("span", { class: "bc-nlabel" });
       label.style.top = `${n.r + 12}px`;
       label.append(el("span", { class: "bc-title" }, n.title), el("span", { class: "bc-sub" }, n.sub || ""));
-      inner.append(wrap, label); b.append(inner);
-      b.addEventListener("click", () => openStep(i));
-      n.el = b;
+      inner.append(wrap, label);
+      if (stack) inner.append(fanOut(n, i, b));
+      b.append(inner);
+      b.addEventListener("click", (e) => { // whole node: touch targeting may resolve a tap to an inner element
+        // Touch has no hover: the first tap fans the stack out, the second opens it.
+        if (stack && noHover && !b.classList.contains("fanned")) { e.stopPropagation(); fanned(b); return; }
+        openStep(i);
+      });
+      n.el = b; n.btn = stack ? wrap : b;
       return b;
     }));
     svg.querySelectorAll("path[data-a]").forEach((p) => p.remove());
@@ -490,6 +566,30 @@ if (typeof document !== "undefined" && $("stage")) {
       el("p", { class: "bc-faint-text" }, "Links, numbers and addresses copied from the official pages. We never book or submit anything for you."));
   }
 
+  const noHover = matchMedia("(hover: none)").matches;
+  const fanned = (b) => { graph.querySelectorAll(".bc-node.fanned").forEach((x) => x !== b && x.classList.remove("fanned")); b?.classList.add("fanned"); };
+  graph.addEventListener("click", (e) => { if (!e.target.closest(".is-stack")) fanned(null); });
+  // The papers of a stack: collapsed they sit on top of each other (small offsets), fanned they spread into a
+  // column of separate nodes beside the stack, each one opening the step at that paper.
+  function fanOut(n, i, b) {
+    const m = n.members.length, gap = 58;
+    const fan = el("span", { class: "bc-fan" });
+    const hit = el("span", { class: "bc-fan-hit" });       // keeps hover alive between the spread-out nodes
+    hit.style.height = `${m * gap + 28}px`;
+    fan.append(hit);
+    n.members.forEach((mem, j) => {
+      const mb = el("button", { type: "button", class: "bc-member", title: mem.title });
+      mb.style.setProperty("--sx", `${j * 4}px`); mb.style.setProperty("--sy", `${-j * 4}px`);
+      mb.style.setProperty("--fy", `${(j - (m - 1) / 2) * gap}px`);
+      mb.style.setProperty("--d", `${j * 45}ms`);
+      mb.append(el("span", { class: "bc-mshape" }, String(j + 1)), el("span", { class: "bc-mlabel" }, mem.title));
+      mb.addEventListener("click", (e) => { e.stopPropagation(); P.focusMember = j; mb.blur(); fanned(null); openStep(i); });
+      mb.addEventListener("focus", () => fanned(b));
+      fan.append(mb);
+    });
+    return fan;
+  }
+
   const status = (i) => (i < P.cur ? "done" : i === P.cur ? "cur" : "up");
   const idx = (id) => P.steps.findIndex((n) => n.id === id);
 
@@ -499,7 +599,7 @@ if (typeof document !== "undefined" && $("stage")) {
       const st = status(i);
       b.classList.remove("done", "cur", "up"); b.classList.add(st);
       b.querySelector(".bc-glyph").textContent = st === "done" ? "✓" : n.type === "goal" ? "GOAL" : String(i);
-      b.setAttribute("aria-label", `${n.title}. Step ${i}, ${st === "done" ? "done" : st === "cur" ? "current step" : "upcoming"}. Open.`);
+      n.btn.setAttribute("aria-label", `${n.title}${n.members?.length >= 2 ? ` (${n.members.length} papers)` : ""}. Step ${i}, ${st === "done" ? "done" : st === "cur" ? "current step" : "upcoming"}. Open.`);
     });
     svg.querySelectorAll("path[data-a]").forEach((p) => {
       const done = idx(p.dataset.a) < P.cur;
@@ -712,7 +812,21 @@ if (typeof document !== "undefined" && $("stage")) {
     const item = n.item;
     $("item-due").textContent = item.due_label ? `Due · ${item.due_label}` : "";
     $("item-due").hidden = !item.due_label;
-    $("item-detail").textContent = item.detail;
+    $("item-detail").textContent = n.merged ? "" : item.detail;
+    // Papers of a stack, numbered like the fanned-out nodes; the one that was clicked is highlighted.
+    const docs = n.members?.length >= 2 ? n.members : [];
+    const entries = docs.map((m, j) => {
+      const d = el("div", { class: `bc-doc${P.focusMember === j ? " hl" : ""}` });
+      const body = el("div");
+      body.append(el("strong", {}, m.title));
+      if (n.merged && m.item.detail) body.append(el("p", { class: "bc-text" }, m.item.detail));
+      d.append(el("span", { class: "bc-mshape" }, String(j + 1)), body);
+      return d;
+    });
+    $("item-docs").replaceChildren(...(docs.length ? [el("div", { class: "bc-mono bc-label" }, "PAPERS TO GATHER"), ...entries] : []));
+    const hl = entries[P.focusMember];
+    P.focusMember = null;
+    if (hl) requestAnimationFrame(() => hl.scrollIntoView({ block: "nearest", behavior: "smooth" }));
     const actions = [];
     if (n.type === "appointment") {
       // A verified booking page from "Do it directly" replaces the generic link (it is shown in the block below).
@@ -725,7 +839,8 @@ if (typeof document !== "undefined" && $("stage")) {
     }
     $("item-actions").replaceChildren(...actions);
     renderDirect($("item-direct"), directFor(n));
-    $("item-sources").replaceChildren(...(item.sources || []).map((s) => {
+    const srcs = [...new Map((n.merged ? docs.flatMap((m) => m.item.sources || []) : item.sources || []).map((x) => [x.url, x])).values()];
+    $("item-sources").replaceChildren(...srcs.map((s) => {
       const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
       a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
       if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
