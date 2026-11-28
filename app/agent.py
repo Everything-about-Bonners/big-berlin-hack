@@ -21,7 +21,7 @@ from app.integrations import clickhouse, gemini, tavily
 from app.integrations.data_loader import get_city_documents
 from app.integrations.gemini import classify, demo_checklist
 from app.integrations.tavily import Page
-from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, Situation
+from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, SearchTransparency, Situation, Source
 
 log = logging.getLogger(__name__)
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
@@ -52,7 +52,8 @@ def city_key(city: str) -> str:
 def city_domains(city: str) -> list[str]:
     """Return official city and federal domains to restrict search to official sources only."""
     allowed = CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
-    return [d for d in allowed if d in official_domains()]
+    off = set(official_domains())
+    return [d for d in allowed if d in off]
 
 
 def city_name(city: str) -> str:
@@ -213,6 +214,7 @@ class _CacheEntry:
     items: list[ChecklistItem]
     form_id: str
     created_at: float
+    search_transparency: list[SearchTransparency] | None = None
 
 
 # Answer caches (live results only; stubs and fallback responses are never cached):
@@ -312,9 +314,12 @@ def _cache_get(key: str, ttl_s: float) -> _CacheEntry | None:
     if entry is None and _shared_cache():
         raw = store.get(f"answer:{key}")
         if raw and time.time() - raw["created_wall"] < ttl_s:
+            st_raw = raw.get("search_transparency")
+            st = [SearchTransparency(**t) for t in st_raw] if st_raw else None
             entry = _CacheEntry(situation=Situation(**raw["situation"]), summary=raw["summary"],
                                 items=[ChecklistItem(**i) for i in raw["items"]], form_id=raw["form_id"],
-                                created_at=time.monotonic() - (time.time() - raw["created_wall"]))
+                                created_at=time.monotonic() - (time.time() - raw["created_wall"]),
+                                search_transparency=st)
             _cache[key] = entry
             return entry
     return None
@@ -323,9 +328,11 @@ def _cache_get(key: str, ttl_s: float) -> _CacheEntry | None:
 def _cache_put(key: str, entry: _CacheEntry, ttl_s: float) -> None:
     _cache[key] = entry
     if _shared_cache():
+        st_dict = [t.model_dump() for t in entry.search_transparency] if entry.search_transparency else None
         store.put(f"answer:{key}", {"situation": entry.situation.model_dump(), "summary": entry.summary,
                                     "items": [i.model_dump() for i in entry.items], "form_id": entry.form_id,
-                                    "created_wall": time.time()}, ttl_s)
+                                    "created_wall": time.time(),
+                                    "search_transparency": st_dict}, ttl_s)
 
 
 # Searches run on a shared pool so a speculative search can outlive the request that started it.
@@ -375,6 +382,7 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
 
     case_id = _create_case(cached_situation, cached_items, entry.form_id, defer,
                            form_fn=lambda: _prefill_form(req.message, entry.form_id))
+    cached_st = [t.model_copy(deep=True) for t in entry.search_transparency] if entry.search_transparency else None
     return AskResponse(
         case_id=case_id,
         situation=cached_situation,
@@ -382,6 +390,7 @@ def _cached_response(entry: _CacheEntry, req: AskRequest, today: date, step, def
         checklist=cached_items,
         form_id=entry.form_id,
         mode={"gemini": "cached", "tavily": "cached", "clickhouse": clickhouse.mode()},
+        search_transparency=cached_st,
     )
 
 
@@ -532,6 +541,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
         if leaving and leaving.endswith("-abmeldung"):
             form_id = leaving
 
+    search_transparency: list[SearchTransparency] = []
     pages = get_city_documents(city, situation.service)
     if not pages:
         domains = city_domains(city)
@@ -550,16 +560,16 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             q = queries[i]
             res = f.result()
             
-            # Keep a source only if its domain matches the allowed federal or city domains
             filtered_res = []
             for p in res:
                 host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
                 if any(host == d or host.endswith("." + d) for d in domains):
                     filtered_res.append(p)
             
-            # If we dropped too many pages and the query doesn't already contain the city name, try again
+            final_q = q
             if len(filtered_res) < 2 and city_name(city).lower() not in q.lower():
                 q_retry = f"{q} {city_name(city)}"
+                final_q = q_retry
                 step("search", f"Searching official sources again: “{q_retry}”")
                 res_retry = tavily.search_official(q_retry, domains=domains)
                 filtered_res = []
@@ -568,8 +578,11 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                     if any(host == d or host.endswith("." + d) for d in domains):
                         filtered_res.append(p)
             
+            search_transparency.append(SearchTransparency(
+                query=final_q,
+                pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in filtered_res]
+            ))
             results.append(filtered_res)
-            
         registration = results[-1]
         topic_pages = results[0]
         found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
@@ -584,12 +597,17 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
         reg_pages = get_city_documents(city, "anmeldung")
         if not reg_pages:
             domains = city_domains(city)
-            raw_reg_pages = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
+            q_reg = ANMELDUNG_QUERY.format(city=city_name(city))
+            raw_reg_pages = tavily.search_official(q_reg, domains=domains)
             reg_pages = []
             for p in raw_reg_pages:
                 host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
                 if any(host == d or host.endswith("." + d) for d in domains):
                     reg_pages.append(p)
+            search_transparency.append(SearchTransparency(
+                query=q_reg,
+                pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in reg_pages]
+            ))
         pages = _merge_pages(pages, reg_pages[:2], limit=len(pages) + 2)
 
     step("write", "Reading the pages and writing your checklist…")
@@ -641,7 +659,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             cache_situation.move_in_date = None
         entry = _CacheEntry(situation=cache_situation, summary=summary,
                             items=[i.model_copy(deep=True) for i in items], form_id=form_id,
-                            created_at=time.monotonic())
+                            created_at=time.monotonic(), search_transparency=search_transparency)
         if cacheable_message:
             _cache_put(_cache_key(req.message), entry, CACHE_TTL_S)
         if skey:
@@ -652,7 +670,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
 
     case_id = _create_case(situation, items, form_id, defer, form_fn=lambda: _prefill_form(req.message, form_id))
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
-                       form_id=form_id, mode=integration_modes())
+                       form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
 
 
 def handle_followup(case: dict, message: str) -> FollowUpResponse:

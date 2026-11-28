@@ -115,26 +115,34 @@ _settings_cache: dict = {"t": 0.0, "data": dict(DEFAULT_SETTINGS)}
 
 def settings() -> dict:
     """Current settings (re-read every 15 s, so admin changes apply without a deploy)."""
-    if time.monotonic() - _settings_cache["t"] > 15:
+    now = time.time()
+    if now - _settings_cache["t"] > 15:
         data = dict(DEFAULT_SETTINGS)
         try:
             if SETTINGS_PATH.is_file():
                 data.update(json.loads(SETTINGS_PATH.read_text(encoding="utf-8")))
         except Exception:
             pass
-        _settings_cache.update(t=time.monotonic(), data=data)
+        _settings_cache.update(t=now, data=data)
     return _settings_cache["data"]
 
 
 def official_domains() -> list[str]:
-    doms = settings().get("official_domains") or OFFICIAL_DOMAINS
+    st = settings()
+    curr_src = st.get("official_domains")
+    if _settings_cache.get("domains_list") is not None and _settings_cache.get("domains_src") == curr_src:
+        return _settings_cache["domains_list"]
+    doms = curr_src or OFFICIAL_DOMAINS
     out = set(d.strip().lower() for d in doms if d.strip())
     for d in list(out):
         try:
             out.add(d.encode("idna").decode("ascii"))
         except Exception:
             pass
-    return sorted(out)
+    res = sorted(out)
+    _settings_cache["domains_src"] = curr_src
+    _settings_cache["domains_list"] = res
+    return res
 
 
 def is_official(url: str) -> bool:
