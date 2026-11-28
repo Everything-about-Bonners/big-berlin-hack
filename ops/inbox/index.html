@@ -132,6 +132,14 @@ async function load() {
   const pushOk = 'serviceWorker' in navigator && 'PushManager' in window;
   const ios = /iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
   const b = d.brain || {}, working = b.working_on || [];
+  
+  let funnelData = null;
+  try { const r = await fetch('/api/metrics/funnel'); if (r.ok) funnelData = await r.json(); } catch (e) {}
+  let funnelHtml = '<div class="upd">Unavailable</div>';
+  if (funnelData) {
+    funnelHtml = '<ul style="list-style:none;padding:0;margin:0;font-size:14px">' + Object.entries(funnelData).map(([k, v]) => `<li style="display:flex;justify-content:space-between;margin:4px 0"><span style="color:var(--mut)">${esc(k)}</span><strong>${esc(String(v))}</strong></li>`).join('') + '</ul>';
+  }
+
   document.getElementById('app').outerHTML = `<div id="app">
     <div class="pad"><header>
       <div><h1>Hi ${esc(me.name)}</h1><span class="chip">${esc(me.lane)} lane</span></div>
@@ -151,6 +159,10 @@ async function load() {
       <div class="label"><span>Your requests</span><span style="letter-spacing:0;text-transform:none">${reqs.mine.length ? reqs.mine.filter(r => r.status === 'done').length + '/' + reqs.mine.length + ' done' : ''}</span></div>
       ${reqs.mine.length ? reqs.mine.map(reqCard).join('') : '<div class="upd">Nothing yet. What you send above shows up here with live progress.</div>'}
       ${reqs.team.length ? `<details id="teamreq" ${teamOpen ? 'open' : ''}><summary>Team requests (${reqs.team.length}) ›</summary><div style="margin-top:10px">${reqs.team.map(reqCard).join('')}</div></details>` : ''}
+      <div class="label"><span>Funnel Dashboard</span></div>
+      <div class="card">
+        ${funnelHtml}
+      </div>
       <div class="label"><span>Brain</span></div>
       <div class="card">
         <div class="status"><span class="pulse"></span><span>${working.length ? `Working on ${working.length} task${working.length > 1 ? 's' : ''}` : 'Idle'} · ${b.open_prs ?? 0} in review</span></div>
