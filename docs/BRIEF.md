@@ -84,8 +84,8 @@ registration form out, live in under a minute.
 
 ## Out of scope (say no to these)
 - Submitting anything to any authority, or BundID/eID integration.
-- Services other than the Berlin Anmeldung until the demo slice is done (Kindergeld and Wohngeld are stretch).
+- Any service work (Kindergeld, Wohngeld, other cities, per #106) that outranks a `demo-path` issue or changes the Anmeldung answer to the step 2 demo sentence. Berlin stays the demo city. See DECISIONS.md "#123".
 - Calculating benefit amounts or giving legal advice ("you probably need to…" plus a link to the authority).
 - User accounts or passwords (the SMS code and case link are the only login).
 - Sending sensitive numbers (passport/ID number, tax ID, IBAN, religion) to any LLM.
-- Native mobile apps, phone-call voice agent (Vonage Voice), and multi-city support.
+- Native mobile apps and phone-call voice agent (Vonage Voice). Other cities are allowed only as #106 work under the rule above.
