@@ -1,12 +1,162 @@
 [
   {
-    "id": "persona_1",
-    "message": "I moved from Bonn to Berlin. How do I register?",
-    "move_in_date": "2026-11-20"
+    "id": "berlin_anmeldung",
+    "city": "Berlin",
+    "service": "Anmeldung",
+    "language": "EN",
+    "question": "Hi, I just moved to Berlin from Italy. How do I register my new address?",
+    "message": "Hi, I just moved to Berlin from Italy. How do I register my new address?"
   },
   {
-    "id": "persona_2",
-    "message": "Hello, I just moved to Berlin from Munich and need to do the Anmeldung. What do I need?",
-    "move_in_date": "2026-11-25"
+    "id": "munich_kindergeld",
+    "city": "Munich",
+    "service": "Kindergeld",
+    "language": "DE",
+    "question": "Hallo, ich bin nach München gezogen und habe ein Baby bekommen. Wie beantrage ich Kindergeld?",
+    "message": "Hallo, ich bin nach München gezogen und habe ein Baby bekommen. Wie beantrage ich Kindergeld?"
+  },
+  {
+    "id": "hamburg_wohngeld",
+    "city": "Hamburg",
+    "service": "Wohngeld",
+    "language": "TR",
+    "question": "Merhaba, Hamburg'da yaşıyorum ve kiram çok yüksek. Wohngeld (kira yardımı) için nasıl başvurabilirim?",
+    "message": "Merhaba, Hamburg'da yaşıyorum ve kiram çok yüksek. Wohngeld (kira yardımı) için nasıl başvurabilirim?"
+  },
+  {
+    "id": "cologne_elterngeld",
+    "city": "Cologne",
+    "service": "Elterngeld",
+    "language": "UK",
+    "question": "Привіт, ми очікуємо дитину в Кельні. Які документи потрібні для оформлення Elterngeld?",
+    "message": "Привіт, ми очікуємо дитину в Кельні. Які документи потрібні для оформлення Elterngeld?"
+  },
+  {
+    "id": "leipzig_bank_account",
+    "city": "Leipzig",
+    "service": "bank account",
+    "language": "EN",
+    "question": "I am a student in Leipzig and I need to open a blocked bank account. Where can I do that?",
+    "message": "I am a student in Leipzig and I need to open a blocked bank account. Where can I do that?"
+  },
+  {
+    "id": "berlin_residence_permit",
+    "city": "Berlin",
+    "service": "residence permit",
+    "language": "TR",
+    "question": "Berlin'de çalışma iznim bitmek üzere. Oturum iznimi nasıl uzatabilirim?",
+    "message": "Berlin'de çalışma iznim bitmek üzere. Oturum iznimi nasıl uzatabilirim?"
+  },
+  {
+    "id": "munich_tax_id",
+    "city": "Munich",
+    "service": "tax ID",
+    "language": "UK",
+    "question": "Я щойно прибув до Мюнхена, і мені потрібен податковий номер (Steuer-ID) для роботи. Як його отримати?",
+    "message": "Я щойно прибув до Мюнхена, і мені потрібен податковий номер (Steuer-ID) для роботи. Як його отримати?"
+  },
+  {
+    "id": "hamburg_rundfunkbeitrag",
+    "city": "Hamburg",
+    "service": "Rundfunkbeitrag",
+    "language": "DE",
+    "question": "Guten Tag, ich habe einen Brief vom Beitragsservice bekommen. Muss ich in Hamburg den Rundfunkbeitrag zahlen, wenn ich BAföG bekomme?",
+    "message": "Guten Tag, ich habe einen Brief vom Beitragsservice bekommen. Muss ich in Hamburg den Rundfunkbeitrag zahlen, wenn ich BAföG bekomme?"
+  },
+  {
+    "id": "cologne_anmeldung",
+    "city": "Cologne",
+    "service": "Anmeldung",
+    "language": "TR",
+    "question": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?",
+    "message": "Köln'de yeni bir eve taşındım ama ev sahibi onayı (Wohnungsgeberbestätigung) yok. İkametgahımı nasıl alabilirim?"
+  },
+  {
+    "id": "leipzig_kindergeld",
+    "city": "Leipzig",
+    "service": "Kindergeld",
+    "language": "EN",
+    "question": "Can I claim Kindergeld retroactively if I have been living in Leipzig for 6 months?",
+    "message": "Can I claim Kindergeld retroactively if I have been living in Leipzig for 6 months?"
+  },
+  {
+    "id": "berlin_wohngeld",
+    "city": "Berlin",
+    "service": "Wohngeld",
+    "language": "DE",
+    "question": "Wo finde ich den Wohngeldrechner für Berlin und welche Nachweise muss ich einreichen?",
+    "message": "Wo finde ich den Wohngeldrechner für Berlin und welche Nachweise muss ich einreichen?"
+  },
+  {
+    "id": "munich_elterngeld",
+    "city": "Munich",
+    "service": "Elterngeld",
+    "language": "EN",
+    "question": "My wife and I both work in Munich. Can we split the Elterngeld months? How does that work?",
+    "message": "My wife and I both work in Munich. Can we split the Elterngeld months? How does that work?"
+  },
+  {
+    "id": "hamburg_bank_account",
+    "city": "Hamburg",
+    "service": "bank account",
+    "language": "DE",
+    "question": "Ich möchte in Hamburg ein kostenloses Girokonto eröffnen, habe aber noch keine Meldebescheinigung. Geht das?",
+    "message": "Ich möchte in Hamburg ein kostenloses Girokonto eröffnen, habe aber noch keine Meldebescheinigung. Geht das?"
+  },
+  {
+    "id": "cologne_residence_permit",
+    "city": "Cologne",
+    "service": "residence permit",
+    "language": "UK",
+    "question": "Я біженець з України в Кельні. Коли мені потрібно продовжувати мій дозвіл на проживання (Aufenthaltstitel)?",
+    "message": "Я біженець з України в Кельні. Коли мені потрібно продовжувати мій дозвіл на проживання (Aufenthaltstitel)?"
+  },
+  {
+    "id": "leipzig_tax_id",
+    "city": "Leipzig",
+    "service": "tax ID",
+    "language": "TR",
+    "question": "Leipzig'de Anmeldung yaptım ama vergi numaram (Steuer-ID) hala gelmedi. Ne yapmalıyım?",
+    "message": "Leipzig'de Anmeldung yaptım ama vergi numaram (Steuer-ID) hala gelmedi. Ne yapmalıyım?"
+  },
+  {
+    "id": "berlin_rundfunkbeitrag",
+    "city": "Berlin",
+    "service": "Rundfunkbeitrag",
+    "language": "EN",
+    "question": "I live in a WG in Berlin and my flatmate already pays the TV tax. Do I still need to pay it?",
+    "message": "I live in a WG in Berlin and my flatmate already pays the TV tax. Do I still need to pay it?"
+  },
+  {
+    "id": "munich_anmeldung",
+    "city": "Munich",
+    "service": "Anmeldung",
+    "language": "UK",
+    "question": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?",
+    "message": "Як швидко мені потрібно зареєструватися після переїзду до Мюнхена? Чи можу я зробити це онлайн?"
+  },
+  {
+    "id": "hamburg_kindergeld",
+    "city": "Hamburg",
+    "service": "Kindergeld",
+    "language": "TR",
+    "question": "Çocuğum Türkiye'de yaşıyor ama ben Hamburg'da çalışıyorum. Kindergeld alabilir miyim?",
+    "message": "Çocuğum Türkiye'de yaşıyor ama ben Hamburg'da çalışıyorum. Kindergeld alabilir miyim?"
+  },
+  {
+    "id": "cologne_wohngeld",
+    "city": "Cologne",
+    "service": "Wohngeld",
+    "language": "EN",
+    "question": "I am a freelancer in Cologne. Am I eligible for housing benefit (Wohngeld)?",
+    "message": "I am a freelancer in Cologne. Am I eligible for housing benefit (Wohngeld)?"
+  },
+  {
+    "id": "leipzig_elterngeld",
+    "city": "Leipzig",
+    "service": "Elterngeld",
+    "language": "DE",
+    "question": "Ich bin alleinerziehend in Leipzig. Habe ich Anspruch auf zusätzliche Elterngeld-Monate?",
+    "message": "Ich bin alleinerziehend in Leipzig. Habe ich Anspruch auf zusätzliche Elterngeld-Monate?"
   }
 ]
