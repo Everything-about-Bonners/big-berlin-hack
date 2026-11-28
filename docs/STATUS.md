@@ -3,6 +3,7 @@
 One line per merged PR: what now works end to end. Newest on top.
 The demo owner reads this every hour to decide what goes into the demo.
 
+- 14:55 #9 Checklist stays sourced with live Tavily (stub Gemini now matches live URLs, falls back to hand-checked pages).
 - 14:45 #22 ClickHouse Cloud persistence for cases and reminders (verified live on the VM: create, update, verify lookup, reminder rows).
 - 14:40 #20 Tavily live search on official domains (include_domains, per-day cache, falls back to hand-checked pages on error/empty).
 - 14:19 #26 PDF generation for Berlin Anmeldung using official layout with status colours works.

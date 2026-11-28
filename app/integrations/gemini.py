@@ -5,6 +5,7 @@ PRIVACY RULE: never pass a field marked sensitive in the form schema to any func
 import re
 
 from app.config import key_mode, require
+from app.integrations import stub_data
 from app.integrations.tavily import Page
 from app.models import ChecklistItem, Situation, Source
 
@@ -27,16 +28,25 @@ def understand(message: str) -> Situation:
     return Situation(from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
 
 
+def _cite(pages: list[Page], marker: str) -> Source | None:
+    """Stub citation: prefer a given (live Tavily) page whose URL contains marker, e.g.
+    .../120686/de_plain; else the hand-checked page with its own as_of. Never invents a URL."""
+    checked = [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES]
+    for p in [*pages, *checked]:
+        if marker in p.url:
+            return Source(title=p.title, url=p.url, as_of=p.as_of)
+    return None
+
+
 def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
         raise NotImplementedError  # TODO(core): prompt with pages, JSON output, drop uncited items
-    by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
-    reg = by_url.get("https://service.berlin.de/dienstleistung/120686/")
-    law = by_url.get("https://www.gesetze-im-internet.de/bmg/__17.html")
-    appt = by_url.get("https://service.berlin.de/terminvereinbarung/")
+    reg = _cite(pages, "/dienstleistung/120686")
+    law = _cite(pages, "/bmg/__17")
+    appt = _cite(pages, "/terminvereinbarung")
     items = [
         ChecklistItem(id="register", title="Register your new address (Anmeldung)",
                       detail="Required within 14 days of moving in.", due_label="within 14 days",
