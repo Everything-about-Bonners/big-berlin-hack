@@ -9,7 +9,11 @@ async function api(path, opts = {}) {
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
   const res = await fetch(path, { ...opts, headers }).finally(() => clearTimeout(timer));
-  if (!res.ok) throw new Error(`${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) {
+    const errorId = res.headers.get("x-request-id");
+    const errorIdText = errorId ? ` (Error id: ${errorId})` : "";
+    throw new Error(`${res.status}: ${(await res.text()).slice(0, 200)}${errorIdText}`);
+  }
   return res.json();
 }
 const el = (tag, attrs = {}, text = "") => {
