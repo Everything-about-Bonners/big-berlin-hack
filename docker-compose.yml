@@ -8,3 +8,14 @@ services:
     env_file:
       - path: /etc/bbh/app.env
         required: false
+    # Hardening: non-root (Dockerfile), no privilege escalation, no Linux capabilities,
+    # read-only root fs. The app only writes to /tmp (PDFs are rendered in memory).
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    mem_limit: 512m
+    pids_limit: 256

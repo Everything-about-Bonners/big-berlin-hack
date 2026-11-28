@@ -1,7 +1,16 @@
 .git
+.github
 .venv
 **/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
 .env
 .env.*
 tests
 docs
+ops
+fixtures
+scripts
+.claude
+*.md
