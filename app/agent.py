@@ -1,6 +1,7 @@
 """The Amtshelfer agent: message -> situation -> official sources -> sourced checklist.
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
+import re
 from datetime import date, timedelta
 
 from app.integrations import clickhouse, gemini, tavily
@@ -44,6 +45,23 @@ SERVICE_QUERIES = {"bank_account": "Bankkonto eröffnen als Neuzuwanderer Basisk
 FORM_ID = "berlin-anmeldung"
 
 
+def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
+    for item in items:
+        seen = set()
+        unique_sources = []
+        for src in item.sources:
+            url = src.url
+            if "service.berlin.de" in url:
+                url = re.sub(r'/standort/\d+', '', url.replace('/de_plain', '')).rstrip('/')
+            
+            if url not in seen:
+                seen.add(url)
+                src.url = url
+                unique_sources.append(src)
+        item.sources = unique_sources
+    return items
+
+
 def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: date) -> list[ChecklistItem]:
     try:
         moved = date.fromisoformat(situation.move_in_date) if situation.move_in_date else today
@@ -82,6 +100,7 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
                 pages.append(p)
     summary, items = gemini.write_checklist(situation, pages, question=req.message)
     items = [i for i in items if i.sources]  # no source, no claim
+    items = dedupe_sources(items)
     items = apply_deadlines(items, situation, today)
     case_id = clickhouse.create_case({"situation": situation.model_dump(),
                                       "checklist": [i.model_dump() for i in items], "form_id": FORM_ID})

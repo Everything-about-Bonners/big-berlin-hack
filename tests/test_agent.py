@@ -1,7 +1,48 @@
 from datetime import date
 
-from app.agent import apply_deadlines
+from app.agent import apply_deadlines, dedupe_sources
 from app.models import ChecklistItem, Situation, Source
+
+
+def test_dedupe_sources_normalises_and_deduplicates():
+    items = [
+        ChecklistItem(
+            id="register",
+            title="Register",
+            detail="x",
+            due_label="within 14 days",
+            sources=[
+                Source(
+                    title="Berlin Anmeldung",
+                    url="https://service.berlin.de/dienstleistung/120686",
+                    as_of="2026-11-28"
+                ),
+                Source(
+                    title="Berlin Anmeldung 2",
+                    url="https://service.berlin.de/dienstleistung/120686/de_plain",
+                    as_of="2026-11-28"
+                ),
+                Source(
+                    title="Berlin Anmeldung 3",
+                    url="https://service.berlin.de/dienstleistung/120686/standort/122274",
+                    as_of="2026-11-28"
+                ),
+                Source(
+                    title="Other source",
+                    url="https://gesetze-im-internet.de/bmg/__17.html",
+                    as_of="2026-11-28"
+                )
+            ]
+        )
+    ]
+
+    deduped = dedupe_sources(items)
+    
+    assert len(deduped) == 1
+    assert len(deduped[0].sources) == 2
+    assert deduped[0].sources[0].url == "https://service.berlin.de/dienstleistung/120686"
+    assert deduped[0].sources[0].title == "Berlin Anmeldung"
+    assert deduped[0].sources[1].url == "https://gesetze-im-internet.de/bmg/__17.html"
 
 
 def test_apply_deadlines_keeps_logical_order():

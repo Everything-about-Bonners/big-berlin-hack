@@ -2,6 +2,7 @@
 - (now) #104 Structured error log for 5xx and exceptions (with X-Request-ID and fallback warnings) is implemented for QA.
 
 One line per merged PR: what now works end to end. Newest on top.
+- (now) #120 Checklist items now deduplicate and normalise multiple source links pointing to the same `service.berlin.de` page (removing `/de_plain` and `/standort/...` clutter).
 - (now) #81 Every follow-up question and answer is saved to the case in ClickHouse and returned as `history` by GET /api/cases/{id} (the case page does not load saved history on reload yet).
 - 16:20 #94 Demo-path PRs #53, #52, #68, #62, #91, #69, #58 rebased on main and green locally; source-check test no longer fails on service.berlin.de rate limits (429).
 - (now) #98 Checklist items are now deterministically sorted so the computed deadline ("register") appears first.
