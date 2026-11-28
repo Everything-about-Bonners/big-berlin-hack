@@ -36,6 +36,7 @@ The demo owner reads this every hour to decide what goes into the demo.
 - 14:19 #26 PDF generation for Berlin Anmeldung using official layout with status colours works.
 - (now) #37 `GET /api/health` now reports `APP_SECRET` and `PUBLIC_BASE_URL` readiness.
 - 14:18 #21 Voice buttons in the UI (🎤 situation input, 🔊 read checklist). Gradium backend is a stub: /api/voice/* answer 503; read-aloud falls back to the browser voice.
+- 14:22 #25 Reminder worker loop runs every 60 s on stubs: due reminders → vonage.send_sms (stub, no real SMS sent) → status scheduled→sent/failed in the in-memory store. Real Vonage SMS and ClickHouse not yet live; nothing in the API creates reminders yet.
 - 14:07 #36 Form field share per persona metric calculation (stretch metric) script works in fixtures/.
 - 14:09 #24 Vonage Verify v2 and Messages API SMS implemented (pending live human test).
 - 14:30 #3 Kickoff skeleton: FastAPI + static UI on :8000. The whole demo slice (ask → sourced checklist → form → PDF preview → stub SMS code → secure fields) runs end to end on stubs; no partner API is live yet.

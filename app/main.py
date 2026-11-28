@@ -1,5 +1,7 @@
 """App entry point: API under /api, static frontend (web/) at /. Run: uvicorn app.main:app --port 8000"""
 
+import asyncio
+from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -13,10 +15,23 @@ from app.api import router
 from app.config import IntegrationError, MissingKey
 from app.integrations.vonage import VonageError
 from app.log import RequestContext, log_structured, set_request_context
+from app.reminders import reminder_worker_loop
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
-app = FastAPI(title="Amtshelfer", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    task = asyncio.create_task(reminder_worker_loop())
+    yield
+    task.cancel()
+    try:
+        await task
+    except asyncio.CancelledError:
+        pass
+
+
+app = FastAPI(title="Amtshelfer", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 
 
