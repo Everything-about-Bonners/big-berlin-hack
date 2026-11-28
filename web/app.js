@@ -21,37 +21,16 @@ const el = (tag, attrs = {}, text = "") => {
 const show = (id) => $(id).classList.remove("hidden");
 const guarded = (fn) => async (ev) => {
   ev.preventDefault();
-  try { await fn(ev); } catch (e) { $("secure-status").textContent = `Error: ${e.message}`; }
+  try { await fn(ev); } catch (e) { 
+    const errEl = $("secure-status") || $("case-secure-status") || $("case-save-status");
+    if (errEl) errEl.textContent = `Error: ${e.message}`; 
+  }
 };
 
 function renderModes(modes) {
   $("modes").replaceChildren(...Object.entries(modes).map(([k, v]) =>
     el("span", { class: v === "live" ? "live" : "stub", title: v }, `${k}: ${v === "live" ? "live" : "stub"}`)));
 }
-
-$("ask-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const body = { message: $("message").value, move_in_date: $("move-in").value || null };
-  try {
-    const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
-    state.caseId = r.case_id; state.formId = r.form_id;
-    renderModes(r.mode);
-    $("answer").textContent = r.answer;
-    $("checklist").replaceChildren(...r.checklist.map((item) => {
-      const li = el("li");
-      li.append(el("span", { class: "due" }, item.due_label), el("strong", {}, item.title), el("div", {}, item.detail));
-      const src = el("div", { class: "src" }, "Source: ");
-      item.sources.forEach((s, i) => {
-        if (i) src.append(" · ");
-        src.append(el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title), ` (as of ${s.as_of})`);
-      });
-      li.append(src);
-      return li;
-    }));
-    show("step-checklist");
-    await loadForm();
-  } catch (e) { alert(e.message); }
-});
 
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
@@ -80,48 +59,151 @@ async function loadForm() {
   show("step-form");
 }
 
-$("anmeldung-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-  try {
-    const p = await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
-    $("preview").replaceChildren(...p.fields.map((f) => {
-      const tr = el("tr");
-      tr.append(el("td", {}, f.label_de), el("td", { class: f.status }, f.value || "missing"));
-      return tr;
+if ($("ask-form")) {
+  $("ask-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const body = { message: $("message").value, move_in_date: $("move-in").value || null };
+    try {
+      const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
+      state.caseId = r.case_id; state.formId = r.form_id;
+      renderModes(r.mode);
+      $("answer").textContent = r.answer;
+      $("checklist").replaceChildren(...r.checklist.map((item) => {
+        const li = el("li");
+        li.append(el("span", { class: "due" }, item.due_label), el("strong", {}, item.title), el("div", {}, item.detail));
+        const src = el("div", { class: "src" }, "Source: ");
+        item.sources.forEach((s, i) => {
+          if (i) src.append(" · ");
+          src.append(el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title), ` (as of ${s.as_of})`);
+        });
+        li.append(src);
+        return li;
+      }));
+      show("step-checklist");
+      await loadForm();
+    } catch (e) { alert(e.message); }
+  });
+
+  $("anmeldung-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+    try {
+      const p = await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
+      $("preview").replaceChildren(...p.fields.map((f) => {
+        const tr = el("tr");
+        tr.append(el("td", {}, f.label_de), el("td", { class: f.status }, f.value || "missing"));
+        return tr;
+      }));
+      $("pdf-link").href = p.pdf_url;
+      $("appt-link").href = p.appointment_url;
+      $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
+      show("step-preview"); show("step-secure");
+    } catch (e) { alert(e.message); }
+  });
+
+  $("verify-start").addEventListener("submit", guarded(async (ev) => {
+    const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
+    state.requestId = r.request_id;
+    $("secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
+    show("verify-check");
+  }));
+
+  $("verify-check").addEventListener("submit", guarded(async (ev) => {
+    const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
+    if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
+    state.token = r.token;
+    const form = $("secure-form");
+    form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
+      const label = el("label", {}, `${f.label} (${f.label_de})`);
+      label.append(el("input", { name: f.key, autocomplete: "off" }));
+      return label;
+    }), el("button", { type: "submit" }, "Save securely"));
+    show("secure-form");
+    $("secure-status").textContent = "Unlocked.";
+  }));
+
+  $("secure-form").addEventListener("submit", guarded(async (ev) => {
+    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+    const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
+    $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+  }));
+}
+
+if ($("case-app")) {
+  const urlParams = new URLSearchParams(window.location.search);
+  state.caseId = urlParams.get('id');
+  if (!state.caseId) {
+    $("case-secure-status").textContent = "Error: No case ID in URL (?id=...).";
+  }
+
+  $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
+    if (!state.caseId) throw new Error("No case ID");
+    const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("case-phone").value }) });
+    state.requestId = r.request_id;
+    $("case-secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
+    show("case-verify-check");
+  }));
+
+  $("case-verify-check").addEventListener("submit", guarded(async (ev) => {
+    const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("case-code").value }) });
+    if (!r.verified) { $("case-secure-status").textContent = "Wrong code."; return; }
+    state.token = r.token;
+    $("case-secure-status").textContent = "Unlocked.";
+    show("case-content");
+    $("case-lock").classList.add("hidden");
+    await loadCaseDetails();
+  }));
+  
+  $("case-secure-form").addEventListener("submit", guarded(async (ev) => {
+    const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+    const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
+    $("case-save-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+    await loadCaseDetails();
+  }));
+
+  async function loadCaseDetails() {
+    const c = await api(`/api/cases/${state.caseId}`);
+    const sit = c.situation;
+    $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
+    
+    $("case-checklist").replaceChildren(...c.checklist.map((item) => {
+      const li = el("li");
+      li.append(el("span", { class: "due" }, item.due_label), el("strong", {}, item.title), el("div", {}, item.detail));
+      return li;
     }));
-    $("pdf-link").href = p.pdf_url;
-    $("appt-link").href = p.appointment_url;
-    $("next-steps").replaceChildren(...p.next_steps.map((s) => el("li", {}, `${s.title}: ${s.detail}`)));
-    show("step-preview"); show("step-secure");
-  } catch (e) { alert(e.message); }
-});
 
-$("verify-start").addEventListener("submit", guarded(async (ev) => {
-  const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
-  state.requestId = r.request_id;
-  $("secure-status").textContent = r.mode === "live" ? "Code sent by SMS." : "Stub mode: use code 123456.";
-  show("verify-check");
-}));
+    $("case-reminders").replaceChildren(...c.reminders.map((r) => {
+      return el("li", {}, `${new Date(r.send_at).toLocaleString()}: ${r.text} (${r.status})`);
+    }));
 
-$("verify-check").addEventListener("submit", guarded(async (ev) => {
-  const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
-  if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
-  state.token = r.token;
-  const form = $("secure-form");
-  form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
-    const label = el("label", {}, `${f.label} (${f.label_de})`);
-    label.append(el("input", { name: f.key, autocomplete: "off" }));
-    return label;
-  }), el("button", { type: "submit" }, "Save securely"));
-  show("secure-form");
-  $("secure-status").textContent = "Unlocked.";
-}));
-
-$("secure-form").addEventListener("submit", guarded(async (ev) => {
-  const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
-  const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-  $("secure-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
-}));
+    if (c.preview) {
+      state.formId = c.preview.form_id;
+      $("case-preview").replaceChildren(...c.preview.fields.map((f) => {
+        const tr = el("tr");
+        tr.append(el("td", {}, f.label_de), el("td", { class: f.status }, f.value || "missing"));
+        return tr;
+      }));
+      $("case-pdf-link").href = c.preview.pdf_url;
+      $("case-appt-link").href = c.preview.appointment_url;
+      
+      if (!state.schema) {
+        state.schema = await api(`/api/forms/${state.formId}`);
+      }
+      
+      const form = $("case-secure-form");
+      form.replaceChildren(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
+        const label = el("label", {}, `${f.label} (${f.label_de})`);
+        const input = el("input", { name: f.key, autocomplete: "off" });
+        if (c.secure_fields_set.includes(f.key)) {
+          input.placeholder = "(already saved, enter to update)";
+        }
+        label.append(input);
+        return label;
+      }), el("button", { type: "submit" }, "Save securely"));
+    } else {
+      $("case-preview").replaceChildren(el("tr", {}, el("td", {colspan: 2}, "Form not started yet.")));
+    }
+  }
+}
 
 api("/api/health").then((h) => renderModes(h.integrations)).catch(() => {});

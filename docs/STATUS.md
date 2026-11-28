@@ -3,6 +3,7 @@
 One line per merged PR: what now works end to end. Newest on top.
 The demo owner reads this every hour to decide what goes into the demo.
 
+- 14:07 #17 Implemented `web/case.html`, a dedicated secure case page that unlocks via Verify (stub tested with code 123456; live SMS needs-human).
 - 14:55 #9 Checklist stays sourced with live Tavily (stub Gemini now matches live URLs, falls back to hand-checked pages).
 - 14:45 #22 ClickHouse Cloud persistence for cases and reminders (verified live on the VM: create, update, verify lookup, reminder rows).
 - 14:40 #20 Tavily live search on official domains (include_domains, per-day cache, falls back to hand-checked pages on error/empty).
