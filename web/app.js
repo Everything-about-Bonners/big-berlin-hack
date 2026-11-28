@@ -416,15 +416,27 @@ if ($("case-app")) {
     status.textContent = text;
   }
 
+  const btnCaseVerifyBack = $("btn-case-verify-back");
+  if (btnCaseVerifyBack) {
+    btnCaseVerifyBack.addEventListener("click", () => {
+      $("case-verify-check").classList.add("hidden");
+      $("case-verify-start").classList.remove("hidden");
+      setCaseSecureStatus("", "info");
+    });
+  }
+
   $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
     if (!state.caseId) throw new Error("No case ID");
     const btn = $("btn-case-verify-start");
     btn.textContent = "Sending…";
     btn.disabled = true;
     try {
-      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("case-phone").value }) });
+      const username = $("case-username").value.trim();
+      const password = $("case-password").value;
+      const phone = $("case-phone").value.trim();
+      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, username, password, phone }) });
       state.requestId = r.request_id;
-      $("case-code-sent-to").textContent = r.mode === "live" ? `SMS sent to ${$("case-phone").value}` : "Stub mode: use code 123456";
+      $("case-code-sent-to").textContent = r.mode === "live" ? `SMS sent to ${phone}` : "Stub mode: use code 123456";
       $("case-verify-start").classList.add("hidden");
       $("case-verify-check").classList.remove("hidden");
       caseCodeBoxes(r.mode === "live" ? 4 : 6);
