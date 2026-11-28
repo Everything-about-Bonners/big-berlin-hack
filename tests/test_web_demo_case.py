@@ -60,7 +60,7 @@ def test_start_over_button_and_reset_behavior():
 
     path_js = (ROOT / "web" / "path.js").read_text(encoding="utf-8")
     assert '$("start-over-btn").addEventListener("click", () => restart())' in path_js
-    assert "localStorage.removeItem(SAVE_KEY)" in path_js
+    assert "sessionStorage.removeItem(SAVE_KEY)" in path_js
     assert "clearCaseToken(state.caseId)" in path_js
     assert "location.assign(location.pathname)" in path_js
 

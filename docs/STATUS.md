@@ -8,7 +8,6 @@
 - Sat 19:14 #290 #284: Core Polish: Wire gemini.map_fields() into /api/ask and /api/cases/{case_id}/followup to pre-fill form fields
 - Sat 19:12 #310 #305: Registration step must be conditional when the user didn't say they moved
 - Sat 19:11 #308 #306: Wohngeld: show the key timing fact
-- (now) Main page redesigned (design 3a): goal prompt → path map of every step → workspace pane with the form, SMS secure fields and PDF review; progress survives a reload.
 - Sat 19:08 #307 #302: Bug: error box shows only '502:' when a request fails during a restart
 - Sat 19:06 #298 #293: Proof: Add e2e test for form field pre-filling
 - Sat 18:59 #297 #291: Proof Polish: Update Aikido security report with final fixed findings

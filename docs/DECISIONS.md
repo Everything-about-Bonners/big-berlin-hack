@@ -197,8 +197,8 @@ one step at a time in a side pane. Code: `web/path.js` + `web/path.css`; `app.js
 - The map is built in the browser from the existing `/api/ask` checklist (`buildSteps` in path.js: keyword-typed
   nodes, plus our own form → secure → review steps before the first appointment). No contract change. Better:
   the agent returns typed steps `{id, type, title, subtitle, dependsOn[]}`; that is its own contract PR.
-- Step completion is stored in this browser only (localStorage `bureaucat:case`); the case page reads it if it is
-  the same browser. Form values still go to the server as before.
+- Step completion is kept per browser tab (sessionStorage `bureaucat:case`, like the unlock token), so no personal data
+  stays on a shared laptop; the case page shows it when opened from the same tab. Form values still go to the server.
 - Left out on purpose (no data behind them, would be invented): appointment slot list, drafted landlord letter,
   ID expiry check, "what it unlocks" list, add-to-calendar.
 - Fonts from Google Fonts (Source Serif 4, Geist, Geist Mono), with system fallbacks.

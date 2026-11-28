@@ -47,12 +47,16 @@ function buildSteps(r) {
     { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
   ] : [];
   let placed = !hasForm;
+  const seen = new Set();
   const placeOwn = () => { own.forEach((n) => layers.push([n])); placed = true; };
   for (const item of r.checklist || []) {
     if (hasForm && s.service === "anmeldung" && item.id === "register") continue; // the form step is the registration
     const type = typeOf(item);
     if (!placed && type === "appointment") placeOwn(); // fill in and sign before the appointment
-    const node = { id: `c-${item.id}`, type, title: item.title, sub: item.due_label, item };
+    let id = `c-${item.id}`;
+    while (seen.has(id)) id += "_"; // edges and positions are keyed by id
+    seen.add(id);
+    const node = { id, type, title: item.title, sub: item.due_label, item };
     const last = layers[layers.length - 1];
     if (type === "document" && last[0].type === "document" && last[0].item) last.push(node);
     else layers.push([node]);
@@ -84,12 +88,12 @@ if (typeof document !== "undefined" && $("stage")) {
 
   const save = () => {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ goal: P.goal, r: P.r, cur: P.cur, formValues: state.formValues,
+      sessionStorage.setItem(SAVE_KEY, JSON.stringify({ goal: P.goal, r: P.r, cur: P.cur, formValues: state.formValues,
         total: P.steps.length }));
-    } catch (_) { /* private mode: the case still lives on the server */ }
+    } catch (_) { /* private mode: the case still lives on the server */ } // per tab: no personal data left on shared laptops
   };
   const restart = (draft = "") => {
-    try { localStorage.removeItem(SAVE_KEY); sessionStorage.setItem(DRAFT_KEY, draft); } catch (_) { /* ignore */ }
+    try { sessionStorage.removeItem(SAVE_KEY); sessionStorage.setItem(DRAFT_KEY, draft); } catch (_) { /* ignore */ }
     if (state.caseId) clearCaseToken(state.caseId);
     state.caseId = null; state.token = null; state.formValues = null; // full reset is the reload below
     location.assign(location.pathname);
@@ -112,6 +116,8 @@ if (typeof document !== "undefined" && $("stage")) {
   };
 
   async function ask(goal) {
+    if (P.phase !== "intro") return; // double click / Enter+click would create two cases
+    P.phase = "loading"; $("ask-btn").disabled = true;
     P.goal = goal; showNote("");
     const intro = $("intro");
     await anim($("step-ask"), [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-28px)" }],
@@ -139,6 +145,7 @@ if (typeof document !== "undefined" && $("stage")) {
     }
   }
   function backToIntro(goal) {
+    P.phase = "intro";
     $("intro").classList.remove("hidden");
     $("step-ask").getAnimations?.().forEach((a) => a.cancel());
     msg.value = goal; syncAsk();
@@ -147,9 +154,16 @@ if (typeof document !== "undefined" && $("stage")) {
   // Streams the agent's progress into the loading view, then returns the final result.
   async function askStreaming(body) {
     let res;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 90000); // like api(): the loading view must never hang
     try {
-      res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal });
     } catch (_) { res = null; }
+    try { return await readStream(res, body); } catch (e) {
+      throw ctrl.signal.aborted ? new Error("The answer took too long. Please try again.") : e;
+    } finally { clearTimeout(timer); }
+  }
+  async function readStream(res, body) {
     if (res && (res.status === 429 || res.status === 413)) throw new Error(await friendlyError(res));
     if (!res || !res.ok || !res.body) return api("/api/ask", { method: "POST", body: JSON.stringify(body) });
     const reader = res.body.getReader(), dec = new TextDecoder();
@@ -216,6 +230,7 @@ if (typeof document !== "undefined" && $("stage")) {
       label.append(el("span", { class: "bc-title" }, n.title), el("span", { class: "bc-sub" }, n.sub || ""));
       inner.append(wrap, label); b.append(inner);
       b.addEventListener("click", () => openStep(i));
+      n.el = b;
       return b;
     }));
     svg.querySelectorAll("path[data-a]").forEach((p) => p.remove());
@@ -234,7 +249,7 @@ if (typeof document !== "undefined" && $("stage")) {
 
   function paint() {
     P.steps.forEach((n, i) => {
-      const b = graph.querySelector(`[data-id="${n.id}"]`);
+      const b = n.el;
       const st = status(i);
       b.classList.remove("done", "cur", "up"); b.classList.add(st);
       b.querySelector(".bc-glyph").textContent = st === "done" ? "✓" : n.type === "goal" ? "GOAL" : String(i);
@@ -268,10 +283,7 @@ if (typeof document !== "undefined" && $("stage")) {
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
       pos[n.id] = { x: mix(wx, nx) * gw, y: mix(wy, ny) * H, r: n.r * s };
     });
-    graph.querySelectorAll(".bc-node").forEach((b) => {
-      const p = pos[b.dataset.id];
-      b.style.transform = `translate(${p.x}px,${p.y}px) scale(${s})`;
-    });
+    P.steps.forEach((n) => { const p = pos[n.id]; n.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${s})`; });
     graph.querySelectorAll(".bc-sub").forEach((e) => { e.style.opacity = Math.max(0, 1 - o * 2); });
     graph.querySelectorAll("[data-fade]").forEach((e) => {
       e.style.opacity = Math.max(0, 1 - o * 2.5); e.style.pointerEvents = o > 0.1 ? "none" : "";
@@ -343,12 +355,27 @@ if (typeof document !== "undefined" && $("stage")) {
     P.active = i;
     renderPane();
     if (switching) anim($("pane-body"), [{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
-    if (!P.open) { P.open = true; pane.inert = false; stage.classList.add("is-open"); stage.scrollTop = 0; tween(1); $("pane-close").focus({ preventScroll: true }); }
+    if (!P.open) { P.opener = document.activeElement; P.open = true; pane.inert = false; graph.inert = isPhone(); stage.classList.add("is-open"); stage.scrollTop = 0; tween(1); $("pane-close").focus({ preventScroll: true }); }
     layout(P.o);
   }
   function closePane() {
     if (!P.open) return;
-    P.open = false; pane.inert = true; stage.classList.remove("is-open"); tween(0);
+    P.open = false; pane.inert = true; graph.inert = false; stage.classList.remove("is-open"); tween(0);
+    if (pane.contains(document.activeElement) || document.activeElement === document.body) P.opener?.focus?.({ preventScroll: true });
+  }
+
+  // 401: a phone is bound to the case but this tab has no token. 404: the case is gone on the server.
+  function caseError(e) {
+    const body = $("pane-body");
+    const fix = (text, label, fn) => {
+      showError(text, body);
+      const b = el("button", { type: "button", class: "bc-link" }, label);
+      b.addEventListener("click", fn);
+      body.querySelector(".error-box").append(" ", b);
+    };
+    if (/^Error 401/.test(e.message) && idx("secure") >= 0) fix("Unlock this case with the SMS code first.", "Go to Secure fields", () => openStep(idx("secure")));
+    else if (/^Error 404/.test(e.message)) fix("This case has expired.", "Start over", () => restart(P.goal));
+    else showError(e.message, body);
   }
 
   function renderPane() {
@@ -374,9 +401,13 @@ if (typeof document !== "undefined" && $("stage")) {
     const i = P.active, st = status(i), last = P.steps.length - 1, btn = $("pane-primary");
     if (st === "up") return openStep(P.cur);
     if (st === "done") return i < last ? openStep(i + 1) : closePane();
+    if (P.steps[i].id === "secure" && state.requestId && !state.token) { // the number is already bound to the case
+      $("secure-status").textContent = "Enter the SMS code first: your number is now linked to this case.";
+      return;
+    }
     if (P.steps[i].id === "form") { // keep what was typed: save before moving on
       btn.disabled = true;
-      try { await saveForm(); } catch (e) { showError(e.message, $("pane-body")); return; } finally { btn.disabled = false; }
+      try { await saveForm(); } catch (e) { caseError(e); return; } finally { btn.disabled = false; }
     }
     P.cur = i + 1; save(); paint();
     if (i === last) { closePane(); layout(P.o); } else openStep(i + 1);
@@ -400,7 +431,8 @@ if (typeof document !== "undefined" && $("stage")) {
     $("item-detail").textContent = item.detail;
     const actions = [];
     if (n.type === "appointment") {
-      const url = item.sources?.[0]?.url || APPOINTMENT_URL;
+      let url = APPOINTMENT_URL;
+      try { url = new URL(item.sources?.[0]?.url || APPOINTMENT_URL).href; } catch (_) { /* AI-provided url: fall back */ }
       actions.push(el("a", { class: "bc-ghost bc-ink", href: url, target: "_blank", rel: "noopener" }, `Book on ${new URL(url).host} ↗`),
         el("span", { class: "bc-faint-text" }, "We never book for you."));
     }
@@ -468,13 +500,16 @@ if (typeof document !== "undefined" && $("stage")) {
   $("form-preview-link").addEventListener("click", async (e) => {
     e.preventDefault();
     const win = window.open("", "_blank");
+    if (!win) { showError("Allow pop-ups to preview the PDF, or download it on the Review step.", $("pane-body")); return; }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
     try {
       const p = await saveForm();
       if (!state.token) { win.location = p.pdf_url; return; }
-      const res = await fetch(p.pdf_url, { headers: { Authorization: `Bearer ${state.token}` } });
+      const res = await fetch(p.pdf_url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
       win.location = URL.createObjectURL(await res.blob());
-    } catch (err) { win?.close(); showError(err.message, $("pane-body")); }
+    } catch (err) { win.close(); caseError(err); } finally { clearTimeout(timer); }
   });
   $("fill-demo-case").addEventListener("click", async () => {
     clearError($("pane-body"));
@@ -495,7 +530,7 @@ if (typeof document !== "undefined" && $("stage")) {
     if (unlocked) showSecureForm();
   }
   function codeBoxes(len) {
-    const boxes = Array.from({ length: len }, (_, k) => el("input", { class: "bc-code", inputmode: "numeric", maxlength: "1",
+    const boxes = Array.from({ length: len }, (_, k) => el("input", { class: "bc-code", inputmode: "numeric",
       autocomplete: k ? "off" : "one-time-code", "aria-label": `Digit ${k + 1} of ${len}` }));
     const sync = () => {
       $("code").value = boxes.map((b) => b.value).join("");
@@ -606,7 +641,7 @@ if (typeof document !== "undefined" && $("stage")) {
       $("pdf-link").href = p.pdf_url;
       renderOfficialDocs("official-docs", "official-pdf-btn", p.documents); // real government PDFs, if any
       loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the review
-    } catch (e) { rows.replaceChildren(); showError(e.message, $("pane-body")); }
+    } catch (e) { rows.replaceChildren(); caseError(e); }
   }
   protectPdfLink("pdf-link");
   protectDownloadBtn("official-pdf-btn");
@@ -616,7 +651,7 @@ if (typeof document !== "undefined" && $("stage")) {
   // ---------- boot: restore a saved case, or prefill a draft ----------
   (async () => {
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (_) { /* ignore */ }
+    try { saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null"); } catch (_) { /* ignore */ }
     let draft = "";
     try { draft = sessionStorage.getItem(DRAFT_KEY) || ""; sessionStorage.removeItem(DRAFT_KEY); } catch (_) { /* ignore */ }
     if (saved?.r?.case_id) {

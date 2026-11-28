@@ -178,7 +178,7 @@ function protectDownloadBtn(id) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(objUrl);
-    } catch (e) { showError(e.message, btn.closest('.card')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
+    } catch (e) { showError(e.message, btn.closest('.card, .bc-p')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
   });
 }
 
@@ -196,7 +196,7 @@ async function downloadPdf(url, filename, btn) {
     const a = el("a", { href: objUrl, download: filename });
     document.body.append(a); a.click(); a.remove();
     URL.revokeObjectURL(objUrl);
-  } catch (e) { showError(e.message, btn.closest(".card")); } finally {
+  } catch (e) { showError(e.message, btn.closest(".card, .bc-p")); } finally {
     clearTimeout(timer); btn.textContent = original; btn.disabled = false;
   }
 }
@@ -237,7 +237,7 @@ function protectPdfLink(id) {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
       win.location = URL.createObjectURL(await res.blob());
-    } catch (e) { win?.close(); showError(e.message, link.closest('.card')); } finally { clearTimeout(timer); }
+    } catch (e) { win?.close(); showError(e.message, link.closest('.card, .bc-p')); } finally { clearTimeout(timer); }
   });
 }
 
@@ -394,7 +394,7 @@ if ($("case-app")) {
     $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
     // Step progress from the path map lives in this browser only (path.js); the API has no field for it yet.
     try {
-      const saved = JSON.parse(localStorage.getItem("bureaucat:case") || "null");
+      const saved = JSON.parse(sessionStorage.getItem("bureaucat:case") || "null");
       if (saved?.r?.case_id === state.caseId && saved.total) {
         $("case-situation").textContent += ` · Path: ${Math.min(saved.cur, saved.total)} of ${saved.total} steps done.`;
       }
