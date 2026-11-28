@@ -2,8 +2,10 @@
 official pages. Owner: lane:core.
 PRIVACY RULE: never pass a field marked sensitive in the form schema to any function here."""
 
+import functools
 import json
 import re
+from pathlib import Path
 
 import httpx
 from fastapi import HTTPException
@@ -20,6 +22,16 @@ FALLBACK_MODEL = "gemini-3.5-flash"     # retried once if the main model is slow
 ATTEMPTS = ((MODEL, 40.0), (FALLBACK_MODEL, 25.0))
 
 _CITY = r"([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)?)"
+
+@functools.lru_cache(maxsize=1)
+def _get_amtshelfer_rules() -> str:
+    path = Path(__file__).parent.parent.parent / "docs" / "amtshelfer.md"
+    try:
+        return path.read_text(encoding="utf-8")
+    except Exception as e:
+        from app.log import log_structured
+        log_structured("warn", 200, f"Failed to read amtshelfer.md: {e}", "gemini")
+        return ""
 
 
 def mode() -> str:
@@ -203,7 +215,9 @@ def write_checklist(situation: Situation, pages: list[Page],
             "CRITICAL: any step for registering the address MUST use the exact id 'register'. "
             "Other items should have short intuitive ids like 'landlord' or 'bring'. "
             "For Kindergeld, warn that the benefit is paid back only 6 months before the application. "
-            "For Wohngeld, say she may be eligible, never name an amount."
+            "For Wohngeld, say she may be eligible, never name an amount.\n\n"
+            "ADDITIONAL RULES FROM AMTSHELFER.MD:\n"
+            f"{_get_amtshelfer_rules()}"
         )
         
         user_prompt = (
@@ -336,7 +350,9 @@ def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tu
             "Respond naturally and stay in persona. "
             "If the answer is not in the provided pages and you don't need more info, say so. "
             "If providing an answer, include the exact URLs of the source pages used for the answer "
-            "in source_urls."
+            "in source_urls.\n\n"
+            "ADDITIONAL RULES FROM AMTSHELFER.MD:\n"
+            f"{_get_amtshelfer_rules()}"
         )
         
         user_prompt = (
