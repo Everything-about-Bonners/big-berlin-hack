@@ -182,6 +182,12 @@ async function loadPdfFrame(url) {
   }
 }
 
+// Unlock token is per case, so a token from an earlier case never "unlocks" another case page.
+const caseTokenKey = (caseId) => `caseToken:${caseId}`;
+function saveCaseToken(caseId, token) { if (caseId && token) sessionStorage.setItem(caseTokenKey(caseId), token); }
+function loadCaseToken(caseId) { return caseId ? sessionStorage.getItem(caseTokenKey(caseId)) : null; }
+function clearCaseToken(caseId) { if (caseId) sessionStorage.removeItem(caseTokenKey(caseId)); }
+
 async function loadForm() {
   state.schema = await api(`/api/forms/${state.formId}`);
   const form = $("anmeldung-form");
@@ -280,6 +286,11 @@ if ($("ask-form")) {
       const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
       $("step-loading").classList.add("hidden");
       state.caseId = r.case_id; state.formId = r.form_id;
+      // Same tab on purpose: sessionStorage (the unlock token) is per-tab and is not copied into a noopener/_blank tab.
+      if ($("case-page-link")) {
+        $("case-page-link").href = `case.html?id=${encodeURIComponent(state.caseId)}`;
+        $("case-page-link-wrap").classList.remove("hidden");
+      }
       // Carry what the user already told us into the form so they don't type it twice.
       const sit = r.situation || {};
       state.formValues = state.formValues || {};
@@ -348,6 +359,7 @@ if ($("ask-form")) {
     const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("code").value }) });
     if (!r.verified) { $("secure-status").textContent = "Wrong code."; return; }
     state.token = r.token;
+    saveCaseToken(state.caseId, r.token);
     const form = $("secure-form");
     $("verify-start").classList.add("hidden");
     $("verify-check").classList.add("hidden");
@@ -359,7 +371,7 @@ if ($("ask-form")) {
     show("secure-form");
     $("secure-status").replaceChildren(
       "Unlocked. ",
-      el("a", { href: `/case.html?id=${state.caseId}` }, "Open personal case page")
+      el("a", { href: `case.html?id=${encodeURIComponent(state.caseId)}` }, "Open personal case page")
     );
   }));
 
@@ -387,6 +399,21 @@ if ($("case-app")) {
   protectPdfLink("case-pdf-link");
   protectDownloadBtn("case-official-pdf-btn");
 
+  const savedToken = loadCaseToken(state.caseId);
+  if (savedToken && state.caseId) {
+    state.token = savedToken;
+    $("case-secure-status").textContent = "Unlocked.";
+    show("case-content");
+    $("case-lock").classList.add("hidden");
+    loadCaseDetails().catch(e => {
+      clearCaseToken(state.caseId);
+      state.token = null;
+      $("case-content").classList.add("hidden");
+      $("case-lock").classList.remove("hidden");
+      $("case-secure-status").textContent = "Session expired, please unlock again.";
+    });
+  }
+
   $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
     if (!state.caseId) throw new Error("No case ID");
     const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("case-phone").value }) });
@@ -399,6 +426,7 @@ if ($("case-app")) {
     const r = await api("/api/verify/check", { method: "POST", body: JSON.stringify({ request_id: state.requestId, code: $("case-code").value }) });
     if (!r.verified) { $("case-secure-status").textContent = "Wrong code."; return; }
     state.token = r.token;
+    saveCaseToken(state.caseId, r.token);
     $("case-secure-status").textContent = "Unlocked.";
     show("case-content");
     $("case-lock").classList.add("hidden");

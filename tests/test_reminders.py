@@ -30,7 +30,10 @@ def test_reminder_worker_loop_sends_due_reminder():
 
     async def run_test():
         task = asyncio.create_task(reminder_worker_loop())
-        await asyncio.sleep(0.1)  # first iteration runs immediately
+        for _ in range(40):
+            if _status(case_id) != "scheduled":
+                break
+            await asyncio.sleep(0.05)
         task.cancel()
         try:
             await task

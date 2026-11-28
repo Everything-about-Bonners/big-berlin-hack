@@ -39,7 +39,12 @@ def test_health_reports_modes(client, monkeypatch):
 
 
 def test_frontend_served(client):
-    assert "BureauCat" in client.get("/").text
+    res = client.get("/")
+    assert "BureauCat" in res.text
+    assert 'id="case-page-link"' in res.text
+    case_res = client.get("/case.html")
+    assert case_res.status_code == 200
+    assert 'id="case-lock"' in case_res.text
 
 
 def test_ask_returns_sourced_checklist_with_deadline(client):
