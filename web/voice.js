@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Gradium accepts WAV/PCM/Ogg, not the WebM most browsers record, so we capture raw PCM and build a WAV.
     let rec = null;   // {ctx, stream, source, node, chunks}
+    let recognition = null;
+    let fallbackText = '';
 
     function encodeWav(chunks, sampleRate) {
         const len = chunks.reduce((n, c) => n + c.length, 0);
@@ -23,23 +25,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function stopAndSend() {
         const r = rec; rec = null;
+        if (recognition) {
+            try { recognition.stop(); } catch (_) {}
+        }
         r.node.disconnect(); r.source.disconnect(); r.stream.getTracks().forEach(t => t.stop());
         const wav = encodeWav(r.chunks, r.ctx.sampleRate); r.ctx.close();
         inputBtn.classList.remove('recording'); inputBtn.classList.add('busy');
         inputBtn.setAttribute('aria-label', 'Speak your goal');
         try {
-            const response = await fetch('/api/voice/stt', { method: 'POST', body: wav, headers: { 'Content-Type': 'audio/wav' } });
+            const response = await fetch('/api/voice/stt', {
+                method: 'POST',
+                body: wav,
+                headers: {
+                    'Content-Type': 'audio/wav',
+                    'Accept-Language': navigator.language || 'en-US'
+                }
+            });
             if (response.ok) {
                 const data = await response.json();
-                if (data.text) { messageArea.value = data.text; messageArea.dispatchEvent(new Event('input')); }
-                else if (window.showError) window.showError("I didn't catch that. Please try again or type.", document.getElementById('step-ask'));
+                if (data.text) {
+                    messageArea.value = data.text;
+                    messageArea.dispatchEvent(new Event('input'));
+                } else if (window.showError) {
+                    window.showError("I didn't catch that. Please try again or type.", document.getElementById('step-ask'));
+                }
             } else if (response.status === 503) {
-                if (window.showError) window.showError('Voice input is not available right now. Please type instead.', document.getElementById('step-ask'));
-            } else if (window.showError) {
-                window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
+                if (fallbackText) {
+                    messageArea.value = fallbackText;
+                    messageArea.dispatchEvent(new Event('input'));
+                } else if (window.showError) {
+                    window.showError('Voice input is not live yet (Gradium not connected) and browser fallback failed. Please type instead.', document.getElementById('step-ask'));
+                }
+            } else {
+                if (fallbackText) {
+                    messageArea.value = fallbackText;
+                    messageArea.dispatchEvent(new Event('input'));
+                } else if (window.showError) {
+                    window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
+                }
             }
         } catch (err) {
             console.error('Error during STT request', err);
+            if (fallbackText) {
+                messageArea.value = fallbackText;
+                messageArea.dispatchEvent(new Event('input'));
+            } else if (window.showError) {
+                window.showError('Voice recognition failed. Please type instead.', document.getElementById('step-ask'));
+            }
         } finally {
             inputBtn.classList.remove('busy');
         }
@@ -60,6 +92,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 node.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
                 source.connect(node); node.connect(ctx.destination);
                 rec = { ctx, stream, source, node, chunks };
+
+                fallbackText = '';
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition) {
+                    try {
+                        recognition = new SpeechRecognition();
+                        recognition.lang = navigator.language || 'en-US';
+                        recognition.continuous = true;
+                        recognition.interimResults = true;
+                        recognition.onresult = (e) => {
+                            fallbackText = Array.from(e.results).map(r => r[0].transcript).join('');
+                        };
+                        recognition.start();
+                    } catch (e) {
+                        console.warn('SpeechRecognition failed to start', e);
+                        recognition = null;
+                    }
+                }
+
                 inputBtn.classList.add('recording');
                 inputBtn.setAttribute('aria-label', 'Stop recording');
                 setTimeout(() => { if (rec && rec.chunks === chunks) stopAndSend(); }, 60000);  // max 1 minute
@@ -76,14 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const textToRead = (readBtn.dataset.text || '').trim();
             if (!textToRead) return;
 
+            const lang = readBtn.dataset.lang || navigator.language || 'en-US';
             readBtn.disabled = true;
             readBtn.textContent = 'Loading…';
 
             try {
                 const response = await fetch('/api/voice/tts', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ text: textToRead })
+                    headers: { 'Content-Type': 'application/json', 'Accept-Language': lang },
+                    body: JSON.stringify({ text: textToRead, language: lang })
                 });
 
                 if (response.ok) {
@@ -107,10 +159,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         readBtn.textContent = 'Read aloud';
                     });
                     readBtn.textContent = 'Playing…';
-                } else if (!response.ok) {
+                } else {
                     console.warn('Gradium TTS unavailable or failed');
                     if ('speechSynthesis' in window) {
                         const utterance = new SpeechSynthesisUtterance(textToRead);
+                        utterance.lang = lang;
                         utterance.onend = utterance.onerror = () => {
                             readBtn.disabled = false;
                             readBtn.textContent = 'Read aloud';
