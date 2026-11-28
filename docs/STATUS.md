@@ -7,6 +7,7 @@
 - Sat 17:25 #220 #216: Experience Polish: Add 'Print Checklist' button and print styles
 - Sat 17:24 #193 #189: Fix 503 error on POST /api/voice/stt
 - Sat 17:23 #125 #118: Add integration tests for multi-service chat capabilities
+- (now) #119 Secure case page is reachable from the main flow after /api/ask (same-tab link), and the per-case unlock token is reused via sessionStorage so no second SMS code is needed (browser-tested in stub mode).
 - Sat 17:20 #128 #123: Head: backlog triage — dedupe multi-service issues, close fixed issues, record scope decision
 - Sat 17:19 #187 #166: Aikido MCP: Scan codebase and create GitHub security issues
 - Sat 17:18 #194 #190: gracefully degrade STT and TTS on failure to prevent 5xx
