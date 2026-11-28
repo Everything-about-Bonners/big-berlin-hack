@@ -290,8 +290,8 @@ a { color: var(--ink); }
 }
 
 /* language picker */
-.bc-lang { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--rule-3); border-radius: 4px; background: var(--surface); color: inherit; cursor: pointer; max-width: 9.5em; }
-.bc-lang:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.bc-lang { appearance: none; font: inherit; font-size: 13px; padding: 6px 30px 6px 10px; border: 1px solid var(--rule-3); border-radius: 4px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%230f0e12' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center; color: inherit; cursor: pointer; max-width: 9.5em; }
+.bc-lang:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #clarify-form .bc-chat-form { margin: 12px 0; }
 #clarify-city { min-width: 0; }
 [dir="rtl"] .bc-chat, [dir="rtl"] .bc-pane-body, [dir="rtl"] .bc-text { text-align: right; }
