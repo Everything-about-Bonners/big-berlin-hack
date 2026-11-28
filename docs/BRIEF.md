@@ -45,7 +45,7 @@ BureauCat works from public official pages and the user's own words.
 |---|---|---|
 | **Gemini** (Google DeepMind) | Turns the free-text message (any language) into a structured situation. Writes the checklist only from the retrieved official pages, citing each claim. Maps conversation details to form fields. | lane:core |
 | **Tavily** | Searches and extracts **official** sources only (service.berlin.de, gesetze-im-internet.de, ...). Every checklist item links to the page it came from, with an "as of" date. | lane:core |
-| **Vonage** | Verify: a one-time SMS code unlocks the personal case page, where sensitive numbers are entered (2FA challenge). Messages: reminder SMS ("3 days left to register"). | lane:core |
+| **Vonage** | Verify: a one-time SMS code is used for 2FA during user account creation and login. Messages: reminder SMS ("3 days left to register"). | lane:core |
 | **ClickHouse** | Case store (situation, checklist, form state, secure fields) and the reminder queue that drives the SMS. Also gives an anonymised funnel dashboard for the pitch. | lane:core |
 | **Aikido** | Security scan of the repo; we fix the findings and show the report (number and categories). | lane:proof |
 | *Gradium* (stretch) | Voice in and out: speak the situation, hear the checklist. | lane:experience |
@@ -66,8 +66,7 @@ BureauCat works from public official pages and the user's own words.
 5. **(2:30) WOW: the pre-filled Berlin Anmeldung PDF opens.** It is a demo copy that uses the
    official form's field structure, filled with Olena's details. Stretch goal: fill the official PDF itself. Colour shows which fields were filled, which wait for the secure link and which need her
    signature. The appointment link and next steps sit next to it.
-6. **(3:15) Lock it down.** Enter a phone number, get the real Vonage SMS code on stage, and unlock
-   the case page. Enter the passport number there; it never touches Gemini. Show the reminder SMS
+6. **(3:15) Lock it down.** Create an account using a phone number, get the real Vonage SMS code on stage for 2FA, and access the account dashboard. Enter the passport number there; it never touches Gemini. Show the reminder SMS
    that is scheduled.
 7. **(4:00) Under the hood, 45 s.** Architecture slide: Gemini, Tavily, Vonage, ClickHouse and the
    Aikido report. The agent never submits; the user signs.
@@ -86,6 +85,5 @@ registration form out, live in under a minute.
 - Submitting anything to any authority, or BundID/eID integration.
 - Any service work (Kindergeld, Wohngeld, other cities, per #106) that outranks a `demo-path` issue or changes the Anmeldung answer to the step 2 demo sentence. Berlin stays the demo city. See DECISIONS.md "#123".
 - Calculating benefit amounts or giving legal advice ("you probably need to…" plus a link to the authority).
-- User accounts or passwords (the SMS code and case link are the only login).
 - Sending sensitive numbers (passport/ID number, tax ID, IBAN, religion) to any LLM.
 - Native mobile apps and phone-call voice agent (Vonage Voice). Other cities are allowed only as #106 work under the rule above.

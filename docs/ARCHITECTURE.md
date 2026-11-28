@@ -164,10 +164,11 @@ forms (`kg1`, `wohngeld`). `appointment_url` is the Berlin booking page for Berl
 Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-library forms.
 
 ### `POST /api/verify/start` and `POST /api/verify/check`: demo step 6 (Vonage 2FA)
-- Start, request: `{ "case_id": "...", "phone": "+49..." }`. Response: `{ "request_id": "...", "mode": "live|stub (...)" }`
+- Start, request: `{ "case_id": "...", "phone": "+49..." }` (optional: `"username": "...", "password": "..."` for account login/registration). Response: `{ "request_id": "...", "mode": "live|stub (...)" }`
 - Check, request: `{ "request_id": "...", "code": "123456" }`. Response: `{ "verified": true, "token": "<case_id>.<hmac>" }`
 - In stub mode only, code `123456` is accepted.
 - A case is bound to the first phone number that starts Verify. A different number returns 409.
+- If account credentials are provided: existing accounts require matching password (401) and phone (409); new accounts are registered only after 2FA code is verified via check.
 
 ### `POST /api/cases/{case_id}/secure-fields` (header `Authorization: Bearer <token>`)
 - Request: `{ "fields": { "id_number": "..." } }`. Only keys with `sensitive: true` are allowed.

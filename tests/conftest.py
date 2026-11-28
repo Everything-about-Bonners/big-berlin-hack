@@ -41,3 +41,11 @@ def isolated_store(monkeypatch, tmp_path):
 def clear_agent_cache(isolated_store):
     """Ensure in-memory agent cache is cleared for each test."""
     clear_cache()
+
+
+@pytest.fixture(autouse=True)
+def clear_clickhouse_accounts():
+    """Ensure in-memory ClickHouse accounts are cleared for each test."""
+    from app.integrations import clickhouse
+    with clickhouse._lock:
+        clickhouse._accounts.clear()

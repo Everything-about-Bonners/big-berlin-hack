@@ -373,8 +373,26 @@ def verify_start(body: VerifyStart) -> VerifyStartResponse:
     case = _case(body.case_id)
     if case.get("phone") and case["phone"] != body.phone:
         raise HTTPException(409, "this case is already bound to another phone number")
+
+    pending_account = None
+    if body.username and body.password:
+        account = clickhouse.get_account(body.username)
+        if account:
+            if not auth.verify_password(body.password, account["password_hash"]):
+                raise HTTPException(401, "invalid username or password")
+            if account["phone"] != body.phone:
+                raise HTTPException(409, "username is registered with a different phone number")
+        else:
+            phash = auth.hash_password(body.password)
+            pending_account = {"username": body.username, "password_hash": phash, "phone": body.phone}
+
     request_id = vonage.start_verify(body.phone)
-    clickhouse.update_case(body.case_id, phone=body.phone, verify_request=request_id)
+    update_kwargs = {"phone": body.phone, "verify_request": request_id}
+    if pending_account is not None:
+        update_kwargs["pending_account"] = pending_account
+    else:
+        update_kwargs["pending_account"] = None
+    clickhouse.update_case(body.case_id, **update_kwargs)
     mode = "stub (fallback)" if request_id.startswith("stub-") else vonage.mode()
     return VerifyStartResponse(request_id=request_id, mode=mode)
 
@@ -388,6 +406,16 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
         return VerifyCheckResponse(verified=False)
     
     case = _case(case_id)
+    pending_account = case.get("pending_account")
+    if pending_account:
+        existing = clickhouse.get_account(pending_account["username"])
+        if not existing:
+            clickhouse.write_account(
+                pending_account["username"],
+                pending_account["password_hash"],
+                pending_account["phone"],
+            )
+
     reminders = list(case.get("reminders", []))
     if not reminders:
         for item in case.get("checklist", []):
@@ -404,7 +432,7 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
                     break
                 except ValueError:
                     pass
-    clickhouse.update_case(case_id, phone_verified=True, reminders=reminders)
+    clickhouse.update_case(case_id, phone_verified=True, pending_account=None, reminders=reminders)
     return VerifyCheckResponse(verified=True, token=auth.issue(case_id))
 
 

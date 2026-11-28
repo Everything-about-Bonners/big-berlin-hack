@@ -684,13 +684,26 @@ if (typeof document !== "undefined" && $("stage")) {
     status.textContent = text;
   }
 
-  $("verify-start").addEventListener("submit", guarded(async () => {
+  const btnVerifyBack = $("btn-verify-back");
+  if (btnVerifyBack) {
+    btnVerifyBack.addEventListener("click", () => {
+      clearInterval(resendTimer);
+      $("verify-check").classList.add("hidden");
+      $("verify-start").classList.remove("hidden");
+      setSecureStatus("", "info");
+    });
+  }
+
+  $("verify-start").addEventListener("submit", guarded(async (ev) => {
+    ev.preventDefault();
     const btn = $("btn-verify-start");
     btn.textContent = "Sending…";
     btn.disabled = true;
     try {
       const phone = $("phone").value.trim();
-      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone }) });
+      const username = $("username").value.trim();
+      const password = $("password").value;
+      const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone, username, password }) });
       state.requestId = r.request_id;
       const live = r.mode === "live";
       $("code-sent-to").textContent = `Code sent to ${phone.slice(0, 3)} ••• ••• ${phone.slice(-4)}`;
@@ -700,8 +713,11 @@ if (typeof document !== "undefined" && $("stage")) {
       $("verify-check").classList.remove("hidden");
       codeBoxes(live ? 4 : 6); // Vonage Verify sends 4 digits; the stub accepts 123456
       startResend();
+    } catch (err) {
+      setSecureStatus(err.message, "error");
+      throw err;
     } finally {
-      btn.textContent = "Send code";
+      btn.textContent = "Create / Log in";
       btn.disabled = false;
     }
   }));
