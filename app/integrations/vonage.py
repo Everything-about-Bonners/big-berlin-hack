@@ -123,7 +123,7 @@ def check_verify(request_id: str, code: str) -> bool:
 
 def send_sms(phone: str, text: str) -> bool:
     """Send an SMS (reminders, case link). True if Vonage accepted it, False if it refused or
-    did not answer (so the reminder worker can retry instead of crashing)."""
+    did not answer (the reminder worker then marks the reminder failed instead of crashing)."""
     if not _live():
         return True
 
