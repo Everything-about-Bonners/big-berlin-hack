@@ -45,7 +45,7 @@ We integrated multiple partner technologies, each doing real, essential work in 
 | **Tavily** | Searches and extracts strictly **official** sources (e.g., `service.berlin.de`, `gesetze-im-internet.de`). Every checklist item links to the page it came from with an "as of" date. | `app/integrations/tavily.py` (live Search API with `include_domains`; stub when `TAVILY_API_KEY` is unset) |
 | **Vonage** | **Verify:** A one-time SMS code unlocks the personal case page for entering sensitive numbers (2FA). **Messages:** Sends SMS reminders (e.g., "3 days left to register"). | `app/integrations/vonage.py` (stub in the skeleton) |
 | **ClickHouse** | Case store (situations, checklists, form states, secure fields) and the reminder queue that drives SMS notifications, over the HTTP interface. | `app/integrations/clickhouse.py` (tables `cases` and `reminders`; in-memory stub when `CLICKHOUSE_HOST` is unset) |
-| **Aikido** | Security scan of this repository. | planned (lane:proof) |
+| **Aikido** | Security scan of this repository. | Installed via MCP in `scripts/cloud-setup.sh` |
 
 *(Stretch Goal)* **Gradium**: voice input (STT) for the situation and read-aloud (TTS) for the checklist (`app/integrations/gradium.py`; stub, not live yet).
 
