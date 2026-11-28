@@ -154,6 +154,7 @@ Form is nationally standardised but each municipality publishes its own copy; ma
 ## Domain allowlist for the agent
 
 ```
+bafin.de, bundesbank.de,
 verwaltung.bund.de, id.bund.de, fimportal.de, gesetze-im-internet.de,
 arbeitsagentur.de, familienportal.de, bmfsfj.de, bzst.de, elster.de,
 rundfunkbeitrag.de, bafög.de, bafoeg-digital.de,

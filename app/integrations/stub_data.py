@@ -1,17 +1,15 @@
-"""Canned data used ONLY when an integration runs in stub mode. Every response carries mode="stub (...)".
-Facts here were checked by hand on the as_of date; live mode replaces them with Tavily results."""
+"""Official Berlin Bürgeramt pages used as citations and fallback stub."""
 
 AS_OF = "2026-11-28"
 
 OFFICIAL_PAGES = [
     {
-        "title": "Anmeldung einer Wohnung – Service Berlin",
+        "title": "Anmeldung einer Wohnung – Dienstleistungen – Service Berlin",
         "url": "https://service.berlin.de/dienstleistung/120686/",
         "content": (
-            "Wer eine Wohnung bezieht, muss sich innerhalb von zwei Wochen nach dem Einzug bei der "
-            "Meldebehörde anmelden. Erforderlich: Personalausweis oder Reisepass, Anmeldeformular, "
-            "Wohnungsgeberbestätigung (Einzugsbestätigung des Vermieters). Persönliche Vorsprache oder "
-            "elektronische Anmeldung mit Online-Ausweis."
+            "Sie sind nach Berlin gezogen? Dann müssen Sie sich innerhalb von 14 Tagen anmelden. "
+            "Erforderliche Unterlagen: Personalausweis oder Reisepass, Einzugsbestätigung des Wohnungsgebers "
+            "(Vermieterbescheinigung) sowie das ausgefüllte Anmeldeformular. Die Anmeldung ist gebührenfrei."
         ),
     },
     {
@@ -49,5 +47,14 @@ OFFICIAL_PAGES = [
         "title": "Gewerbeanmeldung (GewA 1) – Bremen",
         "url": "https://www.buergerservice.bremen.de/sixcms/media.php/5/GEWA1.pdf",
         "content": "Formular zur Gewerbeanmeldung (GewA 1) nach § 14 GewO oder § 55c GewO für die Stadt Bremen.",
+    },
+    {
+        "title": "Basiskonto - BaFin",
+        "url": "https://www.bafin.de/DE/Verbraucher/Bank/Produkte/Basiskonto/basiskonto_node.html",
+        "content": (
+            "Jeder Verbraucher, der sich rechtmäßig in der EU aufhält, hat das Recht auf ein Basiskonto. "
+            "Hierfür wird in der Regel ein amtlicher Ausweis benötigt. Oftmals verlangen Banken zusätzlich "
+            "die Meldebescheinigung vom Bürgeramt."
+        ),
     },
 ]

@@ -12,6 +12,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 AMTSHELFER_DOC = PROJECT_ROOT / "docs" / "amtshelfer.md"
 
 FEDERAL_DOMAINS = [
+    "bafin.de",
+    "bundesbank.de",
     "verwaltung.bund.de",
     "id.bund.de",
     "fimportal.de",
@@ -37,12 +39,14 @@ DEFAULT_OFFICIAL_DOMAINS = [
     "arbeitsagentur.de",
     "bafoeg-digital.de",
     "bafög.de",
+    "bafin.de",
     "berlin.de",
     "bielefeld.de",
     "bmfsfj.de",
     "bonn.de",
     "brandenburg.de",
     "buergerservice.bremen.de",
+    "bundesbank.de",
     "bzst.de",
     "dortmund.de",
     "dresden.de",
