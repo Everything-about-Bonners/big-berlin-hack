@@ -1,7 +1,10 @@
 # How to join (Big Berlin Hack team)
 
 Everything happens in one GitHub repo. A dispatcher on our team server runs AI agents
-for everyone 24/7, with shared API keys. Repo: https://github.com/Everything-about-Bonners/big-berlin-hack **You don't need any accounts or keys of your own.**
+for everyone 24/7, with shared API keys. 
+**Repo: https://github.com/Everything-about-Bonners/big-berlin-hack**
+
+**You don't need any accounts or keys of your own.**
 
 ## Required (5 min)
 1. **Send Ricards your GitHub username** and accept the GitHub org invite (github.com/notifications or email).
