@@ -31,7 +31,12 @@ def get_city_documents(city: str, service: str) -> list[Page]:
             continue
             
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
+            base_real = os.path.realpath("data")
+            target_real = os.path.realpath(file_path)
+            if os.path.commonpath([base_real, target_real]) != base_real:
+                raise Exception("Invalid file path")
+            
+            with open(target_real, "r", encoding="utf-8") as f:
                 content = f.read()
             
             filename = os.path.basename(file_path)

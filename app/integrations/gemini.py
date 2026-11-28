@@ -113,13 +113,15 @@ def classify(message: str) -> str:
     return "other"
 
 
-def _cite(pages: list[Page], marker: str) -> Source | None:
+def _cite(pages: list[Page], marker: str | tuple[str, ...]) -> Source | None:
     """Stub citation: prefer a given (live Tavily) page whose URL contains marker, e.g.
     .../120686/de_plain; else the hand-checked page with its own as_of. Never invents a URL."""
+    markers = (marker,) if isinstance(marker, str) else marker
     checked = [Page(as_of=stub_data.AS_OF, **p) for p in stub_data.OFFICIAL_PAGES]
     for p in [*pages, *checked]:
-        if marker in p.url:
-            return Source(title=p.title, url=p.url, as_of=p.as_of)
+        for m in markers:
+            if m in p.url:
+                return Source(title=p.title, url=p.url, as_of=p.as_of)
     return None
 
 
@@ -239,9 +241,12 @@ def write_checklist(situation: Situation, pages: list[Page],
 
     if situation.service != "anmeldung":
         return _generic_checklist(situation, pages)
-    reg = _cite(pages, "/dienstleistung/120686")
-    law = _cite(pages, "/bmg/__17")
-    appt = _cite(pages, "/terminvereinbarung")
+    
+    city_norm = situation.to_city.lower().replace(" ", "_") if situation.to_city else "berlin"
+    
+    reg = _cite(pages, (f"local://{city_norm}/anmeldung", "/dienstleistung/120686"))
+    law = _cite(pages, ("/bmg/__17",))
+    appt = _cite(pages, ("/terminvereinbarung",))
     items = [
         ChecklistItem(id="register", title="Register your new address (Anmeldung)",
                       detail="Required within 14 days of moving in.", due_label="within 14 days",
@@ -263,14 +268,18 @@ def write_checklist(situation: Situation, pages: list[Page],
 
 def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[ChecklistItem]]:
     """Deterministic sourced answer for services without a hand-written checklist."""
-    reg = _cite(pages, "/dienstleistung/120686")
+    city_norm = situation.to_city.lower().replace(" ", "_") if situation.to_city else "berlin"
+    reg = _cite(pages, (f"local://{city_norm}/anmeldung", "/dienstleistung/120686"))
     items = []
     if reg:
         items.append(ChecklistItem(id="register", title="Register your address first (Anmeldung)",
                                    detail="Banks and many offices ask for your registration certificate "
                                           "(Meldebescheinigung).",
                                    due_label="within 14 days", sources=[reg]))
-    for i, p in enumerate([p for p in pages if "/dienstleistung/120686" not in p.url][:4], 1):
+    
+    # Exclude the registration page from the generic steps
+    reg_url = reg.url if reg else ""
+    for i, p in enumerate([p for p in pages if p.url != reg_url][:4], 1):
         items.append(ChecklistItem(id=f"step{i}", title=p.title[:90], detail=re.sub(r"\s+", " ", p.content)[:220],
                                    due_label="next", sources=[Source(title=p.title, url=p.url, as_of=p.as_of)]))
     goal = situation.topic or situation.service.replace("_", " ")
@@ -338,5 +347,6 @@ def answer_followup(situation: Situation, message: str, pages: list[Page]) -> tu
 
     # Stub mode
     ans = "This is a stub answer to your follow-up question."
-    src = _cite(pages, "/dienstleistung/120686")
+    city_norm = situation.to_city.lower().replace(" ", "_") if situation.to_city else "berlin"
+    src = _cite(pages, (f"local://{city_norm}/anmeldung", "/dienstleistung/120686"))
     return ans, [src] if src else []
