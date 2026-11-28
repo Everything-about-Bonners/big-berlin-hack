@@ -13,6 +13,7 @@ The demo owner reads this every hour to decide what goes into the demo.
 - 15:20 #27 Source-check test validates official domains and `as_of` dates for every checklist source, and asserts HTTP 200 per URL where the network reaches it (service.berlin.de verified 200 from the VM; www.gesetze-im-internet.de times out from the VM, so its 200 is not verified).
 - 15:00 #12 Chat-style progressive loading state is shown while the agent processes the input.
 - #16 Protected `/form` and `/pdf` endpoints with a Verify token once a phone is bound.
+- 15:20 #40 Aikido infra findings triaged: #90 (unpinned Actions) accepted with exact SHA pins in DECISIONS.md; no Dockerfile/compose findings.
 - 14:45 #31 README.md rewritten with Amtshelfer details, architecture diagram, and partner tech descriptions for final submission.
 - 15:00 #13 Frontend checklist items now render with a deadline badge and styled clickable source chips.
 - 14:20 #35 Container hardened: non-root UID 10001, read-only root fs (+tmpfs /tmp), cap_drop ALL, no-new-privileges, 512m mem limit; health + PDF download verified in the hardened container.

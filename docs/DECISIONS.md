@@ -67,3 +67,18 @@ service.berlin.de page is a lane:core content choice, not done here.
 
 ## 2026-11-28 #80 Follow-up answers keep the #79 contract
 Follow-up answers keep the #79 contract (`answer` + `new_checklist_items`). Official-source citations are appended to `answer` as a "Sources:" list instead of a new `sources` field (adding a field would be a contract change = its own PR). `new_checklist_items` is empty for now.
+
+## 2026-11-28 #40 Aikido infra findings: #90 accepted for now, workflow pins listed
+Aikido's first scan raised one infra finding: #90 "3rd party GitHub Actions should be pinned"
+(`claude.yml`, `ci.yml`, `needs-human-notify.yml`). Accepted, not fixed here: the brain's token
+cannot edit `.github/workflows/` on purpose (#47), so a human with workflow rights applies the pins
+later. Pins resolved from the current tags on 2026-11-28 (keep the tag as a comment):
+- `actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4` (claude.yml, ci.yml, needs-human-notify.yml)
+- `actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4` (ci.yml)
+- `actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5` (ci.yml)
+- `anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1` (claude.yml)
+Aikido raised no finding for the Dockerfile or docker-compose.yml (hardened in #35). The base image
+stays `python:3.12-slim` without a digest: every deploy rebuilds and picks up Debian/Python security
+patches, and nobody runs Dependabot to bump a digest during the hackathon. If Aikido flags it later,
+pin to `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`
+(index digest on 2026-11-28).
