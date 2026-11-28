@@ -85,15 +85,18 @@ OUT_OF_SCOPE = ("I can help with many different things related to German bureauc
                 "Try for example: “I moved from Bonn to Berlin. How do I register?”")
 
 
+def normalise_url(url: str) -> str:
+    if "service.berlin.de" in url:
+        url = url.replace('/de_plain', '').rstrip('/')
+        url = re.sub(r'/(standort/\d+|en|uk|tr|ru)$', '', url)
+    return url
+
 def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
     for item in items:
         seen = set()
         unique_sources = []
         for src in item.sources:
-            url = src.url
-            if "service.berlin.de" in url:
-                url = url.replace('/de_plain', '').rstrip('/')
-                url = re.sub(r'/(standort/\d+|en|uk|tr|ru)$', '', url)
+            url = normalise_url(src.url)
             
             if url not in seen:
                 seen.add(url)
@@ -608,11 +611,20 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             q = queries[i]
             res = f.result()
             
-            filtered_res = []
-            for p in res:
-                host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
-                if any(host == d or host.endswith("." + d) for d in domains):
-                    filtered_res.append(p)
+            def _filter_and_dedupe(pages_in):
+                f_res = []
+                seen_urls = set()
+                for p in pages_in:
+                    host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+                    if any(host == d or host.endswith("." + d) for d in domains):
+                        norm_url = normalise_url(p.url)
+                        if norm_url not in seen_urls:
+                            seen_urls.add(norm_url)
+                            p.url = norm_url
+                            f_res.append(p)
+                return f_res
+            
+            filtered_res = _filter_and_dedupe(res)
             
             final_q = q
             if len(filtered_res) < 2 and city_name(city).lower() not in q.lower():
@@ -620,11 +632,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                 final_q = q_retry
                 step("search", f"Searching official sources again: “{q_retry}”")
                 res_retry = tavily.search_official(q_retry, domains=domains)
-                filtered_res = []
-                for p in res_retry:
-                    host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
-                    if any(host == d or host.endswith("." + d) for d in domains):
-                        filtered_res.append(p)
+                filtered_res = _filter_and_dedupe(res_retry)
             
             search_transparency.append(SearchTransparency(
                 query=final_q,
@@ -648,10 +656,15 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             q_reg = ANMELDUNG_QUERY.format(city=city_name(city))
             raw_reg_pages = tavily.search_official(q_reg, domains=domains)
             reg_pages = []
+            seen_urls = set()
             for p in raw_reg_pages:
                 host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
                 if any(host == d or host.endswith("." + d) for d in domains):
-                    reg_pages.append(p)
+                    norm_url = normalise_url(p.url)
+                    if norm_url not in seen_urls:
+                        seen_urls.add(norm_url)
+                        p.url = norm_url
+                        reg_pages.append(p)
             search_transparency.append(SearchTransparency(
                 query=q_reg,
                 pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in reg_pages]
