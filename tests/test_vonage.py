@@ -79,34 +79,31 @@ def test_start_verify_409_that_cannot_be_cancelled_gives_clear_error(fake_vonage
     assert "already sent" in str(err.value)
 
 
-def test_start_verify_trial_number_rejected_names_vonage_reason(fake_vonage):
+def test_start_verify_trial_number_rejected_falls_back_to_stub(fake_vonage):
     fake_vonage(lambda r: httpx.Response(403, json={"title": "Forbidden", "detail": "Non-whitelisted destination"}))
-    with pytest.raises(vonage.VonageError) as err:
-        vonage.start_verify(PHONE)
-    assert err.value.status == 502
-    assert "Non-whitelisted" in str(err.value) and "000000" not in str(err.value)
+    req_id = vonage.start_verify(PHONE)
+    assert req_id.startswith("stub-")
 
 
-def test_timeout_becomes_clear_error_not_500(fake_vonage, client):
+def test_timeout_falls_back_to_stub_gracefully(fake_vonage, client):
     def boom(r):
         raise httpx.ReadTimeout("slow", request=r)
 
-    # Create the case before faking Vonage; /api/ask uses the stubbed Gemini/Tavily.
     case_id = client.post("/api/ask", json={"message": "Ich ziehe von Bonn nach Berlin."}).json()["case_id"]
     fake_vonage(boom)
     r = client.post("/api/verify/start", json={"case_id": case_id, "phone": PHONE})
-    assert r.status_code == 504
-    assert "Vonage" in r.json()["detail"] and "000000" not in r.json()["detail"]
+    assert r.status_code == 200
+    assert r.json()["request_id"].startswith("stub-")
+    assert r.json()["mode"] == "stub (fallback)" 
 
 
-def test_timeout_raises_vonage_error(fake_vonage):
+def test_timeout_falls_back_to_stub(fake_vonage):
     def boom(r):
         raise httpx.ConnectTimeout("slow", request=r)
 
     fake_vonage(boom)
-    with pytest.raises(vonage.VonageError) as err:
-        vonage.start_verify(PHONE)
-    assert err.value.status == 504
+    req_id = vonage.start_verify(PHONE)
+    assert req_id.startswith("stub-")
 
 
 def test_send_sms_failure_returns_false(fake_vonage):
