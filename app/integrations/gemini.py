@@ -43,16 +43,21 @@ def mode() -> str:
     return key_mode(IMPLEMENTED, "GEMINI_API_KEY")
 
 
-def _call_gemini(key: str, payload: dict, budget: float = 25.0) -> dict:
+def _call_gemini(key: str, payload: dict, budget: float = 25.0, fast: bool = False) -> dict:
     """Main model then one retry on a faster model, within the given budget. Raises HTTPException(503)."""
     import time
     start = time.monotonic()
     last: HTTPException | None = None
     
-    attempts = [
-        (MODEL, budget * 0.6),
-        (FALLBACK_MODEL, budget)
-    ]
+    if fast:
+        attempts = [
+            (FALLBACK_MODEL, budget)
+        ]
+    else:
+        attempts = [
+            (MODEL, budget * 0.6),
+            (FALLBACK_MODEL, budget)
+        ]
     for model, max_t in attempts:
         rem = budget - (time.monotonic() - start)
         if rem <= 0.5:
@@ -389,7 +394,8 @@ def answer_followup(
             }
         }
         
-        data = _call_gemini(key, payload, budget=timeout)
+        is_simple = len(message) < 150
+        data = _call_gemini(key, payload, budget=15.0 if is_simple else timeout, fast=is_simple)
         
         by_url = {p.url: _src(p) for p in pages}
         sources = []
