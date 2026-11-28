@@ -1,4 +1,5 @@
 # Status
+- Sat 17:45 #254 #245: Document current LLM model and sources MD file in ARCHITECTURE.md
 - Sat 17:43 #238 #230: Proof: Add e2e test for funnel metrics API
 - Sat 17:38 #227 #225: fix Vonage API error handling and degrade gracefully
 - Sat 17:31 #195 #174: Enforce domain allowlist from Amtshelfer in Tavily and Agent
