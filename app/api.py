@@ -490,12 +490,11 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
 def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
     asked_at = datetime.now(timezone.utc).isoformat()
-    result = agent.handle_followup(_case(case_id), body.message)
+    result = agent.handle_followup(_case(case_id), body.message, body.context)
     history = [
         {"role": "user", "text": body.message, "timestamp": asked_at},
         {"role": "assistant", "text": result.answer, "timestamp": datetime.now(timezone.utc).isoformat()},
     ]
-
     case = _case(case_id)
     form_id = case.get("form_id")
     form_data = {}

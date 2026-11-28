@@ -194,4 +194,21 @@ def test_rundfunkbeitrag_generic_checklist_fallback():
     assert "flatmate" in summary
 
 
+def test_answer_followup_includes_context(monkeypatch):
+    monkeypatch.setattr(gemini, "IMPLEMENTED", True)
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key")
 
+    captured_prompt = []
+
+    def mock_call_gemini(key, payload, budget=25.0, fast=False, models=None):
+        captured_prompt.append(payload["contents"][0]["parts"][0]["text"])
+        return {"answer": "Context answer", "source_urls": []}
+
+    monkeypatch.setattr(gemini, "_call_gemini", mock_call_gemini)
+
+    pages = []
+    situation = Situation(service="anmeldung", to_city="Berlin")
+
+    gemini.answer_followup(situation, "Hello?", pages, context="checklist pane")
+    assert len(captured_prompt) == 1
+    assert "The user is currently viewing: checklist pane" in captured_prompt[0]

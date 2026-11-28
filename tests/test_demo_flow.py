@@ -224,7 +224,8 @@ def test_expected_503_logs_at_warning_severity(client, capsys, monkeypatch):
 
 def test_followup_answers_with_sources_and_contract_shape(client):
     case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
-    r = client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?"})
+    r = client.post(f"/api/cases/{case_id}/followup", 
+                    json={"message": "Do I need my rental contract?", "context": "form pane"})
     assert r.status_code == 200
     body = r.json()
     assert set(body) == {"answer", "new_checklist_items"}

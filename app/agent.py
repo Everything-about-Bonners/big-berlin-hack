@@ -723,7 +723,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                        form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
 
 
-def handle_followup(case: dict, message: str) -> FollowUpResponse:
+def handle_followup(case: dict, message: str, context: str | None = None) -> FollowUpResponse:
     """Answer a follow-up question for an existing case, citing official pages in the answer.
     new_checklist_items stays empty for now (contract allows an empty list)."""
     situation = Situation(**case["situation"])
@@ -736,7 +736,7 @@ def handle_followup(case: dict, message: str) -> FollowUpResponse:
         host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
         if any(host == d or host.endswith("." + d) for d in domains):
             pages.append(p)
-    answer, sources = gemini.answer_followup(situation, message, pages)
+    answer, sources = gemini.answer_followup(situation, message, pages, context=context)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
         answer = f"{answer}\n\nSources:\n{cited}"
