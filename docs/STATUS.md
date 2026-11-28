@@ -1,4 +1,5 @@
 # Status
+- Sat 19:11 #308 #306: Wohngeld: show the key timing fact
 - Sat 19:08 #307 #302: Bug: error box shows only '502:' when a request fails during a restart
 - Sat 19:06 #298 #293: Proof: Add e2e test for form field pre-filling
 - Sat 18:59 #297 #291: Proof Polish: Update Aikido security report with final fixed findings
