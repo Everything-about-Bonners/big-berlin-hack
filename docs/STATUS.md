@@ -1,4 +1,5 @@
 # Status
+- Sat 23:37 #433 QA fix: Graceful degradation for ClickHouse failures
 - Sat 23:25 #499 Make follow-up chat closable
 - Sat 23:24 #500 #497: fix: resolve graph node text overlapping on desktop
 - Sat 23:22 #495 #474: Fix secure fields form styling on case.html
