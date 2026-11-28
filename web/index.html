@@ -48,9 +48,22 @@
 
     <section id="step-preview" class="card hidden">
       <h2>4. Review before you submit</h2>
-      <table id="preview"></table>
-      <p><a id="pdf-link" target="_blank">Open PDF preview</a> · <a id="appt-link" target="_blank">Book appointment</a></p>
-      <ol id="next-steps"></ol>
+      <div class="split-view">
+        <div class="pane-table">
+          <div class="legend">
+            <span class="legend-item filled">Filled</span>
+            <span class="legend-item secure_link">Secure link</span>
+            <span class="legend-item signature">Signature</span>
+            <span class="legend-item missing">Missing</span>
+          </div>
+          <table id="preview"></table>
+          <p><a id="pdf-link" target="_blank">Open PDF in new tab</a> · <a id="appt-link" target="_blank">Book appointment</a></p>
+          <ol id="next-steps"></ol>
+        </div>
+        <div class="pane-pdf">
+          <iframe id="pdf-frame" title="PDF preview"></iframe>
+        </div>
+      </div>
     </section>
 
     <section id="step-secure" class="card hidden">
