@@ -230,4 +230,4 @@ def test_out_of_scope_question_is_refused(client, monkeypatch):
     body = r.json()
     assert body["situation"]["service"] == "out_of_scope"
     assert body["checklist"] == [] and body["form_id"] == ""
-    assert "German bureaucracy" in body["answer"]
+    assert "allowed bureaucratic topics" in body["answer"]
