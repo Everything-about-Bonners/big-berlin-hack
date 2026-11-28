@@ -1,8 +1,16 @@
-import { spawn } from 'child_process';
+import { spawn, execSync } from 'child_process';
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
-import { join, relative } from 'path';
+import { join, resolve } from 'path';
 
-const ROOT = process.cwd();
+function getRepoRoot() {
+  try {
+    return execSync('git rev-parse --show-toplevel', { encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return process.cwd();
+  }
+}
+
+const ROOT = getRepoRoot();
 
 function getToken() {
   if (process.env.AIKIDO_API_KEY) return process.env.AIKIDO_API_KEY;
@@ -27,6 +35,7 @@ function getAllFiles(dir, fileList = []) {
   const files = readdirSync(dir);
   for (const file of files) {
     if (['.git', 'node_modules', '__pycache__', '.venv', 'venv'].includes(file)) continue;
+    if (['fix_', 'patch_', 'format_'].some(p => file.startsWith(p)) || file.endsWith('.tmp') || file.endsWith('.bak')) continue;
     const fullPath = join(dir, file);
     const stat = statSync(fullPath);
     if (stat.isDirectory()) {
@@ -38,7 +47,21 @@ function getAllFiles(dir, fileList = []) {
   return fileList;
 }
 
-const allFiles = getAllFiles(ROOT);
+function getTrackedFiles(dir) {
+  try {
+    const stdout = execSync('git ls-files', { cwd: dir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+    const files = stdout
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(rel => resolve(dir, rel))
+      .filter(f => existsSync(f) && statSync(f).isFile());
+    if (files.length > 0) return files;
+  } catch {}
+  return getAllFiles(dir);
+}
+
+const allFiles = getTrackedFiles(ROOT);
 const scanExtensions = ['.py', '.js', '.html', '.css', '.json', '.yml', '.yaml', '.toml', '.sh', 'Dockerfile'];
 const filesToScan = allFiles.filter(f => scanExtensions.some(ext => f.endsWith(ext) || f.endsWith('Dockerfile')));
 
