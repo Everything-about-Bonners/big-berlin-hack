@@ -87,16 +87,16 @@ def test_start_verify_trial_number_rejected_names_vonage_reason(fake_vonage):
     assert "Non-whitelisted" in str(err.value) and "000000" not in str(err.value)
 
 
-def test_timeout_becomes_clear_error_not_500(fake_vonage, client):
+def test_timeout_falls_back_to_stub_if_allowed(fake_vonage, client):
     def boom(r):
         raise httpx.ReadTimeout("slow", request=r)
 
-    # Create the case before faking Vonage; /api/ask uses the stubbed Gemini/Tavily.
     case_id = client.post("/api/ask", json={"message": "Ich ziehe von Bonn nach Berlin."}).json()["case_id"]
     fake_vonage(boom)
     r = client.post("/api/verify/start", json={"case_id": case_id, "phone": PHONE})
-    assert r.status_code == 504
-    assert "Vonage" in r.json()["detail"] and "000000" not in r.json()["detail"]
+    assert r.status_code == 200
+    assert r.json()["mode"] == "stub (fallback)"
+    assert r.json()["request_id"].startswith("stub-")
 
 
 def test_timeout_raises_vonage_error(fake_vonage):

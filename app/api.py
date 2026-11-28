@@ -124,9 +124,20 @@ def verify_start(body: VerifyStart) -> VerifyStartResponse:
     case = _case(body.case_id)
     if case.get("phone") and case["phone"] != body.phone:
         raise HTTPException(409, "this case is already bound to another phone number")
-    request_id = vonage.start_verify(body.phone)
+    
+    try:
+        request_id = vonage.start_verify(body.phone)
+        mode = vonage.mode()
+    except vonage.VonageError as exc:
+        if exc.status >= 500 and config.allow_stubs():
+            logging.getLogger(__name__).warning("Vonage Verify failed, falling back to stub: %s", exc)
+            request_id = vonage.fallback_request_id()
+            mode = "stub (fallback)"
+        else:
+            raise
+
     clickhouse.update_case(body.case_id, phone=body.phone, verify_request=request_id)
-    return VerifyStartResponse(request_id=request_id, mode=vonage.mode())
+    return VerifyStartResponse(request_id=request_id, mode=mode)
 
 
 @router.post("/verify/check", response_model=VerifyCheckResponse)

@@ -74,12 +74,16 @@ def _start(client: httpx.Client, to: str) -> httpx.Response:
     return _request(client, "POST", "/v2/verify", json=payload)
 
 
+def fallback_request_id() -> str:
+    request_id = "stub-" + secrets.token_hex(8)
+    _stub_requests.add(request_id)
+    return request_id
+
+
 def start_verify(phone: str) -> str:
     """Send a one-time code to `phone`; return a request_id."""
     if not _live():
-        request_id = "stub-" + secrets.token_hex(8)
-        _stub_requests.add(request_id)
-        return request_id
+        return fallback_request_id()
 
     to = _e164(phone)
     with _client() as client:
@@ -94,6 +98,8 @@ def start_verify(phone: str) -> str:
                 raise VonageError(
                     "a code was already sent to this number. Use that code or wait a few minutes", 409
                 )
+        if response.status_code == 422:
+            raise VonageError(f"could not send the code, {_describe(response)}", 422)
         if response.status_code == 429:
             raise VonageError("too many code requests, wait a minute and try again", 429)
         if response.status_code >= 400:
@@ -107,7 +113,7 @@ def start_verify(phone: str) -> str:
 
 def check_verify(request_id: str, code: str) -> bool:
     """True if `code` is right. Wrong/expired code → False. Too many attempts → VonageError(429)."""
-    if not _live():
+    if not _live() or request_id.startswith("stub-"):
         return request_id in _stub_requests and code == STUB_CODE
 
     with _client() as client:
