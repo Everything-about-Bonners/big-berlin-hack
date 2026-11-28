@@ -11,10 +11,26 @@ from app.models import AskRequest
 DEMO = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case.json").read_text())
 
 
-def test_health_reports_modes(client):
+def test_health_reports_modes(client, monkeypatch):
+    monkeypatch.delenv("APP_SECRET", raising=False)
+    monkeypatch.delenv("PUBLIC_BASE_URL", raising=False)
+    
     r = client.get("/api/health").json()
     assert r["status"] == "ok"
     assert set(r["integrations"]) == {"gemini", "tavily", "clickhouse", "vonage"}
+    
+    assert r["config"]["app_secret"] == "random (APP_SECRET missing)"
+    assert r["config"]["public_base_url"] == "missing"
+    assert isinstance(r["config"]["allow_stubs"], bool)
+    
+    monkeypatch.setenv("APP_SECRET", "supersecret123")
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://example.com")
+    
+    r_configured = client.get("/api/health").json()
+    assert r_configured["config"]["app_secret"] == "set"
+    assert r_configured["config"]["public_base_url"] == "set"
+    assert "supersecret123" not in json.dumps(r_configured)
+    assert "https://example.com" not in json.dumps(r_configured)
 
 
 def test_frontend_served(client):

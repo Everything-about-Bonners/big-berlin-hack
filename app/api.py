@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import Response
 
-from app import agent, auth, forms
+from app import agent, auth, config, forms
 from app.forms import preview as fp
 from app.integrations import clickhouse, vonage
 from app.models import (
@@ -41,7 +41,11 @@ def _token(authorization: str | None) -> str | None:
 
 @router.get("/health")
 def health() -> dict:
-    return {"status": "ok", "integrations": {**agent.integration_modes(), "vonage": vonage.mode()}}
+    return {
+        "status": "ok",
+        "integrations": {**agent.integration_modes(), "vonage": vonage.mode()},
+        "config": config.readiness(),
+    }
 
 
 @router.post("/ask", response_model=AskResponse)
