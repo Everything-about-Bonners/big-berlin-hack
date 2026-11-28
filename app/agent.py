@@ -660,6 +660,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     is_fallback = (
         "Here is what to do, with the official source for each step." in summary
         or summary.startswith("Here is what official sources say about:")
+        or "Rundfunkbeitrag (broadcast fee) is paid per household" in summary
     )
     if (
         is_cache_enabled()

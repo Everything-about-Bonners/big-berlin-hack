@@ -169,3 +169,29 @@ def test_answer_followup_short_query_uses_fast_path(monkeypatch):
     assert fast_flags == [(True, 15.0)]
 
 
+def test_rundfunkbeitrag_amtshelfer_and_prompt_rules():
+    gemini._get_amtshelfer_rules.cache_clear()
+    rules = gemini._get_amtshelfer_rules()
+    assert "paid per household" in rules or "pro Wohnung" in rules
+    assert "flatmate" in rules.lower()
+
+    assert "Rundfunkbeitrag" in gemini._CHECKLIST_RULES
+    assert "paid per household" in gemini._CHECKLIST_RULES
+
+
+def test_rundfunkbeitrag_generic_checklist_fallback():
+    pages = [
+        Page(
+            title="Rundfunkbeitrag",
+            url="https://service.rundfunkbeitrag.de",
+            content="Info",
+            as_of="2026-11-28",
+        )
+    ]
+    situation = Situation(service="other", topic="Rundfunkbeitrag WG flatmate", to_city="Berlin")
+    summary, items = gemini._generic_checklist(situation, pages)
+    assert "per household" in summary
+    assert "flatmate" in summary
+
+
+

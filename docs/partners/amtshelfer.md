@@ -118,6 +118,8 @@ Form is nationally standardised but each municipality publishes its own copy; ma
 
 ## 9. Rundfunkbeitrag (broadcast fee) — new flat must be registered
 
+The fee is paid per household (Wohnung), not per person. If a flatmate already pays for the residence, you do not need to pay separately.
+
 | What | URL | Mode |
 |---|---|---|
 | Neuanmeldung Wohnung | https://service.rundfunkbeitrag.de/e175/e180/Buergerinnen_und_Buerger_Neuanmeldung_Wohnung_0103.pdf | PDF (or online) |
