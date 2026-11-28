@@ -181,7 +181,10 @@ async function load() {
       </details>
     </div></div>`, 'text/html');
   const appEl = document.getElementById('app');
-  appEl.parentNode.replaceChild(doc.body.firstChild, appEl);
+  const newApp = doc.body.firstElementChild || doc.getElementById('app');
+  if (appEl && newApp && appEl.parentNode) {
+    appEl.parentNode.replaceChild(newApp, appEl);
+  }
   const r2 = document.querySelector('.rail');
   if (r2) {
     r2.scrollLeft = railPos;
