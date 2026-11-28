@@ -703,7 +703,7 @@ def _generic_checklist(situation: Situation, pages: list[Page]) -> tuple[str, li
 
 def answer_followup(
     situation: Situation, message: str, pages: list[Page], timeout: float = 25.0, context: str | None = None,
-    plan: list[str] | None = None,
+    plan: list[str] | None = None, history: list[dict] | None = None,
 ) -> tuple[str, list[Source]]:
     """Answer a follow-up question based on the official pages."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
@@ -753,6 +753,12 @@ def answer_followup(
         )
         if plan:
             user_prompt += "Their plan (checklist steps):\n" + "".join(f"- {t}\n" for t in plan[:12] if t) + "\n"
+        if history:
+            turns = [f"{'User' if m.get('role') == 'user' else 'BureauCat'}: {str(m.get('text', ''))[:400]}"
+                     for m in history if isinstance(m, dict) and m.get("text")]
+            if turns:
+                user_prompt += ("Earlier conversation (for references like 'and how much does it cost?'):\n"
+                                + "\n".join(turns) + "\n\n")
         if context:
             user_prompt += f"The user is viewing {context} (a hint; the question may be about the whole goal)\n\n"
         user_prompt += (

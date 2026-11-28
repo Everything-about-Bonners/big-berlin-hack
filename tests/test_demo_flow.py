@@ -801,3 +801,29 @@ def test_searches_use_the_goal_not_the_follow_up_answers(monkeypatch):
     monkeypatch.setattr(tavily, "search_official", lambda q, *a, **k: (seen.append(q), real(q, *a, **k))[1])
     agent.ask(AskRequest(message="I moved from Bonn to Berlin. How do I register?\n\nAbout me:\n- Nationality? EU"))
     assert seen and not any("About me" in q or "Nationality" in q for q in seen)
+
+
+def test_case_history_endpoint_needs_the_case_token_and_feeds_the_next_answer(client, monkeypatch):
+    from app import agent
+    case_id = client.post("/api/ask", json={"message": DEMO["message"]}).json()["case_id"]
+    assert client.get(f"/api/cases/{case_id}/history").status_code == 401
+    client.post(f"/api/cases/{case_id}/followup", json={"message": "Do I need my rental contract?",
+                                                         "context": 'the step "Anmeldung"'})
+    seen = {}
+    real = agent.handle_followup
+
+    def spy(case, message, context=None, history=None):
+        seen["history"] = history
+        return real(case, message, context, history=history)
+
+    monkeypatch.setattr(agent, "handle_followup", spy)
+    client.post(f"/api/cases/{case_id}/followup", json={"message": "and how much does it cost?"})
+    assert [m["text"] for m in seen["history"]][0] == "Do I need my rental contract?"
+    req = client.post("/api/verify/start", json={"case_id": case_id, "username": "histuser",
+                                          "password": "password123", "phone": "+49000000000"}).json()
+    ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
+    r = client.get(f"/api/cases/{case_id}/history", headers={"Authorization": f"Bearer {ok['token']}"})
+    assert r.status_code == 200
+    h = r.json()["history"]
+    assert [m["role"] for m in h] == ["user", "assistant", "user", "assistant"]
+    assert h[0]["context"] == 'the step "Anmeldung"'

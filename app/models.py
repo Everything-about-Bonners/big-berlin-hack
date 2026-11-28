@@ -185,6 +185,13 @@ class HistoryMessage(BaseModel):
     role: Literal["user", "assistant"]
     text: str
     timestamp: str
+    context: str | None = None  # the step the question was asked on (step chat), None on the case page
+
+
+class HistoryResponse(BaseModel):
+    """GET /api/cases/{id}/history: the case's one conversation (step chat + case page Q&A), oldest first."""
+    case_id: str
+    history: list[HistoryMessage]
 
 
 class CasePage(BaseModel):

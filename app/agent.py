@@ -1030,7 +1030,8 @@ def _broader_pages(situation: Situation, city: str | None, goal_text: str,
     return pages, st
 
 
-def handle_followup(case: dict, message: str, context: str | None = None) -> FollowUpResponse:
+def handle_followup(case: dict, message: str, context: str | None = None,
+                    history: list[dict] | None = None) -> FollowUpResponse:
     """Answer a follow-up question for an existing case, citing official pages in the answer.
     new_checklist_items stays empty for now (contract allows an empty list)."""
     situation = Situation(**case["situation"])
@@ -1040,7 +1041,8 @@ def handle_followup(case: dict, message: str, context: str | None = None) -> Fol
     domains = city_domains(city)
     pages = [p for p in tavily.search_official(query, domains=domains) if _in_domains(p, domains)]
     plan = [i.get("title", "") for i in case.get("checklist") or [] if isinstance(i, dict)]
-    answer, sources = gemini.answer_followup(situation, message, pages, context=context, plan=plan)
+    answer, sources = gemini.answer_followup(situation, message, pages, context=context, plan=plan,
+                                             history=history)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
         answer = f"{answer}\n\nSources:\n{cited}"

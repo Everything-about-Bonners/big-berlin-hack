@@ -199,7 +199,15 @@ Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-libr
 
 ### `POST /api/cases/{case_id}/followup`
 - Request: `{ "message": "Can I bring my dog to the appointment?" }`
-- Side effect: the question and answer are appended to the case `history` (see `GET /api/cases/{case_id}`). If storing fails, the answer is still returned.
+- Side effect: the question and answer are appended to the case `history` (see `GET /api/cases/{case_id}`), with the
+  optional `context` (the step the question was asked on). If storing fails, the answer is still returned.
+- The last 6 history messages are given to the answer, so "and how much does it cost?" refers to the earlier question.
+
+### `GET /api/cases/{case_id}/history` (additive)
+- Header `Authorization: Bearer <case token>` (same token as the case page; 401 without it).
+- Response: `{ "case_id": "...", "history": [ { "role": "user|assistant", "text": "...", "timestamp": "...", "context": "the step \"...\"" | null } ] }`
+- One conversation per case: the step chat ("Any questions on this part?") and the case page Q&A both append to it,
+  so it survives new tabs and devices. The step chat keeps its sessionStorage copy as an instant cache.
 - Response:
 ```json
 { "answer": "Yes, but you must register the dog separately.",
@@ -209,7 +217,8 @@ Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-libr
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
 - `gemini.understand(message) -> Situation`
-- `gemini.write_checklist(situation, pages, question=None, timeout=25, on_item=None) -> (summary, list[ChecklistItem])`
+- `gemini.write_checklist(situation, pages, question=None, timeout=25, on_item=None, registration=None, leaving=False,
+  max_pages=4) -> (summary, list[ChecklistItem])`
   (with `on_item`, the checklist is streamed as NDJSON via `streamGenerateContent` and `on_item(item)` is called
   per sourced item; at most `gemini.MAX_PAGES` = 4 pages, each trimmed to its most relevant ~1500 characters)
 - `vonage.start_verify(phone) -> request_id`

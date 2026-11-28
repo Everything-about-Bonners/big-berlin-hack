@@ -654,9 +654,22 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
       if (!state.caseId) return;
       clearInterval(restore);
       const cur = load();
-      if (cur && cur.caseId === state.caseId && cur.msgs.length) {
+      if (cur && cur.caseId === state.caseId && cur.msgs.length) {   // instant: this tab's copy
         cur.msgs.forEach(([cls, text]) => add(cls, text));
         document.getElementById("pane-chat-widget")?.classList.add("expanded");
+      }
+      // The server keeps one conversation per case (step chat + case page Q&A): after the SMS check it follows
+      // the user to new tabs and devices. Without a case token the endpoint says 401 and the tab copy stays.
+      if (state.token) {
+        const caseId = state.caseId;
+        api(`/api/cases/${caseId}/history`).then((r) => {
+          const msgs = (r.history || []).map((m) => [m.role === "user" ? "user" : "ai", m.text]);
+          if (!msgs.length || state.caseId !== caseId) return;
+          hist.replaceChildren();
+          msgs.forEach(([cls, text]) => add(cls, text));
+          try { sessionStorage.setItem(KEY, JSON.stringify({ caseId, msgs: msgs.slice(-40) })); } catch (_) { /* full */ }
+          document.getElementById("pane-chat-widget")?.classList.add("expanded");
+        }).catch(() => { /* keep the tab copy */ });
       }
     }, 250);
     form.addEventListener("submit", async (e) => {

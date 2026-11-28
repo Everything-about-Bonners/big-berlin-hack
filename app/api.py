@@ -34,6 +34,7 @@ from app.models import (
     FormSubmit,
     FunnelMetrics,
     HealthResponse,
+    HistoryResponse,
     InsightsMetrics,
     NextStep,
     OfficialDocument,
@@ -515,13 +516,30 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
     )
 
 
+@router.get("/cases/{case_id}/history", response_model=HistoryResponse)
+def case_history(case_id: str, authorization: str | None = Header(None)) -> HistoryResponse:
+    """The case's conversation (step chat and case page share it), so it survives new tabs and devices.
+    Protected like the case page: the case token from the SMS verification."""
+    if not auth.valid(case_id, _token(authorization)):
+        raise HTTPException(401, "verify by SMS code first")
+    return HistoryResponse(case_id=case_id, history=_case(case_id).get("history", [])[-HISTORY_KEEP:])
+
+
+HISTORY_KEEP = 80        # messages returned to the UI
+HISTORY_PROMPT = 6       # earlier messages given to the follow-up answer
+
+
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
 def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
     asked_at = datetime.now(timezone.utc).isoformat()
-    result = agent.handle_followup(_case(case_id), body.message, body.context)
+    case = _case(case_id)
+    earlier = [m for m in case.get("history") or [] if isinstance(m, dict)][-HISTORY_PROMPT:]
+    result = agent.handle_followup(case, body.message, body.context, history=earlier)
+    ctx = (body.context or None) and body.context[:200]
     history = [
-        {"role": "user", "text": body.message, "timestamp": asked_at},
-        {"role": "assistant", "text": result.answer, "timestamp": datetime.now(timezone.utc).isoformat()},
+        {"role": "user", "text": body.message, "timestamp": asked_at, "context": ctx},
+        {"role": "assistant", "text": result.answer, "timestamp": datetime.now(timezone.utc).isoformat(),
+         "context": ctx},
     ]
     case = _case(case_id)
     form_id = case.get("form_id")
