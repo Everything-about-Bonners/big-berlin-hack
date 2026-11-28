@@ -32,6 +32,33 @@ function renderModes(modes) {
     el("span", { class: v === "live" ? "live" : "stub", title: v }, `${k}: ${v === "live" ? "live" : "stub"}`)));
 }
 
+async function loadForm() {
+  state.schema = await api(`/api/forms/${state.formId}`);
+  const form = $("anmeldung-form");
+  form.replaceChildren();
+  const sections = {};
+  state.schema.fields.filter((f) => !f.sensitive && !f.signature).forEach((f) => {
+    if (!sections[f.section]) {
+      sections[f.section] = el("fieldset");
+      sections[f.section].append(el("legend", {}, f.section.replace("_", " ")));
+      form.append(sections[f.section]);
+    }
+    const label = el("label", {}, `${f.label} (${f.label_de})${f.required ? " *" : ""}`);
+    let input;
+    if (f.type === "select") {
+      input = el("select", { name: f.key });
+      input.append(el("option", { value: "" }, "-"), ...f.options.map((o) => el("option", { value: o }, o)));
+    } else {
+      input = el("input", { name: f.key, type: f.type === "date" ? "date" : "text" });
+    }
+    label.append(input);
+    sections[f.section].append(label);
+  });
+  const btn = el("button", { type: "submit" }, "Prepare for review");
+  form.append(btn);
+  show("step-form");
+}
+
 if ($("ask-form")) {
   $("ask-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
