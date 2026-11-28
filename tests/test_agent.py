@@ -304,7 +304,8 @@ def test_ask_uses_local_data_when_available(mock_get_city_documents, mock_clickh
     mock_tavily.search_official.assert_not_called()
     assert resp.form_id == "not-supported"
     mock_gemini.write_checklist.assert_called_with(
-        mock_gemini.understand.return_value, [mock_page, mock_reg_page], question="I need a bank account", timeout=ANY
+        mock_gemini.understand.return_value, [mock_page, mock_reg_page], question="I need a bank account", timeout=ANY,
+        registration=True, leaving=False, max_pages=4
     )
 
 

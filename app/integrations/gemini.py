@@ -13,7 +13,7 @@ from pathlib import Path
 import httpx
 from fastapi import HTTPException
 
-from app import live_config
+from app import i18n, live_config
 from app.config import TIMEOUT_S, key_mode, require
 from app.domains import is_official
 from app.forms import load_schema
@@ -164,16 +164,42 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                  "description": "Country the user comes from, in English (e.g. Germany, "
                                                 "Ukraine); infer it from a foreign city"},
                 "to_city": {"type": "STRING", "nullable": True,
-                            "description": "City the user is moving to, in English (e.g. Berlin, Munich)"},
+                            "description": "German city the user is moving to, in English (e.g. Berlin, Munich); "
+                                           "null when they move abroad or name no destination"},
+                "current_city": {"type": "STRING", "nullable": True,
+                                 "description": "German city the user lives in now, in English (e.g. 'I live in "
+                                                "Frankfurt' -> Frankfurt)"},
                 "move_in_date": {"type": "STRING", "nullable": True, "description": "ISO date YYYY-MM-DD"},
                 "people": {"type": "INTEGER"},
                 "language": {"type": "STRING", "description": "ISO language code, e.g. en"},
+                "parts": {"type": "ARRAY", "items": {"type": "STRING"},
+                          "description": "The separate official procedures the user's goal needs, a few English "
+                                         "words each, most important first, at most 4 (e.g. EU worker starting a "
+                                         "job: 'address registration', 'tax ID', 'health insurance', 'social "
+                                         "security number'; Ukrainian refugee under §24: 'residence permit §24 at "
+                                         "Ausländerbehörde', 'address registration', 'Bürgergeld at Jobcenter', "
+                                         "'integration course'; freelancer: 'tax registration at Finanzamt "
+                                         "(ELSTER)', 'health insurance', 'trade licence if commercial')"},
                 "search_queries": {"type": "ARRAY", "items": {"type": "STRING"},
-                                   "description": "2-3 short German web search queries with official terms that "
-                                                  "cover the user's REAL goal and every part of it (e.g. a non-EU "
-                                                  "student moving: 'Visum Studium Deutschland Voraussetzungen', "
-                                                  "'Aufenthaltserlaubnis Studium Ausländerbehörde Bonn'). "
-                                                  "Use the city when it matters."}
+                                   "description": "1-3 short German web search queries with official terms, one per "
+                                                  "part except address registration (e.g. 'Aufenthaltserlaubnis "
+                                                  "§ 24 AufenthG Ausländerbehörde Leipzig', 'Bürgergeld beantragen "
+                                                  "Jobcenter Leipzig', 'Integrationskurs BAMF'; leaving Germany: "
+                                                  "'Abmeldung Wohnsitz Ausland Frankfurt'). Use the city when the "
+                                                  "office is local."},
+                "needs_registration": {"type": "BOOLEAN",
+                                       "description": "true only when the goal needs a registered address "
+                                                      "(Anmeldung) first: moving, arriving in Germany, opening a "
+                                                      "bank account, benefits that need a Meldebescheinigung "
+                                                      "(Bürgergeld, Wohngeld, Kindergeld), tax ID. false for health "
+                                                      "insurance, Rundfunkbeitrag, marriage, Elterngeld, "
+                                                      "citizenship, driving licence, leaving Germany, trade licence "
+                                                      "and most other single procedures"},
+                "needs_city": {"type": "BOOLEAN",
+                               "description": "true when the answer depends on the local office of a city (Anmeldung, "
+                                              "Ausländerbehörde, driving licence exchange, Gewerbe, Standesamt, "
+                                              "Jobcenter); false for nationwide topics (citizenship requirements, "
+                                              "health insurance, Rundfunkbeitrag, tax ID, visa, Elterngeld rules)"}
             },
             "required": ["service", "people", "language"]
         }
@@ -196,8 +222,11 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                    "(e.g. newborns, twins, kids), "
                                    "'wohngeld' = housing benefit (e.g. rent, pension, low income), "
                                    "'other' = anything else. Never force a question into 'anmeldung'. "
-                                   "Extract the city (e.g., Bonn, Hamburg, Munich) from the user's message "
-                                   "for from_city and to_city. from_city may also be a country. "
+                                   "Extract the cities (e.g., Bonn, Hamburg, Munich) from the user's message "
+                                   "for from_city and to_city: "
+                                   "from_city (where they come from, may be a country), to_city (German city they "
+                                   "move to), current_city (German city they live in now). Never invent a city. "
+                                   "A goal with several procedures lists each in parts. "
                                    "Extract the move_in_date if present. Determine the user's language. "
                                    "If people is not specified, default to 1."}]
             }
@@ -321,10 +350,12 @@ def relevant_excerpt(content: str, terms: set[str], limit: int = PAGE_CHARS) -> 
     return " ".join(chunks[i][:limit] for i in sorted(keep))[:limit]
 
 
-def prompt_pages(pages: list[Page], situation: Situation, question: str | None) -> list[Page]:
-    """At most MAX_PAGES pages, each trimmed to its most relevant PAGE_CHARS characters (less prompt = faster)."""
-    terms = _terms(question, situation.topic, situation.service.replace("_", " "), situation.to_city)
-    return [p.model_copy(update={"content": relevant_excerpt(p.content, terms)}) for p in pages[:MAX_PAGES]]
+def prompt_pages(pages: list[Page], situation: Situation, question: str | None,
+                 limit: int = MAX_PAGES) -> list[Page]:
+    """At most limit pages, each trimmed to its most relevant PAGE_CHARS characters (less prompt = faster)."""
+    terms = _terms(question, situation.topic, situation.service.replace("_", " "), situation.to_city,
+                   " ".join(situation.parts))
+    return [p.model_copy(update={"content": relevant_excerpt(p.content, terms)}) for p in pages[:limit]]
 
 
 class NDJSONParser:
@@ -425,13 +456,20 @@ _CHECKLIST_RULES = (
     "needs it (e.g. get the landlord confirmation BEFORE registering, prepare documents BEFORE applying). "
     "Be specific to the user's city when the pages allow it. Prefer official pages as sources. "
     "Do not claim something is required unless a page says so; say 'usually' or 'often' when pages are vague. "
-    "If the goal needs a registered address first (e.g. opening a bank account often needs the "
-    "Meldebescheinigung), include that as an early step with the exact id 'register', "
-    "citing a registration page. CRITICAL: any step for registering the address MUST use the exact id 'register'. "
-    "Only add a deadline (like 'within 14 days') to the registration step if the user explicitly mentions "
-    "moving or arriving. Otherwise, phrase its title as 'If your address is not registered yet: register it first' "
-    "with NO deadline label. "
+    "ADDRESS REGISTRATION: follow the 'Registration step' line of the user situation. When it says 'not "
+    "needed', write NO step about registering an address. When it says 'needed', include it as an early step "
+    "with the exact id 'register', citing a registration (Anmeldung) page; any step for registering the address "
+    "MUST use the exact id 'register'. Only add a deadline (like 'within 14 days') to the registration step if "
+    "the user explicitly mentions moving or arriving; otherwise give it NO deadline label. "
     "Other items should have short intuitive ids like 'landlord' or 'bring'. "
+    "LANGUAGE: write the summary and every title, detail and due_label in the answer language given in the "
+    "user situation, never in English unless that is the answer language. Official German terms (Anmeldung, "
+    "Ausländerbehörde, Jobcenter) may stay in German, ideally with a short explanation. "
+    "PARTS: when the user situation lists parts, cover every part with at least one step, as far as the pages "
+    "support it. LEAVING GERMANY: split it into the steps the pages support: the deregistration form or "
+    "appointment at the registration office of the city they live in, the deregistration (Abmeldung) itself with "
+    "its time limit, keeping the deregistration certificate (Abmeldebestätigung) as proof, and cancelling the "
+    "Rundfunkbeitrag; health insurance, pension or tax office only when a page covers them. "
     "Cover the user's WHOLE goal, not only address registration. Moving from outside the EU/EEA/Switzerland: "
     "include the entry visa (if needed for their nationality) and the residence permit at the "
     "Ausländerbehörde, plus purpose-specific steps the pages support (students: university admission, "
@@ -488,7 +526,9 @@ PARTIAL_SUMMARY = "Here is what to do, with the official source for each step."
 
 def write_checklist(situation: Situation, pages: list[Page], question: str | None = None,
                     timeout: float = 25.0,
-                    on_item: Callable[[ChecklistItem], None] | None = None) -> tuple[str, list[ChecklistItem]]:
+                    on_item: Callable[[ChecklistItem], None] | None = None,
+                    registration: bool | None = None, leaving: bool = False,
+                    max_pages: int = MAX_PAGES) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards.
     With on_item, the checklist is streamed (NDJSON over streamGenerateContent) and on_item(item) is called
@@ -496,18 +536,25 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     if IMPLEMENTED and key:
         start = time.monotonic()
-        pages = prompt_pages(pages, situation, question)
+        pages = prompt_pages(pages, situation, question, limit=max_pages)
         pages_context = [f"URL: {p.url}\nTitle: {p.title}\nAs of: {p.as_of}\nContent:\n{p.content}\n---"
                          for p in pages]
         rules = f"ADDITIONAL RULES FROM AMTSHELFER.MD:\n{_get_amtshelfer_rules()}"
+        lang_code = (situation.language or "en").lower()[:2]
+        reg_line = {True: "needed (id 'register')", False: "not needed: write no address-registration step",
+                    None: "only if the goal needs a registered address"}[registration]
         user_prompt = (
             f"User question: {question or situation.topic or ''}\n"
             f"User situation:\n"
             f"Service: {situation.service}\n"
-            f"From: {situation.from_city}\n"
-            f"To: {situation.to_city}\n"
+            f"Goal: {situation.topic or situation.service}\n"
+            + (f"Parts: {'; '.join(situation.parts)}\n" if situation.parts else "")
+            + f"From: {situation.from_city or situation.from_country}\n"
+            f"City: {situation.to_city or 'none (nationwide topic: no city-specific steps)'}\n"
+            + ("Leaving Germany: yes\n" if leaving else "")
+            + f"Registration step: {reg_line}\n"
             f"People: {situation.people}\n"
-            f"Language: {situation.language}\n\n"
+            f"Answer language: {i18n.language_name(lang_code)} ({lang_code})\n\n"
             f"Pages:\n"
             f"{''.join(pages_context)}\n"
         )

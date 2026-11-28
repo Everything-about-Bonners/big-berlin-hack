@@ -14,9 +14,9 @@ from datetime import date, timedelta
 from itertools import zip_longest
 from typing import Any
 
-from app import forms, live_config, metrics, providers, safety, singleflight, store
+from app import citydomains, forms, i18n, live_config, metrics, postcheck, providers, safety, singleflight, store
 from app.config import allow_stubs, require
-from app.domains import FEDERAL_DOMAINS, official_domains
+from app.domains import FEDERAL_DOMAINS, is_official, official_domains
 from app.forms import FORM_FILES
 from app.forms import preview as fp
 from app.integrations import clickhouse, gemini, tavily
@@ -65,9 +65,17 @@ def city_key(city: str) -> str:
     return CITY_ALIASES.get(c, c)
 
 
-def city_domains(city: str) -> list[str]:
-    """Return official city and federal domains to restrict search to official sources only."""
-    allowed = CITY_DOMAINS.get(city_key(city), []) + FEDERAL_DOMAINS
+def local_domains(city: str | None) -> list[str]:
+    """Official domains of the city: the hand-checked list, else the automatically discovered city site."""
+    if not city:
+        return []
+    return CITY_DOMAINS.get(city_key(city)) or citydomains.discover(city)
+
+
+def city_domains(city: str | None) -> list[str]:
+    """Return official city and federal domains to restrict search to official sources only.
+    city None/empty (a nationwide topic): federal domains only."""
+    allowed = local_domains(city) + FEDERAL_DOMAINS if city else list(FEDERAL_DOMAINS)
     off = set(official_domains())
     return [d for d in allowed if d in off]
 
@@ -94,13 +102,14 @@ def normalise_url(url: str) -> str:
         url = re.sub(r'/(standort/\d+|en|uk|tr|ru)$', '', url)
     return url
 
+
 def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
     for item in items:
         seen = set()
         unique_sources = []
         for src in item.sources:
             url = normalise_url(src.url)
-            
+
             if url not in seen:
                 seen.add(url)
                 src.url = url
@@ -111,7 +120,8 @@ def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
 
 def is_application_step(item: ChecklistItem) -> bool:
     text = f"{item.id} {item.title}".lower()
-    return any(w in text for w in ("apply", "submit", "application", "antrag", "beantragen"))
+    return any(w in text for w in ("apply", "submit", "application", "antrag", "beantragen", "заяв", "طلب",
+                                   "başvur", "solicit", "demande"))
 
 
 def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: date) -> list[ChecklistItem]:
@@ -127,6 +137,7 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
         elif "wohngeld" in topic:
             service = "wohngeld"
 
+    lang = situation.language
     if service == "anmeldung":
         try:
             moved = date.fromisoformat(situation.move_in_date) if situation.move_in_date else today
@@ -136,28 +147,16 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
         for item in items:
             if item.id in ("register", "landlord"):
                 item.due = deadline.isoformat()
-                item.due_label = f"by {deadline.day} {deadline:%b}"
-    elif service == "wohngeld":
-        for item in items:
-            if is_application_step(item):
-                item.due_label = "this month"
-                item.detail = f"paid only from the month you apply (not retroactively). {item.detail}".strip()
-    elif service == "kindergeld":
-        for item in items:
-            if is_application_step(item):
-                item.due_label = "within 6 months"
-                detail = f"paid retroactively only 6 months before the month the application arrives. {item.detail}"
-                item.detail = detail.strip()
-    elif service == "elterngeld":
-        for item in items:
-            if is_application_step(item):
-                item.due_label = "within 3 months"
-                item.detail = f"paid retroactively at most 3 months before application. {item.detail}".strip()
-    elif service == "kinderzuschlag":
-        for item in items:
-            if is_application_step(item):
-                item.due_label = "this month"
-                item.detail = f"paid from the month of application, granted for 6 months. {item.detail}".strip()
+                item.due_label = i18n.by_date(deadline, lang)
+    else:
+        rule = {"wohngeld": ("this_month", "wohngeld_note"), "kindergeld": ("within_6_months", "kindergeld_note"),
+                "elterngeld": ("within_3_months", "elterngeld_note"),
+                "kinderzuschlag": ("this_month", "kinderzuschlag_note")}.get(service)
+        if rule:
+            for item in items:
+                if is_application_step(item):
+                    item.due_label = i18n.t(rule[0], lang)
+                    item.detail = f"{i18n.t(rule[1], lang)} {item.detail}".strip()
     
     return items
 
@@ -321,14 +320,127 @@ def origin_type(situation: Situation) -> str:
 
 
 def situation_key(situation: Situation) -> str | None:
-    """Cache key for 'the same situation'. Topic is part of it only for 'other' (free-form goals)."""
+    """Cache key for 'the same situation'. Topic is part of it for 'other' (free-form goals) and multi-part goals."""
     if situation.service == "out_of_scope":
         return None
-    parts = [situation.service, city_key(situation.to_city or "Berlin"), origin_type(situation),
+    parts = [situation.service, city_key(situation.to_city) if situation.to_city else "-", origin_type(situation),
              str(situation.people or 1), (situation.language or "en").lower()[:2]]
-    if situation.service == "other":
+    if situation.service == "other" or len(situation.parts) > 1:
         parts.append(re.sub(r"\W+", " ", (situation.topic or "").lower()).strip())
+    if len(situation.parts) > 1:
+        parts.append(";".join(sorted(re.sub(r"\W+", " ", p.lower()).strip() for p in situation.parts)))
+    if situation.needs_registration is not None:
+        parts.append(f"reg={situation.needs_registration}")
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
+
+
+LEAVING = re.compile(r"abmeld|deregist|de-regist|leav(e|ing) germany|mov(e|ing) abroad|wegzug|auswander|"
+                     r"emigrat|leaving for good|deutschland verlassen|ins ausland", re.IGNORECASE)
+
+
+def is_leaving(situation: Situation, message: str = "") -> bool:
+    """Leaving Germany / deregistering (the user's current city is the one that matters)."""
+    return bool(LEAVING.search(f"{situation.topic or ''} {' '.join(situation.parts)} {message}"))
+
+
+_GARBLED = {"(a)": "ä", "(o)": "ö", "(u)": "ü", "(e)": "ä", "(A)": "Ä", "(O)": "Ö", "(U)": "Ü", "&": "§"}
+
+
+def clean_queries(situation: Situation) -> None:
+    """The lite model sometimes writes 'Ausl(a)nderbeh(o)rde' or '&24': restore umlauts and § for the search."""
+    out = []
+    for q in situation.search_queries:
+        for a, b in _GARBLED.items():
+            q = q.replace(a, b)
+        out.append(re.sub(r"\s+", " ", q).strip())
+    situation.search_queries = [q for q in out if q]
+
+
+def resolve_city(situation: Situation, message: str = "", guessed_city: str | None = None) -> None:
+    """City for the answer: to_city, else current_city, else a German from_city; the current city when leaving.
+    No city named: Berlin (assumed, said in the answer) when the procedure is local, else none (nationwide)."""
+    origin_de = origin_type(situation) == "de" and not situation.from_country
+    named = situation.to_city or situation.current_city or (situation.from_city if origin_de else None)
+    if is_leaving(situation, message) and situation.current_city:
+        named = situation.current_city
+    if not named and guessed_city and city_key(guessed_city) != "berlin":
+        named = guessed_city   # the message names a known city that understand missed
+    if named:
+        situation.to_city = named
+    elif situation.needs_city:
+        situation.to_city = "Berlin"
+        situation.city_assumed = True
+    else:
+        situation.to_city = None
+
+
+def registration_needed(situation: Situation, leaving: bool) -> bool:
+    if leaving:
+        return False
+    if situation.service in ("anmeldung", "bank_account"):
+        return True
+    if situation.needs_registration is not None:
+        return situation.needs_registration
+    return bool(situation.from_city or situation.from_country or situation.move_in_date) \
+        or situation.service in ("kindergeld", "wohngeld")
+
+
+_REG_PAGE = re.compile(r"anmeld|wohnsitz|meldebe|melderecht|meldewesen|ummeld|wohnungsgeber|/120686|/bmg/|"
+                       r"address registration|register(ing)? (your|an|the) address", re.IGNORECASE)
+_REG_TITLE = re.compile(r"(regist|anmeld|ummeld).{0,40}(address|adresse|wohnsitz|wohnung|residence|flat|apartment)|"
+                        r"(address|adresse|wohnsitz|residence).{0,20}(regist|anmeld)|^anmeldung\b", re.IGNORECASE)
+
+
+def is_registration_page(url: str, title: str = "") -> bool:
+    t = f"{url} {title}"
+    return bool(_REG_PAGE.search(t)) and not re.search(r"gewerbe|rundfunk|beitrag|kfz|fahrzeug", t, re.I)
+
+
+def is_register_item(item: ChecklistItem) -> bool:
+    if item.id == "register":
+        return True
+    return bool(_REG_TITLE.search(item.title)) and not re.search(r"rundfunk|beitrag|broadcast|gewerbe|business|"
+                                                                 r"trade|vehicle|\bcar\b|kfz|deregist|de-regist|"
+                                                                 r"abmeld|unregist", item.title, re.I)
+
+
+def gate_registration(items: list[ChecklistItem], situation: Situation, needed: bool,
+                      reg_pages: list[Page]) -> list[ChecklistItem]:
+    """No registration step unless the goal needs it; a registration step must cite a registration page."""
+    if not needed:
+        return [i for i in items if not is_register_item(i)]
+    moved = situation.service == "anmeldung" or bool(situation.from_city or situation.from_country
+                                                     or situation.move_in_date)
+    out = []
+    for item in items:
+        if is_register_item(item):
+            item = item.model_copy(deep=True)
+            if not any(is_registration_page(s.url, s.title) for s in item.sources):
+                item.sources = [_src(p) for p in reg_pages if is_registration_page(p.url, p.title)][:1]
+            if not item.sources:
+                continue
+            if item.id == "register" and not moved and situation.service != "anmeldung":
+                item.title, item.due_label = i18n.t("register_first", situation.language), ""
+        out.append(item)
+    return out
+
+
+def _src(p: Page) -> Source:
+    return Source(title=p.title, url=p.url, as_of=p.as_of, official=is_official(p.url))
+
+
+PORTAL = Source(title="Verwaltungsportal des Bundes (Behördenfinder)", url="https://verwaltung.bund.de/portal/DE",
+                as_of="2026-11-28")
+
+
+def where_to_ask(situation: Situation, pages: list[Page]) -> ChecklistItem:
+    """Last resort for an in-scope question with no sourced step: where to ask, citing the best page we have."""
+    own = [p for p in pages if any(p.url.split("/")[2].removeprefix("www.").endswith(d)
+                                   for d in local_domains(situation.to_city))]
+    best = (own or [p for p in pages if is_official(p.url)] or pages)
+    src = _src(best[0]) if best else PORTAL
+    return ChecklistItem(id="ask_office", title=i18n.t("ask_office_title", situation.language),
+                         detail=i18n.t("ask_office_detail", situation.language), due_label="", sources=[src])
 
 
 # The admin dashboard's "clear answer cache" deletes the shared entries and bumps n:answer_gen in Redis; each worker
@@ -396,10 +508,13 @@ def guess_city(message: str) -> str:
     return max(hits)[1].title() if hits else "Berlin"
 
 
-def search_plan(service: str, city: str, topic: str) -> list[str]:
-    reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
+def search_plan(service: str, city: str | None, topic: str) -> list[str]:
+    """city None/empty: a nationwide topic (no city in the queries)."""
+    cn = city_name(city) if city else ""
+    reg_query = re.sub(r"\s+", " ", ANMELDUNG_QUERY.format(city=cn))
     raw_query = SERVICE_QUERIES.get(service)
-    query = raw_query.format(city=city_name(city)) if raw_query else f"{topic} {city_name(city)} Unterlagen Frist"
+    query = raw_query.format(city=cn) if raw_query else f"{topic} {cn} Unterlagen Frist"
+    query = re.sub(r"\s+", " ", query).strip()
     if service == "bank_account":
         low = topic.lower()
         if "sperrkonto" in low or ("blocked" in low and "account" in low):
@@ -569,12 +684,8 @@ def _ask_live(
 
     step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
-    if not situation.to_city:
-        if guessed_city and city_key(guessed_city) != "berlin":
-            situation.to_city = guessed_city
-        else:
-            situation.to_city = "Berlin"
-            situation.city_assumed = True
+    clean_queries(situation)
+    resolve_city(situation, goal_text, guessed_city)
 
     step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
                        + (f" · {situation.from_city} → {situation.to_city}" if situation.from_city else
@@ -586,7 +697,7 @@ def _ask_live(
         situation.move_in_date = req.move_in_date
     if req.language:                               # the UI language picker overrides detection
         situation.language = req.language.lower()
-    city = situation.to_city or "Berlin"
+    city = situation.to_city   # None: a nationwide topic, federal sources only
 
     skey = situation_key(situation) if is_cache_enabled() else None
     sit_lease = None
@@ -613,98 +724,137 @@ def _ask_live(
             sit_lease.release()
 
 
+VISA_DOMAINS = ["auswaertiges-amt.de", "digital.diplo.de", "make-it-in-germany.com"]
+_VISA_Q = re.compile(r"\bvisum|\bvisa\b|einreise|blaue karte|blue card|chancenkarte", re.IGNORECASE)
+_REG_Q = re.compile(r"^anmeldung\b|wohnsitz anmelden|anmeldung (wohnung|wohnsitz)|meldebescheinigung|ummeldung",
+                    re.IGNORECASE)
+
+
+def _host(url: str) -> str:
+    return url.split("/")[2].removeprefix("www.").split(":")[0].lower() if "//" in url else ""
+
+
+def _in_domains(p: Page, domains: list[str]) -> bool:
+    h = _host(p.url)
+    return any(h == d or h.endswith("." + d) for d in domains)
+
+
+def _official_only(pages: list[Page], domains: list[str]) -> list[Page]:
+    """Pages on the allowed domains, URL-normalised and deduplicated (copies: search results are cached)."""
+    out, seen = [], set()
+    for p in pages:
+        if _in_domains(p, domains):
+            url = normalise_url(p.url)
+            if url not in seen:
+                seen.add(url)
+                out.append(p if url == p.url else p.model_copy(update={"url": url}))
+    return out
+
+
+def plan_queries(situation: Situation, city: str | None, topic: str, leaving: bool,
+                 reg_needed: bool) -> tuple[list[str], str | None]:
+    """(goal queries, registration query). Goal queries: one per part of the goal (understand wrote them in German),
+    at most 3; the registration search only when the goal needs a registered address."""
+    cn = city_name(city) if city else ""
+    reg_q = re.sub(r"\s+", " ", ANMELDUNG_QUERY.format(city=cn)) if reg_needed else None
+    own = [q.strip()[:200] for q in situation.search_queries if q and q.strip()]
+    multi = len(situation.parts) > 1
+    if leaving:
+        goal = [f"Abmeldung Wohnsitz Wegzug ins Ausland {cn}".strip(), "Rundfunkbeitrag abmelden Wegzug ins Ausland"]
+        goal += [q for q in own if "abmeld" not in q.lower()][:1]
+    elif situation.service == "anmeldung":
+        goal = [q for q in own if not _REG_Q.search(q)][:3] if multi else []
+    else:
+        base = search_plan(situation.service, city, topic)[0]
+        if not city and situation.service not in SERVICE_QUERIES:
+            base = f"{topic} Deutschland"
+        others = [q for q in own if not _REG_Q.search(q)]
+        if situation.service in SERVICE_QUERIES:
+            goal = [base] + (others[:2] if multi else [])
+        else:
+            goal = others[:3] or [base]
+    seen: set[str] = set()
+    goal = [q for q in goal if not (q.lower() in seen or seen.add(q.lower()))][:3]
+    if not goal and not reg_q:
+        reg_q = ANMELDUNG_QUERY.format(city=cn)
+    return goal, reg_q
+
+
 def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_message: bool,
-            situation: Situation, start_time: float, city: str, skey: str | None,
+            situation: Situation, start_time: float, city: str | None, skey: str | None,
             guessed_service: str, guessed_city: str,
             speculative: dict) -> AskResponse:
-    form_id = determine_form_id(city, situation.service, situation.topic, req.message)
+    goal_text = req.message.split("\n\n" + ABOUT_ME)[0].strip()
+    leaving = is_leaving(situation, goal_text)
+    reg_needed = registration_needed(situation, leaving)
+    form_text = f"{situation.topic or ''} {req.message}" + (" abmeldung" if leaving else "")
+    form_id = determine_form_id(city or "", "other" if leaving else situation.service, situation.topic, form_text)
     if form_id == "not-supported" and situation.from_city:
         # Deregistration happens in the city you LEAVE (to_city may be abroad or empty).
-        leaving = forms.determine_form_id(situation.from_city, situation.service,
-                                          f"{situation.topic or ''} {req.message}")
-        if leaving and leaving.endswith("-abmeldung"):
-            form_id = leaving
+        leaving_form = forms.determine_form_id(situation.from_city, situation.service, form_text)
+        if leaving_form and leaving_form.endswith("-abmeldung"):
+            form_id = leaving_form
 
     search_transparency: list[SearchTransparency] = []
-    pages = get_city_documents(city, situation.service)
+    domains = city_domains(city)
+    max_pages = gemini.MAX_PAGES
+    reg_pages: list[Page] = []
+    pages = get_city_documents(city or "Berlin", situation.service)
     if not pages:
-        domains = city_domains(city)
         topic = situation.topic or req.message
-        if (situation.service == guessed_service == "other"
+        if (situation.service == guessed_service == "other" and city
                 and city_key(city) == city_key(guessed_city)):
-            topic = req.message.split("\n\n" + ABOUT_ME)[0].strip()[:150]
-        queries = search_plan(situation.service, city, topic)
-        if situation.service == "other" and situation.search_queries:
-            # the understand step wrote German queries for every part of the goal (e.g. visa + residence permit)
-            queries = [q.strip()[:200] for q in situation.search_queries[:2] if q.strip()] + queries[-1:]
+            topic = goal_text[:150]
+        goal_qs, reg_q = plan_queries(situation, city, topic, leaving, reg_needed)
+        queries = goal_qs + ([reg_q] if reg_q else [])
+        if len(goal_qs) >= 2:
+            max_pages = max(gemini.MAX_PAGES, 6)
         for q in queries:
             step("search", f"Searching official sources: “{q}”")
-        futures = [speculative.get((q, city_key(city)))
-                   or _search_pool.submit(tavily.search_official, q, domains=domains) for q in queries]
-        
+        cn = city_name(city) if city else ""
+
+        def run_query(q: str) -> tuple[str, list[Page]]:
+            doms = domains
+            if _VISA_Q.search(q) and q is not reg_q:
+                visa = _official_only(tavily.search_official(q, domains=VISA_DOMAINS), VISA_DOMAINS)
+                if visa:
+                    return q, visa
+            fut = speculative.get((q, city_key(city))) if city else None
+            res = _official_only(fut.result() if fut else tavily.search_official(q, domains=doms), doms)
+            if len(res) < 2 and cn and cn.lower() not in q.lower():
+                q = f"{q} {cn}"
+                step("search", f"Searching official sources again: “{q}”")
+                res = _official_only(tavily.search_official(q, domains=doms), doms)
+            return q, res
+
+        futures = [_search_pool.submit(run_query, q) for q in queries]
         results = []
-        for i, f in enumerate(futures):
-            q = queries[i]
-            res = f.result()
-            
-            def _filter_and_dedupe(pages_in):
-                f_res = []
-                seen_urls = set()
-                for p in pages_in:
-                    host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
-                    if any(host == d or host.endswith("." + d) for d in domains):
-                        norm_url = normalise_url(p.url)
-                        if norm_url not in seen_urls:
-                            seen_urls.add(norm_url)
-                            p.url = norm_url
-                            f_res.append(p)
-                return f_res
-            
-            filtered_res = _filter_and_dedupe(res)
-            
-            final_q = q
-            if len(filtered_res) < 2 and city_name(city).lower() not in q.lower():
-                q_retry = f"{q} {city_name(city)}"
-                final_q = q_retry
-                step("search", f"Searching official sources again: “{q_retry}”")
-                res_retry = tavily.search_official(q_retry, domains=domains)
-                filtered_res = _filter_and_dedupe(res_retry)
-            
+        for f in futures:
+            final_q, res = f.result()
             search_transparency.append(SearchTransparency(
-                query=final_q,
-                pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in filtered_res]
-            ))
-            results.append(filtered_res)
-        registration = results[-1]
-        topic_pages = [p for r in zip_longest(*results[:-1]) for p in r if p]   # interleave the goal searches
-        found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
+                query=final_q, pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in res]))
+            results.append(res)
+        goal_results = results[:len(goal_qs)]
+        reg_pages = results[len(goal_qs)] if reg_q else []
+        topic_pages = [p for r in zip_longest(*goal_results) for p in r if p]   # interleave the goal searches
+        found = {_host(p.url) for r in results for p in r}
         step("found", f"Found {sum(len(r) for r in results)} pages on {', '.join(sorted(found)[:5])}")
-        if situation.service == "anmeldung":
-            pages = registration[:gemini.MAX_PAGES]
+        if not goal_qs:
+            pages = reg_pages[:max_pages]
+        elif reg_q:
+            first = max_pages - 1 if len(goal_qs) >= 2 else 3
+            pages = _merge_pages(topic_pages[:first], reg_pages[:1], topic_pages[first:], reg_pages[1:2],
+                                 limit=max_pages)
         else:
-            pages = _merge_pages(topic_pages[:3], registration[:1], topic_pages[3:], registration[1:2],
-                                 limit=gemini.MAX_PAGES)
-    elif situation.service != "anmeldung":
-        # If we got local docs for non-anmeldung, also append local anmeldung docs as prerequisite
-        reg_pages = get_city_documents(city, "anmeldung")
+            pages = _merge_pages(topic_pages, limit=max_pages)
+    elif reg_needed and situation.service != "anmeldung":
+        # local docs for a non-anmeldung goal: add the city's registration pages as the prerequisite
+        q_reg = ANMELDUNG_QUERY.format(city=city_name(city) if city else "")
+        reg_pages = get_city_documents(city or "Berlin", "anmeldung")
         if not reg_pages:
-            domains = city_domains(city)
-            q_reg = ANMELDUNG_QUERY.format(city=city_name(city))
-            raw_reg_pages = tavily.search_official(q_reg, domains=domains)
-            reg_pages = []
-            seen_urls = set()
-            for p in raw_reg_pages:
-                host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
-                if any(host == d or host.endswith("." + d) for d in domains):
-                    norm_url = normalise_url(p.url)
-                    if norm_url not in seen_urls:
-                        seen_urls.add(norm_url)
-                        p.url = norm_url
-                        reg_pages.append(p)
+            reg_pages = _official_only(tavily.search_official(q_reg, domains=domains), domains)
             search_transparency.append(SearchTransparency(
-                query=q_reg,
-                pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in reg_pages]
-            ))
+                query=q_reg, pages=[Source(title=p.title, url=p.url, as_of=p.as_of) for p in reg_pages]))
         pages = _merge_pages(pages, reg_pages[:2], limit=len(pages) + 2)
 
     step("write", "Reading the pages and writing your checklist…")
@@ -714,7 +864,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
 
         def stream_cb(item: ChecklistItem) -> None:
             # Same rules as the final list: no source -> no item, deadlines from code, checked "bring" step.
-            if not item.sources:
+            if not item.sources or (not reg_needed and is_register_item(item)):
                 return
             shown = item.model_copy(deep=True)
             is_berlin = city_key(situation.to_city or "berlin") == "berlin"
@@ -726,19 +876,37 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             [shown] = apply_deadlines(dedupe_sources([shown]), situation, today)
             on_item(shown)
 
+    write_kw = {"registration": reg_needed, "leaving": leaving, "max_pages": max_pages}
     if stream_cb is not None:
-        summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem(),
-                                                on_item=stream_cb)
-    else:
-        summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
-
-    summary += forms.coverage_note(city_name(city), situation.service, form_id, CITY_DOMAINS.get(city_key(city), []))
-    
-    if situation.city_assumed:
-        summary += "\n\nI assumed Berlin. Tell me your city for local rules."
-    items = [i for i in items if i.sources]  # no source, no claim
+        write_kw["on_item"] = stream_cb
+    summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem(), **write_kw)
+    items = gate_registration([i for i in items if i.sources], situation, reg_needed, reg_pages)  # no source, no claim
     items = ensure_demo_items(items, situation, pages)
+
+    live = gemini.mode() == "live" and tavily.mode().startswith("live")
+    if live and len(items) < 3 and rem() > 15:
+        # Thin plan: one broader search (German variants, open web allowed and labelled) and one rewrite.
+        extra, st = _broader_pages(situation, city, goal_text, step)
+        search_transparency += st
+        more = _merge_pages(pages, extra, limit=min(8, len(pages) + 3))
+        if len(more) > len(pages):
+            step("write", "Reading more pages and completing your checklist…")
+            s2, items2 = gemini.write_checklist(situation, more, question=req.message, timeout=rem(),
+                                                registration=reg_needed, leaving=leaving, max_pages=len(more))
+            items2 = gate_registration([i for i in items2 if i.sources], situation, reg_needed, reg_pages)
+            if len(items2) > len(items):
+                summary, items, pages = s2, items2, more
+    if not items and live:
+        items = [where_to_ask(situation, pages)]
+
+    summary += forms.coverage_note(city_name(city) if city else "", situation.service, form_id,
+                                   local_domains(city))
     items = dedupe_sources(items)
+    if live:
+        summary, items = postcheck.run(summary, items, pages, situation.language)
+        items = gate_registration(items, situation, reg_needed, reg_pages)
+    if situation.city_assumed:
+        summary += "\n\n" + i18n.t("assumed_berlin", situation.language)
 
     is_fallback = (
         "Here is what to do, with the official source for each step." in summary
@@ -776,20 +944,39 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
                        form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
 
 
+def _broader_pages(situation: Situation, city: str | None, goal_text: str,
+                   step) -> tuple[list[Page], list[SearchTransparency]]:
+    """Broader German queries (no city, open-web fallback allowed: non-government pages are labelled)."""
+    cn = (city_name(city) if city else "").lower()
+    base = [re.sub(rf"\b{re.escape(cn)}\b", "", q, flags=re.IGNORECASE).strip() if cn else q
+            for q in situation.search_queries if q and q.strip()]
+    qs = [f"{q} Voraussetzungen Antrag" for q in base[:2]] or [f"{(situation.topic or goal_text)[:100]} Deutschland "
+                                                                "Behörde Antrag"]
+    for q in qs:
+        step("search", f"Searching more sources: “{q}”")
+    futs = [_search_pool.submit(tavily.search_official, q, domains=None) for q in qs]
+    pages, st = [], []
+    for q, f in zip(qs, futs, strict=False):
+        try:
+            res = f.result()
+        except Exception as e:  # noqa: BLE001 - the retry is best effort
+            log.warning("broader search failed: %s", type(e).__name__)
+            res = []
+        st.append(SearchTransparency(query=q, pages=[Source(title=p.title, url=p.url, as_of=p.as_of,
+                                                            official=is_official(p.url)) for p in res]))
+        pages += res
+    return pages, st
+
+
 def handle_followup(case: dict, message: str, context: str | None = None) -> FollowUpResponse:
     """Answer a follow-up question for an existing case, citing official pages in the answer.
     new_checklist_items stays empty for now (contract allows an empty list)."""
     situation = Situation(**case["situation"])
-    city = situation.to_city or "Berlin"
+    city = situation.to_city   # None: a nationwide topic (federal sources only)
     topic = situation.topic or situation.service
-    query = f"{message} {topic} {city}"[:300]   # the goal gives a short or sloppy question its meaning
+    query = f"{message} {topic} {city or ''}".strip()[:300]   # the goal gives a short or sloppy question its meaning
     domains = city_domains(city)
-    raw_pages = tavily.search_official(query, domains=domains)
-    pages = []
-    for p in raw_pages:
-        host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
-        if any(host == d or host.endswith("." + d) for d in domains):
-            pages.append(p)
+    pages = [p for p in tavily.search_official(query, domains=domains) if _in_domains(p, domains)]
     plan = [i.get("title", "") for i in case.get("checklist") or [] if isinstance(i, dict)]
     answer, sources = gemini.answer_followup(situation, message, pages, context=context, plan=plan)
     if sources:

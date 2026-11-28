@@ -165,7 +165,7 @@ def test_ask_emits_items_with_deadlines_and_defers_case_write(mock_ch, mock_gemi
     mock_gemini.understand.return_value = Situation(service="anmeldung", to_city="Berlin")
     mock_tavily.search_official.return_value = [_page()]
 
-    def write(situation, pages, question=None, timeout=25.0, on_item=None):
+    def write(situation, pages, question=None, timeout=25.0, on_item=None, **kw):
         on_item(_item())
         return "S", [_item()]
 
@@ -264,7 +264,7 @@ def test_shared_cache_works_across_workers(mock_ch, mock_gemini, mock_tavily, mo
 # --- API: stream item events, deferred write, readiness, assets --------------------------------------------
 
 def test_stream_sends_item_events_before_result(client, monkeypatch):
-    def fake_write(situation, pages, question=None, timeout=25.0, on_item=None):
+    def fake_write(situation, pages, question=None, timeout=25.0, on_item=None, **kw):
         for i in gemini.demo_checklist(pages):
             if on_item:
                 on_item(i)

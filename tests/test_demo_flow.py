@@ -567,7 +567,7 @@ def test_repeated_simple_question_is_cached(client, monkeypatch):
         gemini_calls += 1
         return Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
 
-    def fake_write(situation, pages, question=None, timeout=None):
+    def fake_write(situation, pages, question=None, timeout=None, **kw):
         nonlocal gemini_calls
         gemini_calls += 1
         return "Checklist for your move to Berlin", [

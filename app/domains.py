@@ -142,13 +142,23 @@ def settings() -> dict:
     return data
 
 
+_discovered: set[str] = set()   # verified official city sites (app/citydomains.py), official for every request
+
+
+def add_discovered(doms: list[str]) -> None:
+    new = {d.lower() for d in doms if d} - _discovered
+    if new:
+        _discovered.update(new)
+        _settings_cache.pop("domains_list", None)
+
+
 def official_domains() -> list[str]:
     st = settings()
     curr_src = st.get("official_domains")
     if _settings_cache.get("domains_list") is not None and _settings_cache.get("domains_src") == curr_src:
         return _settings_cache["domains_list"]
     doms = curr_src or OFFICIAL_DOMAINS
-    out = set(d.strip().lower() for d in doms if d.strip())
+    out = set(d.strip().lower() for d in doms if d.strip()) | _discovered
     for d in list(out):
         try:
             out.add(d.encode("idna").decode("ascii"))

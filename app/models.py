@@ -32,7 +32,11 @@ class Situation(BaseModel):
     move_in_date: str | None = None
     people: int = 1
     language: str = "en"
-    search_queries: list[str] = []  # German search queries for the real goal (understand step), for "other"
+    search_queries: list[str] = []  # German search queries for the real goal (understand step), one per part
+    current_city: str | None = None  # German city the user lives in now (e.g. when leaving Germany)
+    needs_registration: bool | None = None  # goal needs a registered address (move, arrival, bank, benefits)
+    needs_city: bool = True  # False for nationwide topics (citizenship, health insurance, tax ID, Rundfunkbeitrag)
+    parts: list[str] = []  # the parts of a multi-part goal, a few English words each
 
 
 class AskRequest(BaseModel):
