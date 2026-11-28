@@ -44,7 +44,8 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
 { "status": "ok",
   "integrations": { "gemini": "live", "tavily": "stub (TAVILY_API_KEY missing)",
                     "clickhouse": "stub (not implemented yet)", "vonage": "stub (...)" },
-  "config": { "app_secret": "set", "public_base_url": "missing", "allow_stubs": true } }
+  "config": { "app_secret": "set", "public_base_url": "missing", "allow_stubs": true },
+  "gemini_model": "gemini-3.8-flash" }
 ```
 
 ### `GET /api/metrics/funnel`

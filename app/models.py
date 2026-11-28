@@ -156,6 +156,13 @@ class CasePage(BaseModel):
     updated_at: str
 
 
+class HealthResponse(BaseModel):
+    status: str
+    integrations: dict[str, str]
+    config: dict[str, str | bool]
+    gemini_model: str
+
+
 class VoiceTTSRequest(BaseModel):
     text: str
 
