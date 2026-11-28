@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
 <defs><clipPath id="body"><path d="M118 112 C 140 82, 262 78, 280 104 C 288 170, 280 230, 286 286 C 250 318, 150 316, 116 284 C 124 220, 112 170, 118 112 Z"></path></clipPath></defs>
 <rect width="512" height="512" rx="112" fill="#bfe3d6"></rect>
-<g transform="translate(36 30) scale(1.1)"><g transform="translate(0 25)" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(-64 -50) scale(1.45)"><g transform="translate(0 25)" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M284 254 C 334 248, 346 190, 320 164 C 308 152, 326 136, 342 150" stroke-width="7"></path>
 <path d="M150 304 L 146 338 M 182 310 L 184 342 M 224 310 L 229 343 M 262 302 L 270 334"></path>
 <path d="M132 116 L 140 38 L 186 92 Z" fill="#3a3330"></path>
