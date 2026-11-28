@@ -61,6 +61,10 @@ a { color: var(--ink); }
 .bc-chat textarea::placeholder { color: var(--placeholder); }
 .bc-chat-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .bc-chat-row .bc-pill { margin-left: auto; }
+.bc-agree-label { display: flex; align-items: flex-start; gap: 14px; font: 400 17px/1.45 var(--serif); color: var(--text-2); cursor: pointer; margin: 10px 0; }
+.bc-agree-label input[type="checkbox"] { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ink); cursor: pointer; }
+.bc-agree-label a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.bc-agree-label a:hover { color: var(--ink-2); }
 .bc-mic { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule-3); background: none; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .bc-mic span { width: 9px; height: 14px; border-radius: 5px; background: var(--muted); }
 .bc-mic:hover { background: var(--paper); }
