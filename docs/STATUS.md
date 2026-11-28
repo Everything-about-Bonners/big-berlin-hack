@@ -1,4 +1,5 @@
 # Status
+- Sat 22:01 #435 #421: Experience: Wire the follow-up chat widget to the API in the demo flow
 - Sat 21:59 #453 QA fix: move admin banner up to avoid covering bottom buttons
 - Sat 21:48 #451 #450: Bug: Aikido report and pitch scripts show findings as open but they are fixed
 - Sat 21:34 #402 #380: QA Failure: leipzig_bank_account
