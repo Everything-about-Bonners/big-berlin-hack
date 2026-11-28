@@ -728,7 +728,8 @@ def test_map_fields_wiring(client, monkeypatch):
     assert fields.get("first_names") == "Mapped"
 
     # Test 2: /api/cases/{case_id}/followup should invoke map_fields and merge new fields
-    r2 = client.post(f"/api/cases/{case_id}/followup", json={"message": "I moved from Bonn."})
+    r2 = client.post(f"/api/cases/{case_id}/followup", json={"message": "I moved from Bonn."},
+                     headers={"Authorization": f"Bearer {token}"})
     assert r2.status_code == 200
 
     page2 = client.get(f"/api/cases/{case_id}", headers={"Authorization": f"Bearer {token}"})

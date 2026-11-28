@@ -126,6 +126,11 @@ def start_verify(phone: str) -> str:
             raise
 
 
+def is_fallback(request_id: str) -> bool:
+    """True if Vonage is configured (live) but start_verify fell back to the stub code because Vonage failed."""
+    return request_id.startswith("stub-") and mode() == "live"
+
+
 def check_verify(request_id: str, code: str) -> bool:
     """True if `code` is right. Wrong/expired code → False. Too many attempts → VonageError(429)."""
     if not _live() or request_id.startswith("stub-"):

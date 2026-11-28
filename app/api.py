@@ -4,6 +4,7 @@ import asyncio
 import base64
 import contextvars
 import hashlib
+import html
 import json
 import logging
 import os
@@ -187,9 +188,9 @@ async def ask_stream(req: AskRequest):
             put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
             put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
-        except Exception as e:  # noqa: BLE001 - surfaced to the UI, logged by the middleware
+        except Exception:  # noqa: BLE001 - logged here; the UI gets a generic message (no internals)
             log.exception("ask stream failed")
-            put({"type": "error", "status": 500, "detail": str(e)[:300]})
+            put({"type": "error", "status": 500, "detail": "Something went wrong while answering. Please try again."})
         finally:
             put(None)
             for fn in deferred:  # case write after the answer is out (never blocks it)
@@ -414,7 +415,7 @@ def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header
         return HTMLResponse(
             "<!DOCTYPE html><html><body style='font-family: sans-serif; padding: 2rem;'>"
             "<h2>Document temporarily unavailable</h2>"
-            f"<p>{e}</p>"
+            f"<p>{html.escape(str(e))}</p>"
             "<p>Please try again in a few minutes.</p>"
             "</body></html>",
             status_code=503
@@ -458,6 +459,11 @@ def verify_start(body: VerifyStart) -> VerifyStartResponse:
             pending_account = {"username": body.username, "password_hash": phash, "phone": body.phone}
 
     request_id = vonage.start_verify(body.phone)
+    if vonage.is_fallback(request_id) and (case.get("phone") or (pending_account is None and body.username)):
+        # Vonage is down and we would fall back to the stub code. That is fine for binding a phone to a fresh case
+        # (whoever has the case id could bind their own phone anyway), but NOT for a case that is already bound to
+        # a phone or for logging in to an existing account: the stub code would skip the second factor.
+        raise HTTPException(503, "SMS verification is temporarily unavailable. Please try again in a few minutes.")
     update_kwargs = {"phone": body.phone, "verify_request": request_id}
     if pending_account is not None:
         update_kwargs["pending_account"] = pending_account
@@ -470,12 +476,13 @@ def verify_start(body: VerifyStart) -> VerifyStartResponse:
 
 @router.post("/verify/check", response_model=VerifyCheckResponse)
 def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
-    if not vonage.check_verify(body.request_id, body.code):
-        return VerifyCheckResponse(verified=False)
+    # Look the request up first: an unknown request_id never reaches Vonage (no blind calls with our credentials).
     case_id = clickhouse.find_by_verify_request(body.request_id)
     if case_id is None:
         return VerifyCheckResponse(verified=False)
-    
+    if not vonage.check_verify(body.request_id, body.code):
+        return VerifyCheckResponse(verified=False)
+
     case = _case(case_id)
     pending_account = case.get("pending_account")
     if pending_account:
@@ -554,9 +561,13 @@ HISTORY_PROMPT = 6       # earlier messages given to the follow-up answer
 
 
 @router.post("/cases/{case_id}/followup", response_model=FollowUpResponse)
-def followup(case_id: str, body: FollowUpRequest) -> FollowUpResponse:
+def followup(case_id: str, body: FollowUpRequest, authorization: str | None = Header(None)) -> FollowUpResponse:
     asked_at = datetime.now(timezone.utc).isoformat()
     case = _case(case_id)
+    # Same rule as /form and /pdf: once a phone is bound, the case (its form data, its history) needs the token.
+    # Without it, anyone holding the case id could read the form back through the answer or change it.
+    if case.get("phone") and not auth.valid(case_id, _token(authorization)):
+        raise HTTPException(401, "verify by SMS code first")
     earlier = [m for m in case.get("history") or [] if isinstance(m, dict)][-HISTORY_PROMPT:]
     result = agent.handle_followup(case, body.message, body.context, history=earlier)
     ctx = (body.context or None) and body.context[:200]
@@ -597,8 +608,10 @@ async def voice_stt(request: Request) -> VoiceSTTResponse:
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
     except Exception as e:
-        msg = f"Gradium STT is not available: {e}" if str(e) else "Gradium STT is not available"
-        raise HTTPException(503, msg) from e
+        # GradiumUnavailable messages are ours (mode / status code, no upstream text); anything else stays in the log
+        detail = str(e) if isinstance(e, gradium.GradiumUnavailable) else "error"
+        log.warning("Gradium STT failed: %s", e)
+        raise HTTPException(503, f"Gradium STT is not available right now ({detail})") from e
     return VoiceSTTResponse(text=text)
 
 
@@ -608,8 +621,10 @@ def voice_tts(body: VoiceTTSRequest) -> Response:
     try:
         audio = gradium.tts(body.text, body.language)
     except Exception as e:
-        msg = f"Gradium TTS is not available: {e}" if str(e) else "Gradium TTS is not available"
-        raise HTTPException(503, msg) from e
+        # GradiumUnavailable messages are ours (mode / status code, no upstream text); anything else stays in the log
+        detail = str(e) if isinstance(e, gradium.GradiumUnavailable) else "error"
+        log.warning("Gradium TTS failed: %s", e)
+        raise HTTPException(503, f"Gradium TTS is not available right now ({detail})") from e
     return Response(audio, media_type="audio/wav")
 
 

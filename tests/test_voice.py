@@ -25,7 +25,7 @@ def test_voice_stt_unavailable(client: TestClient, monkeypatch):
 
     resp = client.post("/api/voice/stt", content=generate_dummy_wav())
     assert resp.status_code == 503
-    assert "Gradium STT is not available: Gradium STT failed" in resp.json()["detail"]
+    assert "Gradium STT is not available" in resp.json()["detail"] and "failed" not in resp.json()["detail"]
 
 
 def test_voice_tts_unavailable(client: TestClient, monkeypatch):
@@ -36,7 +36,7 @@ def test_voice_tts_unavailable(client: TestClient, monkeypatch):
 
     resp = client.post("/api/voice/tts", json={"text": "hello"})
     assert resp.status_code == 503
-    assert "Gradium TTS is not available: Gradium TTS failed" in resp.json()["detail"]
+    assert "Gradium TTS is not available" in resp.json()["detail"] and "failed" not in resp.json()["detail"]
 
 
 def test_voice_stt_mock(client: TestClient, monkeypatch):

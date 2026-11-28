@@ -8,12 +8,15 @@ instead of pretending: no canned transcript, no silent audio.
 """
 
 import json
+import logging
 import re
 import struct
 
 import httpx
 
 from app.config import key_mode, require
+
+log = logging.getLogger(__name__)
 
 IMPLEMENTED = True
 BASE = "https://api.gradium.ai/api"
@@ -100,7 +103,8 @@ def tts(text: str, language: str | None = None) -> bytes:
     except httpx.HTTPError as e:
         raise GradiumUnavailable(f"Gradium TTS request failed: {type(e).__name__}") from e
     if r.status_code != 200 or not r.content:
-        raise GradiumUnavailable(f"Gradium TTS error {r.status_code}: {r.text[:200]}")
+        log.warning("Gradium TTS error %s: %s", r.status_code, r.text[:200])   # upstream text stays in the log
+        raise GradiumUnavailable(f"Gradium TTS error {r.status_code}")
     return fix_wav_header(r.content)
 
 
@@ -119,7 +123,8 @@ def stt(audio_bytes: bytes, content_type: str = "audio/wav", language: str = "an
     except httpx.HTTPError as e:
         raise GradiumUnavailable(f"Gradium STT request failed: {type(e).__name__}") from e
     if r.status_code != 200:
-        raise GradiumUnavailable(f"Gradium STT error {r.status_code}: {r.text[:200]}")
+        log.warning("Gradium STT error %s: %s", r.status_code, r.text[:200])
+        raise GradiumUnavailable(f"Gradium STT error {r.status_code}")
     words = []
     for line in r.text.splitlines():
         try:
@@ -129,5 +134,6 @@ def stt(audio_bytes: bytes, content_type: str = "audio/wav", language: str = "an
         if msg.get("type") == "text" and msg.get("text"):
             words.append(msg["text"].strip())
         elif msg.get("type") == "error":
-            raise GradiumUnavailable(f"Gradium STT error: {msg.get('message', '')[:200]}")
+            log.warning("Gradium STT error: %s", str(msg.get("message", ""))[:200])
+            raise GradiumUnavailable("Gradium STT error")
     return " ".join(w for w in words if w)
