@@ -64,12 +64,49 @@ async function api(path, opts = {}) {
   opts = { ...opts, signal: ctrl.signal };
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
-  const res = await fetch(path, { ...opts, headers }).finally(() => clearTimeout(timer));
+
+  const doFetch = () => fetch(path, { ...opts, headers });
+  
+  let res;
+  let isNetworkError = false;
+  try {
+    res = await doFetch();
+  } catch (e) {
+    isNetworkError = true;
+  }
+
+  const method = opts.method || "GET";
+  const isRetryable = isNetworkError || (res && [502, 503, 504].includes(res.status));
+  const canRetryMethod = ["GET", "POST"].includes(method.toUpperCase());
+
+  if (isRetryable && canRetryMethod) {
+    await new Promise(r => setTimeout(r, 1500));
+    isNetworkError = false;
+    try {
+      res = await doFetch();
+    } catch (e) {
+      isNetworkError = true;
+    }
+  }
+
+  clearTimeout(timer);
+
+  if (isNetworkError) {
+    throw new Error("The app is updating, please try again in a few seconds");
+  }
+
   if (res.status === 429 || res.status === 413) throw new Error(await friendlyError(res));
+  
   if (!res.ok) {
     const errorId = res.headers.get("x-request-id");
     const errorIdText = errorId ? ` (Error id: ${errorId})` : "";
-    throw new Error(`${res.status}: ${(await res.text()).slice(0, 200)}${errorIdText}`);
+    if ([502, 503, 504].includes(res.status)) {
+      throw new Error(`The app is updating, please try again in a few seconds${errorIdText}`);
+    }
+    const text = await res.text();
+    const cleanText = text.slice(0, 200).trim();
+    const errorDetail = cleanText || `Request failed`;
+    throw new Error(`Error ${res.status}: ${errorDetail}${errorIdText}`);
   }
   return res.json();
 }
