@@ -267,3 +267,112 @@ a { color: var(--ink); }
 /* language picker */
 .bc-lang{font:inherit;font-size:13px;padding:4px 8px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;max-width:9.5em}
 [dir="rtl"] .bc-chat, [dir="rtl"] .bc-pane-body, [dir="rtl"] .bc-text { text-align: right; }
+/* Follow-up Chat Widget */
+.bc-chat-widget {
+  flex: none;
+  background: var(--surface);
+  border-top: 1px solid var(--rule-2);
+  padding: 18px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 -10px 20px -10px rgba(28, 27, 25, 0.04);
+  z-index: 5;
+  transition: box-shadow 0.3s ease;
+}
+
+@media (max-width: 760px) {
+  .bc-chat-widget {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.bc-chat-widget:focus-within {
+  box-shadow: 0 -8px 24px -8px rgba(28, 27, 25, 0.08);
+}
+
+.bc-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bc-chat-logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.bc-chat-bubble {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-bottom-left-radius: 2px;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--text-2);
+}
+
+.bc-chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.bc-chat-widget.expanded .bc-chat-history,
+.bc-chat-widget:focus-within .bc-chat-history {
+  max-height: 400px;
+  opacity: 1;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+.bc-chat-msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: 400 14px/1.4 var(--sans);
+  max-width: 85%;
+}
+
+.bc-chat-msg.user {
+  background: var(--ink);
+  color: var(--paper);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.bc-chat-msg.ai {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  color: var(--text-2);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.bc-chat-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.bc-chat-input {
+  flex: 1;
+  background: var(--paper);
+  border: 1px solid var(--rule-3);
+  border-radius: 999px;
+  padding: 11px 16px;
+  font: 400 14px var(--sans);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.bc-chat-input:focus {
+  border-color: var(--ink);
+  background: var(--surface);
+}
