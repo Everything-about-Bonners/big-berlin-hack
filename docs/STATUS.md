@@ -1,4 +1,5 @@
 # Status
+- Sat 17:15 #214 #208: Security: Insecure document method in index.html (line 130)
 - Sat 17:15 #211 #204: Fix potential LFI in stretch_metric.py
 - Sat 17:14 #210 #203: Security: Upgrade fpdf2 to 2.8.4
 - Sat 17:13 #213 #206: Fix potential file inclusion in dispatcher.py
