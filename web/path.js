@@ -68,7 +68,7 @@ function buildSteps(r) {
   const steps = [];
   layers.forEach((layer, li) => layer.forEach((n, j) => {
     const k = layer.length, off = j - (k - 1) / 2;
-    const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.14 : 0.1) : 0; // calm zig-zag like the design
+    const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.07 : 0.06) : 0; // gentle zig-zag: near-straight edges clear the labels
     steps.push({ ...n, r: RADIUS[n.type], t: li / (L - 1), wy: 0.5 + zig + off * Math.min(0.4, 0.8 / k),
       // narrow strip: single steps criss-cross left/right so a straight path stays spread out
       nx: k === 1 && li > 0 && li < L - 1 ? (li % 2 ? 0.28 : 0.72) : 0.5 + off * Math.min(0.46, 0.9 / k), deps: li ? layers[li - 1].map((p) => p.id) : [] });
@@ -315,12 +315,12 @@ if (typeof document !== "undefined" && $("stage")) {
       // Narrow: same column -> leave below the label; otherwise leave from the side facing the target, enter its top.
       const side = Math.abs(B.x - A.x) < A.r * 2 ? 0 : Math.sign(B.x - A.x);
       const nS = side ? [A.x + side * ra, A.y] : [A.x, A.y + ra + (phone ? 44 : 24) * s];
-      const nC1 = side ? [nS[0] + (nE[0] - nS[0]) * 0.6, nS[1]] : [nS[0], nS[1] + (nE[1] - nS[1]) * 0.5];
-      const nC2 = [nE[0], nE[1] - (nE[1] - nS[1]) * (side ? 0.6 : 0.5)];
       const S = m(wS, nS), E = m(wE, nE);
-      const C1 = m([wS[0] + (wE[0] - wS[0]) * 0.5, wS[1]], nC1);
-      const C2 = m([wE[0] - (wE[0] - wS[0]) * 0.5, wE[1]], nC2);
-      p.setAttribute("d", `M${S[0]},${S[1]} C${C1[0]},${C1[1]} ${C2[0]},${C2[1]} ${E[0]},${E[1]}`);
+      // Near-straight line with a slight upward bow (away from the labels under the shapes); straight when vertical.
+      const dx = E[0] - S[0], dy = E[1] - S[1], len = Math.hypot(dx, dy) || 1;
+      const up = dx >= 0 ? 1 : -1, k = 0.1 * Math.abs(dx);
+      const C = [(S[0] + E[0]) / 2 + (up * dy / len) * k, (S[1] + E[1]) / 2 - (up * dx / len) * k];
+      p.setAttribute("d", `M${S[0]},${S[1]} Q${C[0]},${C[1]} ${E[0]},${E[1]}`);
     });
     const place = (node, id, pad, op) => {
       const p = id && pos[id];
