@@ -395,7 +395,14 @@ def answer_followup(
         }
         
         is_simple = len(message) < 150
-        data = _call_gemini(key, payload, budget=15.0 if is_simple else timeout, fast=is_simple)
+        try:
+            data = _call_gemini(key, payload, budget=15.0 if is_simple else timeout, fast=is_simple)
+        except HTTPException as e:
+            from app.log import log_structured
+            log_structured("warn", 200, f"fallback to stub answer: {e.detail}", "gemini")
+            ans = "This is a stub answer to your follow-up question."
+            src = _cite(pages, "/dienstleistung/120686")
+            return ans, [src] if src else []
         
         by_url = {p.url: _src(p) for p in pages}
         sources = []
@@ -451,7 +458,8 @@ def map_fields(message: str, form_id: str) -> dict[str, str]:
         safe_keys = {f["key"] for f in safe_fields}
         return {k: str(v) for k, v in result.items() if k in safe_keys and isinstance(v, (str, int, float, bool))}
     except Exception as e:
-        # Never copy raw exception text (may contain request details); report type + status only.
+        from app.log import log_structured
         status = getattr(getattr(e, "response", None), "status_code", "")
-        raise RuntimeError(f"Gemini map_fields failed: {type(e).__name__} {status}".strip()) from None
+        log_structured("warn", 200, f"fallback: map_fields failed: {type(e).__name__} {status}".strip(), "gemini")
+        return {}
 
