@@ -89,6 +89,36 @@ function renderJourneyNodes(items, startIndex = 0) {
 }
 
 // Once a phone is bound, /pdf needs the Bearer token, which a plain link can't send.
+function protectDownloadBtn(id) {
+  const btn = $(id);
+  if (!btn) return;
+  btn.addEventListener("click", async (ev) => {
+    if (!state.caseId) return;
+    ev.preventDefault();
+    const originalText = btn.textContent;
+    btn.textContent = "Downloading...";
+    btn.disabled = true;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      const url = `/api/cases/${state.caseId}/pdf?type=official`;
+      const headers = {};
+      if (state.token) headers.Authorization = `Bearer ${state.token}`;
+      const res = await fetch(url, { headers, signal: ctrl.signal });
+      if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = `official-anmeldung-${state.caseId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(objUrl);
+    } catch (e) { alert(e.message); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
+  });
+}
+
 function protectPdfLink(id) {
   const link = $(id);
   if (!link) return;
@@ -273,6 +303,7 @@ if ($("ask-form")) {
   });
 
   protectPdfLink("pdf-link");
+  protectDownloadBtn("official-pdf-btn");
 
   $("verify-start").addEventListener("submit", guarded(async (ev) => {
     const r = await api("/api/verify/start", { method: "POST", body: JSON.stringify({ case_id: state.caseId, phone: $("phone").value }) });
@@ -322,6 +353,7 @@ if ($("case-app")) {
   }
 
   protectPdfLink("case-pdf-link");
+  protectDownloadBtn("case-official-pdf-btn");
 
   $("case-verify-start").addEventListener("submit", guarded(async (ev) => {
     if (!state.caseId) throw new Error("No case ID");
