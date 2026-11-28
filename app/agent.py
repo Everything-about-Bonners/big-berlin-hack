@@ -4,6 +4,7 @@ Deadlines are computed here in code (never by the LLM) from the move-in date."""
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 from app.domains import FEDERAL_DOMAINS, OFFICIAL_DOMAINS
@@ -158,7 +159,9 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
     return "not-supported"
 
 
-def ask(req: AskRequest, today: date | None = None) -> AskResponse:
+def ask(req: AskRequest, today: date | None = None, progress=None) -> AskResponse:
+    """progress(kind, text) is called with live steps (understand/search/found/write/done) for the streaming UI."""
+    step = progress or (lambda kind, text: None)
     start_time = time.monotonic()
     budget_s = float(os.environ.get("ASK_BUDGET_S", "60"))  # Gemini needs ~10-20 s for the checklist
     
@@ -166,7 +169,11 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
         return max(1.0, budget_s - (time.monotonic() - start_time))
 
     today = today or date.today()
+    step("understand", "Understanding your question…")
     situation = gemini.understand(req.message, timeout=rem())
+    step("understood", f"Topic: {(situation.topic or situation.service).replace('_', ' ')}"
+                       + (f" · {situation.from_city} → {situation.to_city}" if situation.from_city else
+                          (f" · {situation.to_city}" if situation.to_city else "")))
     if situation.service == "out_of_scope":      # no search, no checklist, no case
         return AskResponse(case_id="", situation=situation, answer=OUT_OF_SCOPE, checklist=[], form_id="",
                            mode=integration_modes())
@@ -179,13 +186,21 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     pages = get_city_documents(city, situation.service)
     if not pages:
         domains = city_domains(city)
-        registration = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
+        reg_query = ANMELDUNG_QUERY.format(city=city_name(city))
+        topic = situation.topic or req.message
+        query = SERVICE_QUERIES.get(situation.service) or f"{topic} {city_name(city)} Unterlagen Frist"
+        queries = [reg_query] if situation.service == "anmeldung" else [query, reg_query]
+        for q in queries:
+            step("search", f"Searching official sources: “{q}”")
+        with ThreadPoolExecutor(max_workers=2) as pool:   # both searches at once
+            results = list(pool.map(lambda q: tavily.search_official(q, domains=domains), queries))
+        registration = results[-1]
+        topic_pages = results[0]
+        found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
+        step("found", f"Found {sum(len(r) for r in results)} pages on {', '.join(sorted(found)[:5])}")
         if situation.service == "anmeldung":
             pages = registration
         else:
-            topic = situation.topic or req.message
-            query = SERVICE_QUERIES.get(situation.service) or f"{topic} {city_name(city)} Unterlagen Frist"
-            topic_pages = tavily.search_official(query, domains=domains)
             seen, pages = set(), []
             for p in topic_pages + registration[:2]:
                 if p.url not in seen:
@@ -204,6 +219,7 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
                 combined.append(p)
         pages = combined
 
+    step("write", "Reading the pages and writing your checklist…")
     summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem())
     
     if form_id == "not-supported" and situation.service == "anmeldung" and city.lower() != "berlin":
@@ -212,6 +228,7 @@ def ask(req: AskRequest, today: date | None = None) -> AskResponse:
     items = ensure_demo_items(items, situation, pages)
     items = dedupe_sources(items)
     items = apply_deadlines(items, situation, today)
+    step("done", f"Done: {len(items)} steps, every one linked to its source")
     case_id = clickhouse.create_case({"situation": situation.model_dump(),
                                       "checklist": [i.model_dump() for i in items], "form_id": form_id})
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,

@@ -70,6 +70,42 @@ def ask(req: AskRequest) -> AskResponse:
     return agent.ask(req)  # MissingKey -> 503 via the handler in app/main.py
 
 
+@router.post("/ask/stream")
+def ask_stream(req: AskRequest):
+    """Same as /ask, but streams the agent's steps as server-sent events, then the final result."""
+    import json as _json
+    import queue
+    import threading
+
+    from fastapi.responses import StreamingResponse
+
+    q: queue.Queue = queue.Queue()
+
+    def run():
+        try:
+            res = agent.ask(req, progress=lambda kind, text: q.put({"type": "step", "kind": kind, "text": text}))
+            q.put({"type": "result", "data": res.model_dump()})
+        except HTTPException as e:
+            q.put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
+        except Exception as e:  # noqa: BLE001 - surfaced to the UI, logged by the middleware
+            logging.getLogger(__name__).exception("ask stream failed")
+            q.put({"type": "error", "status": 500, "detail": str(e)[:300]})
+        finally:
+            q.put(None)
+
+    threading.Thread(target=run, daemon=True).start()
+
+    def events():
+        while True:
+            item = q.get()
+            if item is None:
+                return
+            yield f"data: {_json.dumps(item, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @router.get("/forms/{form_id}", response_model=FormSchema)
 def get_form(form_id: str) -> FormSchema:
     try:

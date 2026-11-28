@@ -474,3 +474,18 @@ def test_official_pdf_stretch_goal(client):
     assert res_with_token.headers["content-type"] == "application/pdf"
     assert res_with_token.content.startswith(b"%PDF")
 
+
+
+def test_ask_stream_sends_steps_then_result(client, monkeypatch):
+    import json as _json
+
+    from app.integrations import gemini
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask/stream", json={"message": "I moved from Bonn to Berlin. How do I register?"})
+    assert r.status_code == 200
+    events = [_json.loads(line[6:]) for line in r.text.splitlines() if line.startswith("data: ")]
+    kinds = [e.get("kind") for e in events if e["type"] == "step"]
+    assert "understand" in kinds and "write" in kinds
+    assert events[-1]["type"] == "result" and events[-1]["data"]["checklist"]

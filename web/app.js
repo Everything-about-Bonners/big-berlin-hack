@@ -2,6 +2,39 @@
 const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
 
+// Streams the agent's steps into the loading card (like a chat that shows its work), then returns the result.
+async function askStreaming(body) {
+  const list = $("live-steps");
+  const add = (text, cls = "running") => {
+    if (!list) return;
+    list.querySelectorAll(".live-step.running").forEach((li) => li.classList.replace("running", "done"));
+    const li = document.createElement("li"); li.className = `live-step ${cls}`; li.textContent = text; list.append(li);
+  };
+  if (list) list.replaceChildren();
+  let res;
+  try {
+    res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (_) { res = null; }
+  if (!res || !res.ok || !res.body) return api("/api/ask", { method: "POST", body: JSON.stringify(body) });
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2);
+      if (!line.trim()) continue;
+      const ev = JSON.parse(line);
+      if (ev.type === "step") add(ev.text, ev.kind === "done" ? "done" : "running");
+      else if (ev.type === "result") { add("Showing your checklist", "done"); return ev.data; }
+      else if (ev.type === "error") throw new Error(`${ev.status}: ${ev.detail}`);
+    }
+  }
+  throw new Error("The connection closed before the answer arrived. Please try again.");
+}
+
 async function api(path, opts = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 90000); // backend answers within ~60 s; never hang forever
@@ -301,7 +334,7 @@ if ($("ask-form")) {
       setBusy(true);
       ["step-checklist", "step-form", "step-preview", "step-secure"].forEach((id) => $(id).classList.add("hidden"));
       show("step-loading");
-      const r = await api("/api/ask", { method: "POST", body: JSON.stringify(body) });
+      const r = await askStreaming(body);
       $("step-loading").classList.add("hidden");
       state.caseId = r.case_id; state.formId = r.form_id;
       // Same tab on purpose: sessionStorage (the unlock token) is per-tab and is not copied into a noopener/_blank tab.
