@@ -1,4 +1,5 @@
 # Status
+- Sat 19:53 #332 Path map: straight edges with a slight arc
 - Sat 19:51 #329 QA fix: remove external Google Fonts to fix CSP violation on main page
 - Sat 19:50 #327 #324: Experience: Wire the agreement interstitial into path.js demo flow
 - Sat 19:47 #326 #323: Experience: Create Terms of Service and Privacy Policy static pages
