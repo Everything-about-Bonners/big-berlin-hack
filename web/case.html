@@ -21,11 +21,17 @@
       <p class="hint">Please enter your phone number to receive an SMS code.</p>
       <form id="case-verify-start">
         <label>Phone number<input id="case-phone" placeholder="+49..." autocomplete="tel" required></label>
-        <button type="submit">Send code</button>
+        <div class="btn-row">
+          <button type="submit">Send code</button>
+          <button type="button" class="secondary-btn" id="case-back-to-graphs-start">Back to graphs</button>
+        </div>
       </form>
       <form id="case-verify-check" class="hidden">
         <label>SMS Code<input id="case-code" placeholder="123456" inputmode="numeric" required></label>
-        <button type="submit">Unlock</button>
+        <div class="btn-row">
+          <button type="submit">Unlock</button>
+          <button type="button" class="secondary-btn" id="case-back-to-graphs-check">Back to graphs</button>
+        </div>
       </form>
       <p id="case-secure-status"></p>
     </section>

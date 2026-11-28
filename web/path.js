@@ -714,6 +714,12 @@ if (typeof document !== "undefined" && $("stage")) {
       btn.disabled = false;
     }
   }));
+
+  const backStart = $("back-to-graphs-start");
+  if (backStart) backStart.addEventListener("click", closePane);
+  const backCheck = $("back-to-graphs-check");
+  if (backCheck) backCheck.addEventListener("click", closePane);
+
   function showSecureForm() {
     const form = $("secure-form");
     if (!form.childElementCount) {
