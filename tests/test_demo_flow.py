@@ -153,3 +153,18 @@ def test_followup_answers_with_sources_and_contract_shape(client):
 def test_followup_unknown_case_is_404(client):
     r = client.post("/api/cases/does-not-exist/followup", json={"message": "hi"})
     assert r.status_code == 404
+
+
+def test_gemini_timeout_falls_back_to_sourced_checklist(client, monkeypatch):
+    from fastapi import HTTPException
+
+    from app.integrations import gemini
+
+    def slow(*a, **k):
+        raise HTTPException(status_code=503, detail="Gemini API request failed: The read operation timed out")
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(gemini, "_call_model", slow)
+    r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?"})
+    assert r.status_code == 200
+    assert r.json()["checklist"], "fallback checklist must not be empty"

@@ -15,6 +15,8 @@ from app.models import ChecklistItem, Situation, Source
 
 IMPLEMENTED = True
 MODEL = "gemini-3.8-flash"
+FALLBACK_MODEL = "gemini-3.5-flash"     # retried once if the main model is slow or overloaded
+ATTEMPTS = ((MODEL, 40.0), (FALLBACK_MODEL, 25.0))
 
 _CITY = r"([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)?)"
 
@@ -24,9 +26,22 @@ def mode() -> str:
 
 
 def _call_gemini(key: str, payload: dict) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={key}"
+    """Main model with a generous timeout, then one retry on a faster model. Raises HTTPException(503)."""
+    last: HTTPException | None = None
+    for model, timeout in ATTEMPTS:
+        try:
+            return _call_model(key, payload, model, max(timeout, TIMEOUT_S))
+        except HTTPException as e:
+            last = e
+            if e.status_code < 500:
+                raise
+    raise last
+
+
+def _call_model(key: str, payload: dict, model: str, timeout: float) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     try:
-        with httpx.Client(timeout=TIMEOUT_S) as client:
+        with httpx.Client(timeout=timeout) as client:
             resp = client.post(url, json=payload)
             if resp.status_code != 200:
                 raise HTTPException(status_code=503, detail=f"Gemini API error: {resp.status_code} {resp.text}")
@@ -72,8 +87,10 @@ def understand(message: str) -> Situation:
                                    "If people is not specified, default to 1."}]
             }
         }
-        data = _call_gemini(key, payload)
-        return Situation(**data)
+        try:
+            return Situation(**_call_gemini(key, payload))
+        except HTTPException:
+            pass                      # Gemini unavailable: the regex parser below keeps the demo working
 
     m = re.search(rf"from {_CITY} to {_CITY}", message)
     return Situation(from_city=m.group(1) if m else None, to_city=m.group(2) if m else "Berlin")
@@ -161,31 +178,35 @@ def write_checklist(situation: Situation, pages: list[Page]) -> tuple[str, list[
             }
         }
         
-        data = _call_gemini(key, payload)
+        try:
+            data = _call_gemini(key, payload)
+        except HTTPException:
+            data = None       # Gemini unavailable: use the deterministic sourced checklist below
+        if data is not None:
         
-        by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
+            by_url = {p.url: Source(title=p.title, url=p.url, as_of=p.as_of) for p in pages}
         
-        checklist = []
-        for item_data in data.get("items", []):
-            sources = []
-            for url in item_data.get("source_urls", []):
-                if url in by_url:
-                    sources.append(by_url[url])
+            checklist = []
+            for item_data in data.get("items", []):
+                sources = []
+                for url in item_data.get("source_urls", []):
+                    if url in by_url:
+                        sources.append(by_url[url])
             
-            if not sources:
-                continue
+                if not sources:
+                    continue
                 
-            checklist.append(
-                ChecklistItem(
-                    id=item_data["id"],
-                    title=item_data["title"],
-                    detail=item_data["detail"],
-                    due_label=item_data["due_label"],
-                    sources=sources
+                checklist.append(
+                    ChecklistItem(
+                        id=item_data["id"],
+                        title=item_data["title"],
+                        detail=item_data["detail"],
+                        due_label=item_data["due_label"],
+                        sources=sources
+                    )
                 )
-            )
             
-        return data.get("summary", ""), checklist
+            return data.get("summary", ""), checklist
 
     reg = _cite(pages, "/dienstleistung/120686")
     law = _cite(pages, "/bmg/__17")
