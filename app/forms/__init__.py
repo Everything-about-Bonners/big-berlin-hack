@@ -6,6 +6,7 @@ their service (app/forms/schemas/<service>.json), so the user is asked each cano
 """
 
 import json
+import re
 import unicodedata
 from functools import cache
 from pathlib import Path
@@ -58,14 +59,24 @@ def library_form(city: str | None, service: str) -> str | None:
     return None
 
 
+SEVERAL_HOMES = re.compile(
+    r"nebenwohnung|zweitwohnung|zweitwohnsitz|nebenwohnsitz|mehrere wohnungen|weitere wohnung|zwei wohnungen|"
+    r"second (home|flat|apartment|residence|address)|secondary (residence|flat|home)|two (flats|homes|apartments)|"
+    r"several (flats|homes|apartments)|multiple (flats|homes|apartments|residences)|keep (my|the|our) (old|previous)",
+    re.IGNORECASE)
+
+
 def determine_form_id(city: str | None, service: str, text: str = "") -> str | None:
     """Official library form for this city and goal, or None. Anmeldung without the city's own registration form
-    falls back to its landlord confirmation (Bonn, Köln) or its multiple-flats supplement (Hamburg)."""
-    if service == "other" and any(w in text.lower() for w in ABMELDUNG_WORDS):
-        return library_form(city, "abmeldung")
+    falls back to its landlord confirmation (Bonn, Köln); the multiple-flats supplement (Beiblatt, Hamburg) only
+    when the message mentions a second home: it is never the registration form itself."""
+    if service in ("other", "anmeldung") and any(w in text.lower() for w in ABMELDUNG_WORDS):
+        if fid := library_form(city, "abmeldung"):
+            return fid
     if service != "anmeldung":
         return None
-    for svc in ("anmeldung", "wohnungsgeber", "beiblatt"):
+    svcs = ("anmeldung", "wohnungsgeber") + (("beiblatt",) if SEVERAL_HOMES.search(text or "") else ())
+    for svc in svcs:
         if fid := library_form(city, svc):
             return fid
     return None
