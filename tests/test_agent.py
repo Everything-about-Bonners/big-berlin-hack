@@ -154,9 +154,7 @@ def test_ask_berlin_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     mock_gemini.write_checklist.return_value = ("You moved from Bonn to Berlin...", [])
     mock_clickhouse.create_case.return_value = "case123"
     mock_gemini.mode.return_value = "stub"
-    mock_tavily.mode.return_value = "stub"
-    mock_clickhouse.mode.return_value = "stub"
-    mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
     mock_tavily.mode.return_value = "stub"
     mock_clickhouse.mode.return_value = "stub"
     
@@ -182,6 +180,7 @@ def test_ask_munich_anmeldung(mock_get_city_documents, mock_clickhouse, mock_gem
     mock_gemini.write_checklist.return_value = ("You moved from Berlin to Munich...", [])
     mock_clickhouse.create_case.return_value = "case456"
     mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
     mock_tavily.mode.return_value = "stub"
     mock_clickhouse.mode.return_value = "stub"
     
@@ -209,6 +208,7 @@ def test_ask_uses_local_data_when_available(mock_get_city_documents, mock_clickh
     mock_gemini.write_checklist.return_value = ("Bank account checklist...", [])
     mock_clickhouse.create_case.return_value = "case789"
     mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
     mock_tavily.mode.return_value = "stub"
     mock_clickhouse.mode.return_value = "stub"
     
@@ -469,6 +469,7 @@ def test_ask_assumes_berlin_if_no_city_specified(mock_get_city_documents, mock_c
     mock_gemini.write_checklist.return_value = ("You must register...", [])
     mock_clickhouse.create_case.return_value = "case123"
     mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
     mock_tavily.mode.return_value = "stub"
     mock_clickhouse.mode.return_value = "stub"
     
@@ -478,3 +479,51 @@ def test_ask_assumes_berlin_if_no_city_specified(mock_get_city_documents, mock_c
     assert resp.situation.to_city == "Berlin"
     assert resp.situation.city_assumed is True
     assert "I assumed Berlin. Tell me your city for local rules." in resp.answer
+
+
+@patch("app.agent.tavily")
+@patch("app.agent.gemini")
+@patch("app.agent.clickhouse")
+@patch("app.agent.get_city_documents")
+def test_ask_filters_mixed_state_pages(mock_get_city_documents, mock_clickhouse, mock_gemini, mock_tavily):
+    mock_get_city_documents.return_value = None
+    mock_clickhouse.mode.return_value = "stub"
+    mock_clickhouse.create_case.return_value = "case123"
+
+    page_berlin = Page(title="Berlin", url="https://service.berlin.de/wohngeld", content="", as_of="2026-11-28")
+    page_sh = Page(title="SH", url="https://zufish.schleswig-holstein.de/wohngeld", content="", as_of="2026-11-28")
+    page_bb = Page(title="BB", url="https://mil.brandenburg.de/wohngeld", content="", as_of="2026-11-28")
+    page_fed = Page(title="Federal", url="https://bmfsfj.de/wohngeld", content="", as_of="2026-11-28")
+    page_schwedt = Page(title="Schwedt", url="https://schwedt.eu/wohngeld", content="", as_of="2026-11-28")
+
+    mock_gemini.understand.return_value = Situation(service="wohngeld", from_city="Bonn", to_city="Berlin", people=1)
+    mock_gemini.mode.return_value = "stub"
+    mock_gemini.MAX_PAGES = 4
+    mock_gemini.write_checklist.return_value = ("Summary", [
+        ChecklistItem(
+            id="wg1", title="Apply", detail="...", due=None, due_label="none",
+            sources=[Source(title="Berlin", url="https://service.berlin.de/w", as_of="2026-11-28")]
+        )
+    ])
+
+    mock_tavily.mode.return_value = "live"
+    def mock_search(query, domains=None):
+        if "Berlin" in query:
+            return [page_berlin, page_fed]
+        return [page_sh, page_bb, page_schwedt]
+
+    mock_tavily.search_official.side_effect = mock_search
+
+    req = AskRequest(message="My rent is too high. Can I get housing benefit?")
+    ask(req)
+
+    assert mock_tavily.search_official.call_count >= 2
+
+    args, kwargs = mock_gemini.write_checklist.call_args
+    passed_pages = args[1]
+    urls = {p.url for p in passed_pages}
+    assert "https://zufish.schleswig-holstein.de/wohngeld" not in urls
+    assert "https://mil.brandenburg.de/wohngeld" not in urls
+    assert "https://schwedt.eu/wohngeld" not in urls
+    assert "https://service.berlin.de/wohngeld" in urls
+    assert "https://bmfsfj.de/wohngeld" in urls

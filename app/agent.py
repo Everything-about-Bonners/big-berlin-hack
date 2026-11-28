@@ -474,7 +474,32 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
             step("search", f"Searching official sources: “{q}”")
         futures = [speculative.get((q, city_key(city)))
                    or _search_pool.submit(tavily.search_official, q, domains=domains) for q in queries]
-        results = [f.result() for f in futures]
+        
+        results = []
+        for i, f in enumerate(futures):
+            q = queries[i]
+            res = f.result()
+            
+            # Keep a source only if its domain matches the allowed federal or city domains
+            filtered_res = []
+            for p in res:
+                host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+                if any(host == d or host.endswith("." + d) for d in domains):
+                    filtered_res.append(p)
+            
+            # If we dropped too many pages and the query doesn't already contain the city name, try again
+            if len(filtered_res) < 2 and city_name(city).lower() not in q.lower():
+                q_retry = f"{q} {city_name(city)}"
+                step("search", f"Searching official sources again: “{q_retry}”")
+                res_retry = tavily.search_official(q_retry, domains=domains)
+                filtered_res = []
+                for p in res_retry:
+                    host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+                    if any(host == d or host.endswith("." + d) for d in domains):
+                        filtered_res.append(p)
+            
+            results.append(filtered_res)
+            
         registration = results[-1]
         topic_pages = results[0]
         found = {p.url.split("/")[2].removeprefix("www.") for r in results for p in r}
@@ -489,7 +514,12 @@ def ask(req: AskRequest, today: date | None = None, progress=None,
         reg_pages = get_city_documents(city, "anmeldung")
         if not reg_pages:
             domains = city_domains(city)
-            reg_pages = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
+            raw_reg_pages = tavily.search_official(ANMELDUNG_QUERY.format(city=city_name(city)), domains=domains)
+            reg_pages = []
+            for p in raw_reg_pages:
+                host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+                if any(host == d or host.endswith("." + d) for d in domains):
+                    reg_pages.append(p)
         pages = _merge_pages(pages, reg_pages[:2], limit=len(pages) + 2)
 
     step("write", "Reading the pages and writing your checklist…")
@@ -569,7 +599,13 @@ def handle_followup(case: dict, message: str) -> FollowUpResponse:
     situation = Situation(**case["situation"])
     city = situation.to_city or "Berlin"
     query = f"{message} {city} {situation.service}"
-    pages = tavily.search_official(query, domains=city_domains(city))
+    domains = city_domains(city)
+    raw_pages = tavily.search_official(query, domains=domains)
+    pages = []
+    for p in raw_pages:
+        host = p.url.split("/")[2].removeprefix("www.").split(":")[0].lower()
+        if any(host == d or host.endswith("." + d) for d in domains):
+            pages.append(p)
     answer, sources = gemini.answer_followup(situation, message, pages)
     if sources:
         cited = "\n".join(f"- {s.title}: {s.url} (as of {s.as_of})" for s in sources)
