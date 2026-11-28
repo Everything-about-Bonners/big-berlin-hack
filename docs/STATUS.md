@@ -1,4 +1,5 @@
 # Status
+- Sat 22:09 #449 QA fix: prevent workspace pane from overflowing on mobile and deduplicate search transparency URLs
 - Sat 22:05 #443 QA fix: Fix incorrect source injections for cities other than Berlin
 - Sat 22:04 #455 #454: Bug: Path node labels text is clipped on desktop
 - Sat 22:01 #435 #421: Experience: Wire the follow-up chat widget to the API in the demo flow
