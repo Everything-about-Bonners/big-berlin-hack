@@ -1,4 +1,5 @@
 # Status
+- Sat 17:43 #238 #230: Proof: Add e2e test for funnel metrics API
 - Sat 17:38 #227 #225: fix Vonage API error handling and degrade gracefully
 - Sat 17:31 #195 #174: Enforce domain allowlist from Amtshelfer in Tavily and Agent
 - Sat 17:30 #129 #108: Enforce 25s overall time budget for /api/ask to avoid UI abort
