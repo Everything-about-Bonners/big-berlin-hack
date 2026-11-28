@@ -1,4 +1,5 @@
 # Status
+- (now) #154 On case page load, the saved Q&A history from the backend is rendered, styled like newly asked questions.
 - (now) #134 Verified live API prompt mapping for new services and added fallback queries + tests.
 - (now) #144 Display the anonymised funnel metrics from ClickHouse on the dispatcher (brain) dashboard and team inbox.
 - (now) Rebrand: app is now BureauCat, with the cat logo + wordmark in the header and the icon as favicon.
