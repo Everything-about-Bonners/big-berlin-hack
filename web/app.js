@@ -4,7 +4,7 @@ const state = { caseId: null, formId: null, schema: null, requestId: null, token
 
 async function api(path, opts = {}) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 70000); // the live demo must not hang
+  const timer = setTimeout(() => ctrl.abort(), 30000); // the live demo must not hang
   opts = { ...opts, signal: ctrl.signal };
   const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
@@ -96,7 +96,7 @@ function protectPdfLink(id) {
     ev.preventDefault();
     const win = window.open("", "_blank");
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 70000);
+    const timer = setTimeout(() => ctrl.abort(), 30000);
     try {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
@@ -111,7 +111,7 @@ async function loadPdfFrame(url) {
   if (!frame) return;
   if (!state.token) { frame.src = url; return; }
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 70000);
+  const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
     if (!res.ok) throw new Error(`PDF failed: ${res.status}`);
