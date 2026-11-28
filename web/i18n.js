@@ -1,0 +1,89 @@
+// BureauCat UI language picker. Translates the static and dynamic UI text in place (no framework):
+// exact matches from web/i18n/<lang>.json, re-applied to new DOM content, and sets lang/dir (RTL for Arabic).
+// The chosen language is also sent with questions so the answer comes back in it ("Auto" = the question's language).
+(function () {
+  const LANGS = [["auto", "🌐 Auto"], ["en", "English"], ["de", "Deutsch"], ["uk", "Українська"],
+                 ["ar", "العربية"], ["ru", "Русский"], ["tr", "Türkçe"]];
+  const RTL = new Set(["ar"]);
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  const origText = new WeakMap();   // text node -> English original
+  let dict = {}, uiLang = "en", applying = false;
+
+  const stored = () => { try { return localStorage.getItem("bc-lang") || "auto"; } catch (_) { return "auto"; } };
+  const browserLang = () => {
+    const b = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return LANGS.some(([c]) => c === b) ? b : "en";
+  };
+  // What the backend should answer in: null = follow the question's language.
+  window.bcLang = () => (stored() === "auto" ? null : stored());
+
+  function tr(s) {
+    if (!s || uiLang === "en") return null;
+    const t = s.trim();
+    if (dict[t]) return s.replace(t, dict[t]);
+    for (const k in dict) {                       // prefixes like "PDF failed:" / "(Error id:"
+      if ((k.endsWith(":") || k.endsWith("(")) && t.startsWith(k)) return s.replace(k, dict[k]);
+    }
+    return null;
+  }
+
+  function apply(root) {
+    applying = true;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.closest("[data-no-i18n]")) continue;
+      if (!origText.has(n)) origText.set(n, n.nodeValue);
+      const src = origText.get(n), out = tr(src) ?? src;
+      if (n.nodeValue !== out) n.nodeValue = out;
+    }
+    const els = root.querySelectorAll ? [root, ...root.querySelectorAll("*")] : [];
+    for (const el of els) {
+      if (!el.getAttribute) continue;
+      for (const a of ATTRS) {
+        if (!el.hasAttribute(a)) continue;
+        const key = "i18nSrc" + a.replace(/-(.)/g, (_, c) => c.toUpperCase()).replace(/^./, c => c.toUpperCase());
+        if (!(key in el.dataset)) el.dataset[key] = el.getAttribute(a);
+        const src = el.dataset[key], out = tr(src) ?? src;
+        if (el.getAttribute(a) !== out) el.setAttribute(a, out);
+      }
+    }
+    applying = false;
+  }
+
+  async function setLang(code) {
+    try { localStorage.setItem("bc-lang", code); } catch (_) { /* private mode */ }
+    uiLang = code === "auto" ? browserLang() : code;
+    dict = {};
+    if (uiLang !== "en") {
+      try { dict = await (await fetch(`i18n/${uiLang}.json`)).json(); } catch (_) { dict = {}; }
+    }
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = RTL.has(uiLang) ? "rtl" : "ltr";
+    apply(document.body);
+  }
+
+  function picker() {
+    const sel = document.createElement("select");
+    sel.id = "lang-picker"; sel.className = "bc-lang"; sel.setAttribute("aria-label", "Language");
+    sel.dataset.noI18n = "1";
+    for (const [c, label] of LANGS) { const o = document.createElement("option"); o.value = c; o.textContent = label; sel.append(o); }
+    sel.value = stored();
+    sel.addEventListener("change", () => setLang(sel.value));
+    const nav = document.querySelector(".bc-nav") || document.querySelector("header") || document.body;
+    nav.prepend(sel);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    picker();
+    setLang(stored());
+    new MutationObserver((muts) => {
+      if (applying || uiLang === "en") return;
+      for (const m of muts) {
+        if (m.type === "characterData") { origText.delete(m.target); }
+        for (const n of m.addedNodes || []) apply(n.nodeType === 3 ? n.parentElement || document.body : n);
+        if (m.type === "characterData" && m.target.parentElement) apply(m.target.parentElement);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+})();

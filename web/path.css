@@ -263,3 +263,7 @@ a { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* language picker */
+.bc-lang{font:inherit;font-size:13px;padding:4px 8px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;max-width:9.5em}
+[dir="rtl"] .bc-chat, [dir="rtl"] .bc-pane-body, [dir="rtl"] .bc-text { text-align: right; }

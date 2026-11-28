@@ -510,6 +510,8 @@ def _ask_live(req: AskRequest, today: date, step, on_item, defer, rem, cacheable
                            mode=integration_modes())
     if req.move_in_date:
         situation.move_in_date = req.move_in_date
+    if req.language:                               # the UI language picker overrides detection
+        situation.language = req.language.lower()
     city = situation.to_city or "Berlin"
 
     skey = situation_key(situation) if is_cache_enabled() else None

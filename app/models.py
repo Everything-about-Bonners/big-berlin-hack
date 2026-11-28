@@ -37,6 +37,7 @@ class Situation(BaseModel):
 class AskRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
     move_in_date: str | None = Field(None, description="optional ISO date if the UI already knows it")
+    language: str | None = Field(None, max_length=5, description="UI-picked answer language; None = detect")
 
 
 class SearchTransparency(BaseModel):

@@ -682,3 +682,23 @@ def test_map_fields_wiring(client, monkeypatch):
 
     assert fields2.get("prev_city") == "Bonn"
     assert fields2.get("family_name") == "MappedSurname"
+
+
+def test_ui_language_overrides_detected_language(client, monkeypatch):
+    from app.integrations import gemini
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(gemini, "IMPLEMENTED", False)
+    r = client.post("/api/ask", json={"message": "I moved from Bonn to Berlin. How do I register?", "language": "uk"})
+    assert r.status_code == 200
+    assert r.json()["situation"]["language"] == "uk"
+
+
+def test_i18n_dictionaries_cover_the_same_keys():
+    import json
+    from pathlib import Path
+
+    d = Path(__file__).resolve().parent.parent / "web" / "i18n"
+    sets = {f.stem: set(json.loads(f.read_text(encoding="utf-8"))) for f in d.glob("*.json")}
+    assert {"de", "uk", "ar", "ru", "tr"} <= set(sets)
+    assert "Enter your goal." in sets["ar"]

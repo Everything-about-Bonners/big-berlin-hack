@@ -143,7 +143,7 @@ if (typeof document !== "undefined" && $("stage")) {
     const bar = $("thinking-bar"); bar.style.transition = "none"; bar.style.width = "0";
     requestAnimationFrame(() => { bar.style.transition = "width 12s cubic-bezier(.1,.6,.3,1)"; bar.style.width = "88%"; });
     try {
-      const [r] = await Promise.all([askStreaming({ message: goal, move_in_date: null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
+      const [r] = await Promise.all([askStreaming({ message: goal, move_in_date: null, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
       if (!r.checklist?.length) { // out of scope: the answer is all there is
         think.classList.add("hidden"); backToIntro(goal); showNote(r.answer); return;
       }
