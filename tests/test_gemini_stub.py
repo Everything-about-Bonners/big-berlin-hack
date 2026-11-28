@@ -12,7 +12,8 @@ def test_classify_fallback():
     assert gemini.classify("I have a small pension") == "wohngeld"
     assert gemini.classify("I want to register in Berlin") == "anmeldung"
     assert gemini.classify("I want to open a bank account") == "bank_account"
-    assert gemini.classify("Just asking about weather") == "other"
+    assert gemini.classify("Just asking about weather") == "out_of_scope"
+    assert gemini.classify("Where do I get a library card?") == "other"
 
 
 def test_classify_registration_not_misrouted_by_substrings():
