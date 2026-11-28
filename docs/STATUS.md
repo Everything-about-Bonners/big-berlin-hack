@@ -1,4 +1,5 @@
 # Status
+- Sat 19:50 #327 #324: Experience: Wire the agreement interstitial into path.js demo flow
 - Sat 19:47 #326 #323: Experience: Create Terms of Service and Privacy Policy static pages
 - Sat 19:44 #320 Main page redesign: goal prompt → path map → workspace pane
 - Sat 19:30 #318 QA fix: prevent source links from overflowing on mobile
