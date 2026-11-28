@@ -1,4 +1,5 @@
 # Status
+- Sat 17:52 #253 #241: Update architecture documentation with AI model specifics
 - Sat 17:51 #250 #232: Fix Docker deploy by removing docs from .dockerignore
 - Sat 17:47 #256 #248: Add docs/SOURCES.md with official data sources
 - Sat 17:47 #255 #243: Expose current Gemini model in /api/health
