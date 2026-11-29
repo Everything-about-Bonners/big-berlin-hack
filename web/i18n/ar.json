@@ -292,5 +292,11 @@
  "Letter": "رسالة",
  "You've handled the letter. Keep it with your papers.": "لقد عالجت الرسالة. احتفظ بها مع أوراقك.",
  "Get free advice first": "احصل على استشارة مجانية أولًا",
- "Demo mode: the letter reader runs as a stub on this server.": "الوضع التجريبي: قارئ الرسائل يعمل كنموذج بديل على هذا الخادم."
+ "Demo mode: the letter reader runs as a stub on this server.": "الوضع التجريبي: قارئ الرسائل يعمل كنموذج بديل على هذا الخادم.",
+ "Pay": "ادفع",
+ "Send documents": "أرسل المستندات",
+ "Reply": "رُدّ",
+ "Object (Widerspruch)": "اعتراض (Widerspruch)",
+ "Act": "تصرّف",
+ "For your information": "للعلم"
 }

@@ -292,5 +292,11 @@
  "Letter": "Письмо",
  "You've handled the letter. Keep it with your papers.": "Вы обработали письмо. Храните его вместе с документами.",
  "Get free advice first": "Сначала бесплатная консультация",
- "Demo mode: the letter reader runs as a stub on this server.": "Демо-режим: чтение писем на этом сервере работает как заглушка."
+ "Demo mode: the letter reader runs as a stub on this server.": "Демо-режим: чтение писем на этом сервере работает как заглушка.",
+ "Pay": "Оплатить",
+ "Send documents": "Отправить документы",
+ "Reply": "Ответить",
+ "Object (Widerspruch)": "Возражение (Widerspruch)",
+ "Act": "Действовать",
+ "For your information": "К сведению"
 }

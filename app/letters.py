@@ -421,12 +421,16 @@ def _office_sources(x: LetterExtract) -> list[Source]:
         return []
     query = f"{office} {x.letter_type if x.letter_type != 'Other' else ''} {x.subject}".strip()[:200]
     try:
-        pages = tavily.search_official(query, max_results=4)
+        pages = tavily.search_official(query, max_results=5)
     except Exception as e:
         log.info("office source lookup failed: %s", type(e).__name__)
         return []
+    def rank(p) -> int:   # service / contact pages first; press releases and PDF fact sheets last
+        u = p.url.lower()
+        return (2 if re.search(r"presse|press|archiv|news|aktuelles", u) else 0) + (1 if u.endswith(".pdf") else 0)
+    official = [p for p in pages if is_official(p.url)]
     return [Source(title=p.title[:120], url=p.url, as_of=p.as_of, official=True)
-            for p in pages if is_official(p.url)][:2]
+            for p in sorted(official, key=rank)][:2]
 
 
 def find_sources(x: LetterExtract, relative: bool) -> tuple[list[Source], Source | None]:

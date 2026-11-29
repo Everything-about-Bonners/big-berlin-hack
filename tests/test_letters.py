@@ -262,3 +262,14 @@ def test_stub_extract_without_key(client, monkeypatch):
     r = post(client)
     assert r.status_code == 200
     assert r.json()["mode"]["gemini"].startswith("stub") and r.json()["stub"] is True
+
+
+def test_office_sources_prefer_service_pages(monkeypatch):
+    from app.integrations.tavily import Page
+    pages = [Page(title=t, url=u, content="", as_of="2026-11-29") for t, u in (
+        ("Press", "https://www.rundfunkbeitrag.de/presse/pressearchiv/x"),
+        ("Fact sheet", "https://www.rundfunkbeitrag.de/assets/faktenblatt.pdf"),
+        ("Pay", "https://www.rundfunkbeitrag.de/buergerinnen_und_buerger/zahlung/index_ger.html"))]
+    monkeypatch.setattr(letters.tavily, "search_official", lambda q, max_results=5: pages)
+    out = letters._office_sources(fake_extract(sender_office="Beitragsservice"))
+    assert [s.title for s in out] == ["Pay", "Fact sheet"]

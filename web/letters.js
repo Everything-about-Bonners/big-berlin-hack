@@ -34,6 +34,10 @@ function shortDate(iso, lang = "en") {
   try { return d.toLocaleDateString(lang, { day: "numeric", month: "short" }); } catch (_) { return iso.slice(0, 10); }
 }
 
+// What must happen by the deadline (exact strings, translated by web/i18n.js).
+const ACTION_TEXT = { pay: "Pay", send_documents: "Send documents", reply: "Reply", widerspruch: "Object (Widerspruch)",
+  appear: "Appointment", other: "Act", none: "For your information" };
+
 const SMS_TEXT = {
   sent: "Confirmation SMS sent to your verified phone. Reminders: 3 days and 1 day before.",
   not_verified: "Your phone is not verified, so no SMS was sent. Verify it on the Secure fields step to get reminders.",
@@ -303,10 +307,9 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     kids.push(head);
     if (L.subject) kids.push(mk("p", { class: "bc-faint-text" }, L.subject));
     if (L.deadline) {
-      const item = (r.checklist || []).find((i) => i.id === `letter-${L.id}`);
       const chip = mk("div", { class: "bc-letter-deadline" });
-      chip.append(mk("span", { class: "bc-mono" }, "DEADLINE"), mk("strong", {}, item?.due_label || shortDate(L.deadline, lang)),
-        mk("span", { class: "bc-faint-text" }, L.deadline));
+      chip.append(mk("span", { class: "bc-mono" }, "DEADLINE"), mk("strong", {}, shortDate(L.deadline, lang)),
+        mk("span", {}, ACTION_TEXT[L.deadline_action] || "Act"), mk("span", { class: "bc-faint-text" }, L.deadline));
       kids.push(chip);
       if ((L.deadline_why || []).length) {
         const why = mk("details", { class: "bc-letter-why" });

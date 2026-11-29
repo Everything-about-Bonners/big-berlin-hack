@@ -292,5 +292,11 @@
  "Letter": "Mektup",
  "You've handled the letter. Keep it with your papers.": "Mektubu hallettin. Onu belgelerinle birlikte sakla.",
  "Get free advice first": "Önce ücretsiz danışmanlık al",
- "Demo mode: the letter reader runs as a stub on this server.": "Demo modu: mektup okuyucu bu sunucuda yer tutucu olarak çalışıyor."
+ "Demo mode: the letter reader runs as a stub on this server.": "Demo modu: mektup okuyucu bu sunucuda yer tutucu olarak çalışıyor.",
+ "Pay": "Öde",
+ "Send documents": "Belgeleri gönder",
+ "Reply": "Yanıtla",
+ "Object (Widerspruch)": "İtiraz (Widerspruch)",
+ "Act": "Harekete geç",
+ "For your information": "Bilgi için"
 }

@@ -292,5 +292,11 @@
  "Letter": "Brief",
  "You've handled the letter. Keep it with your papers.": "Du hast den Brief erledigt. Bewahre ihn bei deinen Unterlagen auf.",
  "Get free advice first": "Erst kostenlos beraten lassen",
- "Demo mode: the letter reader runs as a stub on this server.": "Demo-Modus: Der Brief-Leser läuft auf diesem Server als Platzhalter."
+ "Demo mode: the letter reader runs as a stub on this server.": "Demo-Modus: Der Brief-Leser läuft auf diesem Server als Platzhalter.",
+ "Pay": "Zahlen",
+ "Send documents": "Unterlagen senden",
+ "Reply": "Antworten",
+ "Object (Widerspruch)": "Widerspruch einlegen",
+ "Act": "Handeln",
+ "For your information": "Zur Information"
 }

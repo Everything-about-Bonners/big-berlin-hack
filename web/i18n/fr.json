@@ -292,5 +292,11 @@
  "Letter": "Courrier",
  "You've handled the letter. Keep it with your papers.": "Vous avez traité le courrier. Gardez-le avec vos papiers.",
  "Get free advice first": "Demandez d'abord un conseil gratuit",
- "Demo mode: the letter reader runs as a stub on this server.": "Mode démo : le lecteur de courrier fonctionne en simulation sur ce serveur."
+ "Demo mode: the letter reader runs as a stub on this server.": "Mode démo : le lecteur de courrier fonctionne en simulation sur ce serveur.",
+ "Pay": "Payer",
+ "Send documents": "Envoyer les documents",
+ "Reply": "Répondre",
+ "Object (Widerspruch)": "Opposition (Widerspruch)",
+ "Act": "Agir",
+ "For your information": "Pour information"
 }
