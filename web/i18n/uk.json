@@ -406,5 +406,8 @@
  "working days before the deadline": "робочих днів до терміну",
  "person": "особа",
  "people": "особи",
- "Plenty of time.": "Часу достатньо."
+ "Plenty of time.": "Часу достатньо.",
+ "steps": "кроків",
+ "of": "з",
+ "due": "термін"
 }

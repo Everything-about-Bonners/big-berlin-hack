@@ -406,5 +406,8 @@
  "working days before the deadline": "días laborables antes del plazo",
  "person": "persona",
  "people": "personas",
- "Plenty of time.": "Tienes tiempo de sobra."
+ "Plenty of time.": "Tienes tiempo de sobra.",
+ "steps": "pasos",
+ "of": "de",
+ "due": "plazo"
 }

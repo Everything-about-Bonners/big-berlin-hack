@@ -406,5 +406,8 @@
  "working days before the deadline": "son tarihten önce iş günü",
  "person": "kişi",
  "people": "kişi",
- "Plenty of time.": "Bolca zaman var."
+ "Plenty of time.": "Bolca zaman var.",
+ "steps": "adım",
+ "of": "/",
+ "due": "son tarih"
 }
