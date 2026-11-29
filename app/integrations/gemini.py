@@ -445,11 +445,13 @@ def _to_item(item_data: dict, by_url: dict[str, Source]) -> ChecklistItem | None
     sources = [by_url[u] for u in item_data.get("source_urls") or [] if isinstance(u, str) and u in by_url]
     if not sources or not item_data.get("id") or not item_data.get("title"):
         return None
+    docs = _str_list(item_data.get("documents"), 8, 80)
+    notes = _str_list(item_data.get("document_notes"), 8, 240)
     return ChecklistItem(id=str(item_data["id"]), title=str(item_data["title"]),
                          detail=str(item_data.get("detail") or ""), due_label=str(item_data.get("due_label") or ""),
                          sources=sources, depends_on=_str_list(item_data.get("depends_on"), 6, 40),
-                         documents=(docs := _str_list(item_data.get("documents"), 8, 80)),
-                         document_notes=_str_list(item_data.get("document_notes"), 8, 240)[:len(docs)])
+                         # notes are matched by position: a count mismatch means they may be shifted, so drop them
+                         documents=docs, document_notes=notes if len(notes) == len(docs) else [])
 
 
 def _str_list(value, max_items: int, max_len: int) -> list[str]:
