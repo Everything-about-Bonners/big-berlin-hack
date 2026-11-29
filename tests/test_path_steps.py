@@ -205,3 +205,19 @@ def test_actions_for_without_form_or_appointment_uses_first_step():
 def test_tel_href():
     assert node_call('["(030) 115", "+49 40 4279-09867", "0341 115"].map(m.telHref)') == \
         ["tel:030115", "tel:+494042790986" + "7", "tel:0341115"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_parallel_action_steps_with_papers_stay_separate_branches():
+    # Shape of a live answer (29 Nov): two independent actions, each listing papers, must not fold into one stack.
+    steps = build({"situation": {"service": "kindergeld", "to_city": "Berlin"}, "form_id": "kg1", "checklist": [
+        linked("register", "Register address at the Bürgeramt", [],
+               ["Anmelde-Formular", "Wohnungsgeberbestätigung", "Passport or ID card"]),
+        linked("report_birth", "Report the birth to the Standesamt", [], ["Geburtsbescheinigung"]),
+        linked("apply_kindergeld", "Apply for Kindergeld", ["report_birth"],
+               ["Antrag auf Kindergeld (KG 1)", "Anlage Kind", "Geburtsurkunde"])]})
+    by_id = {s["id"]: s for s in steps}
+    assert by_id["c-register"]["t"] == by_id["c-report_birth"]["t"]          # two branches
+    assert len(by_id["c-register"]["members"]) == 3                          # its own papers fan-out
+    assert "members" not in by_id["c-report_birth"]                          # 1 paper: no stack
+    assert sorted(by_id["form"]["deps"]) == ["c-register", "c-report_birth"]  # branches join at the form
