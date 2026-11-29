@@ -7,18 +7,19 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="path.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
 </head>
-<body>
+<body class="bc bc-casepage">
   <header class="bc-header">
     <a class="bc-brand" href="/"><img src="logo.svg" alt="" width="56" height="56">BureauCat</a>
     <nav class="bc-nav">
       <span id="modes"></span>
-      <a href="/?cases=1" id="case-my-cases-link">My cases <span class="bc-badge" id="my-cases-count" hidden>0</span></a>
+      <button type="button" id="my-cases-btn" class="bc-link bc-cases-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cases-drawer">My cases <span class="bc-badge" id="my-cases-count" hidden>0</span></button>
     </nav>
   </header>
 
   <main id="case-app">
-    <section id="case-lock" class="bc-lock-box" style="margin: 2rem auto;">
+    <section id="case-lock" class="bc-lock-box">
       <div class="bc-lock-header">
         <svg class="bc-lock-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         <h3>Unlock your case</h3>
@@ -26,11 +27,11 @@
       <p class="bc-text bc-faint-text">Log in to unlock your secure case details. We protect them with an SMS code and never send them to the AI.</p>
       <form id="case-verify-start" class="bc-form">
         <div class="bc-grid">
-          <label class="bc-field"><span>Username</span><input id="case-username" placeholder="Username" required minlength="3"></label>
-          <label class="bc-field"><span>Password</span><input id="case-password" type="password" placeholder="Password" required minlength="8"></label>
-          <label class="bc-field bc-col-span-2"><span>Mobile number (for 2FA)</span><input id="case-phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
+          <label class="bc-field"><span>Username</span><input id="case-username" placeholder="Username" required minlength="3" autocomplete="username"></label>
+          <label class="bc-field"><span>Password</span><input id="case-password" type="password" placeholder="Password" required minlength="8" autocomplete="current-password"></label>
+          <label class="bc-field cp-span-2"><span>Mobile number (for 2FA)</span><input id="case-phone" placeholder="+49…" autocomplete="tel" inputmode="tel" required></label>
         </div>
-        <div class="bc-row" style="margin-top: 1.5rem">
+        <div class="bc-row cp-lock-actions">
           <button type="button" class="bc-ghost" id="case-back-to-graphs-start">Back to graphs</button>
           <button id="btn-case-verify-start" class="bc-pill" type="submit">Create / Log in</button>
         </div>
@@ -39,13 +40,11 @@
         <div class="bc-faint-text" id="case-code-sent-to"></div>
         <div class="bc-codes" id="case-code-boxes"></div>
         <input type="hidden" id="case-code" required>
-        <div class="bc-row">
+        <div class="bc-row cp-lock-actions">
           <button type="button" id="btn-case-verify-back" class="bc-ghost">Back</button>
           <span class="bc-faint-text" id="case-resend"></span>
-          <div class="bc-row">
-            <button id="btn-case-verify-check" class="bc-pill" type="submit">Unlock</button>
-            <button type="button" class="bc-ghost" id="case-back-to-graphs-check">Back to graphs</button>
-          </div>
+          <button id="btn-case-verify-check" class="bc-pill" type="submit">Unlock</button>
+          <button type="button" class="bc-ghost" id="case-back-to-graphs-check">Back to graphs</button>
         </div>
       </form>
       <div id="case-secure-status-container" class="hidden">
@@ -53,51 +52,109 @@
       </div>
     </section>
 
-    <section id="case-content" class="bc-p hidden">
-      <h2>Case Details</h2>
-      <div id="case-situation" class="bc-faint-text" style="margin-bottom: 1rem;"></div>
-      
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h3>Checklist</h3>
-        <button type="button" id="case-print-checklist-btn" class="bc-ghost">Print checklist</button>
-      </div>
-      <ol id="case-checklist"></ol>
-      
-      <h3>Reminders</h3>
-      <ul id="case-reminders"></ul>
-
-      <h3>Form Status</h3>
-      <table id="case-preview"></table>
-      <div class="bc-row" style="margin-top: 1rem;"><a id="case-pdf-link" class="bc-ghost" target="_blank" rel="noopener">Open PDF preview</a><a id="case-appt-link" class="bc-ghost" target="_blank" rel="noopener">Book appointment</a></div>
-      <div style="margin-top: 1rem;"><button type="button" id="case-official-pdf-btn" class="bc-ghost">Download Official Form</button></div>
-          <div id="case-official-docs" class="official-docs"></div>
-      <div id="case-next-steps"></div>
-      <div id="case-packet"></div>
-
-      <h3 style="margin-top: 2rem;">Secure Fields</h3>
-      <p class="bc-faint-text">Enter sensitive information here. It is never sent to the AI.</p>
-      <form id="case-secure-form" class="bc-form"></form>
-      <p id="case-save-status"></p>
-
-      <h3 style="margin-top: 2rem;">Follow-up questions</h3>
-      <div class="bc-chat-widget" id="case-qa-widget">
-        <div class="bc-chat-header">
-          <img src="logo.svg" alt="" width="56" height="56" class="bc-chat-logo">
-          <div class="bc-chat-bubble">Any questions on this part? Feel free to ask below</div>
-          <button type="button" class="bc-chat-toggle" aria-expanded="true" aria-controls="case-qa-history case-qa-form">Close chat</button>
+    <section id="case-content" class="cp hidden">
+      <!-- 1. Where am I -->
+      <div class="cp-hero">
+        <div class="cp-hero-text">
+          <div class="bc-label">CASE DETAILS</div>
+          <h1 id="cp-title" data-no-i18n="1">Your case</h1>
+          <p id="case-situation" class="cp-meta"></p>
         </div>
-        <div class="bc-chat-history" id="case-qa-history"></div>
-        <form class="bc-chat-form" id="case-qa-form">
-          <input type="text" id="case-qa-input" class="bc-chat-input" placeholder="Ask a question..." autocomplete="off" required>
-          <button type="submit" id="case-qa-btn" class="bc-pill">Ask</button>
-        </form>
+        <div class="cp-hero-actions">
+          <a id="cp-continue" class="bc-pill" href="/">Continue on the map →</a>
+          <button type="button" id="case-print-checklist-btn" class="bc-ghost">Print</button>
+        </div>
       </div>
+
+      <section class="cp-card cp-mapcard" aria-labelledby="cp-map-h">
+        <div class="cp-card-head">
+          <h2 id="cp-map-h">Your path</h2>
+          <span id="cp-map-meta" class="bc-mono cp-faint"></span>
+        </div>
+        <div id="cp-map" class="cp-map"></div>
+        <ul class="cp-legend" aria-label="Legend">
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><circle r="9" class="lg"/></svg>Step</li>
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><rect x="-8" y="-8" width="16" height="16" rx="3" class="lg"/></svg>Document</li>
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><path d="M-7,-10 H4 L7,-7 V10 H-7 Z" class="lg"/></svg>Form</li>
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><rect x="-8" y="-8" width="16" height="16" rx="5" class="lg lg-dash"/></svg>Secure</li>
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><rect x="-6.5" y="-6.5" width="13" height="13" rx="2" transform="rotate(45)" class="lg"/></svg>Appointment</li>
+          <li><svg viewBox="-12 -12 24 24" width="16" height="16" aria-hidden="true"><circle r="6.5" class="lg"/><circle r="10" class="lg"/></svg>Goal</li>
+          <li class="cp-legend-gap"><i class="sw s-done"></i>Done</li>
+          <li><i class="sw s-cur"></i>Now</li>
+          <li><i class="sw s-up"></i>Next</li>
+        </ul>
+      </section>
+
+      <div id="cp-glance" class="cp-glance"></div>
+
+      <!-- 2. Time left and progress by area -->
+      <section class="cp-card" aria-labelledby="cp-stand-h">
+        <div class="cp-card-head"><h2 id="cp-stand-h">Where you stand</h2></div>
+        <div id="cp-stand" class="cp-stand"></div>
+      </section>
+
+      <!-- 3. Dates and steps -->
+      <section class="cp-card" aria-labelledby="cp-steps-h">
+        <div class="cp-card-head"><h2 id="cp-steps-h">Steps &amp; deadlines</h2></div>
+        <div id="cp-timeline" class="cp-timeline"></div>
+        <div class="cp-table-wrap"><table id="cp-steps" class="cp-table cp-steps"></table></div>
+      </section>
+
+      <div class="cp-two">
+        <section class="cp-card" aria-labelledby="cp-papers-h">
+          <div class="cp-card-head"><h2 id="cp-papers-h">Papers to bring</h2></div>
+          <ul id="cp-papers" class="cp-papers"></ul>
+        </section>
+        <section class="cp-card" aria-labelledby="cp-rem-h">
+          <div class="cp-card-head"><h2 id="cp-rem-h">SMS reminders</h2></div>
+          <ul id="case-reminders" class="cp-reminders"></ul>
+        </section>
+      </div>
+
+      <!-- 4. Form and documents -->
+      <section class="cp-card" id="cp-form-card" aria-labelledby="cp-form-h">
+        <div class="cp-card-head"><h2 id="cp-form-h">Your form</h2><span id="cp-form-meta"></span></div>
+        <div id="cp-formbar"></div>
+        <details id="cp-form-details" class="cp-form-details" hidden>
+          <summary>Show all fields</summary>
+          <div class="cp-table-wrap"><table id="case-preview" class="cp-table cp-fields"></table></div>
+        </details>
+        <div id="case-official-docs" class="official-docs"></div>
+        <div class="cp-form-actions"><button type="button" id="case-official-pdf-btn" class="bc-ghost">Download official form</button></div>
+        <div class="bc-row cp-links"><a id="case-pdf-link" class="bc-ghost" target="_blank" rel="noopener">Open PDF preview</a><a id="case-appt-link" class="bc-ghost" target="_blank" rel="noopener">Book appointment</a></div>
+        <div id="case-next-steps"></div>
+        <div id="case-packet"></div>
+      </section>
+
+      <section class="cp-card" aria-labelledby="cp-secure-h">
+        <div class="cp-card-head"><h2 id="cp-secure-h">Secure fields</h2><span class="cp-tag cp-tag-lock">Never sent to the AI</span></div>
+        <form id="case-secure-form" class="bc-form"></form>
+        <p id="case-save-status" class="bc-faint-text" aria-live="polite"></p>
+      </section>
+
+      <section class="cp-card" aria-labelledby="cp-qa-h">
+        <div class="cp-card-head"><h2 id="cp-qa-h">Questions about your case</h2></div>
+        <div class="bc-chat-widget" id="case-qa-widget">
+          <div class="bc-chat-header">
+            <img src="logo.svg" alt="" width="56" height="56" class="bc-chat-logo">
+            <div class="bc-chat-bubble">Any questions on this part? Feel free to ask below</div>
+            <button type="button" class="bc-chat-toggle" aria-expanded="true" aria-controls="case-qa-history case-qa-form">Close chat</button>
+          </div>
+          <div class="bc-chat-history" id="case-qa-history"></div>
+          <form class="bc-chat-form" id="case-qa-form">
+            <input type="text" id="case-qa-input" class="bc-chat-input" placeholder="Ask a question..." autocomplete="off" required>
+            <button type="submit" id="case-qa-btn" class="bc-pill" disabled>Ask</button>
+          </form>
+        </div>
+      </section>
     </section>
   </main>
-  <footer>BureauCat never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
+  <footer class="cp-footer">BureauCat never submits anything for you and gives no legal advice. Demo forms are not for submission.</footer>
   <script src="config.js"></script>
   <script src="i18n.js"></script>
   <script src="cases.js"></script>
   <script src="app.js"></script>
+  <script src="path.js"></script>
+  <script src="casepage.js"></script>
 </body>
 </html>

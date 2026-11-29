@@ -245,6 +245,10 @@ class CasePage(BaseModel):
     reminders: list[Reminder]
     history: list[HistoryMessage] = Field(default_factory=list)
     updated_at: str
+    # Additive (case page map): the fillable form even before it was first saved, and the map progress
+    # ({"done", "total", "label"}, same as GET /api/me/cases) so the page shows where the person is.
+    form_id: str | None = None
+    progress: dict[str, int | str] | None = None
 
 
 class HealthResponse(BaseModel):

@@ -242,8 +242,10 @@ Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-libr
   "secure_fields_set": ["id_number"],
   "reminders": [ { "send_at": "2026-12-01T09:00:00+01:00", "text": "...", "status": "scheduled|sent|failed" } ],
   "history": [ { "role": "user|assistant", "text": "...", "timestamp": "2026-11-28T15:00:00+00:00" } ],
-  "updated_at": "..." }
+  "updated_at": "...", "form_id": "berlin-anmeldung" | null, "progress": { "done": 3, "total": 8, "label": "3 of 8 done" } }
 ```
+- `form_id`, `progress` (additive): the fillable form even before it was first saved (so the page can show secure
+  fields), and the map position stored by the main page (`PATCH /api/cases/{id}/meta`), as in `GET /api/me/cases`.
 - `history` (additive, oldest first, `[]` if none): every `POST /api/cases/{case_id}/followup` appends the user question and the assistant answer. Stored in the case's ClickHouse `data` JSON.
 
 ### `POST /api/cases/{case_id}/followup`

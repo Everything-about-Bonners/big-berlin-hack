@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import actions, agent, auth, config, forms, live_config, metrics, safety, store
+from app import actions, agent, auth, cases, config, forms, live_config, metrics, safety, store
 from app.domains import official_domains
 from app.forms import filler
 from app.forms import preview as fp
@@ -624,6 +624,8 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
         reminders=case["reminders"],
         history=case.get("history", []),
         updated_at=case["updated_at"],
+        form_id=form_id if has_form else None,
+        progress=cases.progress(case).model_dump(),
     )
 
 
