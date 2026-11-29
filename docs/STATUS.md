@@ -1,4 +1,5 @@
 # Status
+- Sun 05:40 #603 #602: Bug: smoke.sh is missing username and password for account creation step
 - Sun 05:25 #601 QA fix: Fix GET /api/cases/{case_id} returning 401 for cases without phone bound using owner_token
 - Sun 05:02 #599 #596: Proof: Update Aikido security report to mark #491, #492, #493 as ignored
 - Sun 04:58 #598 #595: Bug: Pitch scripts refer to colored fields which were removed in step 5
