@@ -33,24 +33,62 @@ ANMELDUNG = {
 
 
 @pytest.mark.skipif(NODE is None, reason="node not installed")
-def test_anmeldung_path_order_types_and_edges():
-    steps = build(ANMELDUNG)
-    assert [s["id"] for s in steps] == ["goal", "c-landlord", "c-passport", "form", "secure", "review",
+def test_anmeldung_without_depends_on_keeps_list_order_and_stacks_parallel_documents():
+    steps = build(ANMELDUNG)        # an older / cached answer: no depends_on, no documents
+    assert [s["id"] for s in steps] == ["goal", "c-landlord", "form", "secure", "review",
                                         "c-appointment", "c-bring", "end"]
-    assert [s["type"] for s in steps] == ["step", "document", "document", "form", "secure", "step",
-                                          "appointment", "document", "goal"]
     by_id = {s["id"]: s for s in steps}
-    # the two documents are parallel: same column, both feed the form
-    assert by_id["c-landlord"]["t"] == by_id["c-passport"]["t"]
-    assert by_id["form"]["deps"] == ["c-landlord", "c-passport"]
+    # the two consecutive documents fold into ONE stack node (fans out on hover), which feeds the form
+    stack = by_id["c-landlord"]
+    assert stack["title"] == "Gather documents" and stack["sub"] == "2 papers"
+    assert [m["title"] for m in stack["members"]] == ["Ask your landlord for the move-in confirmation",
+                                                       "Check your passport or ID"]
+    assert by_id["form"]["deps"] == ["c-landlord"]
     assert by_id["goal"]["sub"] == "Bonn → Berlin"
     assert by_id["end"]["title"] == "Meldebescheinigung"
     assert steps[0]["t"] == 0 and steps[-1]["t"] == 1
     assert all(0 < s["wy"] < 1 and 0 < s["nx"] < 1 for s in steps)
     # narrow strip: consecutive single steps alternate sides (criss-cross), first and goal stay centred
-    singles = [s["nx"] for s in steps[3:-1]]                  # form .. bring: one step per row
+    singles = [s["nx"] for s in steps[2:-1]]                  # form .. bring: one step per row
     assert all(abs(a - b) > 0.3 for a, b in zip(singles, singles[1:], strict=False))
     assert steps[0]["nx"] == steps[-1]["nx"] == 0.5
+
+
+def linked(id_, title, deps=(), docs=(), due_label="now"):
+    return {**item(id_, title, due_label), "depends_on": list(deps), "documents": list(docs)}
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_depends_on_draws_parallel_branches_and_the_form_goes_before_the_application():
+    steps = build({"situation": {"service": "kindergeld", "to_city": "Berlin"}, "form_id": "kg1", "checklist": [
+        linked("report_birth", "Report the birth to the Standesamt"),
+        linked("register", "Register the newborn", ["report_birth"]),
+        linked("birth_cert", "Get the birth certificate", ["report_birth"]),
+        linked("tax_id", "Get both parents' tax IDs"),
+        linked("apply", "Submit the Kindergeld application", ["register", "birth_cert", "tax_id"])]})
+    by_id = {s["id"]: s for s in steps}
+    assert by_id["c-report_birth"]["t"] == by_id["c-tax_id"]["t"]           # two branches start at once
+    assert by_id["c-register"]["t"] == by_id["c-birth_cert"]["t"]
+    assert sorted(by_id["form"]["deps"]) == ["c-birth_cert", "c-register", "c-tax_id"]   # branches join
+    assert by_id["c-apply"]["deps"] == ["review"]      # implied arrows (register -> apply ...) are dropped
+    assert [s["id"] for s in steps][-2:] == ["c-apply", "end"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_documents_list_makes_a_stack_and_booking_runs_in_parallel():
+    steps = build({"situation": {"service": "anmeldung", "to_city": "Berlin"}, "form_id": "berlin-anmeldung",
+                   "checklist": [linked("landlord", "Ask your landlord for the move-in confirmation"),
+                                 linked("appointment", "Book a Bürgeramt appointment"),
+                                 linked("bring", "Bring your papers", ["landlord", "appointment"],
+                                        ["Passport or ID card", "Signed registration form", "Landlord confirmation"],
+                                        "on the day")]})
+    by_id = {s["id"]: s for s in steps}
+    assert by_id["c-landlord"]["t"] == by_id["c-appointment"]["t"]           # booking is not after the form
+    assert [m["title"] for m in by_id["c-bring"]["members"]] == ["Passport or ID card", "Signed registration form",
+                                                                  "Landlord confirmation"]
+    assert by_id["c-bring"]["deps"] == ["review"]                            # papers after signing
+    # the single step after a parallel row is centred in the strip, not stacked on a branch's label
+    assert by_id["form"]["nx"] == 0.5
 
 
 @pytest.mark.skipif(NODE is None, reason="node not installed")
