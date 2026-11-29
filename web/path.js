@@ -705,8 +705,18 @@ if (typeof document !== "undefined" && $("stage")) {
     pane.style.transform = `translateX(${(1 - o) * 102}%)`;
     pane.style.visibility = o > 0 ? "visible" : "hidden"; // no shadow peeking in while closed
     const pos = {};
-    P.steps.forEach((n) => {
-      const nx = n.nx, ny = y0 + (y1 - y0) * n.tn;
+    P.steps.forEach((n, idx) => {
+      // Find the index of this node in its layer to stagger vertically on phones
+      const layerNodes = P.steps.filter(s => s.tn === n.tn);
+      const j = layerNodes.indexOf(n);
+      const k = layerNodes.length;
+      
+      let nx = n.nx, ny = y0 + (y1 - y0) * n.tn;
+      if (phone) {
+        nx = 0.5; // center horizontally
+        if (k > 1) ny += (j - (k - 1) / 2) * 0.15; // stagger vertically
+      }
+      
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
       const inset = Math.min(gw / 2, phone ? 78 : 82);
       pos[n.id] = { x: Math.min(gw - inset, Math.max(inset, mix(wx, nx) * gw)), y: mix(wy, ny) * H, r: n.r * s };
