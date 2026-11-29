@@ -64,7 +64,7 @@ BureauCat works from public official pages and the user's own words.
 4. **(1:45) Form.** Olena's details are entered manually; the seeded demo case can fill them in one click.
    Passport number and religion are *not* asked: "these never go to the AI".
 5. **(2:30) WOW: the pre-filled Berlin Anmeldung PDF opens.** It is a demo copy that uses the
-   official form's field structure, filled with Olena's details. Stretch goal: fill the official PDF itself. Colour shows which fields were filled, which wait for the secure link and which need her
+   official form's field structure, filled with Olena's details. Stretch goal: fill the official PDF itself. The summary shows how many fields are filled, which wait for the secure link and which need her
    signature. The appointment link and next steps sit next to it.
 6. **(3:15) Lock it down.** Create an account using a username, password, and phone number, get the real Vonage SMS code on stage for 2FA, and access the account dashboard. Enter the passport number there; it never touches Gemini. Show the reminder SMS
    that is scheduled.
