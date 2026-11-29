@@ -1,4 +1,5 @@
 # Status
+- Sun 04:58 #598 #595: Bug: Pitch scripts refer to colored fields which were removed in step 5
 - Sun 04:56 #597 #594: Bug: test_ready_reports_open_streams fails in CI due to leaking open streams metric
 - Sun 04:37 #592 #591: Update demo script for review pane summary counts
 - Sun 04:26 #586 #585: Demo script fails: agreement interstitial is skipped if previously accepted
