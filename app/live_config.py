@@ -7,6 +7,7 @@ so a broken file can never take the app down. Env vars stay the defaults (RATE_L
 a value in the file overrides them, an absent value keeps them. See docs/DECISIONS.md "Live config file".
 """
 
+import contextvars
 import json
 import os
 import threading
@@ -136,4 +137,49 @@ def public() -> dict:
         "maintenance": m is not None,
         "maintenance_message": m or "",
         "announcement": announcement(),
+        "quick_start": quick_starts(),
     }
+
+
+_ct_cache: dict = {"src": None, "data": None}
+# The admin dashboard's "Test" runs understand + clarify with the UNSAVED case types (POST /api/admin/case-types/test).
+case_types_override: contextvars.ContextVar = contextvars.ContextVar("case_types_override", default=None)
+
+
+def case_types() -> list[dict]:
+    """All case types (app/case_types.py), enabled or not: the file's "case_types" list checked leniently (unknown
+    form ids and domains off the allowlist dropped), else the built-in defaults. Re-parsed only when the file
+    content changes (raw() is cached for CACHE_S seconds)."""
+    from app import case_types as ct
+    if case_types_override.get() is not None:
+        return case_types_override.get()
+    src = raw().get("case_types")
+    if _ct_cache["data"] is not None and _ct_cache["src"] is src:
+        return _ct_cache["data"]
+    try:
+        from app.domains import official_domains
+        from app.forms import filler
+        data = ct.lenient(src, set(filler.library()), set(official_domains()))
+    except Exception:
+        data = ct.defaults()
+    _ct_cache.update(src=src, data=data)
+    return data
+
+
+def enabled_case_types() -> list[dict]:
+    return [t for t in case_types() if t["enabled"]]
+
+
+def case_type(type_id: str | None) -> dict | None:
+    """The ENABLED case type with this id, else None."""
+    return next((t for t in enabled_case_types() if t["id"] == type_id), None) if type_id else None
+
+
+def quick_starts() -> list[dict]:
+    """Intro pills for GET /api/config: enabled types with quick start on."""
+    out = []
+    for t in enabled_case_types():
+        q = t["quick_start"]
+        if q["enabled"] and q["prompt"].get("en"):
+            out.append({"id": t["id"], "label": q["label"] or {"en": t["names"]["en"]}, "prompt": q["prompt"]})
+    return out

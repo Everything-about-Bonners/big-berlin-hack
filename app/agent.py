@@ -1,6 +1,7 @@
 """The BureauCat agent: message -> situation -> official sources -> sourced checklist.
 Deadlines are computed here in code (never by the LLM) from the move-in date."""
 
+import contextvars
 import hashlib
 import html
 import logging
@@ -15,7 +16,19 @@ from datetime import date, timedelta
 from itertools import zip_longest
 from typing import Any
 
-from app import citydomains, forms, i18n, live_config, metrics, postcheck, providers, safety, singleflight, store
+from app import (
+    case_types,
+    citydomains,
+    forms,
+    i18n,
+    live_config,
+    metrics,
+    postcheck,
+    providers,
+    safety,
+    singleflight,
+    store,
+)
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, is_official, official_domains
 from app.forms import FORM_FILES
@@ -28,7 +41,7 @@ from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse,
 
 log = logging.getLogger(__name__)
 REGISTRATION_DAYS = 14  # BMG § 17 (1)
-ANMELDUNG_QUERY = "Anmeldung Wohnung {city} Bürgeramt Unterlagen Frist offizielle Seite"
+ANMELDUNG_QUERY = case_types.ANMELDUNG_QUERY
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
     "berlin": ["service.berlin.de", "berlin.de"],
     "münchen": ["stadt.muenchen.de", "muenchen.de"],
@@ -216,10 +229,18 @@ def integration_modes() -> dict[str, str]:
     return {"gemini": gemini.mode(), "tavily": tavily.mode(), "clickhouse": clickhouse.mode()}
 
 
-def determine_form_id(city: str, service: str, topic: str | None = None, message: str = "") -> str:
-    """Official library form for the city (forms.determine_form_id), else a federal demo form, else not-supported."""
+def determine_form_id(city: str, service: str, topic: str | None = None, message: str = "",
+                      case_type: str | None = None) -> str:
+    """Official library form for the city (forms.determine_form_id), else a federal demo form, else not-supported.
+    A case type with its own form list (admin dashboard) limits the choice to those forms: the automatic choice
+    when it is in the list (so city-specific Anmeldung forms still win), else the first listed form valid here."""
     service_lower = service.lower()
     official = forms.determine_form_id(city, service_lower, f"{topic or ''} {message}")
+    t = live_config.case_type(case_type)
+    if t is not None and t["form_ids"] is not None:
+        if official in t["form_ids"]:
+            return official
+        return next((f for f in t["form_ids"] if form_valid_in(f, city)), "not-supported")
     if official:
         return official
 
@@ -227,6 +248,22 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
         return service_lower
 
     return "not-supported"
+
+
+def form_valid_in(form_id: str, city: str | None) -> bool:
+    """A library form is valid for this city: federal forms everywhere, Land forms in their Land, city forms in
+    their city."""
+    from app.forms import filler
+    from app.forms.laender import land_of
+    lf = filler.library().get(form_id)
+    if lf is None:
+        return False
+    scope = lf.meta.get("scope")
+    if scope == "federal":
+        return True
+    if scope == "land":
+        return bool(city) and land_of(city) == lf.meta.get("land_key")
+    return bool(city) and forms.city_key(city) == lf.meta.get("city_key")
 
 
 @dataclass
@@ -300,7 +337,25 @@ def _cache_key(message: str) -> str:
     """Deterministic hash for normalized simple query string."""
     normalized = re.sub(r"[^\w\s]", "", message.strip().lower())
     normalized = re.sub(r"\s+", " ", normalized)
-    return hashlib.sha256(f"{ANSWER_FORMAT}|{normalized}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{ANSWER_FORMAT}|{normalized}{types_fingerprint()}".encode("utf-8")).hexdigest()
+
+
+_fp_cache: dict = {"src": None, "fp": ""}
+
+
+def types_fingerprint() -> str:
+    """'' while the case types are the built-in defaults (old cache keys stay valid), else a hash of the
+    configuration, so an admin change to the case types is not answered from an older cached answer."""
+    types = live_config.case_types()
+    if _fp_cache["src"] is not types:
+        default = [t["id"] for t in types] == list(case_types.DEFAULT_IDS) and all(map(case_types.is_default, types))
+        _fp_cache.update(src=types, fp="" if default else "|ct:" + case_types.fingerprint(types))
+    return _fp_cache["fp"]
+
+
+def case_type_of(situation: Situation) -> dict | None:
+    """The situation's enabled case type (app/case_types.py), or None."""
+    return live_config.case_type(situation.case_type)
 
 
 EU_COUNTRIES = {
@@ -339,6 +394,9 @@ def situation_key(situation: Situation) -> str | None:
         parts.append(";".join(sorted(re.sub(r"\W+", " ", p.lower()).strip() for p in situation.parts)))
     if situation.needs_registration is not None:
         parts.append(f"reg={situation.needs_registration}")
+    t = case_type_of(situation)
+    if t and (t["id"] not in case_types.LEGACY or not case_types.is_default(t)):
+        parts.append(f"ct={t['id']}:{case_types.fingerprint(t)}")   # legacy defaults keep their old keys
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
@@ -394,6 +452,11 @@ def resolve_city(situation: Situation, message: str = "", guessed_city: str | No
         named = situation.current_city
     if not named and guessed_city and city_key(guessed_city) != "berlin":
         named = guessed_city   # the message names a known city that understand missed
+    t = case_type_of(situation)
+    if t and t["needs_city"] is not True and t["needs_city"] is not False:
+        t = None
+    if t:
+        situation.needs_city = t["needs_city"]          # the case type decides; the guard below still applies
     if NATIONWIDE.search(_goal(situation)) and not LOCAL.search(_goal(situation)):
         situation.needs_city = False
     if named:
@@ -416,6 +479,9 @@ def registration_needed(situation: Situation, leaving: bool) -> bool:
         return True
     if not moving and NO_REGISTRATION.search(goal):
         return False
+    t = case_type_of(situation)
+    if t and isinstance(t["needs_registration"], bool):
+        return t["needs_registration"]
     if situation.needs_registration is not None:
         return situation.needs_registration
     return bool(situation.from_city or situation.from_country or situation.move_in_date) \
@@ -545,12 +611,29 @@ def guess_city(message: str) -> str:
     return max(hits)[1].title() if hits else "Berlin"
 
 
-def search_plan(service: str, city: str | None, topic: str) -> list[str]:
+def registration_query(cn: str) -> str:
+    """The address-registration search: the anmeldung case type's first query (even when the type is off: other
+    goals still need it as a prerequisite), else ANMELDUNG_QUERY."""
+    t = next((t for t in live_config.case_types() if t["id"] == "anmeldung"), None)
+    q = t["search_queries"][0] if t and t["search_queries"] else ANMELDUNG_QUERY
+    return case_types.format_query(q, cn)
+
+
+def type_queries(service: str, case_type: str | None = None) -> list[str] | None:
+    """Search queries of the case type ({city} placeholder); None when no enabled type is configured for it."""
+    t = live_config.case_type(case_type or service)
+    if t is None:
+        return None if case_type or service not in SERVICE_QUERIES else [SERVICE_QUERIES[service]]
+    return t["search_queries"]
+
+
+def search_plan(service: str, city: str | None, topic: str, case_type: str | None = None) -> list[str]:
     """city None/empty: a nationwide topic (no city in the queries)."""
     cn = city_name(city) if city else ""
-    reg_query = re.sub(r"\s+", " ", ANMELDUNG_QUERY.format(city=cn))
-    raw_query = SERVICE_QUERIES.get(service)
-    query = raw_query.format(city=cn) if raw_query else f"{topic} {cn} Unterlagen Frist"
+    reg_query = registration_query(cn)
+    qs = type_queries(service, case_type) if service != "anmeldung" else None
+    raw_query = qs[0] if qs else None
+    query = raw_query.replace("{city}", cn) if raw_query else f"{topic} {cn} Unterlagen Frist"
     query = re.sub(r"\s+", " ", query).strip()
     if service == "bank_account":
         low = topic.lower()
@@ -803,7 +886,7 @@ def plan_queries(situation: Situation, city: str | None, topic: str, leaving: bo
     """(goal queries, registration query). Goal queries: one per part of the goal (understand wrote them in German),
     at most 3; the registration search only when the goal needs a registered address."""
     cn = city_name(city) if city else ""
-    reg_q = re.sub(r"\s+", " ", ANMELDUNG_QUERY.format(city=cn)) if reg_needed else None
+    reg_q = registration_query(cn) if reg_needed else None
     own = [q.strip()[:200] for q in situation.search_queries if q and q.strip()]
     multi = len(situation.parts) > 1
     if leaving:
@@ -816,14 +899,18 @@ def plan_queries(situation: Situation, city: str | None, topic: str, leaving: bo
         if not city and situation.service not in SERVICE_QUERIES:
             base = f"{topic} Deutschland"
         others = [q for q in own if not _REG_Q.search(q)]
+        t = case_type_of(situation)
         if situation.service in SERVICE_QUERIES:
             goal = [base] + (others[:2] if multi else [])
+        elif t and t["search_queries"] and not multi:
+            # a configured type: its curated query first, then understand's own queries for this question
+            goal = [case_types.format_query(t["search_queries"][0], cn)] + others[:2]
         else:
             goal = others[:3] or [base]
     seen: set[str] = set()
     goal = [q for q in goal if not (q.lower() in seen or seen.add(q.lower()))][:3]
     if not goal and not reg_q:
-        reg_q = ANMELDUNG_QUERY.format(city=cn)
+        reg_q = registration_query(cn)
     return goal, reg_q
 
 
@@ -835,7 +922,8 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     leaving = is_leaving(situation, goal_text)
     reg_needed = registration_needed(situation, leaving)
     form_text = f"{situation.topic or ''} {req.message}" + (" abmeldung" if leaving else "")
-    form_id = determine_form_id(city or "", "other" if leaving else situation.service, situation.topic, form_text)
+    form_id = determine_form_id(city or "", "other" if leaving else situation.service, situation.topic, form_text,
+                                case_type=situation.case_type)
     if form_id == "not-supported" and situation.from_city:
         # Deregistration happens in the city you LEAVE (to_city may be abroad or empty).
         leaving_form = forms.determine_form_id(situation.from_city, situation.service, form_text)
@@ -844,6 +932,10 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
 
     search_transparency: list[SearchTransparency] = []
     domains = city_domains(city)
+    ctype = case_type_of(situation)
+    if ctype:
+        off = set(official_domains())
+        domains = domains + [d for d in ctype["preferred_domains"] if d not in domains and d in off]
     max_pages = gemini.MAX_PAGES
     reg_pages: list[Page] = []
     pages = get_city_documents(city or "Berlin", situation.service)
@@ -896,7 +988,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             pages = _merge_pages(topic_pages, limit=max_pages)
     elif reg_needed and situation.service != "anmeldung":
         # local docs for a non-anmeldung goal: add the city's registration pages as the prerequisite
-        q_reg = ANMELDUNG_QUERY.format(city=city_name(city) if city else "")
+        q_reg = registration_query(city_name(city) if city else "")
         reg_pages = get_city_documents(city or "Berlin", "anmeldung")
         if not reg_pages:
             reg_pages = _official_only(tavily.search_official(q_reg, domains=domains), domains)
@@ -924,6 +1016,8 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
             on_item(shown)
 
     write_kw = {"registration": reg_needed, "leaving": leaving, "max_pages": max_pages}
+    type_kw = {"notes": ctype["checklist_notes"], "must_include": ctype["must_include"]} if ctype else {}
+    write_kw.update({k: v for k, v in type_kw.items() if v})
     if stream_cb is not None:
         write_kw["on_item"] = stream_cb
     summary, items = gemini.write_checklist(situation, pages, question=req.message, timeout=rem(), **write_kw)
@@ -939,10 +1033,22 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
         if len(more) > len(pages):
             step("write", "Reading more pages and completing your checklist…")
             s2, items2 = gemini.write_checklist(situation, more, question=req.message, timeout=rem(),
-                                                registration=reg_needed, leaving=leaving, max_pages=len(more))
+                                                registration=reg_needed, leaving=leaving, max_pages=len(more),
+                                                **{k: v for k, v in type_kw.items() if v})
             items2 = gate_registration([i for i in items2 if i.sources], situation, reg_needed, reg_pages)
             if len(items2) > len(items):
                 summary, items, pages = s2, items2, more
+    missing = missing_keywords(summary, items, ctype["must_include"]) if ctype and items else []
+    if live and missing and rem() > 15:
+        # Post-check of the case type's must-include steps: one rewrite that names what is missing.
+        step("write", "Completing your checklist…")
+        s3, items3 = gemini.write_checklist(situation, pages, question=req.message, timeout=rem(),
+                                            registration=reg_needed, leaving=leaving, max_pages=max_pages,
+                                            missing=missing, **{k: v for k, v in type_kw.items() if v})
+        items3 = gate_registration([i for i in items3 if i.sources], situation, reg_needed, reg_pages)
+        items3 = ensure_demo_items(items3, situation, pages)
+        if len(missing_keywords(s3, items3, missing)) < len(missing) and len(items3) >= min(3, len(items)):
+            summary, items = s3, items3
     if not items and live:
         items = [where_to_ask(situation, pages)]
 
@@ -990,6 +1096,44 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
     )
     return AskResponse(case_id=case_id, situation=situation, answer=summary, checklist=items,
                        form_id=form_id, mode=integration_modes(), search_transparency=search_transparency)
+
+
+_clarify_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="clarify")
+
+
+def clarify_questions(message: str, language: str | None = None) -> tuple[tuple, dict | None, Situation | None]:
+    """Follow-up questions before answering: (questions as (id, question, options), case type, situation).
+    When some enabled case type has its own clarify questions, understand recognises the type while the generic
+    Gemini clarify runs in parallel; a recognised type with questions wins (English only: the configured questions
+    are English, other languages get the generic, localised questions). Otherwise only the generic clarify runs."""
+    lang_name = i18n.language_name(language) if language else None
+
+    def generic() -> tuple:
+        return gemini.clarify(message, lang_name) if lang_name else gemini.clarify(message)
+
+    if gemini.CLARIFY_MARKER in message or not any(t["clarify_questions"] for t in live_config.enabled_case_types()):
+        return generic(), None, None
+    ctx = contextvars.copy_context()
+    fut_sit = _clarify_pool.submit(ctx.run, gemini.understand, message, 5.0)
+    fut_gen = _clarify_pool.submit(contextvars.copy_context().run, generic)
+    try:
+        situation = fut_sit.result(timeout=6.0)
+    except Exception:
+        situation = None
+    t = live_config.case_type(situation.case_type) if situation else None
+    lang = (language or (situation.language if situation else "en") or "en").lower()[:2]
+    if t and t["clarify_questions"] and lang == "en":
+        return tuple((q["id"], q["question"], tuple(q["options"])) for q in t["clarify_questions"]), t, situation
+    try:
+        return fut_gen.result(timeout=8.0), t, situation
+    except Exception:
+        return (), t, situation
+
+
+def missing_keywords(summary: str, items: list[ChecklistItem], keywords: list[str]) -> list[str]:
+    """The case type's must-include keywords (alternatives with |) that no step title or detail mentions."""
+    text = " ".join(f"{i.title} {i.detail}" for i in items)
+    return [k for k in keywords if not case_types.has_keyword(text, k)]
 
 
 PREFERRED = [  # step title pattern -> domains a step about it should cite when such a page was found

@@ -31,6 +31,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+from app import case_types as ct  # noqa: E402 (stdlib-only module, shared with the app)
 
 
 def _env(name: str, default: str) -> str:
@@ -421,11 +424,98 @@ def diff_summary(old: dict, new: dict, prefix: str = "") -> list[str]:
 def save_settings(login: str, data) -> dict:
     new = validate_settings(data)
     with _mu:
+        cur = read_json(CFG["settings"], {})
+        if isinstance(cur, dict) and "case_types" in cur:
+            new["case_types"] = cur["case_types"]       # edited in its own section (save_case_types)
         old = effective_settings()
         atomic_write(CFG["settings"], json.dumps(new, indent=1, ensure_ascii=False) + "\n", 0o644)
     changes = diff_summary(old, {**new, "custom_domains": True})
     audit(login, "config", "; ".join(changes) or "no change")
     return {"ok": True, "changes": changes, "settings": effective_settings()}
+
+
+# ---------- case types (app/case_types.py) ----------
+def library_forms() -> list[dict]:
+    """The form library of the deploy checkout (what the app validates form_ids against)."""
+    out = []
+    base = Path(CFG["deploy_dir"], "app", "forms", "library")
+    for meta in sorted(base.glob("*/*/meta.json")) if base.is_dir() else []:
+        m = read_json(str(meta), None)
+        if isinstance(m, dict) and m.get("form_id"):
+            out.append({"form_id": m["form_id"], "service": m.get("service"), "title": m.get("title_en")
+                        or m.get("title_de") or m["form_id"], "scope": m.get("scope") or "city",
+                        "where": m.get("city") or m.get("land_key") or m.get("city_key") or ""})
+    return out
+
+
+def case_types_payload() -> dict:
+    cur = read_json(CFG["settings"], {})
+    raw = cur.get("case_types") if isinstance(cur, dict) else None
+    forms = library_forms()
+    fids = {f["form_id"] for f in forms} if forms else None
+    domains = effective_settings()["official_domains"]
+    problem = None
+    if raw is not None:
+        try:
+            ct.validate_all(raw, fids, set(domains))
+        except ValueError as e:
+            problem = f"The saved case types have a problem, the app ignores the broken parts: {e}"
+    return {"case_types": ct.lenient(raw), "custom": raw is not None, "problem": problem, "defaults": ct.defaults(),
+            "legacy": list(ct.LEGACY), "languages": list(ct.LANGUAGES), "forms": forms, "domains": domains,
+            "updated": int(Path(CFG["settings"]).stat().st_mtime) if Path(CFG["settings"]).exists() else None}
+
+
+def _type_changes(old: list[dict], new: list[dict]) -> list[str]:
+    o, n = {t["id"]: t for t in old}, {t["id"]: t for t in new}
+    out = [f"+{i}" for i in n if i not in o] + [f"-{i}" for i in o if i not in n]
+    for i in n:
+        if i in o and o[i] != n[i]:
+            fields = [k for k in n[i] if o[i].get(k) != n[i].get(k)]
+            out.append(f"{i}: " + ", ".join(f"enabled → {'on' if n[i]['enabled'] else 'off'}" if k == "enabled"
+                                            else k for k in fields))
+    if [t["id"] for t in old] != [t["id"] for t in new] and not out:
+        out.append("order changed")
+    return out
+
+
+def save_case_types(login: str, items) -> dict:
+    forms = library_forms()
+    new = ct.validate_all(items, {f["form_id"] for f in forms} if forms else None,
+                          set(effective_settings()["official_domains"]))
+    with _mu:
+        cur = read_json(CFG["settings"], {})
+        cur = cur if isinstance(cur, dict) else {}
+        old = ct.lenient(cur.get("case_types"))
+        cur["case_types"] = new
+        atomic_write(CFG["settings"], json.dumps(cur, indent=1, ensure_ascii=False) + "\n", 0o644)
+    changes = _type_changes(old, new)
+    audit(login, "case_types", "; ".join(changes) or "no change")
+    return {"ok": True, "changes": changes, **case_types_payload()}
+
+
+def test_case_type(items, message) -> dict:
+    """The "Test" button: the app runs understand + clarify (POST /api/admin/case-types/test, admin token)."""
+    if not isinstance(message, str) or not message.strip() or len(message) > 1000:
+        raise ValueError("example question: 1–1000 characters")
+    body = {"message": message.strip()}
+    if items is not None:
+        forms = library_forms()
+        body["case_types"] = ct.validate_all(items, {f["form_id"] for f in forms} if forms else None,
+                                             set(effective_settings()["official_domains"]))
+    req = urllib.request.Request(f"{CFG['app']}/api/admin/case-types/test", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": f"Bearer {admin_token()}"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (internal app URL from the config)
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            detail = json.loads(e.read()).get("detail")
+        except Exception:
+            detail = None
+        raise ValueError(f"app answered HTTP {e.code}: {detail or 'error'}") from None
+    except (OSError, ValueError) as e:
+        raise ValueError(f"app not reachable: {redact(str(e))[:120]}") from None
 
 
 # ---------- deploy lock + jobs ----------
@@ -935,6 +1025,8 @@ def handle_get(rel: str, params: dict) -> tuple[int, dict]:
                              "green" if params.get("c") == "green" else "blue")
     if rel == "/api/content":
         return 200, content()
+    if rel == "/api/case-types":
+        return 200, case_types_payload()
     if rel == "/api/audit":
         return 200, {"entries": audit_tail(100)}
     return 404, {"error": "not found"}
@@ -949,6 +1041,10 @@ def handle_post(login: str, rel: str, data: dict) -> tuple[int, dict]:
     try:
         if rel == "/api/config":
             return 200, save_settings(login, data.get("settings"))
+        if rel == "/api/case-types":
+            return 200, save_case_types(login, data.get("case_types"))
+        if rel == "/api/case-types/test":
+            return 200, test_case_type(data.get("case_types"), data.get("message"))
         if rel == "/api/key":
             return 200, write_key(login, data.get("name"), data.get("value"), data.get("remove") is True)
         if rel == "/api/action":
@@ -1109,7 +1205,7 @@ class Handler(BaseHTTPRequestHandler):
 def watch_self(interval: float = 30) -> None:
     """Restart (exec) when the deploy checkout brings a new server.py/admin.js/index.html and no action runs,
     so a deploy of main also updates the dashboard. Sessions end (log in again)."""
-    files = [Path(__file__).resolve()]
+    files = [Path(__file__).resolve(), HERE.parent / "app" / "case_types.py"]
     start = {f: f.stat().st_mtime for f in files}
     while True:
         time.sleep(interval)

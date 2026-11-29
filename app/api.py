@@ -4,6 +4,7 @@ import asyncio
 import base64
 import contextvars
 import hashlib
+import hmac
 import html
 import json
 import logging
@@ -18,6 +19,7 @@ from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Re
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
 from app import actions, agent, auth, config, forms, live_config, metrics, safety, store
+from app.domains import official_domains
 from app.forms import filler
 from app.forms import preview as fp
 from app.forms import secure as secure_values
@@ -26,6 +28,7 @@ from app.models import (
     AskRequest,
     AskResponse,
     CasePage,
+    CaseTypeTest,
     ChecklistItem,
     CityActions,
     ClarifyQuestion,
@@ -164,8 +167,8 @@ def clarify(req: ClarifyRequest) -> ClarifyResponse:
         return ClarifyResponse(questions=[])
     if len(req.message) > safety.max_chars():
         raise HTTPException(413, safety.too_long())
-    lang = LANG_NAMES.get((req.language or "").lower()[:2])
-    qs = gemini.clarify(req.message.strip(), lang) if lang else gemini.clarify(req.message.strip())
+    code = (req.language or "").lower()[:2]
+    qs, _, _ = agent.clarify_questions(req.message.strip(), code if code in LANG_NAMES else None)
     return ClarifyResponse(questions=[ClarifyQuestion(id=i, question=q, options=list(o)) for i, q, o in qs])
 
 
@@ -708,3 +711,40 @@ def voice_tts(body: VoiceTTSRequest) -> Response:
 def insights() -> InsightsMetrics:
     data = clickhouse.get_insights()
     return InsightsMetrics(**data)
+
+
+def _admin_ok(authorization: str) -> bool:
+    expected = os.environ.get("ADMIN_TOKEN", "")
+    given = authorization[7:].strip() if authorization.startswith("Bearer ") else ""
+    return len(expected) >= 16 and bool(given) and hmac.compare_digest(given.encode(), expected.encode())
+
+
+@router.post("/admin/case-types/test")
+def case_type_test(req: CaseTypeTest, authorization: str = Header("")) -> dict:
+    """Admin dashboard "Test" button (admin/server.py proxies it with Bearer ADMIN_TOKEN): runs understand + clarify
+    for an example question and reports which case type was chosen. Never creates a case or an answer."""
+    if not _admin_ok(authorization):
+        raise HTTPException(401, "admin token required")
+    from app import case_types as ct
+    token = None
+    if req.case_types is not None:
+        try:
+            types = ct.validate_all(req.case_types, set(filler.library()), set(official_domains()))
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from None
+        token = live_config.case_types_override.set(types)
+    try:
+        t0 = time.monotonic()
+        situation = gemini.understand(req.message.strip(), timeout=10.0)
+        qs, _, _ = agent.clarify_questions(req.message.strip())
+        t = live_config.case_type(situation.case_type)
+        own = bool(t and t["clarify_questions"] and (situation.language or "en")[:2] == "en")
+        return {"case_type": situation.case_type, "name": t["names"]["en"] if t else None,
+                "service": situation.service, "topic": situation.topic, "language": situation.language,
+                "city": situation.to_city or situation.current_city, "parts": situation.parts,
+                "gemini": gemini.mode(), "ms": int((time.monotonic() - t0) * 1000),
+                "clarify_source": "case type" if own else "generic (Gemini)",
+                "questions": [{"id": i, "question": q, "options": list(o)} for i, q, o in qs]}
+    finally:
+        if token is not None:
+            live_config.case_types_override.reset(token)

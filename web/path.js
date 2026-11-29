@@ -252,15 +252,26 @@ if (typeof document !== "undefined" && $("stage")) {
 
   // ---------- Stage 1: goal prompt ----------
   const msg = $("message");
-  document.querySelectorAll(".preset-pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (msg) {
-        msg.value = btn.dataset.prompt;
-        msg.focus();
-        syncAsk();
-      }
-    });
+  // Preset prompt pills: the case types with "quick start" on (admin dashboard, GET /api/config quick_start);
+  // the pills in index.html stay when the config has none or cannot be loaded.
+  const pills = document.querySelector(".preset-pills");
+  pills?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".preset-pill");
+    if (btn && msg) { msg.value = btn.dataset.prompt; msg.focus(); syncAsk(); }
   });
+  const renderPills = (c) => {
+    const qs = (c && Array.isArray(c.quick_start)) ? c.quick_start : [];
+    if (!pills || !qs.length) return;
+    const lang = (window.bcLang && window.bcLang()) || "en";
+    pills.replaceChildren(...qs.map((q) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "preset-pill"; b.dataset.caseType = q.id;
+      b.dataset.prompt = (q.prompt && (q.prompt[lang] || q.prompt.en)) || "";
+      b.textContent = (q.label && (q.label[lang] || q.label.en)) || q.id;
+      return b;
+    }));
+  };
+  window.bcConfigReady?.then(renderPills);
   const syncAsk = () => { $("ask-btn").disabled = !msg.value.trim(); };
   msg.addEventListener("input", syncAsk);
   msg.addEventListener("keydown", (e) => {

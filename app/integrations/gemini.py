@@ -151,12 +151,12 @@ def _call_model(key: str, payload: dict, model: str, timeout: float) -> dict:
 def understand(message: str, timeout: float = 25.0) -> Situation:
     """Turn free text (any language) into a Situation."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
+    types = live_config.enabled_case_types()
     if IMPLEMENTED and key:
         schema = {
             "type": "OBJECT",
             "properties": {
-                "service": {"type": "STRING", "enum": ["anmeldung", "bank_account", "kindergeld", "wohngeld",
-                                                       "other", "out_of_scope"]},
+                "service": {"type": "STRING", "enum": [t["id"] for t in types] + ["other", "out_of_scope"]},
                 "topic": {"type": "STRING", "description": "The user's actual goal in a few English words"},
                 "from_city": {"type": "STRING", "nullable": True,
                               "description": "City the user comes from, in English (e.g. Bonn, Munich)"},
@@ -221,11 +221,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                    "Rundfunkbeitrag, residence permit, BAföG, bank account, health insurance, "
                                    "driving licence. Use 'out_of_scope' ONLY for topics that are not bureaucracy "
                                    "(recipes, jokes, trivia, coding, homework). "
-                                   "service is what the user wants to get done: 'anmeldung' = register an address, "
-                                   "'bank_account' = open a bank account, 'kindergeld' = child benefit "
-                                   "(e.g. newborns, twins, kids), "
-                                   "'wohngeld' = housing benefit (e.g. rent, pension, low income), "
-                                   "'other' = anything else. Never force a question into 'anmeldung'. "
+                                   + service_rules(types) +
                                    "Extract the cities (e.g., Bonn, Hamburg, Munich) from the user's message "
                                    "for from_city and to_city: "
                                    "from_city (where they come from, may be a country), to_city (German city they "
@@ -236,7 +232,8 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             }
         }
         try:
-            return Situation(**_call_gemini(key, payload, budget=timeout, models=(understand_model(), answer_model())))
+            data = _call_gemini(key, payload, budget=timeout, models=(understand_model(), answer_model()))
+            return Situation(**with_case_type(data, types))
         except HTTPException as e:
             from app.log import log_structured
             log_structured("warn", 200, f"fallback to regex parser: {e.detail}", "gemini")
@@ -267,12 +264,45 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             to_loc,
             flags=re.IGNORECASE,
         )
-    return Situation(service=classify(message), topic=message[:120],
-                     from_city=from_loc, to_city=to_loc)
+    service = classify(message)
+    return Situation(service=service, topic=message[:120], from_city=from_loc, to_city=to_loc,
+                     case_type=service if service in ("anmeldung", "bank_account", "kindergeld", "wohngeld") else None)
 
 
 def classify(message: str) -> str:
-    """Keyword fallback when Gemini is unavailable."""
+    """Keyword fallback when Gemini is unavailable (a case type switched off in the admin dashboard = 'other')."""
+    svc = _classify(message)
+    if svc in ("other", "out_of_scope") or live_config.case_type(svc):
+        return svc
+    return "other"
+
+
+def service_rules(types: list[dict]) -> str:
+    """The understand prompt's list of case types (id = description, e.g. example questions)."""
+    def one(t: dict) -> str:
+        ex = "; ".join(f"“{e}”" for e in t["examples"][:3])
+        return f"'{t['id']}' = {t['description'].rstrip('.')}" + (f" (e.g. {ex})" if ex else "")
+    return ("service is the case type of what the user wants to get done: " + ", ".join(one(t) for t in types)
+            + (", " if types else "") + "'other' = anything else (also a goal with several procedures when no "
+            "listed type fits its main procedure). Never force a question into a type that does not fit"
+            + (", never into 'anmeldung'" if any(t["id"] == "anmeldung" for t in types) else "") + ". ")
+
+
+def with_case_type(data: dict, types: list[dict]) -> dict:
+    """understand's JSON -> Situation fields: a configured type id becomes case_type; the four legacy ids stay the
+    service, every other type is answered as service 'other' (so all existing guards apply)."""
+    if not isinstance(data, dict):
+        return data
+    svc = data.get("service")
+    if svc in {t["id"] for t in types}:
+        data["case_type"] = svc
+        data["service"] = svc if svc in ("anmeldung", "bank_account", "kindergeld", "wohngeld") else "other"
+    elif svc not in ("other", "out_of_scope"):
+        data["service"] = "other"
+    return data
+
+
+def _classify(message: str) -> str:
     t = message.lower()
     if re.search(r"\b(recipes?|cake|cook(ing)?|bake|joke|poem|song|weather|football|game)\b", t):
         return "out_of_scope"
@@ -571,7 +601,9 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
                     timeout: float = 25.0,
                     on_item: Callable[[ChecklistItem], None] | None = None,
                     registration: bool | None = None, leaving: bool = False,
-                    max_pages: int = MAX_PAGES) -> tuple[str, list[ChecklistItem]]:
+                    max_pages: int = MAX_PAGES, notes: list[str] | None = None,
+                    must_include: list[str] | None = None,
+                    missing: list[str] | None = None) -> tuple[str, list[ChecklistItem]]:
     """Return (summary, checklist). Each item must cite at least one of the given pages.
     Deadlines are NOT computed here: the agent fills `due` deterministically afterwards.
     With on_item, the checklist is streamed (NDJSON over streamGenerateContent) and on_item(item) is called
@@ -599,7 +631,12 @@ def write_checklist(situation: Situation, pages: list[Page], question: str | Non
             + (f"Steps: write at least {min(8, len(situation.parts) + 1)} steps, at least one per part (split "
                "preparation and application where the pages support it)\n" if len(situation.parts) >= 3 else "")
             + f"People: {situation.people}\n"
-            f"Answer language: {i18n.language_name(lang_code)} ({lang_code})\n\n"
+            + "".join(f"Note: {n}\n" for n in notes or [])
+            + (f"Must cover (name it in a step when the pages support it): "
+               f"{'; '.join(k.replace('|', ' or ') for k in must_include)}\n" if must_include else "")
+            + (f"IMPORTANT: an earlier answer had no step about {'; '.join(k.replace('|', ' or ') for k in missing)}"
+               ". Add it, sourced from the pages.\n" if missing else "")
+            + f"Answer language: {i18n.language_name(lang_code)} ({lang_code})\n\n"
             f"Pages:\n"
             f"{''.join(pages_context)}\n"
         )

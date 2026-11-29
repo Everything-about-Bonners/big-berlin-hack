@@ -48,6 +48,9 @@ class Situation(BaseModel):
     needs_registration: bool | None = None  # goal needs a registered address (move, arrival, bank, benefits)
     needs_city: bool = True  # False for nationwide topics (citizenship, health insurance, tax ID, Rundfunkbeitrag)
     parts: list[str] = []  # the parts of a multi-part goal, a few English words each
+    # Case type id (app/case_types.py, configured in the admin dashboard): the legacy service ids above, or a
+    # configured type answered as service "other" (e.g. residence_permit). None = no type matched.
+    case_type: str | None = None
 
 
 class AskRequest(BaseModel):
@@ -56,6 +59,11 @@ class AskRequest(BaseModel):
     language: str | None = Field(None, max_length=5, description="UI-picked answer language; None = detect")
     clarify: bool = False
     destination_city: str | None = Field(None, min_length=1, max_length=100)
+
+
+class CaseTypeTest(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    case_types: list | None = None        # unsaved types from the admin dashboard; None = the saved configuration
 
 
 class SearchTransparency(BaseModel):
