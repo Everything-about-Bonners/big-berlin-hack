@@ -330,7 +330,7 @@ def is_simple_question(message: str) -> bool:
 
 
 # Bump when the answer's shape changes (e.g. new item fields), so cached answers in the old shape stop being served.
-ANSWER_FORMAT = "3"   # 2: items carry depends_on + documents; 3: + document_notes, translated paper names
+ANSWER_FORMAT = "4"   # 3: + document_notes, translated paper names; 4: fix move_in_date year
 
 
 def _cache_key(message: str) -> str:
@@ -803,7 +803,16 @@ def _ask_live(
                 lambda q=q, dom=spec_domains: tavily.search_official(q, domains=dom))
 
     step("understand", "Understanding your question…")
-    situation = gemini.understand(req.message, timeout=rem())
+    situation = gemini.understand(req.message, today=today, timeout=rem())
+    
+    if situation.move_in_date:
+        try:
+            d = date.fromisoformat(situation.move_in_date)
+            if abs((d - today).days) > 365 and not re.search(r'\b(19|20)\d{2}\b', req.message):
+                situation.move_in_date = None
+        except ValueError:
+            situation.move_in_date = None
+
     clean_queries(situation)
     resolve_city(situation, goal_text, guessed_city)
     destination = (req.destination_city or "").strip()
@@ -1114,7 +1123,7 @@ def clarify_questions(message: str, language: str | None = None) -> tuple[tuple,
     if gemini.CLARIFY_MARKER in message or not any(t["clarify_questions"] for t in live_config.enabled_case_types()):
         return generic(), None, None
     ctx = contextvars.copy_context()
-    fut_sit = _clarify_pool.submit(ctx.run, gemini.understand, message, 5.0)
+    fut_sit = _clarify_pool.submit(ctx.run, gemini.understand, message, date.today(), 5.0)
     fut_gen = _clarify_pool.submit(contextvars.copy_context().run, generic)
     try:
         situation = fut_sit.result(timeout=6.0)

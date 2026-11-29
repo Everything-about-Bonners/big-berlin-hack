@@ -595,7 +595,7 @@ def test_repeated_simple_question_is_cached(client, monkeypatch):
 
     gemini_calls = 0
 
-    def fake_understand(msg, timeout=None):
+    def fake_understand(msg, today=None, timeout=None):
         nonlocal gemini_calls
         gemini_calls += 1
         return Situation(service="anmeldung", from_city="Bonn", to_city="Berlin")
