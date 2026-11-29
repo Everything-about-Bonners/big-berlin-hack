@@ -1,4 +1,5 @@
 # Status
+- Sun 00:04 #517 QA fix: Fix URL normalisation and midnight test failure
 - Sun 00:00 #511 Contract: checklist steps get depends_on + documents
 - Sat 23:55 #510 Fix: Proof: /api/actions lookup caps can be burned with made-up city names
 - Sat 23:54 #507 #503: Bug: case.html uses old markup and bypasses the new industrial styling
