@@ -546,3 +546,19 @@ def test_path_map_shows_booked_appointment():
     ids = [s["id"] for s in build(plain)]
     assert ids[-2:] == ["booked", "end"]
     assert [s["id"] for s in build({**plain, "appointment": None})] == ["goal", "c-apply", "end"]
+
+
+def test_admin_test_call_works_with_flag_off_and_needs_the_admin_token(configured, client, tmp_path, monkeypatch):
+    flag_on(tmp_path, False)
+    monkeypatch.setenv("ADMIN_TOKEN", "a" * 20)
+    assert client.post("/api/calls/admin-test", json={}).status_code == 401
+    assert client.post("/api/calls/admin-test", json={}, headers={"Authorization": "Bearer wrong"}).status_code == 401
+    r = client.post("/api/calls/admin-test", json={"number_index": 1, "name": "Alex", "language": "uk"},
+                    headers={"Authorization": "Bearer " + "a" * 20})
+    assert r.status_code == 200, r.text
+    assert configured[0]["json"]["to"][0]["number"] == NUM_B.lstrip("+")
+    rec = store.get(f"call:{r.json()['call_id']}")
+    assert rec["case_id"] == "admin-test" and rec["lang"] == "uk" and rec["facts"]["name"] == "Alex"
+    adm = {"Authorization": "Bearer " + "a" * 20}
+    bad = client.post("/api/calls/admin-test", json={"number_index": 7}, headers=adm)
+    assert bad.status_code == 403

@@ -158,6 +158,34 @@ def call_config() -> JSONResponse:
     return JSONResponse(availability(), headers={"Cache-Control": "no-cache"})
 
 
+class AdminTestCall(BaseModel):
+    number_index: int = Field(0, ge=0, le=20)
+    name: str = Field("Alex Muster", min_length=1, max_length=80)
+    goal: str = Field("Einen Termin für die Anmeldung (Wohnsitz) im Bürgeramt vereinbaren", max_length=300)
+    preferred_dates: str = Field("nächste Woche vormittags", max_length=200)
+    city: str = Field("Berlin", max_length=80)
+    language: str = Field("en", max_length=5)
+
+
+def _configured_or_503() -> None:
+    a = availability()
+    if not a["configured"]:
+        raise HTTPException(503, "Calling is not set up on this server.", headers={"X-Planned-Unavailable": "1"})
+
+
+@router.post("/admin-test")
+def admin_test_call(body: AdminTestCall, request: Request, authorization: str = Header("")) -> dict:
+    """The first real end-to-end test call while the public flag is still OFF: admin token only, same allowlist,
+    limits and safety rules, no case (the transcript is only kept in the call record)."""
+    from app.api import _admin_ok
+    if not _admin_ok(authorization):
+        raise HTTPException(401, "admin token required")
+    _configured_or_503()
+    facts = call_policy.safe_facts({"name": body.name, "goal": body.goal, "city": body.city,
+                                    "preferred_dates": body.preferred_dates})
+    return _dial(request, "admin-test", body.number_index, facts, body.language)
+
+
 @router.post("")
 def start_call(body: CallStart, request: Request, authorization: str | None = Header(None)) -> dict:
     if not enabled():
@@ -176,19 +204,24 @@ def start_call(body: CallStart, request: Request, authorization: str | None = He
         raise HTTPException(401, "not your case")
     if not full and case.get("phone"):       # same rule as /state, /form, /pdf: a phone-bound case needs the SMS token
         raise HTTPException(401, "verify by SMS code first")
-    number = call_policy.number_at(body.number_index)
+    lang = body.language[:2] if body.language[:2] in CALL_LANGS else "en"
+    return _dial(request, body.case_id, body.number_index, build_facts(body, case), lang)
+
+
+def _dial(request: Request, case_id: str, number_index: int, facts: dict, lang: str) -> dict:
+    number = call_policy.number_at(number_index)
     if not number or not call_policy.is_allowed(number):
         raise HTTPException(403, "This number is not on the call allowlist.")
+    lang = lang[:2] if lang[:2] in CALL_LANGS else "en"
     ip = client_ip(request.scope) or "internal"
     call_id = secrets.token_urlsafe(12)
     reason = call_policy.take_slot(ip, call_id)
     if reason:
         raise HTTPException(429, reason)
     view_token, ws_key = secrets.token_urlsafe(24), secrets.token_urlsafe(24)
-    lang = body.language[:2] if body.language[:2] in CALL_LANGS else "en"
-    rec = {"id": call_id, "case_id": body.case_id, "status": "dialing", "created_at": time.time(),
+    rec = {"id": call_id, "case_id": case_id, "status": "dialing", "created_at": time.time(),
            "view_hash": _sha(view_token), "ws_hash": _sha(ws_key), "to_label": call_policy.mask(number),
-           "facts": build_facts(body, case), "lang": lang, "transcript": [], "latency_ms": []}
+           "facts": facts, "lang": lang, "transcript": [], "latency_ms": []}
     _save(rec)
     base = env("PUBLIC_BASE_URL").rstrip("/")
     ws_uri = re.sub(r"^http", "ws", base) + f"/api/calls/ws/{call_id}?k={ws_key}"
@@ -204,7 +237,7 @@ def start_call(body: CallStart, request: Request, authorization: str | None = He
     store.put(f"calluuid:{uuid}", call_id, REC_TTL_S)
     _save(rec)
     metrics.inc("bbh_calls_total", event="started")
-    log.info("call %s started for case %s", call_id, body.case_id)
+    log.info("call %s started for case %s", call_id, case_id)
     return {"call_id": call_id, "view_token": view_token, "to": rec["to_label"], "max_s": call_policy.MAX_CALL_S}
 
 
@@ -406,6 +439,8 @@ class Bridge:
         outcome = await asyncio.to_thread(BRAIN.extract_outcome, self.rec["transcript"], self.lang)
         self.rec.update(status="ended", outcome=outcome)
         await self.save()
+        if self.rec["case_id"] == "admin-test":
+            return
         try:   # transcript with the case right away (confirmed=False until the user checks the outcome)
             case = await asyncio.to_thread(clickhouse.get_case, self.rec["case_id"]) or {}
             calls = [c for c in (case.get("calls") or []) if c.get("id") != self.rec["id"]]

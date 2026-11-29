@@ -371,6 +371,9 @@ browser (web/call.js)                 app (any worker; state in Redis)          
   `{ok, outcome, appointment|null, sms: sent|failed|no_phone}`; 409 while the call runs. An appointment is stored as
   `case.appointment` `{date, time, place, reference, bring, source: "call", call_id, confirmed_at}`; the last 5 calls
   (transcript, outcome, confirmed) as `case.calls`. `GET /api/cases/{id}/state` returns both (additive).
+- `POST /api/calls/admin-test` (header `Authorization: Bearer <ADMIN_TOKEN>`) `{number_index, name?, goal?,
+  preferred_dates?, city?, language?}` → same as `POST /api/calls`, without a case and with the flag OFF: the first real
+  end-to-end test call. Same allowlist, limits and safety rules.
 - `POST /api/calls/vonage/events` (Vonage status webhook; only known call uuids are used) and
   `GET|POST /api/calls/vonage/answer` (fallback NCCO for calls without our inline NCCO).
 - WS `/api/calls/ws/{id}?k=<per-call secret>`: Vonage only; first text message `websocket:connected`, then binary
