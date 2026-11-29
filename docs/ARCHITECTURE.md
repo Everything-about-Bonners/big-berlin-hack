@@ -248,6 +248,14 @@ Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-libr
   fields), and the map position stored by the main page (`PATCH /api/cases/{id}/meta`), as in `GET /api/me/cases`.
 - `history` (additive, oldest first, `[]` if none): every `POST /api/cases/{case_id}/followup` appends the user question and the assistant answer. Stored in the case's ClickHouse `data` JSON.
 
+### `PATCH /api/cases/{case_id}/timeline` (additive): the person's time frame
+- Header `Authorization: Bearer <case token>` (SMS token; 401 without it).
+- Request: `{ "move_in_date": "2027-07-29" | null }` (null = already here). 422 outside a year ago .. 3 years ahead.
+- Sets `situation.move_in_date` and only the dates the rules give (`app/timeline.py`): register the address + the
+  landlord confirmation within 14 days after moving in (BMG § 17), visa / entry steps by the arrival day; other steps
+  keep their labels. Scheduled SMS reminders are rebuilt (3 days before each deadline, 30 days before arrival-day
+  steps); sent / failed ones are kept. Response: the case page (`GET /api/cases/{case_id}` shape).
+
 ### `POST /api/cases/{case_id}/followup`
 - Request: `{ "message": "Can I bring my dog to the appointment?" }`
 - Side effect: the question and answer are appended to the case `history` (see `GET /api/cases/{case_id}`), with the

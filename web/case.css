@@ -121,7 +121,7 @@ body.bc-casepage {
 /* ---------- where you stand: calendar + progress by area ---------- */
 .cp-stand { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .cp-count-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.cp-count-big { font: 600 52px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); min-width: 1.2em; }
+.cp-count-big { flex: none; font: 600 52px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); min-width: 1.2em; padding-right: 4px; }
 .cp-count-unit { font: 600 17px var(--sans); }
 .cp-count-head.is-urgent .cp-count-big, .cp-count-head.is-urgent .cp-count-unit,
 .cp-count-head.is-overdue .cp-count-big, .cp-count-head.is-overdue .cp-count-unit { color: var(--warn-text); }
@@ -152,6 +152,36 @@ body.bc-casepage {
 .cp-area-bar { height: 12px; border-radius: 4px; background: var(--chip); overflow: hidden; }
 .cp-area-bar > span { display: block; height: 100%; border-radius: 4px; background: var(--done); min-width: 0; transition: width .6s; }
 .cp-area-scale { display: flex; justify-content: space-between; font: 400 10px var(--mono); color: var(--faint); border-top: 1px solid var(--rule-2); padding-top: 4px; }
+
+/* ---------- your time frame ("When do you arrive?") ---------- */
+.cp-tf { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-end; justify-content: space-between;
+  padding-bottom: 18px; border-bottom: 1px solid var(--rule-2); }
+.cp-tf .bc-label { margin: 0 0 2px; }
+.cp-tf-q { font: 600 16px var(--sans); }
+.cp-tf-head p { margin: 2px 0 0; }
+.cp-tf-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bc-casepage .cp-tf-chip { padding: 7px 14px; border: 1px solid var(--rule-3); border-radius: 999px; font-size: 13px; cursor: pointer; }
+.bc-casepage .cp-tf-chip:hover { border-color: var(--ink); }
+.bc-casepage .cp-tf-chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cp-tf-pick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.bc-casepage .cp-tf-date { width: auto; padding: 6px 10px; border: 1px solid var(--rule-3); border-radius: 8px; font: 400 13px var(--mono); background: var(--surface); }
+.cp-tf-status { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--done-text); }
+.cp-tf-status:empty { display: none; }
+.cp-tf-status.bc-error { color: var(--warn-text); }
+
+/* months view: plans months ahead */
+.cp-count-head.is-calm .cp-count-big { color: var(--done-text); }
+.cp-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.cp-month { min-height: 64px; border: 1px solid var(--rule-3); border-radius: 8px; padding: 6px 8px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.cp-month.is-now { border: 2px solid var(--ink); }
+.cp-month.has-arrival { background: var(--signal-chip); border-color: var(--signal); }
+.cp-month.has-deadline { box-shadow: inset 0 -3px 0 var(--warn); }
+.cp-month-name { font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.cp-month-marks { display: flex; flex-wrap: wrap; gap: 3px; }
+.cp-mark { font: 600 10px var(--mono); padding: 1px 5px; border-radius: 4px; color: #fff; background: var(--warn); }
+.cp-mark.k-arrival { background: var(--signal); color: var(--ink); }
+.cp-mark.k-sms { background: var(--ink); font-size: 8px; padding: 2px 4px; }
+.cp-cal-key i.k-arrival { background: var(--signal-chip); border-color: var(--signal); }
 
 /* ---------- deadline strip ---------- */
 .cp-timeline { width: 100%; overflow: hidden; margin: -4px 0 10px; }

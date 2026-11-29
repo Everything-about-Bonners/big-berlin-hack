@@ -151,3 +151,28 @@ def test_case_page_api_has_form_id_and_progress(client):
     assert page["form_id"] == "berlin-anmeldung"          # known before the form was first saved
     assert page["preview"] is None
     assert page["progress"]["total"] >= 1 and "done" in page["progress"]["label"]
+
+
+@node
+def test_add_months_clamps_to_month_end():
+    r = run("return [C.cpAddMonths(TODAY, 8), C.cpAddMonths(new Date(2026, 0, 31), 1), C.cpAddMonths(TODAY, -12)];")
+    assert r == ["2027-07-29", "2026-02-28", "2025-11-29"]
+
+
+@node
+def test_months_view_places_arrival_and_deadlines():
+    r = run("""return C.cpMonths(TODAY, [{iso: '2027-07-29', kind: 'arrival', title: 'You arrive'},
+                                       {iso: '2027-08-12', kind: 'deadline', title: 'Register'},
+                                       {iso: '2027-06-29T08:00:00+00:00', kind: 'sms', title: 'SMS'},
+                                       {iso: '2020-01-01', kind: 'deadline', title: 'past, ignored'}]);""")
+    assert len(r) == 10 and r[0]["now"] and (r[0]["y"], r[0]["m"]) == (2026, 10)   # Nov 2026 .. Aug 2027
+    by = {(mo["y"], mo["m"]): [(x["kind"], x["day"]) for x in mo["marks"]] for mo in r}
+    assert by[(2027, 6)] == [("arrival", 29)] and by[(2027, 7)] == [("deadline", 12)] and by[(2027, 5)] == [("sms", 29)]
+    assert sum(len(mo["marks"]) for mo in r) == 3
+
+
+@node
+def test_months_view_has_one_mark_per_day():
+    r = run("""return C.cpMonths(TODAY, [{iso: '2027-06-12', kind: 'deadline', title: 'A'},
+                                       {iso: '2027-06-12', kind: 'deadline', title: 'B'}]).flatMap((m) => m.marks);""")
+    assert len(r) == 1 and r[0]["title"] == "A; B"

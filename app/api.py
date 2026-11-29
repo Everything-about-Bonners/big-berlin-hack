@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 
-from app import actions, agent, auth, cases, config, forms, live_config, metrics, safety, store
+from app import actions, agent, auth, cases, config, forms, live_config, metrics, safety, store, timeline
 from app.domains import official_domains
 from app.forms import filler
 from app.forms import preview as fp
@@ -47,6 +47,7 @@ from app.models import (
     OfficialDocument,
     Situation,
     Source,
+    TimelineIn,
     VerifyCheck,
     VerifyCheckResponse,
     VerifyStart,
@@ -627,6 +628,24 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
         form_id=form_id if has_form else None,
         progress=cases.progress(case).model_dump(),
     )
+
+
+@router.patch("/cases/{case_id}/timeline", response_model=CasePage)
+def case_timeline(case_id: str, body: TimelineIn, authorization: str | None = Header(None)) -> CasePage:
+    """The person's time frame: arrival day -> real dates for the steps that depend on it + SMS reminders."""
+    if not auth.valid(case_id, _token(authorization)):
+        raise HTTPException(401, "verify by SMS code first")
+    case = _case(case_id)
+    today = datetime.now(timezone.utc).date()
+    try:
+        arrival = timeline.parse_arrival(body.move_in_date, today)
+    except ValueError as e:
+        raise HTTPException(422, "pick a date between a year ago and three years from now") from e
+    situation = {**case["situation"], "move_in_date": arrival.isoformat() if arrival else None}
+    checklist = timeline.retime(case["checklist"], arrival, today, situation.get("language") or "en")
+    reminders = timeline.plan_reminders(checklist, case.get("reminders", []), datetime.now(timezone.utc))
+    clickhouse.update_case(case_id, situation=situation, checklist=checklist, reminders=reminders)
+    return case_page(case_id, authorization)
 
 
 @router.get("/cases/{case_id}/history", response_model=HistoryResponse)

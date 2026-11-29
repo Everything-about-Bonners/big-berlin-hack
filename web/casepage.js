@@ -87,6 +87,36 @@ function cpCalendar(today, deadlineDays, reminderIsos = [], maxDays = 42) {
   return { weeks, working, days: span, capped: deadlineDays !== null && deadlineDays !== undefined && deadlineDays > maxDays - 1 };
 }
 
+// ISO date n months after `today` (day clamped to the month's end): the time-frame chips ("in 3 months").
+function cpAddMonths(today, n) {
+  const y = today.getFullYear(), m = today.getMonth() + n;
+  const last = new Date(y, m + 1, 0).getDate();
+  const d = new Date(y, m, Math.min(today.getDate(), last));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Months from this month to the last mark (at least `min`, at most `max`), each with the marks that fall in it:
+// marks = [{iso, kind: "arrival" | "deadline" | "sms", title}]. For plans months ahead, where a day grid is too long.
+function cpMonths(today, marks, min = 3, max = 24) {
+  const start = new Date(today.getFullYear(), today.getMonth(), 1);
+  const idx = (iso) => { const d = new Date(`${String(iso).slice(0, 10)}T12:00:00`);
+    return (d.getFullYear() - start.getFullYear()) * 12 + d.getMonth() - start.getMonth(); };
+  const valid = marks.filter((x) => x && x.iso && !Number.isNaN(idx(x.iso)) && idx(x.iso) >= 0);
+  const n = Math.min(max, Math.max(min, ...valid.map((x) => idx(x.iso) + 1)));
+  const months = Array.from({ length: n }, (_, k) => {
+    const d = new Date(start.getFullYear(), start.getMonth() + k, 1);
+    return { y: d.getFullYear(), m: d.getMonth(), now: k === 0, marks: [] };
+  });
+  valid.forEach((x) => {
+    const k = idx(x.iso), day = Number(String(x.iso).slice(8, 10));
+    if (k >= n) return;
+    const same = months[k].marks.find((y) => y.kind === x.kind && y.day === day);   // one mark per day and kind
+    if (same) same.title += `; ${x.title}`; else months[k].marks.push({ ...x, day });
+  });
+  months.forEach((mo) => mo.marks.sort((a, b) => a.day - b.day));
+  return months;
+}
+
 // Progress per area (same 0-100 % scale): steps, papers ready, form fields, signatures. Areas with nothing are left out.
 function cpAreas(m) {
   const out = [{ key: "steps", label: "Steps", done: m.done, total: m.total }];
@@ -116,7 +146,7 @@ function cpWrap(text, max, lines = 3) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { cpDaysUntil, cpWhen, cpStatus, cpItemsOf, cpModel, cpWrap, cpCalendar, cpAreas };
+  module.exports = { cpDaysUntil, cpWhen, cpStatus, cpItemsOf, cpModel, cpWrap, cpCalendar, cpAreas, cpAddMonths, cpMonths };
 }
 
 // ---------------------------------------------------------------- browser
@@ -336,8 +366,18 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     const svg = S("svg", { class: "cp-tl-svg", viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: "img",
       "aria-label": `Deadlines: ${list.map((d) => `${d.item.title}, ${fmt(d.due)}`).join("; ")}` });
     svg.bcAppend(S("line", { x1: padL, x2: W - padR, y1: axis, y2: axis, class: "cp-tl-axis" }));
-    for (let d = Math.ceil(minD / 7) * 7; d <= maxD; d += 7) {
-      svg.bcAppend(S("line", { x1: x(d), x2: x(d), y1: axis - 4, y2: axis + 4, class: "cp-tl-tick" }));
+    if (maxD - minD <= 70) {          // weeks for short plans, month starts for long ones
+      for (let d = Math.ceil(minD / 7) * 7; d <= maxD; d += 7) {
+        svg.bcAppend(S("line", { x1: x(d), x2: x(d), y1: axis - 4, y2: axis + 4, class: "cp-tl-tick" }));
+      }
+    } else {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      for (let k = 0; k < 40; k++) {
+        const first = new Date(t.getFullYear(), t.getMonth() + k, 1);
+        const d = Math.round((first - t) / CP_DAY);
+        if (d > maxD) break;
+        if (d > minD) svg.bcAppend(S("line", { x1: x(d), x2: x(d), y1: axis - 4, y2: axis + 4, class: "cp-tl-tick" }));
+      }
     }
     if (minD < 0) svg.bcAppend(S("rect", { x: x(minD), y: axis - 3, width: x(0) - x(minD), height: 6, class: "cp-tl-late" }));
     const nx = m.next ? x(m.next.days) : x(0);
@@ -345,22 +385,30 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     // today
     svg.bcAppend(S("g", { transform: `translate(${x(0)},${axis})`, class: "cp-tl-today" },
       S("circle", { r: 6 }), Object.assign(S("text", { y: 30, "text-anchor": "middle" }), { textContent: "Today" })));
-    // markers: alternate labels above/below when they would collide
-    let lastX = -1e9, flip = false;
+    // one marker per date (several steps can share a deadline); labels alternate above/below when close,
+    // and hug the edges instead of running out of the box
+    const groups = [];
     list.forEach((d) => {
-      const px = x(d.days);
+      const g = groups.find((x) => x.due === d.due);
+      if (g) g.items.push(d); else groups.push({ due: d.due, days: d.days, items: [d] });
+    });
+    let lastX = -1e9, flip = false;
+    groups.forEach((grp) => {
+      const px = x(grp.days);
       if (px - lastX < 120) flip = !flip; else flip = false;
       lastX = px;
-      const st = d.step.st, late = st !== "done" && d.days < 0;
+      const open = grp.items.filter((d) => d.step.st !== "done");
+      const lead = open[0] || grp.items[0];
+      const st = lead.step.st, late = st !== "done" && grp.days < 0;
       const g = S("g", { transform: `translate(${px},${axis})`, class: `cp-tl-mark s-${st}${late ? " is-late" : ""}` });
-      const s = shape(d.step.n.type === "goal" ? "step" : d.step.n.type, st, 0.42);
-      g.bcAppend(s);
+      g.bcAppend(shape(lead.step.n.type === "goal" ? "step" : lead.step.n.type, st, 0.42));
+      const anchor = px > W - 80 ? "end" : px < 80 ? "start" : "middle";
       const ly = flip ? 36 : -24;
-      const t1 = S("text", { y: ly, "text-anchor": "middle", class: "cp-tl-date" });
-      t1.textContent = `${fmt(d.due)}${late ? " · late" : ""}`;
-      const t2 = S("text", { y: ly + (flip ? 14 : -14), "text-anchor": "middle", class: "cp-tl-title" });
-      t2.textContent = cpWrap(d.item.title, 20, 1)[0];
-      g.bcAppend(t1, t2, S("title", {}, `${d.item.title}: ${fmt(d.due)} (${cpWhen(d.days)})`));
+      const t1 = S("text", { y: ly, "text-anchor": anchor, class: "cp-tl-date" });
+      t1.textContent = `${fmt(grp.due)}${late ? " · late" : ""}`;
+      const t2 = S("text", { y: ly + (flip ? 14 : -14), "text-anchor": anchor, class: "cp-tl-title" });
+      t2.textContent = grp.items.length > 1 ? `${grp.items.length} steps due` : cpWrap(lead.item.title, 20, 1)[0];
+      g.bcAppend(t1, t2, S("title", {}, grp.items.map((d) => `${d.item.title}: ${fmt(d.due)} (${cpWhen(d.days)})`).join("\n")));
       svg.bcAppend(g);
     });
     box.replaceChildren(svg);
@@ -472,6 +520,7 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
           H("div", { class: "bc-faint-text", "data-no-i18n": "1" }, `${dl.item.title} · ${fmt(dl.due)}`))));
       return box;
     }
+    if (dl && dl.days > 42) return monthsBlock(m, c, box, dl);
     const cal = cpCalendar(new Date(), dl ? dl.days : null, (c.reminders || []).map((r) => r.send_at));
     box.bcAppend(H("div", { class: `cp-count-head${dl && dl.days <= 3 ? " is-urgent" : ""}` },
       H("div", { class: "cp-count-big", "data-no-i18n": "1" }, dl ? String(dl.days) : "—"),
@@ -505,6 +554,81 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     return box;
   }
 
+  // Plans months ahead ("I arrive in 8 months"): one cell per month with the arrival, deadlines and SMS reminders.
+  function monthsBlock(m, c, box, dl) {
+    const sit = c.situation || {};
+    const marks = [];
+    if (sit.move_in_date && cpDaysUntil(sit.move_in_date) >= 0) marks.push({ iso: sit.move_in_date, kind: "arrival", title: "You arrive" });
+    m.deadlines.filter((d) => d.step.st !== "done" && d.days >= 0)
+      .forEach((d) => marks.push({ iso: d.due, kind: "deadline", title: d.item.title }));
+    (c.reminders || []).filter((r) => r.status === "scheduled").forEach((r) => marks.push({ iso: r.send_at, kind: "sms", title: r.text }));
+    const months = cpMonths(new Date(), marks);
+    const calm = dl.days > 60;
+    box.bcAppend(H("div", { class: `cp-count-head${calm ? " is-calm" : ""}` },
+      H("div", { class: "cp-count-big", "data-no-i18n": "1" }, String(dl.days)),
+      H("div", {},
+        H("div", { class: "cp-count-unit" }, "days left"),
+        H("div", { class: "bc-faint-text" }, calm ? H("span", {}, "Plenty of time. Start early with what takes weeks, like a visa.") : null,
+          H("span", { "data-no-i18n": "1" }, `${calm ? " · " : ""}${dl.item.title} · ${fmt(dl.due)}`)))));
+    const grid = H("div", { class: "cp-months", role: "img", "aria-label": marks.filter((x) => x.kind !== "sms")
+      .map((x) => `${x.title}: ${fmt(x.iso, { day: "numeric", month: "short", year: "numeric" })}`).join("; ") || "No dates yet" });
+    months.forEach((mo) => {
+      const has = (k) => mo.marks.some((x) => x.kind === k);
+      grid.bcAppend(H("div", { class: ["cp-month", mo.now && "is-now", has("arrival") && "has-arrival", has("deadline") && "has-deadline"].filter(Boolean).join(" "),
+        title: mo.marks.map((x) => `${x.day} ${MONTHS[mo.m]}: ${x.title}`).join("\n") || "" },
+        H("div", { class: "cp-month-name", "data-no-i18n": "1" }, `${MONTHS[mo.m]}${mo.m === 0 || mo.now ? ` ${mo.y}` : ""}`),
+        H("div", { class: "cp-month-marks" }, ...mo.marks.map((x) => H("span", { class: `cp-mark k-${x.kind}`, "data-no-i18n": "1" },
+          x.kind === "sms" ? "SMS" : String(x.day))))));
+    });
+    box.bcAppend(grid, H("ul", { class: "cp-cal-key" },
+      H("li", {}, H("i", { class: "k-today" }), "This month"),
+      marks.some((x) => x.kind === "arrival") ? H("li", {}, H("i", { class: "k-arrival" }), "You arrive") : H("li", { hidden: true }),
+      H("li", {}, H("i", { class: "k-deadline" }), "Deadline"),
+      marks.some((x) => x.kind === "sms") ? H("li", {}, H("i", { class: "k-sms" }), "SMS reminder") : H("li", { hidden: true })));
+    return box;
+  }
+
+  // "When do you arrive?": the person's own time frame -> PATCH /api/cases/{id}/timeline -> dates + reminders.
+  function timeframeBlock(c) {
+    const sit = c.situation || {};
+    const cur = sit.move_in_date || "";
+    const days = cur ? cpDaysUntil(cur) : null;
+    const now = new Date();
+    const status = H("p", { class: "cp-tf-status", "aria-live": "polite" });
+    const said = cur && days > 0 ? `You arrive on ${fmt(cur, { day: "numeric", month: "long", year: "numeric" })} (${cpWhen(days)}).`
+      : cur ? `You moved in on ${fmt(cur, { day: "numeric", month: "long", year: "numeric" })}.` : "You are already here, or you have not told us yet.";
+    const save = async (value, btn) => {
+      status.textContent = "Saving…"; status.classList.remove("bc-error");
+      box.querySelectorAll("button, input").forEach((x) => { x.disabled = true; });
+      try {
+        const page = await api(`/api/cases/${encodeURIComponent(c.case_id)}/timeline`, { method: "PATCH",
+          body: JSON.stringify({ move_in_date: value || null }) });
+        render(page, last ? last.cur : 1);
+        $("cp-stand").querySelector(".cp-tf-status").textContent = "Saved. Dates and SMS reminders now follow your time frame.";
+      } catch (e) {
+        status.textContent = e.message || "Could not save."; status.classList.add("bc-error");
+        box.querySelectorAll("button, input").forEach((x) => { x.disabled = false; });
+      }
+    };
+    const chip = (label, value) => {
+      const on = (value || "") === cur;
+      const b = H("button", { type: "button", class: `cp-tf-chip${on ? " is-on" : ""}`, "aria-pressed": String(on) }, label);
+      b.addEventListener("click", () => save(value, b));
+      return b;
+    };
+    const date = H("input", { type: "date", class: "cp-tf-date", "aria-label": "Arrival or move-in date", value: cur,
+      min: cpAddMonths(now, -12), max: cpAddMonths(now, 36) });
+    date.addEventListener("change", () => { if (date.value) save(date.value); });
+    const box = H("div", { class: "cp-tf" },
+      H("div", { class: "cp-tf-head" }, H("div", { class: "bc-label" }, "YOUR TIME FRAME"),
+        H("div", { class: "cp-tf-q" }, "When do you arrive or move in?"), H("p", { class: "bc-faint-text", "data-no-i18n": "1" }, said)),
+      H("div", { class: "cp-tf-chips" }, chip("Already here", ""), chip("In 1 month", cpAddMonths(now, 1)),
+        chip("In 3 months", cpAddMonths(now, 3)), chip("In 6 months", cpAddMonths(now, 6)), chip("In 1 year", cpAddMonths(now, 12)),
+        H("label", { class: "cp-tf-pick" }, H("span", {}, "or pick a date"), date)),
+      status);
+    return box;
+  }
+
   function areasBlock(m) {
     const rows = cpAreas(m);
     return H("div", { class: "cp-areas" },
@@ -518,7 +642,7 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
   }
 
   function standPanel(m, c) {
-    $("cp-stand").replaceChildren(calendarBlock(m, c), areasBlock(m));
+    $("cp-stand").replaceChildren(timeframeBlock(c), calendarBlock(m, c), areasBlock(m));
   }
 
   // ---------- entry ----------
