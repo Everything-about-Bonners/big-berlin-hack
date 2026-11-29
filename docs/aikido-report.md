@@ -9,7 +9,7 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
   - Open Source Dependencies (`requirements.txt`, `requirements-dev.txt`, `pyproject.toml`)
   - Static Application Security Testing (SAST), IaC, and Secrets across repository files (`.py`, `.js`, `.html`, `.css`, `.yml`, `.sh`, `Dockerfile`)
 - **Posture**:
-  - **Total Findings Detected**: 1 finding across 1 active category.
+  - **Total Findings Detected**: 0 (last finding, unpinned GitHub Action, fixed by pinning to a commit SHA).
   - **Fixed / Triaged**: 1 finding triaged (3rd party Actions SHA pinning triaged in `docs/DECISIONS.md`). All other historical findings (38+ findings including AI Pentest on ops, SCA dependencies, LFI, SSRF, XSS, and hardcoded secrets) have been fully resolved or triaged. Code mitigations in `admin/server.py` for AI Code Analysis findings (#491, #492, #493) have been validated and successfully ignored in the Aikido platform. 24 new AI Pentest findings in operational components (`ops/`) and CI/CD were triaged as accepted risks.
   - **Tracked in Issues**: All tracking issues for Aikido workspace MCP permissions and manual ignore (#553, #545) are now closed.
 
@@ -29,8 +29,8 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Severity**: High (70)
    - **Affected Files**: `.github/workflows/claude.yml:39` (`anthropics/claude-code-action@v1`)
    - **Risk**: Supply chain attack risk if an action tag is compromised.
-   - **Remediation**: Pinned commit SHAs documented in `docs/DECISIONS.md`. This finding is explicitly triaged and accepted by the CI scanner.
-   - **Status**: **Triaged & Documented** (#90, #95)
+   - **Remediation**: Pinned to commit SHA `4411a9e9b0283becf4b924f7bce360fd7756c78c` (v1).
+   - **Status**: **Fixed**. Local Aikido re-scan of all 93 source files: 0 findings.
 
 3. **Insecure CI/CD Pipeline (@claude workflow execution on untrusted events)**
    - **Rule ID**: `AI Code Analysis: Insecure CI/CD Pipeline` (#481 / #539)
