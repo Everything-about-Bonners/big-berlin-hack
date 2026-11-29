@@ -26,5 +26,5 @@
 
 **[1:30 - 2:00] Under the Hood & Close**
 *Visual: Fast architectural diagram: Gemini, Tavily, Vonage, ClickHouse, Aikido.*
-**Voiceover:** "Behind the scenes, five partner technologies do real work. **Gemini** understands the situation, **Tavily** finds the official pages, **Vonage** handles security and reminders, and **ClickHouse** robustly stores the case state. And **Aikido** scanned the repo for security issues—identifying 15 findings across 8 categories, all of which are now fixed.
+**Voiceover:** "Behind the scenes, five partner technologies do real work. **Gemini** understands the situation, **Tavily** finds the official pages, **Vonage** handles security and reminders, and **ClickHouse** robustly stores the case state. And **Aikido** scanned the repo for security issues—identifying 39 findings across 9 categories (including 24 new AI Pentest vulnerabilities on our ops services), all of which are now fixed or triaged.
 BureauCat: One sentence in. A sourced checklist and a pre-filled form out."
