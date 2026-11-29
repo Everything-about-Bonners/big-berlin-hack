@@ -206,7 +206,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
   async function pickSample(s) {
     err("");
     try {
-      const res = await fetch(s.src);
+      const src = s.id === "lea"
+        ? "samples/auslaenderbehoerde-unterlagen.jpg"
+        : "samples/rundfunkbeitrag-zahlungsaufforderung.jpg";
+      const res = await fetch(src);
       if (!res.ok) throw new Error("The sample could not be loaded.");
       await useImage(await readDataURL(await res.blob()));
     } catch (e) { err(e.message); }

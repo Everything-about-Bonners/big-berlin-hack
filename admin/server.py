@@ -23,8 +23,7 @@ import sys
 import threading
 import time
 import traceback
-import urllib.error
-import urllib.request
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -141,7 +140,7 @@ def sh(*args: str, cwd: str | None = None, timeout: int = 20) -> tuple[int, str]
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
-def http(url: str, data=None, timeout: float = 10, raw: bool = False):
+def http(url: str, data=None, timeout: float = 10, raw: bool = False, headers: dict | None = None):
     """(status, parsed JSON | bytes | text). Never raises; status 0 = no response."""
     if url == CFG["public"] or url.startswith(CFG["public"].rstrip("/") + "/"):
         safe_url = url
@@ -161,12 +160,14 @@ def http(url: str, data=None, timeout: float = 10, raw: bool = False):
             conn = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
         
         method = "POST" if body else "GET"
-        headers = {"Content-Type": "application/json"} if body else {}
+        req_headers = {"Content-Type": "application/json"} if body else {}
+        if headers:
+            req_headers.update(headers)
         path_query = parsed.path + ("?" + parsed.query if parsed.query else "")
         if not path_query:
             path_query = "/"
             
-        conn.request(method, path_query, body=body, headers=headers)
+        conn.request(method, path_query, body=body, headers=req_headers)
         r = conn.getresponse()
         content, status = r.read(), r.status
         conn.close()
@@ -508,20 +509,14 @@ def test_case_type(items, message) -> dict:
     body = {"message": message.strip()}
     if items is not None:
         body["case_types"] = check_case_types(items)
-    req = urllib.request.Request(f"{CFG['app']}/api/admin/case-types/test", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json",
-                                          "Authorization": f"Bearer {admin_token()}"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (internal app URL from the config)
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        try:
-            detail = json.loads(e.read()).get("detail")
-        except Exception:
-            detail = None
-        raise ValueError(f"app answered HTTP {e.code}: {detail or 'error'}") from None
-    except (OSError, ValueError) as e:
-        raise ValueError(f"app not reachable: {redact(str(e))[:120]}") from None
+    status, res = http(f"{CFG['app']}/api/admin/case-types/test", data=body, timeout=30,
+                       headers={"Authorization": f"Bearer {admin_token()}"})
+    if status == 200 and isinstance(res, dict):
+        return res
+    if status > 0:
+        detail = res.get("detail") if isinstance(res, dict) else str(res)
+        raise ValueError(f"app answered HTTP {status}: {detail or 'error'}")
+    raise ValueError(f"app not reachable: {redact(str(res))[:120]}")
 
 
 # ---------- deploy lock + jobs ----------
@@ -1125,7 +1120,7 @@ class Handler(BaseHTTPRequestHandler):
         for p in q.split("&"):
             k, _, v = p.partition("=")
             if k:
-                params[k] = urllib.request.unquote(v)
+                params[k] = urllib.parse.unquote(v)
         return (path[len(BASE):] or "/"), params
 
     def do_GET(self):  # noqa: N802 - http.server API
