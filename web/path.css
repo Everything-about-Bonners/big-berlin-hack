@@ -277,7 +277,7 @@ a { color: var(--ink); }
   .bc-graph-title { left: 16px; top: 16px; right: 16px; }
   .bc-graph-title h2 { font-size: 22px; overflow-wrap: break-word; word-break: break-word; }
   .bc-graph-hint, .bc-legend { display: none; }
-  .bc-stage { overflow-y: auto; }
+  .bc-stage { overflow-y: auto; overflow-x: hidden; }
   .bc-stage.is-open { overflow: hidden; }
   .bc-continue { position: fixed; bottom: 20px; max-width: calc(100% - 32px); }
   .bc-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
