@@ -1,4 +1,5 @@
 # Status
+- Sun 08:56 #634 Clarify: do not ask the fixed questions the goal already answers (#16)
 - Sun 08:41 #632 QA fix: Add z-index to bc-continue to prevent click interception
 - Sun 08:34 #633 P1 live-test fixes: interface follows the user's language, birthday deadlines, honest end state, retry
 - Sun 08:21 #631 P0 live-test fixes: abroad divider + housing, city question, Grundsicherungsgeld, freelance decision
