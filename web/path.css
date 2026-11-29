@@ -121,6 +121,9 @@ a { color: var(--ink); }
 .bc-title { font: 500 14px/1.3 var(--sans); color: var(--ink); }
 .bc-node.up .bc-title { color: var(--muted); }
 .bc-title, .bc-sub { background: var(--paper); border-radius: 3px; } /* edges pass behind label text, not through it */
+/* Narrow strip (pane open): rows are close, so titles get 2 lines, and 1 line where two steps share a row. */
+.bc-stage.is-open .bc-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bc-stage.is-open .in-row .bc-title { -webkit-line-clamp: 1; }
 .bc-sub { font: 400 11.5px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .bc-legend { position: absolute; right: 40px; bottom: 36px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 12px; color: var(--muted); }
