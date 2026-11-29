@@ -1,4 +1,5 @@
 # Status
+- Sun 00:31 #550 #528: Core: Fix recurring Aikido SAST vulnerabilities in backend
 - Sun 00:30 #549 QA fix: Fix header text truncation and overlap on mobile
 - Sun 00:27 #548 #536: Proof: Resolve or ignore Aikido findings for Authentication and Access Control
 - Sun 00:27 #547 Path map: no criss-crossing parallel paths
