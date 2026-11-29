@@ -471,7 +471,7 @@ domains off the allowlist are ignored, a deleted built-in comes back from the de
 - **Engine**: understand's `service` enum = enabled ids + other + out_of_scope, descriptions/examples in the prompt.
   `Situation.case_type` (additive field) carries the id. The four legacy ids stay `Situation.service`; every other
   type is answered as service `other`, so all guards (NATIONWIDE/LOCAL, NO_REGISTRATION, leaving Germany,
-  postcheck) still apply on top of the type. The type adds: its first search query after understand's own one
+  postcheck) still apply on top of the type. The type adds: its first search query after understand's own ones (last of max 3)
   (single-part goals; multi-part goals keep understand's queries), its preferred domains, its form list
   (`agent.determine_form_id`: the automatic choice if it is in the list, so city Anmeldung forms still win, else the
   first listed form valid in the city), its needs_registration/needs_city, notes + must-include lines for the writer

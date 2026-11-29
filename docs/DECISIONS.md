@@ -353,7 +353,7 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
 - understand's prompt says a multi-procedure goal (job start, arrival, refugee) is `other` with all parts: with 13
   types listed, the lite model otherwise filed "I start a job in Hamburg" as `anmeldung` and lost tax ID/health
   insurance (quality probe eu_worker).
-- A type's curated search query is added after understand's own query (not instead of it): the per-question query
+- A type's curated search query is added after understand's own queries (last slot, not instead of them): those
   finds the city's own page (probe `elterngeld` needs stuttgart.de).
 - Configured follow-up questions are English only; for other languages the generic Gemini clarify (localised) runs.
 
