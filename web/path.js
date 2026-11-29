@@ -270,7 +270,12 @@ if (typeof document !== "undefined" && $("stage")) {
   const pills = document.querySelector(".preset-pills");
   pills?.addEventListener("click", (e) => {
     const btn = e.target.closest(".preset-pill");
-    if (btn && msg) { msg.value = btn.dataset.prompt; msg.focus(); syncAsk(); }
+    if (btn && msg) {
+      setAgreedToTerms(false);
+      msg.value = btn.dataset.prompt;
+      msg.focus();
+      syncAsk();
+    }
   });
   const renderPills = (c) => {
     const qs = (c && Array.isArray(c.quick_start)) ? c.quick_start : [];
