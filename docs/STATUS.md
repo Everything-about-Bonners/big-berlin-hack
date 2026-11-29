@@ -1,4 +1,5 @@
 # Status
+- Sun 08:11 #630 #625: Core: move-in date without a year is read as 2023 (deadlines in the past)
 - Sun 08:03 #629 QA fix: Add trailing slash to service.berlin.de URLs to prevent 301 redirects
 - Sun 07:53 #617 #614: Fix form status summary counts
 - Sun 07:50 #624 #621: Proof: Verify commit SHA for anthropics/claude-code-action v1
