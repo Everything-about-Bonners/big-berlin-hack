@@ -155,7 +155,7 @@ function buildSteps(r) {
   // An appointment agreed on a "Call the Amt" call (web/call.js): the appointment node shows it; without one, a new
   // appointment node joins the path before the goal.
   if (r.appointment && r.appointment.date) {
-    const a = r.appointment, when = `📅 ${a.date}${a.time ? ` ${a.time}` : ""}`;
+    const a = r.appointment, when = `${a.date}${a.time ? ` ${a.time}` : ""}`;
     const appt = nodes.find((n) => n.type === "appointment");
     if (appt) { appt.sub = when; appt.booked = a; }
     else {
@@ -1020,7 +1020,7 @@ if (typeof document !== "undefined" && $("stage")) {
     }
     if (n.booked) {
       const a = n.booked;
-      actions.unshift(el("span", { class: "bc-call-booked" }, `📅 Booked by phone: ${a.date}${a.time ? ` ${a.time}` : ""}`
+      actions.unshift(el("span", { class: "bc-call-booked" }, `Booked by phone: ${a.date}${a.time ? ` ${a.time}` : ""}`
         + `${a.place ? ` · ${a.place}` : ""}${a.reference ? ` · Ref. ${a.reference}` : ""}`));
     } else if (n.type === "appointment" && window.bcCall) {   // "Call the Amt for me" (flag call_amt + allowlist)
       const fv = state.formValues || {};
@@ -1418,7 +1418,7 @@ if (typeof document !== "undefined" && $("stage")) {
       $("pdf-link").href = p.pdf_url;
       renderOfficialDocs("official-docs", "official-pdf-btn", p.documents); // real government PDFs, if any
       renderNextSteps("review-next-steps", p.next_steps);
-      const rp = $("review-packet");   // "📦 Download everything": all forms of all your cases + what to bring
+      const rp = $("review-packet");   // "Download everything": all forms of all your cases + what to bring
       if (rp && window.bcCases?.packetBox) rp.replaceChildren(window.bcCases.packetBox("review-packet-box"));
       const apptBtn = $("review-appt-link");
       if (apptBtn) {

@@ -183,7 +183,7 @@ async function pollJob() {
   const state = j.running ? pill("running…", "warn") : j.ok ? pill("passed", "ok") : pill("failed", "bad");
   const box = $("job-log"), stick = !box || box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
   $("job").innerHTML = `<div class="row"><b>${esc(j.kind)}</b> ${state} <span class="mut small">by ${esc(j.login)} · ${esc((j.started || "").slice(11, 19))} UTC${j.finished ? " → " + esc(j.finished.slice(11, 19)) : ""}</span></div>
-    ${j.steps.length ? `<div class="steps" style="margin-top:6px">${j.steps.map((s) => `<div>${s.ok ? "✅" : "❌"} <b>${esc(s.name)}</b> <span class="mut">${esc(s.detail)}${s.ms != null ? " · " + esc(s.ms) + " ms" : ""}</span></div>`).join("")}</div>` : ""}
+    ${j.steps.length ? `<div class="steps" style="margin-top:6px">${j.steps.map((s) => `<div>${s.ok ? "✓" : "✕"} <b>${esc(s.name)}</b> <span class="mut">${esc(s.detail)}${s.ms != null ? " · " + esc(s.ms) + " ms" : ""}</span></div>`).join("")}</div>` : ""}
     ${jobLog.length ? `<pre id="job-log">${esc(jobLog.join("\n"))}</pre>` : ""}`;
   const nb = $("job-log");
   if (nb && stick) nb.scrollTop = nb.scrollHeight;

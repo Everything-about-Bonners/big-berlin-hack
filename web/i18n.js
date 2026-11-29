@@ -2,7 +2,7 @@
 // exact matches from web/i18n/<lang>.json, re-applied to new DOM content, and sets lang/dir (RTL for Arabic).
 // The chosen language is also sent with questions so the answer comes back in it ("Auto" = the question's language).
 (function () {
-  const LANGS = [["auto", "🌐 Auto"], ["en", "English"], ["de", "Deutsch"], ["uk", "Українська"],
+  const LANGS = [["auto", "Auto"], ["en", "English"], ["de", "Deutsch"], ["uk", "Українська"],
                  ["ar", "العربية"], ["ru", "Русский"], ["tr", "Türkçe"],
                  ["es", "Español"], ["fr", "Français"]];
   const RTL = new Set(["ar"]);

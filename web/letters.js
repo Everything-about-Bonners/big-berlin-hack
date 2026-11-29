@@ -73,7 +73,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       <section data-step="pick">
         <p class="bc-text">Photograph any letter from a German office. We find the deadline, explain it in plain words and put it on your plan.</p>
         <div class="bc-letter-drop" id="letter-drop">
-          <label class="bc-pill bc-letter-cam">📷 Take a photo<input type="file" id="letter-camera" accept="image/*" capture="environment" class="sr-only"></label>
+          <label class="bc-pill bc-letter-cam">Take a photo<input type="file" id="letter-camera" accept="image/*" capture="environment" class="sr-only"></label>
           <label class="bc-ghost">Upload image or PDF<input type="file" id="letter-file" accept="image/*,application/pdf" class="sr-only"></label>
           <span class="bc-faint-text bc-letter-droptext">or drop a file here</span>
         </div>
@@ -338,7 +338,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       L.next_steps.forEach((s) => { const li = mk("li"); li.append(mk("strong", {}, s.title), mk("span", {}, s.detail ? ` ${s.detail}` : "")); ol.append(li); });
       kids.push(mk("div", { class: "bc-mono bc-label" }, "NEXT STEPS · ADDED TO YOUR PLAN"), ol);
     }
-    if (L.consult_advice) kids.push(mk("p", { class: "bc-letter-advice" }, `💬 ${L.advice_reason || "Consider free advice (Beratungsstelle) before the deadline."}`));
+    if (L.consult_advice) kids.push(mk("p", { class: "bc-letter-advice" }, `${L.advice_reason || "Consider free advice (Beratungsstelle) before the deadline."}`));
     const srcs = (r.checklist || []).find((i) => i.id === `letter-${L.id}`)?.sources || [];
     if (srcs.length) {
       const box = mk("div", { class: "source-chips" });
@@ -353,7 +353,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     }
     const sms = r.sms || {};
     const smsText = SMS_TEXT[sms.confirmation] || "";
-    if (smsText) kids.push(mk("p", { class: `bc-letter-sms${sms.confirmation === "sent" ? " ok" : ""}` }, `📱 ${smsText}`));
+    if (smsText) kids.push(mk("p", { class: `bc-letter-sms${sms.confirmation === "sent" ? " ok" : ""}` }, `${smsText}`));
     if (r.stub) kids.push(mk("p", { class: "bc-faint-text" }, "Demo mode: the letter reader runs as a stub on this server."));
     kids.push(mk("p", { class: "bc-disclaimer" }, "We never keep the photo. Check the deadline on the letter itself; BureauCat gives no legal advice."));
     card.replaceChildren(...kids);
@@ -366,7 +366,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     const intro = $("ask-form");
     if (intro && !$("snap-letter-intro")) {
       const row = mk("div", { class: "bc-letter-entry" });
-      const b = mk("button", { type: "button", class: "bc-ghost bc-letter-btn", id: "snap-letter-intro" }, "📷 Snap a letter");
+      const b = mk("button", { type: "button", class: "bc-ghost bc-letter-btn", id: "snap-letter-intro" }, "Snap a letter");
       b.addEventListener("click", open);
       const s = mk("a", { href: "#", class: "bc-link", id: "snap-letter-sample" }, "Try a sample letter");
       s.addEventListener("click", (e) => { e.preventDefault(); open(); dlg.querySelector(".bc-letter-sample")?.focus(); });
@@ -376,7 +376,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     const nav = document.querySelector(".bc-nav");
     if (nav && !$("snap-letter-btn")) {
       const b = mk("button", { type: "button", class: "bc-link bc-letter-navbtn", id: "snap-letter-btn", title: "Snap a letter", "aria-label": "Snap a letter" });
-      b.append(mk("span", { "aria-hidden": "true" }, "📷 "), mk("span", { class: "bc-letter-navtext" }, "Snap a letter"));
+      b.append(mk("span", { "aria-hidden": "true" }, ""), mk("span", { class: "bc-letter-navtext" }, "Snap a letter"));
       b.addEventListener("click", open);
       nav.insertBefore(b, $("my-cases-btn") || null);
     }

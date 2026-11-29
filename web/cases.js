@@ -322,10 +322,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       return Number(res.headers.get("x-packet-files")) || 0;
     } finally { clearTimeout(timer); }
   }
-  // "📦 Download everything" + "as one PDF" + status line, for the drawer, the review step and the case page.
+  // "Download everything" + "as one PDF" + status line, for the drawer, the review step and the case page.
   function packetBox(id, current = null) {
     const box = mk("div", { class: "bc-packet", id });
-    const btn = mk("button", { type: "button", class: "bc-pill bc-packet-btn" }, mk("span", { "aria-hidden": "true" }, "📦 "), "Download everything");
+    const btn = mk("button", { type: "button", class: "bc-pill bc-packet-btn" }, mk("span", { "aria-hidden": "true" }, ""), "Download everything");
     const pdf = mk("button", { type: "button", class: "bc-link bc-packet-pdf" }, "as one PDF");
     const note = mk("p", { class: "bc-faint-text" }, "All filled official forms of your cases, plus what to bring, in one ZIP.");
     const st = mk("p", { class: "bc-faint-text bc-packet-status", "aria-live": "polite" }); st.hidden = true;

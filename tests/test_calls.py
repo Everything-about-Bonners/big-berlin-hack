@@ -543,7 +543,7 @@ def test_path_map_shows_booked_appointment():
     appt = {"date": "2026-12-01", "time": "10:30", "place": "Rathaus Tiergarten", "reference": "B741", "bring": []}
     steps = build({**ANMELDUNG, "appointment": appt})
     node = next(s for s in steps if s["id"] == "c-appointment")
-    assert node["sub"] == "📅 2026-12-01 10:30" and node["booked"]["reference"] == "B741"
+    assert node["sub"] == "2026-12-01 10:30" and node["booked"]["reference"] == "B741"
     # no appointment step in the plan: a new appointment node before the goal
     plain = {"situation": {"service": "other", "topic": "Kita"}, "checklist": [item("apply", "Apply for a Kita place")],
              "appointment": appt}

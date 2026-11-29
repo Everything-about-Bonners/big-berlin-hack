@@ -570,7 +570,7 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 .bc-official-line { font-size: 13px; color: var(--done, #1a5e2a); }
 .bc-secure-input::placeholder { color: var(--placeholder); opacity: .45; letter-spacing: .02em; }
 
-/* Tell it once: answers from your other cases + "📦 Download everything" (path.js renderOnce, cases.js packetBox) */
+/* Tell it once: answers from your other cases + "Download everything" (path.js renderOnce, cases.js packetBox) */
 .bc-once { padding: 10px 14px; border: 1px solid var(--rule-3); border-left: 4px solid var(--done, #1a5e2a); border-radius: 10px; background: var(--surface, #fff); margin-bottom: 10px; }
 .bc-once p { margin: 0 0 4px; font-size: 14px; }
 .bc-once-ok { color: var(--done, #1a5e2a); font-weight: 700; }

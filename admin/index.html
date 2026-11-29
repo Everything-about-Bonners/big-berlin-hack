@@ -60,19 +60,19 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 </style></head>
 <body>
 <form id="login" class="card" hidden autocomplete="on">
-  <h1>🛠 BureauCat admin</h1>
+  <h1>BureauCat admin</h1>
   <p class="mut">Log in with the admin token.</p>
   <input id="login-name" name="username" placeholder="Your name (for the audit log)" maxlength="40" autocomplete="username">
   <input id="login-token" name="password" type="password" placeholder="Admin token" autocomplete="current-password" required>
   <div class="row" style="margin-top:12px"><button type="submit">Log in</button><span id="login-err" class="mut"></span></div>
 </form>
 <div id="app" hidden>
-<header><div><h1>🛠 Admin</h1><div class="mut" id="who">BureauCat control room</div></div>
+<header><div><h1>Admin</h1><div class="mut" id="who">BureauCat control room</div></div>
   <div class="row"><a class="mut" href="/" target="_blank" rel="noopener">App ↗</a><button class="ghost small" data-click="logout">Log out</button></div></header>
 <nav><a href="#overview">Overview</a><a href="#config">App config</a><a href="#casetypes">Case types</a><a href="#keys">Keys</a><a href="#ops">Ops</a><a href="#logs">Logs</a><a href="#content">Content</a><a href="#audit">Audit</a></nav>
 <main class="grid">
-  <section class="card" id="overview"><div class="shead"><h2>📊 Overview</h2><span class="mut" id="ov-time"></span></div><div id="ov">Loading…</div></section>
-  <section class="card" id="ops"><div class="shead"><h2>🚀 Ops actions</h2></div>
+  <section class="card" id="overview"><div class="shead"><h2>Overview</h2><span class="mut" id="ov-time"></span></div><div id="ov">Loading…</div></section>
+  <section class="card" id="ops"><div class="shead"><h2>Ops actions</h2></div>
     <div class="row">
       <button data-click="act" data-arg="deploy" data-confirm="Deploy origin/main now? (zero downtime, ~1–3 min)">Deploy main</button>
       <button class="ghost" data-click="act" data-arg="smoke">Run e2e smoke check</button>
@@ -81,18 +81,18 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <button class="danger" data-click="act" data-arg="rollback" data-confirm="Roll back to the previous image? Live switches to the older version until the next deploy.">Roll back</button>
     </div>
     <div id="job" class="mut" style="margin-top:10px">No action running.</div></section>
-  <section class="card" id="config"><div class="shead"><h2>⚙️ App config <span class="pill">live, no redeploy</span></h2><span class="mut" id="cfg-upd"></span></div><div id="cfg">Loading…</div></section>
-  <section class="card" id="casetypes"><div class="shead"><h2>🗂 Case types <span class="pill">live, no redeploy</span></h2><button class="ghost small" data-click="ctReload">Refresh</button></div><div id="cts">Loading…</div></section>
-  <section class="card" id="keys"><div class="shead"><h2>🔑 Keys</h2><span class="mut">values are never shown</span></div><div id="ks">Loading…</div>
+  <section class="card" id="config"><div class="shead"><h2>App config <span class="pill">live, no redeploy</span></h2><span class="mut" id="cfg-upd"></span></div><div id="cfg">Loading…</div></section>
+  <section class="card" id="casetypes"><div class="shead"><h2>Case types <span class="pill">live, no redeploy</span></h2><button class="ghost small" data-click="ctReload">Refresh</button></div><div id="cts">Loading…</div></section>
+  <section class="card" id="keys"><div class="shead"><h2>Keys</h2><span class="mut">values are never shown</span></div><div id="ks">Loading…</div>
     <div class="row" style="margin-top:10px"><input id="k-name" placeholder="KEY_NAME" style="width:170px;text-transform:uppercase" autocomplete="off">
       <input id="k-val" type="password" placeholder="value (hidden)" style="flex:1;min-width:140px" autocomplete="new-password">
       <button data-click="keySave">Save key</button></div>
     <div class="mut small" style="margin-top:6px" id="ks-note"></div></section>
-  <section class="card" id="logs"><div class="shead"><h2>📜 App logs</h2>
+  <section class="card" id="logs"><div class="shead"><h2>App logs</h2>
     <div class="row"><input id="lf" placeholder="Filter…" style="width:140px"><label class="mut"><input type="checkbox" id="lerr"> errors only</label><button class="ghost" data-click="loadLogs">Refresh</button></div></div>
     <div class="mut small" id="lmeta"></div><div class="log" id="lg">Loading…</div></section>
-  <section class="card" id="content"><div class="shead"><h2>📄 Content</h2></div><div id="ct">Loading…</div></section>
-  <section class="card" id="audit"><div class="shead"><h2>🧾 Audit log</h2><button class="ghost" data-click="loadAudit">Refresh</button></div><div id="au">Loading…</div></section>
+  <section class="card" id="content"><div class="shead"><h2>Content</h2></div><div id="ct">Loading…</div></section>
+  <section class="card" id="audit"><div class="shead"><h2>Audit log</h2><button class="ghost" data-click="loadAudit">Refresh</button></div><div id="au">Loading…</div></section>
 </main>
 </div>
 <div id="toast"></div>
