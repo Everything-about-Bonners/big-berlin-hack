@@ -270,6 +270,24 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
         "marker-end": `url(#cp-arrow-${doneEdge ? "ink" : "mut"})` }));
     }));
     svg.bcAppend(edges);
+    // Moving from abroad: divider between the steps before entering Germany and those after arrival.
+    const phase = (n) => cpItemsOf(n)[0]?.phase || null;
+    const pb = steps.filter((n) => phase(n) === "before_entry").map((n) => pos[n.id]);
+    const pa = steps.filter((n) => phase(n) === "after_entry").map((n) => pos[n.id]);
+    if (pb.length && pa.length) {
+      const g = S("g", { class: "cp-entry" });
+      if (!phone) {
+        const l = Math.max(...pb.map((p) => p.x)), r = Math.min(...pa.map((p) => p.x)), x = (l + r) / 2;
+        if (l < r) g.bcAppend(S("line", { x1: x, x2: x, y1: 14, y2: Hh - 14 }),
+          Object.assign(S("text", { x: x + 8, y: 26 }), { textContent: "You enter Germany" }));
+      } else {
+        const t = Math.max(...pb.map((p) => p.y)), b = Math.min(...pa.map((p) => p.y));
+        const y = b - Math.min(...pa.map((p) => p.r)) - 24;
+        if (t < b) g.bcAppend(S("line", { x1: 8, x2: W - 8, y1: y, y2: y }),
+          Object.assign(S("text", { x: 10, y: y - 6 }), { textContent: "You enter Germany" }));
+      }
+      svg.bcAppend(g);
+    }
 
     const nodes = S("g", { class: "cp-nodes" });
     steps.forEach((n, i) => {
@@ -445,6 +463,12 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
         titleCell, H("td", { class: "cp-when-cell" }, when),
         H("td", {}, H("span", { class: `cp-chip s-${s.st}` }, s.n.id === "end" && s.st !== "done" ? "Goal" : STATUS_TEXT[s.st])));
     });
+    // divider row where the steps after arrival in Germany start
+    const shown = m.steps.filter((s) => s.n.id !== "goal");
+    const k = shown.findIndex((s) => s.items[0]?.phase === "after_entry");
+    if (k > 0 && shown.slice(0, k).some((s) => s.items[0]?.phase === "before_entry")) {
+      rows.splice(k, 0, H("tr", { class: "cp-entry-row" }, H("td", { colspan: "4" }, H("span", {}, "You enter Germany"))));
+    }
     table.replaceChildren(head, H("tbody", {}, ...rows));
   }
 

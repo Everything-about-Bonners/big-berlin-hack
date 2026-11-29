@@ -95,7 +95,11 @@ Rules:
 - The web app opts into intake with `clarify: true`. If address registration needs a destination,
   the response has `clarification: "destination_city"`, an empty checklist and no case ID. No
   research runs for that turn. Resend the original message with `destination_city` to continue.
+  The same question is asked when the person moves to Germany from abroad and names no city. Resend with
+  `city_unknown: true` (additive) for "I don't know yet": a nationwide plan, no assumed city.
 - An item without a source is dropped.
+- `phase` (additive, default null): moving from abroad, `"before_entry"` (done before entering Germany) or
+  `"after_entry"`. Set by `app/plan_rules.py`; the map and the case page draw a "You enter Germany" divider.
 - `depends_on` (additive, default `[]`): ids of EARLIER items this step needs first; `[]` = can start right
   away. The backend drops forward, unknown and self references (`agent.link_steps`). The web map draws
   parallel branches from it; without it the map falls back to the list order.

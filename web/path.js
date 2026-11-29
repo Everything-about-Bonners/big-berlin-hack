@@ -316,6 +316,8 @@ if (typeof document !== "undefined" && $("stage")) {
     e.preventDefault();
     if (cityInput.value.trim()) ask(P.goal, cityInput.value.trim());
   });
+  // "I don't know yet": a nationwide plan instead of an assumed city
+  $("clarify-unknown")?.addEventListener("click", () => ask(P.goal, CITY_UNKNOWN));
   $("clarify-edit").addEventListener("click", () => {
     clarification.classList.add("hidden");
     cityInput.value = "";
@@ -400,6 +402,7 @@ if (typeof document !== "undefined" && $("stage")) {
     card.querySelector("button")?.focus();
   }
 
+  const CITY_UNKNOWN = "\u0000unknown-city";   // sentinel: the person has not chosen a city yet
   async function ask(goal, clarified = null, destinationCity = null) {
     if (typeof clarified === "string") {
       destinationCity = clarified;
@@ -431,7 +434,8 @@ if (typeof document !== "undefined" && $("stage")) {
     const bar = $("thinking-bar"); bar.style.transition = "none"; bar.style.width = "0";
     requestAnimationFrame(() => { bar.style.transition = "width 12s cubic-bezier(.1,.6,.3,1)"; bar.style.width = "88%"; });
     try {
-      const [r] = await Promise.all([askStreaming({ message, clarify: true, destination_city: destinationCity, language: window.bcLang ? window.bcLang() : null }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
+      const [r] = await Promise.all([askStreaming({ message, clarify: true, language: window.bcLang ? window.bcLang() : null,
+        ...(destinationCity === CITY_UNKNOWN ? { city_unknown: true } : { destination_city: destinationCity }) }), new Promise((ok) => setTimeout(ok, RM ? 0 : 900))]);
       if (r.clarification === "destination_city") {
         think.classList.add("hidden");
         backToIntro(goal);
@@ -620,6 +624,14 @@ if (typeof document !== "undefined" && $("stage")) {
       p.dataset.a = a; p.dataset.b = n.id;
       svg.bcAppend(p);
     }));
+    // Moving from abroad: a divider between the steps before entering Germany and those after arrival.
+    svg.querySelector("#entry-divider")?.remove();
+    if (P.steps.some((n) => phaseOf(n) === "before_entry") && P.steps.some((n) => phaseOf(n) === "after_entry")) {
+      const g = document.createElementNS(NS, "g"); g.id = "entry-divider";
+      const line = document.createElementNS(NS, "line");
+      const label = document.createElementNS(NS, "text"); label.textContent = "You enter Germany";
+      g.bcAppend(line, label); svg.bcAppend(g);
+    }
     graph.classList.remove("hidden");
     paint(); layout(P.o);
     if (animateIn) enter();
@@ -708,6 +720,8 @@ if (typeof document !== "undefined" && $("stage")) {
   }
 
   const status = (i) => (i < P.cur ? "done" : i === P.cur ? "cur" : "up");
+  // before_entry / after_entry (moving from abroad, app/plan_rules.py); a stack takes its first paper's phase
+  const phaseOf = (n) => (n.item || n.members?.[0]?.item)?.phase || null;
   const idx = (id) => P.steps.findIndex((n) => n.id === id);
 
   function paint() {
@@ -771,6 +785,25 @@ if (typeof document !== "undefined" && $("stage")) {
       const C = [(S[0] + E[0]) / 2 + (up * dy / len) * k, (S[1] + E[1]) / 2 - (up * dx / len) * k];
       p.setAttribute("d", `M${S[0]},${S[1]} Q${C[0]},${C[1]} ${E[0]},${E[1]}`);
     });
+    const div = svg.querySelector("#entry-divider");
+    if (div) {
+      const pb = P.steps.filter((n) => phaseOf(n) === "before_entry").map((n) => pos[n.id]);
+      const pa = P.steps.filter((n) => phaseOf(n) === "after_entry").map((n) => pos[n.id]);
+      const [line, label] = div.children;
+      const set = (el, a) => Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v));
+      if (!phone && o < 0.5) {      // steps side by side: a vertical line between the two groups of columns
+        const l = Math.max(...pb.map((p) => p.x)), r = Math.min(...pa.map((p) => p.x)), x = (l + r) / 2;
+        set(line, { x1: x, x2: x, y1: H * 0.1, y2: H * 0.9 });
+        set(label, { x: x + 8, y: H * 0.1 + 12, "text-anchor": "start" });
+        div.style.opacity = l < r ? String(1 - o * 2) : "0";
+      } else {                      // one column (phone, pane open): a horizontal line between the rows
+        const t = Math.max(...pb.map((p) => p.y)), b = Math.min(...pa.map((p) => p.y));
+        const y = b - Math.min(...pa.map((p) => p.r)) - 22;
+        set(line, { x1: 12, x2: gw - 12, y1: y, y2: y });
+        set(label, { x: 14, y: y - 6, "text-anchor": "start" });
+        div.style.opacity = t < b ? "1" : "0";
+      }
+    }
     const place = (node, id, pad, op) => {
       const p = id && pos[id];
       if (!p) { node.style.opacity = 0; return; }

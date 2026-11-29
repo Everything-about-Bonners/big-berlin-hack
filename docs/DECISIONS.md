@@ -410,3 +410,13 @@ Decided by the head. The agent phones an office in German while the user follows
   blue/green deploy waits for it (up to 60 s).
 - Measured on the VM in a live loopback (real Gradium + Gemini, synthetic clerk voice): first agent audio 1.9–2.6 s
   after the clerk stops speaking (VAD ~0.8–1.1 s, STT flush ~0.3 s, Gemini ~0.6–0.9 s, TTS ~0.2 s).
+
+## 2026-11-29 — Deterministic plan rules after the writer (core)
+Live testing (student from Chile, newborn in Bonn, job loss in Cologne, freelance web designer in Hamburg) found
+mistakes a prompt note alone did not fix reliably. `app/plan_rules.py` runs after Gemini + postcheck and before the
+answer cache: Bürgergeld → Grundsicherungsgeld (since 1 July 2026, arbeitsagentur.de), Arbeitslosengeld before the
+Jobcenter, before/after-entry phases and a "find a flat" step for moves from abroad, a "Freiberuf or Gewerbe?" step
+for freelancers, health insurance and the tax-ID letter for a newborn. Every added step cites an official page read
+on 2026-11-29 (constants `VERIFIED`); no deadline is invented. Case types got translated clarify questions (`i18n`)
+so the demo cases ask the same questions every run, and a new `unemployment` type.
+Rejected: only adding checklist notes for Gemini (the live runs ignored them often enough to matter in a demo).

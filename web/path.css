@@ -672,3 +672,8 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
   #pane-chat-widget .bc-chat-header { margin-bottom: 6px; }
   .bc-pane-foot { padding: 10px 48px; }
 }
+
+/* Moving from abroad: divider between the steps before entering Germany and after arrival (path.js layout) */
+#entry-divider { pointer-events: none; transition: opacity .3s; }
+#entry-divider line { stroke: var(--signal); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+#entry-divider text { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--warn-text); }

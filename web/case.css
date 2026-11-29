@@ -311,3 +311,11 @@ body.bc-casepage {
 #case-next-steps .source-chips { margin-top: 6px; }
 .bc-casepage .official-doc { border-radius: 10px; }
 .bc-casepage .official-source { font: 400 12px var(--mono); color: var(--done-text); }
+
+/* moving from abroad: before entry | after arrival */
+.cp-entry line { stroke: var(--signal); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.cp-entry text { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--warn-text); }
+.bc-casepage .cp-table tr.cp-entry-row td { padding: 6px 10px; border-bottom: 0; }
+.cp-entry-row span { display: flex; align-items: center; gap: 10px; font: 600 11px var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--warn-text); }
+.cp-entry-row span::before, .cp-entry-row span::after { content: ""; flex: 1; border-top: 2px dotted var(--signal); }

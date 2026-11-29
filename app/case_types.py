@@ -40,8 +40,51 @@ def _t(id_, names, description, examples, queries=(), domains=(), must=(), clari
             "quick_start": quick or {"enabled": False, "label": {}, "prompt": {}}}
 
 
-def _q(id_, question, *options):
-    return {"id": id_, "question": question, "options": list(options)}
+def _q(id_, question, *options, i18n=None):
+    """A clarify question. i18n: {lang: (question, [options])} in the same option order, so the demo cases ask the
+    same questions in every language instead of improvised ones (the answers are sent in the user's words)."""
+    q = {"id": id_, "question": question, "options": list(options)}
+    if i18n:
+        q["i18n"] = {lang: {"question": t, "options": list(o)} for lang, (t, o) in i18n.items()}
+    return q
+
+
+FREELANCE_NOTE = ("Freelancers (freie Berufe, § 18 EStG) do not register a Gewerbe; they only send the Fragebogen zur "
+                  "steuerlichen Erfassung to the Finanzamt. If the user is unsure which applies, say so and that the "
+                  "Finanzamt or Gewerbeamt decides.")
+NEWBORN_NOTES = (
+    "After a birth: register it at the Standesamt (within one week), add the child to the parents' statutory health "
+    "insurance at their Krankenkasse, and wait for the child's tax ID: the BZSt sends it by post automatically (no "
+    "application). Then Kindergeld (Familienkasse) and Elterngeld.",
+    "Kindergeld is paid back for at most 6 months, Elterngeld for at most 3 months before the month the application "
+    "arrives: apply early.",
+)
+
+
+def _newborn_questions() -> list[dict]:
+    """The same three questions for every newborn case (Kindergeld, Elterngeld), in en/de/ru/uk."""
+    return [
+        _q("insurance", "How are the parents health insured?", "Statutory (gesetzlich)", "Private",
+           "Not insured in Germany yet",
+           i18n={"de": ("Wie sind die Eltern krankenversichert?",
+                        ["Gesetzlich", "Privat", "Noch nicht in Deutschland versichert"]),
+                 "ru": ("Как застрахованы родители (медицинская страховка)?",
+                        ["Государственная (gesetzlich)", "Частная (privat)", "Пока не застрахованы в Германии"]),
+                 "uk": ("Як застраховані батьки (медичне страхування)?",
+                        ["Державне (gesetzlich)", "Приватне (privat)", "Ще не застраховані в Німеччині"])}),
+        _q("status", "What is your residence status?", "German / EU citizen", "Residence permit (non-EU)",
+           "Other / not sure",
+           i18n={"de": ("Welchen Aufenthaltsstatus haben Sie?",
+                        ["Deutsch / EU-Bürger", "Aufenthaltstitel (Nicht-EU)", "Anderes / unsicher"]),
+                 "ru": ("Какой у вас статус пребывания?",
+                        ["Гражданство Германии / ЕС", "ВНЖ (не ЕС)", "Другое / не уверен"]),
+                 "uk": ("Який у вас статус перебування?",
+                        ["Громадянство Німеччини / ЄС", "Посвідка на проживання (не ЄС)", "Інше / не впевнений"])}),
+        _q("work", "What is your work situation?", "Employed", "Self-employed", "Not working",
+           i18n={"de": ("Wie ist Ihre berufliche Situation?", ["Angestellt", "Selbstständig", "Nicht erwerbstätig"]),
+                 "ru": ("Ваша рабочая ситуация?", ["Работаю по найму", "Самозанятый", "Не работаю"]),
+                 "uk": ("Ваша робоча ситуація?", ["Працюю за наймом", "Самозайнятий", "Не працюю"])}),
+    ]
 
 
 # form_ids None = automatic: the library forms the engine picks today (city form, else Land, else federal).
@@ -68,21 +111,43 @@ DEFAULTS: list[dict] = [
         "How do I apply for the EU Blue Card?"],
        queries=["Aufenthaltstitel beantragen Ausländerbehörde {city} Unterlagen"],
        domains=["make-it-in-germany.com", "bamf.de"], must=["Ausländerbehörde|Auslandsvertretung|Botschaft|visa"],
-       clarify=[_q("citizenship", "Which citizenship do you have?", "EU / EEA / Swiss", "Another country"),
+       clarify=[_q("citizenship", "Which citizenship do you have?", "EU / EEA / Swiss", "Another country",
+                   i18n={"de": ("Welche Staatsangehörigkeit haben Sie?", ["EU / EWR / Schweiz", "Ein anderes Land"]),
+                         "ru": ("Какое у вас гражданство?", ["ЕС / ЕЭЗ / Швейцария", "Другая страна"]),
+                         "uk": ("Яке у вас громадянство?", ["ЄС / ЄЕЗ / Швейцарія", "Інша країна"])}),
                 _q("purpose", "What is the main purpose of your stay?", "Work", "Study", "Family",
-                   "Protection / refugee", "Other")]),
+                   "Protection / refugee", "Other",
+                   i18n={"de": ("Was ist der Hauptzweck Ihres Aufenthalts?",
+                                ["Arbeit", "Studium", "Familie", "Schutz / Flucht", "Anderes"]),
+                         "ru": ("Какова основная цель пребывания?",
+                                ["Работа", "Учёба", "Семья", "Защита / беженец", "Другое"]),
+                         "uk": ("Яка основна мета перебування?",
+                                ["Робота", "Навчання", "Сім'я", "Захист / біженець", "Інше"])}),
+                _q("duration", "How long do you plan to stay?", "Up to 90 days", "More than 90 days",
+                   i18n={"de": ("Wie lange möchten Sie bleiben?", ["Bis zu 90 Tage", "Länger als 90 Tage"]),
+                         "ru": ("Как долго вы планируете оставаться?", ["До 90 дней", "Более 90 дней"]),
+                         "uk": ("Як довго ви плануєте залишатися?", ["До 90 днів", "Понад 90 днів"])})],
+       notes=["Study from abroad: the first step is university admission and proof of the language level the "
+              "programme asks for (German or English). Then proof of funds (blocked account), health insurance and "
+              "the national visa at the German embassy or consulate in the home country.",
+              "Keep the order: what happens before entering Germany (admission, funds, insurance, visa) comes "
+              "first, then after arrival: find a flat, register the address within 14 days, residence permit.",
+              "When the user comes from abroad, name the German embassy or consulate for their country of "
+              "residence."]),
     _t("kindergeld", {"en": "Child benefit (Kindergeld)", "de": "Kindergeld"},
        "Child benefit (e.g. newborns, twins, kids) from the Familienkasse.",
        ["I just had a baby and want to apply for child benefit.", "How do I get Kindergeld for my twins?"],
        queries=["Kindergeld beantragen Neugeborene Geburt Familienkasse Voraussetzungen {city}"],
-       notes=["Warn that Kindergeld is paid back only for the 6 months before the application."],
+       clarify=_newborn_questions(),
+       notes=list(NEWBORN_NOTES),
        quick={"enabled": True, "label": {"en": "Kindergeld"},
               "prompt": {"en": "I just had a baby and want to apply for child benefit."}}),
     _t("elterngeld", {"en": "Parental allowance (Elterngeld)", "de": "Elterngeld"},
        "Parental allowance (Elterngeld, ElterngeldPlus) after the birth of a child, at the Elterngeldstelle.",
        ["Our daughter was born in Hamburg, can we get parental allowance?", "How do I apply for ElterngeldPlus?"],
        queries=["Elterngeld beantragen Elterngeldstelle {city} Unterlagen Frist"], domains=["familienportal.de"],
-       must=["Elterngeld"]),
+       must=["Elterngeld"], clarify=_newborn_questions(),
+       notes=list(NEWBORN_NOTES)),
     _t("wohngeld", {"en": "Housing benefit (Wohngeld)", "de": "Wohngeld"},
        "Housing benefit (e.g. rent, pension, low income).",
        ["My rent is too high for my income. Can I get housing benefit?", "Can I get Wohngeld as a pensioner?"],
@@ -90,22 +155,71 @@ DEFAULTS: list[dict] = [
        notes=["Say the user may be eligible, never name an amount."],
        quick={"enabled": True, "label": {"en": "Wohngeld"},
               "prompt": {"en": "My rent is too high for my income. Can I get housing benefit?"}}),
-    _t("buergergeld", {"en": "Citizen's income (Bürgergeld)", "de": "Bürgergeld (Jobcenter)"},
-       "Bürgergeld / Grundsicherung (basic income support) at the Jobcenter; not unemployment benefit I "
-       "(Arbeitslosengeld) after losing a job.",
-       ["How do I apply for Bürgergeld in Leipzig?", "I have no income, can the Jobcenter pay my rent?"],
-       queries=["Bürgergeld beantragen Jobcenter {city} Unterlagen"], domains=["arbeitsagentur.de"],
-       must=["Jobcenter"], registration=True),
+    _t("buergergeld", {"en": "Basic income support (Grundsicherungsgeld, formerly Bürgergeld)",
+                       "de": "Grundsicherungsgeld (früher Bürgergeld, Jobcenter)"},
+       "Grundsicherungsgeld (called Bürgergeld until 30 June 2026): basic income support at the Jobcenter; not "
+       "unemployment benefit I (Arbeitslosengeld) after losing a job.",
+       ["How do I apply for Bürgergeld in Leipzig?", "I have no income, can the Jobcenter pay my rent?",
+        "Wie beantrage ich Grundsicherungsgeld?"],
+       queries=["Grundsicherungsgeld beantragen Jobcenter {city} Unterlagen"], domains=["arbeitsagentur.de"],
+       must=["Jobcenter"], registration=True,
+       notes=["Since 1 July 2026 Bürgergeld is called Grundsicherungsgeld (arbeitsagentur.de); old forms are still "
+              "accepted. Use the new name, you may add 'formerly Bürgergeld'.",
+              "After losing a job with 12+ months of insured work in the last 30 months, Arbeitslosengeld at the "
+              "Agentur für Arbeit comes first; Grundsicherungsgeld only if there is none or too little."]),
+    _t("unemployment", {"en": "Job loss, unemployment benefit (Arbeitslosengeld)",
+                        "de": "Jobverlust, Arbeitslosengeld"},
+       "Lost a job or will lose it: register as job-seeking and as unemployed at the Agentur für Arbeit and apply "
+       "for unemployment benefit I (Arbeitslosengeld).",
+       ["I lost my job in Cologne. What do I need to do?", "Mir wurde gekündigt, was muss ich jetzt tun?",
+        "How do I apply for unemployment benefit?"],
+       queries=["arbeitsuchend melden arbeitslos melden Arbeitslosengeld beantragen Agentur für Arbeit"],
+       domains=["arbeitsagentur.de"],
+       must=["arbeitsuchend|job-seeking|jobseeker", "Arbeitslosengeld|unemployment benefit"],
+       registration=False,
+       clarify=[_q("insured_12", "Did you work with social insurance for at least 12 months in the last 30 months?",
+                   "Yes, 12 months or more", "No, less than 12 months", "Not sure",
+                   i18n={"de": ("Waren Sie in den letzten 30 Monaten mindestens 12 Monate versicherungspflichtig "
+                                "beschäftigt?", ["Ja, 12 Monate oder mehr", "Nein, weniger als 12 Monate", "Unsicher"]),
+                         "ru": ("Работали ли вы с социальным страхованием не менее 12 месяцев за последние 30 месяцев?",
+                                ["Да, 12 месяцев или больше", "Нет, меньше 12 месяцев", "Не уверен"]),
+                         "uk": ("Чи працювали ви із соціальним страхуванням щонайменше 12 місяців за останні 30 "
+                                "місяців?", ["Так, 12 місяців або більше", "Ні, менше 12 місяців", "Не впевнений"])}),
+                _q("job_end", "When does your job end?", "It has already ended", "Within the next 3 months",
+                   "Later than 3 months",
+                   i18n={"de": ("Wann endet Ihre Beschäftigung?",
+                                ["Sie ist schon beendet", "In den nächsten 3 Monaten", "Später als in 3 Monaten"]),
+                         "ru": ("Когда заканчивается ваша работа?",
+                                ["Уже закончилась", "В ближайшие 3 месяца", "Позже чем через 3 месяца"]),
+                         "uk": ("Коли закінчується ваша робота?",
+                                ["Вже закінчилася", "Протягом найближчих 3 місяців", "Пізніше ніж через 3 місяці"])})],
+       notes=["Order (arbeitsagentur.de): register as job-seeking (at the latest 3 months before the job ends, "
+              "within 3 days if you learn of it later), register as unemployed (at the latest on the first day), "
+              "apply for Arbeitslosengeld.",
+              "Grundsicherungsgeld (formerly Bürgergeld) at the Jobcenter only if there is no or too little "
+              "Arbeitslosengeld; never put it before Arbeitslosengeld."]),
     _t("tax_id_elster", {"en": "Tax ID, ELSTER, tax registration", "de": "Steuer-ID, ELSTER, steuerliche Erfassung"},
        "Tax identification number (Steuer-ID), ELSTER account, tax number and registering as a freelancer at "
        "the Finanzamt.",
        ["I lost the letter with my Steuer-ID, how do I get it again?",
         "How do I register as a freelancer with the Finanzamt?", "How do I create an ELSTER account?"],
-       queries=["Steuer-ID Steuernummer Finanzamt ELSTER {city}"], domains=["bzst.de", "elster.de"]),
+       queries=["Steuer-ID Steuernummer Finanzamt ELSTER {city}"], domains=["bzst.de", "elster.de"],
+       notes=[FREELANCE_NOTE]),
     _t("gewerbe", {"en": "Business registration (Gewerbe)", "de": "Gewerbeanmeldung"},
        "Register, change or deregister a trade or business (Gewerbeanmeldung) at the Gewerbeamt.",
        ["Wie melde ich mein Kleingewerbe in Bremen an?", "How do I register a small business in Hamburg?"],
-       queries=["Gewerbeanmeldung {city} Gewerbeamt Unterlagen Kosten"], must=["Gewerbe"], registration=False),
+       queries=["Gewerbeanmeldung {city} Gewerbeamt Unterlagen Kosten"], must=["Gewerbe"], registration=False,
+       clarify=[_q("kind", "Is your work a freelance profession (Freiberuf) or a trade (Gewerbe)?",
+                   "Freelance (Freiberuf)", "Trade (Gewerbe)", "Not sure",
+                   i18n={"de": ("Ist Ihre Tätigkeit ein freier Beruf oder ein Gewerbe?",
+                                ["Freier Beruf (Freiberuf)", "Gewerbe", "Unsicher"]),
+                         "ru": ("Ваша деятельность — свободная профессия (Freiberuf) или промысел (Gewerbe)?",
+                                ["Свободная профессия (Freiberuf)", "Промысел (Gewerbe)", "Не уверен"]),
+                         "uk": ("Ваша діяльність — вільна професія (Freiberuf) чи промисел (Gewerbe)?",
+                                ["Вільна професія (Freiberuf)", "Промисел (Gewerbe)", "Не впевнений"])})],
+       notes=[FREELANCE_NOTE,
+              "Gewerbe: register it when the activity starts; the Fragebogen zur steuerlichen Erfassung follows "
+              "within one month (§ 138 AO), via ELSTER."]),
     _t("health_insurance", {"en": "Health insurance", "de": "Krankenversicherung"},
        "Statutory or private health insurance (Krankenkasse): who must be insured, how to join.",
        ["I am self-employed, which health insurance do I need?", "How do I choose a Krankenkasse?"],
@@ -261,8 +375,23 @@ def validate_type(d, form_ids=None, domains=None) -> dict:
         if not re.match(r"^[a-z][a-z0-9_]{0,39}$", qid) or qid in seen:
             raise ValueError(p + f"clarify question {i}: id {qid!r} must be a unique snake_case word")
         seen.add(qid)
-        qs_out.append({"id": qid, "question": _text(q.get("question"), p + f"clarify question {i}", 200, True),
-                       "options": _texts(q.get("options"), p + f"clarify question {i} options", 2, 5, 60)})
+        q_out = {"id": qid, "question": _text(q.get("question"), p + f"clarify question {i}", 200, True),
+                 "options": _texts(q.get("options"), p + f"clarify question {i} options", 2, 5, 60)}
+        tr = q.get("i18n") or {}
+        if not isinstance(tr, dict):
+            raise ValueError(p + f"clarify question {i} translations: one entry per language")
+        tr_out = {}
+        for lang, v in tr.items():
+            if lang not in LANGUAGES or lang == "en" or not isinstance(v, dict):
+                raise ValueError(p + f"clarify question {i} translations: unknown language {str(lang)[:5]!r}")
+            opts = _texts(v.get("options"), p + f"clarify question {i} options ({lang})", 2, 5, 60)
+            if len(opts) != len(q_out["options"]):
+                raise ValueError(p + f"clarify question {i} options ({lang}): same number as in English")
+            tr_out[lang] = {"question": _text(v.get("question"), p + f"clarify question {i} ({lang})", 200, True),
+                            "options": opts}
+        if tr_out:
+            q_out["i18n"] = tr_out
+        qs_out.append(q_out)
     out["clarify_questions"] = qs_out
     out["checklist_notes"] = _texts(d.get("checklist_notes"), p + "checklist notes", 0, 5, 300)
     out["needs_registration"] = _tri(d.get("needs_registration", "auto"), p + "needs registration")

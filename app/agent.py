@@ -23,11 +23,13 @@ from app import (
     i18n,
     live_config,
     metrics,
+    plan_rules,
     postcheck,
     providers,
     safety,
     singleflight,
     store,
+    timeline,
 )
 from app.config import allow_stubs, require
 from app.domains import FEDERAL_DOMAINS, is_official, official_domains
@@ -40,7 +42,6 @@ from app.integrations.tavily import Page
 from app.models import AskRequest, AskResponse, ChecklistItem, FollowUpResponse, SearchTransparency, Situation, Source
 
 log = logging.getLogger(__name__)
-REGISTRATION_DAYS = 14  # BMG § 17 (1)
 ANMELDUNG_QUERY = case_types.ANMELDUNG_QUERY
 CITY_DOMAINS = {  # official city portals; other cities fall back to federal sources
     "berlin": ["service.berlin.de", "berlin.de"],
@@ -161,7 +162,7 @@ def apply_deadlines(items: list[ChecklistItem], situation: Situation, today: dat
             moved = date.fromisoformat(situation.move_in_date) if situation.move_in_date else today
         except ValueError:
             moved = today
-        deadline = moved + timedelta(days=REGISTRATION_DAYS)
+        deadline = moved + timedelta(days=timeline.REGISTRATION_DAYS)
         for item in items:
             if item.id in ("register", "landlord"):
                 item.due = deadline.isoformat()
@@ -812,7 +813,11 @@ def _ask_live(
     if req.clarify and destination:
         situation.to_city = destination
         situation.city_assumed = False
-    if (req.clarify and situation.service == "anmeldung"
+    if req.clarify and req.city_unknown and situation.city_assumed:
+        # "I don't know yet": a nationwide plan (federal sources), never an invented city
+        situation.to_city, situation.city_assumed, situation.needs_city = None, False, False
+    coming_from_abroad = origin_type(situation) != "de" and not is_leaving(situation, req.message)
+    if (req.clarify and not req.city_unknown and (situation.service == "anmeldung" or coming_from_abroad)
             and not re.search(r"abmeldung|deregister", req.message, re.I)
             and not is_leaving(situation, req.message)
             and (not situation.to_city or situation.city_assumed)):
@@ -1061,6 +1066,8 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
         summary, items = postcheck.run(summary, items, pages, situation.language)
         items = gate_registration(items, situation, reg_needed, reg_pages)
     items = prefer_sources(items, pages)
+    abroad = origin_type(situation) != "de" and not leaving
+    items = link_steps(plan_rules.apply(items, situation, goal_text, abroad, is_register_item))
     if situation.city_assumed:
         summary += "\n\n" + i18n.t("assumed_berlin", situation.language)
 
@@ -1106,8 +1113,9 @@ _clarify_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="clarify")
 def clarify_questions(message: str, language: str | None = None) -> tuple[tuple, dict | None, Situation | None]:
     """Follow-up questions before answering: (questions as (id, question, options), case type, situation).
     When some enabled case type has its own clarify questions, understand recognises the type while the generic
-    Gemini clarify runs in parallel; a recognised type with questions wins (English only: the configured questions
-    are English, other languages get the generic, localised questions). Otherwise only the generic clarify runs."""
+    Gemini clarify runs in parallel; a recognised type with questions wins in English and in every language all of
+    its questions are translated for (case type "i18n"); other languages get the generic, localised questions.
+    Otherwise only the generic clarify runs."""
     lang_name = i18n.language_name(language) if language else None
 
     def generic() -> tuple:
@@ -1124,8 +1132,14 @@ def clarify_questions(message: str, language: str | None = None) -> tuple[tuple,
         situation = None
     t = live_config.case_type(situation.case_type) if situation else None
     lang = (language or (situation.language if situation else "en") or "en").lower()[:2]
-    if t and t["clarify_questions"] and lang == "en":
-        return tuple((q["id"], q["question"], tuple(q["options"])) for q in t["clarify_questions"]), t, situation
+    qs = t["clarify_questions"] if t else []
+    if qs and (lang == "en" or all(lang in q.get("i18n", {}) for q in qs)):
+        # The type's own questions: the same every time (stable demo cases), translated where configured.
+        def loc(q):
+            tr = q.get("i18n", {}).get(lang) if lang != "en" else None
+            q = {**q, **tr} if tr else q
+            return q["id"], q["question"], tuple(q["options"])
+        return tuple(loc(q) for q in qs), t, situation
     try:
         return fut_gen.result(timeout=8.0), t, situation
     except Exception:
