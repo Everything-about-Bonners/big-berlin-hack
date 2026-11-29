@@ -1,4 +1,5 @@
 # Status
+- Sun 00:20 #534 #527: Proof: Audit recurring Aikido vulnerabilities against closed issues #480-#493
 - Sun 00:18 #525 #522: Fix 503 error handling on /api/cases/{id}/pdf
 - Sun 00:18 #518 #516: Fix URL deduplication regex
 - Sun 00:10 #521 #514: Bug: case.html and style.css still contain old markup classes missed in #503
