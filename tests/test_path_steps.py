@@ -134,6 +134,9 @@ def test_agree_continue_button_wiring_in_path_js():
     assert "setAgreedToTerms(true)" in path_js
     assert "hasAgreedToTerms()" in path_js
     assert 'const agreeStep = $("step-agree");' in path_js
+    assert 'new URLSearchParams(window.location.search).has("reset_terms")' in path_js
+    assert 'pills?.addEventListener("click"' in path_js
+    assert "setAgreedToTerms(false)" in path_js
 
 
 @pytest.mark.skipif(NODE is None, reason="node not installed")

@@ -53,7 +53,7 @@ BureauCat works from public official pages and the user's own words.
 ## Demo script (5 minutes on stage, 2-minute video)
 1. **(0:00) Problem, 30 s.** 186k people moved to Berlin last year. Each has 14 days, a German
    form and a fine of up to €1,000. Ukraine has Diia.AI. Germany has 100+ portals. BureauCat: German bureaucracy made easy.
-2. **(0:30) One sentence in.** Type *"I moved from Bonn to Berlin. How do I register?"* into the deployed app. Click the "I agree" checkbox on the agreement interstitial screen and continue.
+2. **(0:30) One sentence in.** Open the deployed app with `?reset_terms=1` in the URL (or click the "Berlin Anmeldung" preset). Type *"I moved from Bonn to Berlin. How do I register?"* into the deployed app. Click the "I agree" checkbox on the agreement interstitial screen and continue.
 3. **(0:45) Sourced checklist.** It appears with:
    - the deadline ("by 4 Dec", computed from the move-in date),
    - "ask your landlord for the Wohnungsgeberbestätigung",
