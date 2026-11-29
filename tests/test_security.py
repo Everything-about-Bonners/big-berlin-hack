@@ -62,7 +62,8 @@ def test_verify_check_validates_and_looks_up_first(client, monkeypatch):
     r = client.post("/api/verify/check", json={"request_id": "../../v1/messages", "code": "123456"})
     assert r.status_code == 422
     r = client.post("/api/verify/check", json={"request_id": "0b6a1d2e-unknown", "code": "123456"})
-    assert r.json() == {"verified": False, "token": None} and calls == []
+    body = r.json()   # additive fields (account_token, username) are None too
+    assert body["verified"] is False and not body["token"] and not body.get("account_token") and calls == []
 
 
 def test_verify_start_validates_inputs(client):

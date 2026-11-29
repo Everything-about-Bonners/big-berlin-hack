@@ -225,6 +225,9 @@ if (typeof document !== "undefined" && $("stage")) {
       sessionStorage.setItem(SAVE_KEY, JSON.stringify({ goal: P.goal, r: P.r, cur: P.cur, formValues: state.formValues,
         total: P.steps.length }));
     } catch (_) { /* private mode: the case still lives on the server */ } // per tab: no personal data left on shared laptops
+    // My cases (web/cases.js): this device's case list + goal/progress on the server (no form values there)
+    window.bcCases?.track({ caseId: P.r?.case_id, ownerToken: P.r?.owner_token, goal: P.goal, answer: P.r?.answer,
+      situation: P.r?.situation, cur: P.cur, total: P.steps.length });
   };
   const restart = (draft = "") => {
     try { sessionStorage.removeItem("bc-pane-chat"); } catch (_) {}
@@ -471,8 +474,7 @@ if (typeof document !== "undefined" && $("stage")) {
     $("goal-pill").textContent = `Goal · ${svc.goal}`;
     P.dueText = due ? ` · due ${fmtDate(due)}` : "";
     $("goalbar").classList.remove("hidden");
-    const link = `case.html?id=${encodeURIComponent(state.caseId)}`; // same tab: the unlock token is per-tab
-    $("my-case-link").href = link; $("my-case-link").classList.remove("hidden");
+    const link = `case.html?id=${encodeURIComponent(state.caseId)}`;
     $("case-page-link").href = link;
 
     $("nodes").replaceChildren(...P.steps.map((n, i) => {
@@ -1042,6 +1044,7 @@ if (typeof document !== "undefined" && $("stage")) {
       clearInterval(resendTimer);
       state.token = r.token;
       saveCaseToken(state.caseId, r.token);
+      window.bcCases?.verified(state.caseId, r); // My cases: SMS token (+ account session if one was created)
       $("verify-check").classList.add("hidden");
       setSecureStatus("Access granted.", "success");
       lockBox.classList.remove("denied");

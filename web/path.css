@@ -501,3 +501,38 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 .bc-doc { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; transition: background .3s; }
 .bc-doc .bc-text { margin-top: 4px; }
 .bc-doc.hl { background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* ---------- My cases (web/cases.js): header badge + side drawer, phone width = full screen ---------- */
+.bc-cases-btn { display: inline-flex; align-items: center; gap: 6px; }
+.bc-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--paper); font: 500 11px/18px var(--mono); text-align: center; }
+.bc-badge[hidden] { display: none; }
+.bc-cases-scrim { position: fixed; inset: 0; background: rgba(15, 14, 18, .28); z-index: 60; }
+.bc-cases { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); z-index: 61; background: var(--surface); border-left: 1px solid var(--rule); box-shadow: -12px 0 32px rgba(15, 14, 18, .12); display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 24px; overflow-y: auto; }
+.bc-cases[hidden], .bc-cases-scrim[hidden] { display: none; }
+.bc-cases-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+.bc-cases-head .bc-label { margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.bc-cases-new { align-self: flex-start; }
+.bc-cases-status { margin: 0; font-size: 13px; color: var(--muted); }
+.bc-cases-status.bc-error { color: var(--warn-text); }
+.bc-cases-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bc-case { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; background: var(--paper); display: flex; flex-direction: column; gap: 8px; }
+.bc-case.is-current { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--signal); }
+.bc-case-goal { font: 500 15px/1.35 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.bc-case-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); }
+.bc-case-meta b { color: var(--ink); font-weight: 600; }
+.bc-case-bar { height: 4px; background: var(--rule-2); border-radius: 2px; overflow: hidden; }
+.bc-case-bar div { height: 100%; width: 0; background: var(--done); }
+.bc-case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.bc-case-actions .bc-pill, .bc-case-actions .bc-ghost { padding: 7px 16px; font-size: 13px; }
+.bc-case-del { margin-left: auto; color: var(--warn-text); }
+.bc-case-confirm { border-top: 1px dashed var(--rule-3); padding-top: 10px; font-size: 13px; }
+.bc-case-confirm p { margin: 0 0 8px; }
+.bc-pill.bc-danger { background: var(--warn-text); }
+.bc-case-empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+.bc-cases-acct { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bc-cases-acct p { margin: 0; }
+.bc-cases-form { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 760px) {
+  .bc-cases { width: 100vw; border-left: 0; padding: 16px; }
+}
+.bc-cases-acct > .bc-link { align-self: flex-start; }

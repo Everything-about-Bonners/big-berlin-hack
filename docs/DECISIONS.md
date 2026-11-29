@@ -272,3 +272,19 @@ Live-config flag `direct_actions` (default on) turns it off without a deploy.
 service.berlin.de for the online Anmeldung), `wohnsitzanmeldung.gov.de` / `wohnsitzanmeldung.de` (the Federal
 Ministry of the Interior's electronic residence registration, linked from Köln/Leipzig/Stuttgart) and
 `service-bw.de` (Baden-Württemberg's state service portal) are added to the official-domain allowlist after review.
+
+## 2026-11-29 — Several cases per person ("My cases"): owner tokens + account sessions
+The header said "My case" and "Start over" destroyed the only case. Now a person keeps several cases and switches.
+Ownership without an account = an **owner token** handed to the creating browser with the answer (domain-separated
+HMAC, 180 days), kept with the case id in `localStorage` (not only the tab), so My cases works across tabs on that
+device. It is deliberately weaker than the SMS token: it lists, reopens (map, progress, form values, chat) and deletes
+an unbound case, but never unlocks secure fields or the case page, and once a phone is bound it no longer reopens or
+deletes the case. Across devices = the existing account (username + password + SMS code) now issues a stateless
+**account session**; cases are attached via `case.account` (on account creation/login at Verify, new cases while
+logged in, and the device's cases at login). With the session, `GET /cases/{id}/state` hands out an SMS-grade case
+token: the login already passed the SMS factor. Progress (`cur/total`) and the goal text are stored with the case
+(`PATCH /meta`) so lists elsewhere show "n of m done". Delete is explicit (inline confirm) and writes a tombstone
+(ReplacingMergeTree: newest row wins) without any data, phone or reminders. Known limits: sessions are not revocable
+server-side before expiry (log out = forget it on the device); listing scans `cases` by `JSONExtractString(data,
+'account')` (fine at our size; add a column if accounts grow).
+

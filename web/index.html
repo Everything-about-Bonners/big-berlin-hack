@@ -16,8 +16,8 @@
     </div>
     <nav class="bc-nav">
       <span id="modes"></span>
-      <a id="my-case-link" class="hidden" href="case.html">My case</a>
-      <button type="button" id="start-over-btn" class="bc-link">Start over</button>
+      <button type="button" id="my-cases-btn" class="bc-link bc-cases-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cases-drawer">My cases <span class="bc-badge" id="my-cases-count" hidden>0</span></button>
+      <button type="button" id="start-over-btn" class="bc-link"><span aria-hidden="true">＋ </span>New case</button>
     </nav>
   </header>
 
@@ -247,6 +247,7 @@
   </main>
   <script src="config.js"></script>
   <script src="i18n.js"></script>
+  <script src="cases.js"></script>
   <script src="voice.js"></script>
   <script src="app.js"></script>
   <script src="path.js"></script>

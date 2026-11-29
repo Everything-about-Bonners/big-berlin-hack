@@ -26,7 +26,8 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Direct actions | `app/actions.py` | lane:core | `GET /api/actions`: per city + service, Tavily search + Extract → Gemini → code verifies every URL/phone/address against the official page; cached 24 h |
 | Reminder worker | `app/reminders.py` (new) | lane:core | Background loop: due reminders → Vonage SMS |
 | Form library | `app/forms/` (`library/`, `schemas/`, `filler.py`, `preview.py`) | lane:core | real official city PDFs, filled from one canonical schema per service (see "Form library") |
-| Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify |
+| Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify; owner token (creating browser) and account session (password + SMS) for My cases |
+| My cases (several cases per person) | `app/cases.py`, `web/cases.js` | lane:core (API) + lane:experience (UI) | Account and device case lists, restore, delete; see "My cases" contracts |
 | Frontend | `web/` (`index.html` + `path.js`/`path.css` = main page; `app.js` shared helpers + case page; `style.css` case page) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
 | Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
@@ -247,6 +248,41 @@ Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-libr
 { "answer": "Yes, but you must register the dog separately.",
   "new_checklist_items": [ { "id": "dog", "title": "Register your dog", ... } ] }
 ```
+
+### My cases: several cases per person (additive, `app/cases.py`, UI `web/cases.js`)
+A person can have several cases (Anmeldung + Kindergeld + Wohngeld …) and switch between them. Proof of ownership,
+one of: the case's **SMS token** (after Verify); the **owner token** the creating browser gets with the answer
+(`POST /api/ask` / `/ask/stream` result field `owner_token`, signed `owner:<case>.<exp>`, 180 days, never accepted
+where an SMS token is required); an **account session** `acct.<exp>.<hmac>.<username>` (30 days, after password + SMS
+code) for cases attached to that account (`case.account`). No endpoint lists a case without one of these proofs.
+Account sessions go in `X-Account-Session` (or `Authorization` on `/api/me/*`).
+- `POST /api/account/login` `{username, password}` → SMS code to the account's phone: `{request_id, mode, phone_hint}`;
+  401 wrong user/password (same message); 503 if Vonage fell back to the stub (never a stub second factor).
+- `POST /api/account/verify` `{request_id, code}` → `{verified, username, account_token}`. Unknown or used request ids
+  return `{verified:false}` without calling Vonage.
+- `POST /api/verify/check` (additive): when the check creates an account or logs in to an existing one (username +
+  password given at `/verify/start`), the case is attached to it and the response also has `account_token`, `username`.
+- `GET /api/me/cases` (account session) → `{username, cases: [CaseSummary]}`, newest first. `CaseSummary` =
+  `{case_id, goal, service, city, created_at, updated_at, progress: {done, total, label: "n of m done"}, phone_bound, account}`.
+- `POST /api/me/cases` `{case_id, token}` (account session + the case's owner/SMS token) attaches a case; 403 without
+  a valid case token, 409 if it belongs to another account. Used for new cases while logged in and, at login, for
+  the cases this device already has.
+- `POST /api/cases/lookup` `{cases: [{case_id, token}]}` (max 50) → `{cases: [CaseSummary]}` for the cases whose token
+  is valid (the device list without an account; invalid, deleted, unknown ones are left out).
+- `GET /api/cases/{id}/state` → `{case_id, situation, checklist, form_id, answer, goal, form, history, summary, cur, mode,
+  token?}`: everything to reopen the map. Owner token: OK unless a phone is bound (then 401, like `/form`). SMS token or
+  the owning account: also `token`, a fresh SMS-grade case token, so `/form`, `/pdf`, `/secure-fields`, `/history`
+  and the case page work on a new device (the account login already passed the SMS factor).
+- `PATCH /api/cases/{id}/meta` `{goal?, answer?, cur?, total?}` (any proof) → `CaseSummary`. The map progress and goal
+  text, so lists on other devices show them. Form values are not sent here.
+- `DELETE /api/cases/{id}` (owner token if no phone is bound, else SMS token or owning account) → `{ok}`. The case is
+  replaced by a tombstone `{case_id, deleted: true}`: no data, no phone, no reminders; every case endpoint then 404s.
+- UI: header "My cases" (count badge) opens a drawer (goal, city, "n/m steps done", last update; Open, Case page,
+  Delete with an inline confirm); "＋ New case" (was "Start over") starts a fresh goal and keeps the others. The device
+  list lives in `localStorage["bureaucat:cases"]` (ids, owner/SMS tokens, goal, city, progress; never form values),
+  the account session in `localStorage["bureaucat:account"]`. Opening a case writes its state into the tab's saved
+  case (`sessionStorage["bureaucat:case"]`) and reloads; unsent form edits of the case you leave stay in this tab.
+  `/?case=<id>` opens a case, `/?cases=1` opens the drawer; `case.html?id=` works for any of your cases.
 
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`

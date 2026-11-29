@@ -374,9 +374,14 @@ if ($("case-app")) {
   protectPdfLink("case-pdf-link");
   protectDownloadBtn("case-official-pdf-btn");
 
-  const savedToken = loadCaseToken(state.caseId);
-  if (savedToken && state.caseId) {
+  // Any of your cases (by id): this tab's token, the token in My cases (web/cases.js), or one from your account.
+  const savedToken = loadCaseToken(state.caseId) || window.bcCases?.smsTokenFor(state.caseId);
+  if (savedToken && state.caseId) unlockWith(savedToken);
+  else if (state.caseId && window.bcCases) window.bcCases.caseToken(state.caseId).then((t) => { if (t) unlockWith(t); });
+
+  function unlockWith(savedToken) {
     state.token = savedToken;
+    saveCaseToken(state.caseId, savedToken);
     setCaseSecureStatus("Unlocked.", "success");
     show("case-content");
     $("case-lock").classList.add("hidden");
@@ -472,6 +477,7 @@ if ($("case-app")) {
       }
       state.token = r.token;
       saveCaseToken(state.caseId, r.token);
+      window.bcCases?.verified(state.caseId, r);
       $("case-lock").classList.remove("denied");
       $("case-lock").classList.add("granted");
       setTimeout(async () => {
@@ -560,12 +566,12 @@ if ($("case-app")) {
     const c = await api(`/api/cases/${state.caseId}`);
     const sit = c.situation;
     $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
-    // Step progress from the path map lives in this browser only (path.js); the API has no field for it yet.
+    // Step progress from the path map: this tab's saved case, else My cases (stored with the case on the server).
     try {
       const saved = JSON.parse(sessionStorage.getItem("bureaucat:case") || "null");
-      if (saved?.r?.case_id === state.caseId && saved.total) {
-        $("case-situation").textContent += ` · Path: ${Math.min(saved.cur, saved.total)} of ${saved.total} steps done.`;
-      }
+      const mine = window.bcCases?.progressOf(state.caseId);
+      const p = saved?.r?.case_id === state.caseId && saved.total ? saved : mine?.total ? mine : null;
+      if (p) $("case-situation").textContent += ` · Path: ${Math.min(p.cur, p.total)} of ${p.total} steps done.`;
     } catch (_) { /* no saved progress */ }
     
     $("case-checklist").classList.add("journey-graph");
