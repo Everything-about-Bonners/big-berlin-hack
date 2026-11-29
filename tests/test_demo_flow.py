@@ -11,6 +11,13 @@ from app.models import AskRequest
 DEMO = json.loads((Path(__file__).parent.parent / "fixtures" / "demo_case.json").read_text())
 
 
+def test_pdf_preview_allowed_by_content_security_policy(client):
+    policy = client.get("/").headers["content-security-policy"]
+    directives = dict(part.strip().split(" ", 1) for part in policy.split(";") if part.strip())
+    assert set(directives["frame-src"].split()) == {"'self'", "blob:"}
+    assert "blob:" not in directives["script-src"]
+
+
 def test_health_reports_modes(client, monkeypatch):
     from app.integrations import gemini
 
