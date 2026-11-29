@@ -1,4 +1,5 @@
 # Status
+- Sun 04:37 #592 #591: Update demo script for review pane summary counts
 - Sun 04:26 #586 #585: Demo script fails: agreement interstitial is skipped if previously accepted
 - Sun 04:22 #590 #589: Bug: Graph nodes are clipped on the left edge on mobile screens
 - Sun 04:16 #587 QA fix: Fix overlapping nodes on mobile
