@@ -1,0 +1,15 @@
+{
+ "form_id": "fuehrerschein-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "fuehrerschein",
+ "title_de": "Umschreibung einer ausländischen Fahrerlaubnis (Bundesportal: Ihre zuständige Stelle)",
+ "title_en": "Exchange a foreign driving licence: find your local office (federal portal)",
+ "source_url": "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99108047050002",
+ "source_verified": true,
+ "source_note": "federal service directory entry (Leistung 99108047050002); shows the office and form of your place of residence. Fallback for cities without their own entry; checked 2026-11-29",
+ "stand": "Bundesportal, geprüft am 29.11.2026",
+ "retrieved": "2026-11-29",
+ "kind": "link"
+}

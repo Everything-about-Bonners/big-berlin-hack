@@ -1,0 +1,1201 @@
+{
+ "file": "form.pdf",
+ "pages": 3,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "Formular1[0].Seite-1[0].Kopfzeile[0].#area[2].Name_Vorname_KGB[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    796.5,
+    260.8,
+    810.5
+   ],
+   "tooltip": "Familienname und Vorname der kindergeldbeziehenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname und Vorname der kindergeldbeziehenden Person"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Kopfzeile[0].#area[2].KG-Nr[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    768.0,
+    260.8,
+    781.9
+   ],
+   "tooltip": "Kindergeldnummer. Diese besteht aus drei Ziffern, dann die Buchstaben F und K, dann noch einmal sechs Ziffern.",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "Kindergeld-Nr."
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Name-KGB[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    537.3,
+    504.6,
+    551.5
+   ],
+   "tooltip": "Familienname und Vorname der antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname | 1.  | Angaben zu meiner Person"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Geburtsdatum-KGB[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    510.2,
+    537.3,
+    561.3,
+    551.5
+   ],
+   "tooltip": "Geburtsdatum der antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | 1 | "
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].abweichenderGeburtsname[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    509.0,
+    394.0,
+    523.6
+   ],
+   "tooltip": "Gegebenenfalls abweichender Geburtsname der antragstellenden Person und beziehungsweise oder Familienname aus früherer Ehe beziehungsweise Lebenspartnerschaft.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ggf. abweichender Geburtsname und/oder Familienname aus früherer Ehe/Lebenspartnerschaft"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Titel-KGB[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    399.5,
+    509.0,
+    561.3,
+    523.2
+   ],
+   "tooltip": "Titel der antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Titel"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Anschrift[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    480.6,
+    561.3,
+    494.2
+   ],
+   "tooltip": "Anschrift bestehend aus Straße, Platz, Hausnummer, Postleitzahl, Wohnort.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift (Straße/Platz, Hausnummer, Postleitzahl, Wohnort)"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Geschlecht[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    452.3,
+    144.6,
+    466.5
+   ],
+   "tooltip": "Geschlecht der antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Telefonnr[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    399.5,
+    452.3,
+    561.3,
+    466.5
+   ],
+   "tooltip": "Telefonnummer der antragstellenden Person für Rückfragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefonnummer für Rückfragen tagsüber"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Staatsangeh-KGB[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    150.2,
+    452.3,
+    394.0,
+    465.9
+   ],
+   "tooltip": "Staatsangehörigkeit der antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].ledig[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    150.2,
+    435.9,
+    160.2,
+    445.9
+   ],
+   "tooltip": "Ankreuzen, wenn Sie ledig sind.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Staatsangehörigkeit"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].verheiratet[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    150.2,
+    418.9,
+    160.2,
+    428.9
+   ],
+   "tooltip": "Ankreuzen, wenn Sie verheiratet sind.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Familienstand"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].getrennt-lebend[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    391.2,
+    418.9,
+    401.2,
+    428.9
+   ],
+   "tooltip": "Ankreuzen, wenn Sie derzeit getrennt leben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "verheiratet/verpartnert"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].Fam-stand-seit[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    510.2,
+    401.3,
+    561.3,
+    415.4
+   ],
+   "tooltip": "Der angekreuzte Familienstand ist gültig seit, bitte Datum eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "verwitwet | seit"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].geschieden[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    150.2,
+    401.9,
+    160.2,
+    411.9
+   ],
+   "tooltip": "Ankreuzen, wenn Sie geschieden sind.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-1[0].verwitwet[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    391.2,
+    401.9,
+    401.2,
+    411.9
+   ],
+   "tooltip": "Ankreuzen, wenn Sie verwitwet sind.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "geschieden/Partnerschaft aufgehoben"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-2[0].Name-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    338.9,
+    385.5,
+    353.1
+   ],
+   "tooltip": "Familienname und Vorname des Partners beziehungsweise der Partnerin, die im Haushalt lebt oder der Partnerin, die im Haushalt lebt. Gegebenenfalls abweichender Geburtsname.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, ggf. abweichender Geburtsname, Vorname | 2.  | Angaben zu meinem/meiner im Haushalt lebenden Partner(in)"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-2[0].Geburtsdatum-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    510.2,
+    338.9,
+    561.3,
+    353.1
+   ],
+   "tooltip": "Geburtsdatum des im Haushalt lebenden Partners oder der Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | 2 | "
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-2[0].Staatsangeh-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    391.2,
+    338.9,
+    504.6,
+    352.6
+   ],
+   "tooltip": "Staatsangehörigkeit des im Haushalt lebenden Partners oder der Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit | Angaben zu meinem/meiner im Haushalt lebenden Partner(in)"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-3[0].IBAN[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    282.2,
+    524.4,
+    295.9
+   ],
+   "tooltip": "IBAN Nummer zur Kontoverbindung",
+   "max_len": 34,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN | 3.  | Angaben zu meiner Kontoverbindung"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-3[0].BIC[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    253.9,
+    201.3,
+    267.5
+   ],
+   "tooltip": "BIC Nummer zur Kontoverbindung.",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "BIC"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-3[0].Kontoinhaber[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    206.9,
+    253.9,
+    561.3,
+    267.2
+   ],
+   "tooltip": "Name des Kontoinhabers, der Kontoinhaberin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Kontoinhaber(in) | BIC"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    163.2,
+    470.6,
+    177.3
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4202 rebmetpeS dnatS - 42.20 - 1 ZiK | Familienname, Vorname"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile1[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    163.2,
+    561.3,
+    177.3
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    143.3,
+    470.6,
+    157.5
+   ],
+   "tooltip": "Zelle1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile2[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    143.3,
+    561.3,
+    157.5
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    123.5,
+    470.6,
+    137.6
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile3[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    123.5,
+    561.3,
+    137.6
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile4[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    103.6,
+    470.6,
+    117.8
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile4[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    103.6,
+    561.3,
+    117.8
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile5[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    83.8,
+    470.6,
+    98.0
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile5[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    83.8,
+    561.3,
+    98.0
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile6[0].Zelle1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    51.0,
+    63.9,
+    470.6,
+    78.1
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile6[0].Zelle2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    476.2,
+    63.9,
+    561.3,
+    78.1
+   ],
+   "tooltip": "Geburtsdatum des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    739.8,
+    187.1,
+    751.2
+   ],
+   "tooltip": "Vorname des Kindes, das sich nicht ständig in meinem Haushalt aufhält.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname "
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile1[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    739.8,
+    555.6,
+    751.2
+   ],
+   "tooltip": "Grund und Dauer der Abwesenheit des Kindes.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Grund und Dauer der Abwesenheit"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    722.8,
+    187.1,
+    734.2
+   ],
+   "tooltip": "Vorname des Kindes, das sich nicht ständig in meinem Haushalt aufhält.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile2[0].Zelle1[1]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    722.8,
+    555.6,
+    734.2
+   ],
+   "tooltip": "Name und Vorname des Kinder, für das Kinderzuschlag beantragt wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    705.8,
+    187.1,
+    717.2
+   ],
+   "tooltip": "Vorname des Kindes, das sich nicht ständig in meinem Haushalt aufhält.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-5[0].Kindertabelle-P-5[0].Zeile3[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    705.8,
+    555.6,
+    717.2
+   ],
+   "tooltip": "Grund und Dauer der Abwesenheit des Kindes.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    583.9,
+    272.1,
+    595.3
+   ],
+   "tooltip": "Name und Vorname des Kindes, das sich zeitweise in meinem Haushalt aufhält für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile1[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    583.9,
+    343.0,
+    595.3
+   ],
+   "tooltip": "Geburtsdatum des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile1[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    583.9,
+    555.6,
+    595.3
+   ],
+   "tooltip": "Grund und Dauer der Abwesenheit des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Grund und Dauer der Anwesenheit"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    566.9,
+    272.1,
+    578.3
+   ],
+   "tooltip": "Name und Vorname des Kindes, das sich zeitweise in meinem Haushalt aufhält für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile2[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    566.9,
+    343.0,
+    578.3
+   ],
+   "tooltip": "Geburtsdatum des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile2[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    566.9,
+    555.6,
+    578.3
+   ],
+   "tooltip": "Grund und Dauer der Abwesenheit des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    549.9,
+    272.1,
+    561.3
+   ],
+   "tooltip": "Name und Vorname des Kindes, das sich zeitweise in meinem Haushalt aufhält für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile3[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    549.9,
+    343.0,
+    561.3
+   ],
+   "tooltip": "Geburtsdatum des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-6[0].Kindertabelle-P-6[0].Zeile3[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    549.9,
+    555.6,
+    561.3
+   ],
+   "tooltip": "Grund und Dauer der Abwesenheit des Kindes, das sich zeitweise in meinem Haushalt aufhält, für das kein Kindergeld bezogen wird.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    445.0,
+    272.1,
+    456.4
+   ],
+   "tooltip": "Name und Vorname der Person, die neben mir, meinem Partner und den Kindern noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile1[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    445.0,
+    343.0,
+    456.4
+   ],
+   "tooltip": "Geburtsdatum der Person, die noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile1[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    445.0,
+    449.3,
+    456.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zu mir.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zu mir | Verwandtschaftsverhältnis "
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile1[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    455.0,
+    445.0,
+    555.6,
+    456.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zum Partner, zur Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zum/zur Partner(in) | Verwandtschaftsverhältnis "
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    428.0,
+    272.1,
+    439.4
+   ],
+   "tooltip": "Name und Vorname der Person, die neben mir, meinem Partner und den Kindern noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile2[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    428.0,
+    343.0,
+    439.4
+   ],
+   "tooltip": "Geburtsdatum der Person, die noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile2[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    428.0,
+    449.3,
+    439.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zu mir.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zu mir"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile2[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    455.0,
+    428.0,
+    555.6,
+    439.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zum Partner, zur Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zum/zur Partner(in)"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    411.0,
+    272.1,
+    422.4
+   ],
+   "tooltip": "Name und Vorname der Person, die neben mir, meinem Partner und den Kindern noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile3[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    411.0,
+    343.0,
+    422.4
+   ],
+   "tooltip": "Geburtsdatum der Person, die noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile3[0].#field[2]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    411.0,
+    449.3,
+    422.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zu mir.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile3[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    455.0,
+    411.0,
+    555.6,
+    422.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zum Partner, zur Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile4[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    394.0,
+    272.1,
+    405.4
+   ],
+   "tooltip": "Name und Vorname der Person, die neben mir, meinem Partner und den Kindern noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile4[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    394.0,
+    343.0,
+    405.4
+   ],
+   "tooltip": "Geburtsdatum der Person, die noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile4[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    394.0,
+    449.3,
+    405.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zu mir.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile4[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    455.0,
+    394.0,
+    555.6,
+    405.4
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zum Partner, zur Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile5[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    45.4,
+    377.0,
+    272.1,
+    388.3
+   ],
+   "tooltip": "Name und Vorname der Person, die neben mir, meinem Partner und den Kindern noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile5[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    277.8,
+    377.0,
+    343.0,
+    388.3
+   ],
+   "tooltip": "Geburtsdatum der Person, die noch im Haushalt wohnt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile5[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.7,
+    377.0,
+    449.3,
+    388.3
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zu mir.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Frage-7[0].Tabelle-P-7[0].Zeile5[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    455.0,
+    377.0,
+    555.6,
+    388.3
+   ],
+   "tooltip": "Verwandtschaftsverhältnis zum Partner, zur Partnerin.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].#area[3].Datum\\.Antrag\\.0[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    82.2,
+    224.1,
+    187.4,
+    238.2
+   ],
+   "tooltip": "Datum der Antragstellung.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | erforderlichen Daten bin ich einverstanden. | www.kinderzuschlag.de) habe ich zur Kenntnis genommen. Mit der Erhebung, Verarbeitung und Nutzung der für die Kinderzuschlagszahlung "
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].#area[3].KG-Nr-zweiter-Antragsteller[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    46.1,
+    80.9,
+    274.5,
+    92.6
+   ],
+   "tooltip": "Kindergeldnummer der zweiten antragstellenden Person.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Kindergeldnummer der zweiten antragstellenden Person | Dies kann ich jederzeit für die Zukunft widerrufen."
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Actionbuttons[0].Alle_Eingaben_löschen[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    148.7,
+    39.6,
+    256.2,
+    60.9
+   ],
+   "tooltip": "Schaltfläche: Alle Eingaben löschen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Actionbuttons[0].Drucken[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    267.4,
+    39.6,
+    352.5,
+    60.9
+   ],
+   "tooltip": "Schaltfläche: Formular drucken.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der zweiten antragstellenden Person bzw. gesetzliche Vertretung"
+  },
+  {
+   "name": "Formular1[0].Seite-2[0].Actionbuttons[0].Speichern[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    363.7,
+    39.6,
+    448.8,
+    60.9
+   ],
+   "tooltip": "Schaltfläche: Formular speichern.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der zweiten antragstellenden Person bzw. gesetzliche Vertretung"
+  }
+ ]
+}

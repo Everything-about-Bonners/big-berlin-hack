@@ -81,9 +81,14 @@ def canonical_data(values: dict[str, str], secure: dict[str, str] | None = None,
     for n in range(1, vocabulary().get("child_max", 0) + 1):
         c = {k: flat.get(f"child_{n}_{k}", "") for k in vocabulary()["child_keys"]}
         if c["first_name"] or c["birth_date"]:
+            c["surname"] = c["family_name"] or flat.get("family_name", "")   # usually the parent's name
             children.append(c)
     extra = {"children": children, "children_count": str(len(children)) if children else ""}
     extra["household"] = _household(flat, children)
+    variant = flat.get("elterngeld_variant", "")
+    if variant in ("Basiselterngeld", "ElterngeldPlus"):     # month of the child's life -> variant (Elterngeld)
+        extra["eg_months"] = {str(m): variant for m in _months(flat.get("elterngeld_months", ""))}
+        extra["p2_eg_months"] = {str(m): variant for m in _months(flat.get("p2_elterngeld_months", ""))}
     extra["household_count"] = str(len(extra["household"]) + 1)
     if child is not None and child < len(children):
         extra.update(child=children[child], child_no=str(child + 1))
@@ -94,6 +99,15 @@ def canonical_data(values: dict[str, str], secure: dict[str, str] | None = None,
             continue        # optional persons only count when they have a name
         persons.append(p)
     return {**flat, **extra, "persons": persons}
+
+
+def _months(text: str) -> list[int]:
+    """'1-12' / '1, 2, 13-14' / '1 bis 12' -> [1, ..., 12]; months of the child's life (1..32)."""
+    out: list[int] = []
+    for a, b in re.findall(r"(\d{1,2})\s*(?:(?:-|–|bis|to)\s*(\d{1,2}))?", text or ""):
+        lo, hi = int(a), int(b or a)
+        out += [m for m in range(lo, hi + 1) if 1 <= m <= 32 and m not in out]
+    return out
 
 
 def _household(flat: dict, children: list[dict]) -> list[dict]:
@@ -176,6 +190,10 @@ TRANSFORMS = {
     "digits": lambda v: re.sub(r"\D", "", v),
     "nospace": lambda v: re.sub(r"\s", "", v).upper(),
     "street_only": lambda v: _split_street(v)[0],
+    "dmy": _date_part("%d%m%Y"),                         # comb date boxes without dots (BAföG)
+    "marital_num": lambda v: {"single": "1", "married": "2", "civil partnership": "2", "widowed": "4",
+                              "divorced": "5"}.get(v, ""),     # BAföG Formblatt 1 codes
+    "sex_num": lambda v: {"female": "1", "male": "2", "diverse": "3", "not specified": "4"}.get(v, ""),
     "house_no": lambda v: _split_street(v)[1],
     "employment_de": lambda v: _EMPLOYMENT_DE.get(v, v),
     "income_de": lambda v: _INCOME_DE.get(v, ""),
@@ -231,6 +249,9 @@ def condition(when: dict | None, data: dict) -> bool:
         value = lookup(data, key)
         if allowed == "*" or allowed == ["*"]:
             if not value:
+                return False
+        elif isinstance(allowed, dict):            # {"not": [...]}: any non-empty value except these
+            if not value or value in allowed.get("not", []):
                 return False
         elif value not in allowed:
             return False
@@ -523,9 +544,14 @@ def mapped_keys(form_id: str) -> set[str]:
             if parts[0] == "persons" and len(parts) == 3:
                 idx = int(parts[1])
                 keys.add((prefixes[idx] if idx < len(prefixes) else f"p{idx + 1}_") + parts[2])
+            elif parts[0] == "children" and len(parts) == 3:
+                keys.add(f"child_{int(parts[1]) + 1}_{'family_name' if parts[2] == 'surname' else parts[2]}")
             elif parts[0] == "child" and len(parts) == 2:
                 keys.add(f"child_1_{parts[1]}")       # per-child document: same rule for every child
             elif parts[0] in ("children_count", "child_no", "household", "household_count"):
+                continue                              # computed in canonical_data
+            elif parts[0] in ("eg_months", "p2_eg_months"):
+                keys.add("elterngeld_months" if parts[0] == "eg_months" else "p2_elterngeld_months")
                 continue                              # computed in canonical_data
             else:
                 keys.add(ref)

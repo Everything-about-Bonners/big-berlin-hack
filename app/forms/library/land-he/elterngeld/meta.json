@@ -1,0 +1,19 @@
+{
+ "form_id": "elterngeld-he",
+ "city": "Hessen",
+ "city_key": "land-he",
+ "scope": "land",
+ "land": "Hessen",
+ "land_key": "he",
+ "service": "elterngeld",
+ "title_de": "Elterngeld-Onlineantrag Hessen (RP Gießen)",
+ "title_en": "",
+ "source_url": "https://elterngeld.hessen.de/elterngeld-onlineantrag/default.aspx",
+ "source_page": "https://rp-giessen.hessen.de/sites/rp-giessen.hessen.de/files/2025-12/elterngeldantrag_fuer_geburten_ab_01.04.2025.pdf",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Antrag, geprüft am 29.11.2026",
+ "stand_note": "Fußzeile (u.a. letzte Seite Arbeitgeberbescheinigung)",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

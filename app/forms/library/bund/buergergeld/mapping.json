@@ -1,0 +1,143 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "txtfPersonVorname",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "txtfPersonNachname",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "datePersonGebDatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "txtfPersonGebName",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "txtfPersonGebOrt",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "txtfPersonStaat",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "chbxMaennlich",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxWeiblich",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxDivers",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxKeineAngabe",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "txtfPersonStr",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "txtfPersonHausNr",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "txtfPersonPlz",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "txtfPersonOrt",
+   "value": "{city}"
+  },
+  {
+   "pdf": "txtfPersonTel",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "txtfKontoIBAN",
+   "value": "{iban}",
+   "secure": true,
+   "label": "Hauptantrag Bürgergeld: IBAN"
+  },
+  {
+   "pdf": "txtfRVNr",
+   "value": "{social_security_number}",
+   "secure": true,
+   "label": "Hauptantrag Bürgergeld: social_security_number"
+  },
+  {
+   "pdf": "numfStIDNr",
+   "value": "{tax_id}",
+   "secure": true,
+   "label": "Hauptantrag Bürgergeld: Steuer-ID"
+  },
+  {
+   "pdf": "chbxFamStandLedig",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxFamStandVerheiratet",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxFamStandVerwitwet",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxFamStandEingetragen",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "chbxFamStandGeschieden",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "txtfKV",
+   "value": "{health_insurance}"
+  }
+ ]
+}

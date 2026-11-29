@@ -1,0 +1,23 @@
+{
+ "form_id": "wohngeld-ni",
+ "city": "Niedersachsen",
+ "city_key": "land-ni",
+ "scope": "land",
+ "land": "Niedersachsen",
+ "land_key": "ni",
+ "service": "wohngeld",
+ "title_de": "Wohngeldantrag für den Mietzuschuss",
+ "title_en": "Housing benefit application for tenants (Wohngeld)",
+ "source_url": "https://www.bus.formularservice.niedersachsen.de/cpa/cfs/eject/pdf?MANDANTID=4&FORMID=3692&INFODIENSTE_OE_ID=347453745",
+ "source_page": "https://www.mw.niedersachsen.de/startseite/themen/bauen_wohnen/wohngeld/wohngeld-217036.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "PDF vom 29.11.2026",
+ "stand_note": "No Stand printed; pages numbered \"Blatt x von 11\" after an intro page (12 pages). PDF is generated on the fly by the Land formular service (FormLAB), so ModDate = download time and the sha256 changes per download. no version printed on the form; stand = the PDF modification date",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below); the Land form server generates the PDF per request, so a fresh download differs byte-wise",
+ "sha256": "347e7e26f8cff3bf227ef163c2af8db5f54c2a1269dcac99617e5e096f347466",
+ "pages": 12,
+ "encrypted": true,
+ "fill": "widgets"
+}

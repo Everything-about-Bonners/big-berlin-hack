@@ -1,9 +1,33 @@
 {
-  "_note": "Demo case for Wohngeld (lane:proof owns this file).",
+  "_note": "Demo case for Wohngeld (lane:proof owns this file). Fields use the canonical wohngeld schema; the IBAN goes only through the secure step.",
   "message": "My rent is too high in Berlin, how can I get Wohngeld?",
   "move_in_date": null,
   "fields": {
     "family_name": "Koval",
-    "bank_details": "DE12345678901234567890"
+    "first_names": "Olena",
+    "birth_date": "1988-03-14",
+    "birth_place": "Kyiv, Ukraine",
+    "sex": "female",
+    "citizenship": "ukrainisch",
+    "marital_status": "single",
+    "street": "Karl-Marx-Straße 101",
+    "postcode": "12043",
+    "city": "Berlin",
+    "household_size": "2",
+    "child_1_first_name": "Mila",
+    "child_1_birth_date": "2019-06-02",
+    "child_1_sex": "female",
+    "employment_status": "employed",
+    "income_monthly": "1650",
+    "living_space": "54",
+    "rooms": "2",
+    "rent_cold": "520",
+    "rent_service_charges": "140",
+    "heating_costs": "75",
+    "rent_total": "735",
+    "tenancy_start": "2023-04-01",
+    "landlord_name": "Stadt und Land Wohnbauten-Gesellschaft mbH",
+    "account_holder": "me (applicant)",
+    "bank_name": "Berliner Sparkasse"
   }
 }

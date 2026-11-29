@@ -1,0 +1,121 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Tag des Auszugs",
+   "value": "{move_out_date|date}"
+  },
+  {
+   "pdf": "Postleitzahl Gemeinde Kreis Land (falls Ausland: Staat) künftige Wohnung",
+   "value": "{new_postcode} {new_city} {new_country}"
+  },
+  {
+   "pdf": "Postleitzahl Gemeinde Ortsteil bisherige Wohnung",
+   "value": "{prev_postcode} {prev_city}"
+  },
+  {
+   "pdf": "Straße Hausnummer Zusätze künftige Wohnung",
+   "value": "{new_street} {new_house_no}"
+  },
+  {
+   "pdf": "Straße Hausnummer Zusätze bisherige Wohnung",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "bisherige Wohnung war alleinige Wohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "bisherige Wohnung war Hauptwohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "bisherige Wohnung war Nebenwohnung",
+   "when": {
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "künftige Wohunung wird alleinige Wohnung",
+   "when": {
+    "dwelling_type": [
+     "sole residence"
+    ]
+   }
+  },
+  {
+   "pdf": "künftige Wohunung wird Hauptwohnung",
+   "when": {
+    "dwelling_type": [
+     "main residence"
+    ]
+   }
+  },
+  {
+   "pdf": "künftige Wohunung wird Nebenwohnung",
+   "when": {
+    "dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Person 1 Familienname ggf Doktorgrad Zeile 1",
+   "value": "{persons.0.doctoral_degree} {persons.0.family_name}"
+  },
+  {
+   "pdf": "Person 1 Vornamen Rufnamen unterstreichen",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "Person 1 Geburtsname",
+   "value": "{persons.0.birth_name}"
+  },
+  {
+   "pdf": "Person 1 Geschlecht",
+   "value": "{persons.0.sex|sex_de}"
+  },
+  {
+   "pdf": "Person 1 Tag Ort Land der Geburt",
+   "value": "{persons.0.birth_date|date}, {persons.0.birth_place}"
+  },
+  {
+   "pdf": "Person 1 Staatsangehörigkeiten",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied ist Familienname ggf Doktorgrad",
+   "value": "{persons.1.doctoral_degree} {persons.1.family_name}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied ist Vornamen Rufnamen unterstreichen",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied ist Geburtsname",
+   "value": "{persons.1.birth_name}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied istGeschlecht",
+   "value": "{persons.1.sex|sex_de}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied ist Tag Ort Land der Geburt",
+   "value": "{persons.1.birth_date|date}, {persons.1.birth_place}"
+  },
+  {
+   "pdf": "Person 2 Familienmitglied ist Staatsangehörigkeiten",
+   "value": "{persons.1.citizenship}"
+  }
+ ]
+}

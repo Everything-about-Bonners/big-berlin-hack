@@ -1,0 +1,177 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Datum des Auszugs: Tag 1",
+   "value": "{move_out_date|day|char:0}"
+  },
+  {
+   "pdf": "Tag 2",
+   "value": "{move_out_date|day|char:1}"
+  },
+  {
+   "pdf": "Monat 1",
+   "value": "{move_out_date|month|char:0}"
+  },
+  {
+   "pdf": "Monat 2",
+   "value": "{move_out_date|month|char:1}"
+  },
+  {
+   "pdf": "Jahr 1",
+   "value": "{move_out_date|year|char:0}"
+  },
+  {
+   "pdf": "Jahr 2",
+   "value": "{move_out_date|year|char:1}"
+  },
+  {
+   "pdf": "Jahr 3",
+   "value": "{move_out_date|year|char:2}"
+  },
+  {
+   "pdf": "Jahr 4",
+   "value": "{move_out_date|year|char:3}"
+  },
+  {
+   "pdf": "Anschrift",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "Staat",
+   "value": "{new_country}"
+  },
+  {
+   "pdf": "Auszug aus einer Nebenwohnung in Hamburg",
+   "when": {
+    "prev_dwelling_type": [
+     "secondary residence"
+    ]
+   }
+  },
+  {
+   "pdf": "Familienname-Doktorgrad1",
+   "value": "{persons.0.family_name}"
+  },
+  {
+   "pdf": "ggf. Geburtsname1",
+   "value": "{persons.0.birth_name}"
+  },
+  {
+   "pdf": "Vornamen Rufname unterstreichen1",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Tag 1",
+   "value": "{persons.0.birth_date|day|char:0}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Tag 2",
+   "value": "{persons.0.birth_date|day|char:1}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Monat 1",
+   "value": "{persons.0.birth_date|month|char:0}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Monat 2",
+   "value": "{persons.0.birth_date|month|char:1}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Jahr 1",
+   "value": "{persons.0.birth_date|year|char:0}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Jahr 2",
+   "value": "{persons.0.birth_date|year|char:1}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Jahr 3",
+   "value": "{persons.0.birth_date|year|char:2}"
+  },
+  {
+   "pdf": "1 Tag der Geburt-Jahr 4",
+   "value": "{persons.0.birth_date|year|char:3}"
+  },
+  {
+   "pdf": "Familienname-Doktorgrad2",
+   "value": "{persons.1.family_name}"
+  },
+  {
+   "pdf": "ggf. Geburtsname2",
+   "value": "{persons.1.birth_name}"
+  },
+  {
+   "pdf": "Vornamen Rufname unterstreichen2",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Tag 1",
+   "value": "{persons.1.birth_date|day|char:0}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Tag 2",
+   "value": "{persons.1.birth_date|day|char:1}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Monat 1",
+   "value": "{persons.1.birth_date|month|char:0}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Monat 2",
+   "value": "{persons.1.birth_date|month|char:1}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Jahr 1",
+   "value": "{persons.1.birth_date|year|char:0}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Jahr 2",
+   "value": "{persons.1.birth_date|year|char:1}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Jahr 3",
+   "value": "{persons.1.birth_date|year|char:2}"
+  },
+  {
+   "pdf": "2Tag der Geburt-Jahr 4",
+   "value": "{persons.1.birth_date|year|char:3}"
+  },
+  {
+   "pdf": "PLZ neue Wohnung-1",
+   "value": "{new_postcode|char:0}"
+  },
+  {
+   "pdf": "PLZ neue Wohnung-2",
+   "value": "{new_postcode|char:1}"
+  },
+  {
+   "pdf": "PLZ neue Wohnung-3",
+   "value": "{new_postcode|char:2}"
+  },
+  {
+   "pdf": "PLZ neue Wohnung-4",
+   "value": "{new_postcode|char:3}"
+  },
+  {
+   "pdf": "PLZ neue Wohnung-5",
+   "value": "{new_postcode|char:4}"
+  },
+  {
+   "pdf": "neue Wohnung Gemeinde, Straße usw",
+   "value": "{new_city}, {new_street} {new_house_no}"
+  },
+  {
+   "pdf": "Fortzug ins Ausland Staat",
+   "when": {
+    "new_country": {
+     "not": [
+      "Deutschland",
+      "Germany",
+      "deutschland"
+     ]
+    }
+   }
+  }
+ ]
+}

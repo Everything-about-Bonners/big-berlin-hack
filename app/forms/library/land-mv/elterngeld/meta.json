@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-mv",
+ "city": "Mecklenburg-Vorpommern",
+ "city_key": "land-mv",
+ "scope": "land",
+ "land": "Mecklenburg-Vorpommern",
+ "land_key": "mv",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld nach dem Bundeselterngeld- und Elternzeitgesetz (BEEG)",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://www.lagus.mv-regierung.de/serviceassistent/download?id=1682724",
+ "source_page": "https://www.lagus.mv-regierung.de/Soziales/Elterngeld_ElterngeldPlus",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Stand 06/2025",
+ "stand_note": "Seite 1 unter dem Titel; Kopfzeile 'BEEG 06/2025 Seite 1 von 6'",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "1604d24062a3bbda698d016c84e92bc38218601c9846ad9efb5cc244059c60c7",
+ "pages": 10,
+ "encrypted": true,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

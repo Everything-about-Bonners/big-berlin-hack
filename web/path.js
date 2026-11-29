@@ -80,6 +80,7 @@ function buildSteps(r) {
   const svc = service(s);
   const flag = (n) => typeof window === "undefined" || !window.bcFlag || window.bcFlag(n); // admin feature flags (web/config.js)
   const hasForm = Boolean(r.form_id && r.form_id !== "not-supported") && flag("form_filling");
+  const online = Boolean(r._online); // official online application: nothing to sign, nothing secure to merge
   const typeOf = (i) => {
     if (i.kind === "letter") return "letter"; // a snapped letter: its own node with the deadline chip
     const t = `${i.id} ${i.title}`;
@@ -93,8 +94,9 @@ function buildSteps(r) {
   const own = hasForm ? [
     { id: "form", type: "form", title: "Fill the form", sub: "we pre-fill what you told us" + (regItem?.due_label ? ` · ${regItem.due_label}` : ""), due_label: regItem?.due_label },
     { id: "secure", type: "secure", title: "Secure fields", sub: "SMS code" },
-    { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
-  ].filter((n) => n.id !== "secure" || flag("sms_verify")) : [];
+    online ? { id: "review", type: "step", title: "Apply online", sub: "official site, copy your answers" }
+      : { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
+  ].filter((n) => n.id !== "secure" || (flag("sms_verify") && !online)) : [];
   // Each node lists the ids it depends on (deps). With the agent's depends_on we draw its real branches; without
   // it (older or cached answers) we keep the list order and only run consecutive documents in parallel.
   const nodes = [layers[0][0]];
@@ -525,6 +527,7 @@ if (typeof document !== "undefined" && $("stage")) {
     [["move_in_date", sit.move_in_date], ["new_city", sit.to_city], ["prev_city", sit.from_city]]
       .forEach(([k, v]) => { if (v && !state.formValues[k]) state.formValues[k] = v; });
     state.schema = r.form_id && r.form_id !== "not-supported" ? await api(`/api/forms/${r.form_id}`) : null;
+    r._online = Boolean(state.schema && state.schema.apply_url);
     P.steps = buildSteps(r);
     const form = P.steps.find((n) => n.id === "form");
     if (form && state.schema) {
@@ -1014,6 +1017,15 @@ if (typeof document !== "undefined" && $("stage")) {
     if (!box) return;
     const sc = state.schema;
     const m = /^(Official form from .+?)\.\s/.exec(sc?.note || "");
+    $("form-preview-link").hidden = Boolean(sc?.apply_url);
+    if (sc?.apply_url) { // no PDF: the official online application, plus what we would put into it
+      const a = el("a", { href: sc.apply_url, target: "_blank", rel: "noopener", class: "bc-link" }, `${sc.title_de} ↗`);
+      box.replaceChildren(el("span", {}, "Official application:"), a, el("span", { class: "bc-official-line" }, `(online, on ${sc.source_domain})`));
+      const text = editableFields().filter((f) => state.formValues[f.key]).map((f) => `${f.label_de}: ${state.formValues[f.key]}`).join("\n");
+      if (text) box.append(copyBlock(text));
+      box.hidden = false;
+      return;
+    }
     if (!sc || !m) { box.replaceChildren(); box.hidden = true; return; }
     const link = el("a", { href: sc.source_url, target: "_blank", rel: "noopener", class: "bc-link" }, "original ↗");
     box.replaceChildren(el("strong", {}, sc.title_de), el("span", { class: "bc-official-line" }, m[1]), link);
@@ -1035,6 +1047,7 @@ if (typeof document !== "undefined" && $("stage")) {
     if (!e.target.name) return;
     state.formValues[e.target.name] = e.target.value;
     syncForm(); save();
+    if (state.schema?.apply_url) renderFormOfficial();
   });
   async function saveForm() {
     try { await prefillFromProfile(); } catch (_) { /* prefill is optional */ }
@@ -1058,7 +1071,8 @@ if (typeof document !== "undefined" && $("stage")) {
   });
   $("fill-demo-case").addEventListener("click", async () => {
     clearError($("pane-body"));
-    const file = { kg1: "demo_case_kg1.json", wohngeld: "demo_case_wohngeld.json", "not-supported": "demo_case_bank.json" }[state.formId] || "demo_case.json";
+    const file = { kg1: "demo_case_kg1.json", wohngeld: "demo_case_wohngeld.json", "not-supported": "demo_case_bank.json" }[state.formId]
+      || (/^wohngeld-/.test(state.formId || "") ? "demo_case_wohngeld.json" : "demo_case.json");
     try {
       const demo = await api(`/${file}`);
       state.formValues = { ...state.formValues, ...demo.fields };
@@ -1290,6 +1304,9 @@ if (typeof document !== "undefined" && $("stage")) {
           return row(`${f.label} missing`, fix, "bc-warn");
         }),
       );
+      const online = Boolean(state.schema?.apply_url);
+      document.querySelector("[data-pane=review] .bc-sheet").hidden = online;
+      $("pdf-link").hidden = online;
       $("pdf-link").href = p.pdf_url;
       renderOfficialDocs("official-docs", "official-pdf-btn", p.documents); // real government PDFs, if any
       renderNextSteps("review-next-steps", p.next_steps);
@@ -1300,7 +1317,7 @@ if (typeof document !== "undefined" && $("stage")) {
         apptBtn.href = p.appointment_url || "#";
         apptBtn.classList.toggle("hidden", !p.appointment_url);
       }
-      loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the review
+      if (!online) loadPdfFrame(p.pdf_url).catch((e) => console.warn("PDF frame:", e)); // never block the review
     } catch (e) { rows.replaceChildren(); caseError(e); }
   }
   protectPdfLink("pdf-link");

@@ -1,0 +1,1419 @@
+{
+ "file": "form.pdf",
+ "pages": 1,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Datum des Auszugs: Tag 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    138.6,
+    702.7,
+    153.0,
+    719.7
+   ],
+   "tooltip": "Datum des Auszugs: Tag 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Tag 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    152.9,
+    702.7,
+    167.2,
+    719.7
+   ],
+   "tooltip": "Tag 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    167.6,
+    702.7,
+    181.9,
+    719.7
+   ],
+   "tooltip": "Monat 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    180.9,
+    702.7,
+    195.3,
+    719.7
+   ],
+   "tooltip": "Monat 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Jahr 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    196.1,
+    702.7,
+    210.4,
+    719.7
+   ],
+   "tooltip": "Jahr 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Jahr 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    209.7,
+    702.7,
+    224.0,
+    719.7
+   ],
+   "tooltip": "Jahr 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Jahr 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    223.7,
+    702.7,
+    238.1,
+    719.7
+   ],
+   "tooltip": "Jahr 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Jahr 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    237.8,
+    702.7,
+    252.1,
+    719.7
+   ],
+   "tooltip": "Jahr 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Anschrift",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    35.5,
+    661.9,
+    579.4,
+    677.4
+   ],
+   "tooltip": "Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße (Platz, Klgv.), Hausnummer und Zusätze, Stockwerk, Wohnungsnummer, Postleitzahl, Wohnort"
+  },
+  {
+   "name": "Staat",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    177.9,
+    631.4,
+    380.8,
+    650.0
+   ],
+   "tooltip": "undefined",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Fortzug ins Ausland Staat",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    36.6,
+    633.5,
+    46.8,
+    643.9
+   ],
+   "tooltip": "Fortzug ins Ausland, Staat",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Auszug aus einer Nebenwohnung in Hamburg",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    36.6,
+    613.7,
+    46.8,
+    624.1
+   ],
+   "tooltip": "Auszug aus einer Nebenwohnung in Hamburg",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Familienname-Doktorgrad1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.8,
+    564.1,
+    278.8,
+    577.8
+   ],
+   "tooltip": "Familienname-Doktorgrad1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Familienname / Doktorgrad"
+  },
+  {
+   "name": "Familienname-Doktorgrad2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    310.7,
+    563.8,
+    553.6,
+    577.5
+   ],
+   "tooltip": "Familienname-Doktorgrad2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1 |   | Familienname / Doktorgrad"
+  },
+  {
+   "name": "ggf. Geburtsname2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    311.7,
+    534.8,
+    582.1,
+    548.5
+   ],
+   "tooltip": "ggf. Geburtsname2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf. Geburtsname"
+  },
+  {
+   "name": "ggf. Geburtsname1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.4,
+    534.0,
+    308.3,
+    547.9
+   ],
+   "tooltip": "ggf. Geburtsname1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf. Geburtsname"
+  },
+  {
+   "name": "Vornamen Rufname unterstreichen1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.2,
+    503.7,
+    305.7,
+    517.8
+   ],
+   "tooltip": "Vornamen Rufname unterstreichen1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Vornamen (Rufname unterstreichen) "
+  },
+  {
+   "name": "Vornamen Rufname unterstreichen2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    310.8,
+    503.1,
+    580.5,
+    517.2
+   ],
+   "tooltip": "Vornamen Rufname unterstreichen2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Vornamen (Rufname unterstreichen) "
+  },
+  {
+   "name": "1 Tag der Geburt-Jahr 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.8,
+    473.8,
+    113.6,
+    490.8
+   ],
+   "tooltip": "1 Tag der Geburt-Jahr 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "1 Tag der Geburt-Jahr 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    92.0,
+    473.6,
+    102.8,
+    490.7
+   ],
+   "tooltip": "1 Tag der Geburt-Jahr 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "1 Tag der Geburt-Jahr 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    113.8,
+    473.6,
+    124.6,
+    490.7
+   ],
+   "tooltip": "1 Tag der Geburt-Jahr 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "2Tag der Geburt-Tag 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.6,
+    473.6,
+    320.4,
+    490.7
+   ],
+   "tooltip": "2Tag der Geburt-Tag 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Tag der Geburt  |  "
+  },
+  {
+   "name": "1 Tag der Geburt-Tag 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.0,
+    473.5,
+    46.7,
+    490.5
+   ],
+   "tooltip": "1 Tag der Geburt-Tag 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Tag der Geburt  |  "
+  },
+  {
+   "name": "1 Tag der Geburt-Tag 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.2,
+    473.5,
+    58.0,
+    490.5
+   ],
+   "tooltip": "1 Tag der Geburt-Tag 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "1 Tag der Geburt-Monat 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.7,
+    473.5,
+    80.4,
+    490.5
+   ],
+   "tooltip": "1 Tag der Geburt-Monat 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "1 Tag der Geburt-Jahr 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    81.0,
+    473.5,
+    91.8,
+    490.5
+   ],
+   "tooltip": "1 Tag der Geburt-Jahr 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Tag 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.5,
+    473.5,
+    331.3,
+    490.5
+   ],
+   "tooltip": "2Tag der Geburt-Tag 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  |  "
+  },
+  {
+   "name": "2Tag der Geburt-Monat 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    331.7,
+    473.5,
+    342.4,
+    490.5
+   ],
+   "tooltip": "2Tag der Geburt-Monat 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Monat 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    343.0,
+    473.5,
+    353.8,
+    490.5
+   ],
+   "tooltip": "2Tag der Geburt-Monat 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Jahr 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    354.3,
+    473.5,
+    365.0,
+    490.5
+   ],
+   "tooltip": "2Tag der Geburt-Jahr 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Jahr 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    365.7,
+    473.5,
+    376.5,
+    490.5
+   ],
+   "tooltip": "2Tag der Geburt-Jahr 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Jahr 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.5,
+    473.5,
+    387.3,
+    490.5
+   ],
+   "tooltip": "1 Tag der Geburt-Jahr 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "2Tag der Geburt-Jahr 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    387.5,
+    473.5,
+    398.3,
+    490.5
+   ],
+   "tooltip": "2 Tag der Geburt-Jahr 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "1 Tag der Geburt-Monat 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.4,
+    473.4,
+    69.2,
+    490.4
+   ],
+   "tooltip": "1 Tag der Geburt-Monat 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "Familienname-Doktorgrad4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    312.3,
+    435.3,
+    552.7,
+    449.0
+   ],
+   "tooltip": "Familienname-Doktorgrad4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 |   | Familienname / Doktorgrad"
+  },
+  {
+   "name": "Familienname-Doktorgrad3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.4,
+    435.0,
+    278.9,
+    448.7
+   ],
+   "tooltip": "Familienname-Doktorgrad3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Familienname / Doktorgrad"
+  },
+  {
+   "name": "ggf. Geburtsname3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    37.5,
+    405.6,
+    308.3,
+    419.4
+   ],
+   "tooltip": "ggf. Geburtsname3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf. Geburtsname"
+  },
+  {
+   "name": "ggf. Geburtsname4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    311.6,
+    404.7,
+    582.6,
+    418.5
+   ],
+   "tooltip": "ggf. Geburtsname4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf. Geburtsname"
+  },
+  {
+   "name": "Vornamen Rufname unterstreichen3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    38.2,
+    374.5,
+    305.3,
+    388.7
+   ],
+   "tooltip": "Vornamen Rufname unterstreichen3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Vornamen (Rufname unterstreichen)"
+  },
+  {
+   "name": "Vornamen Rufname unterstreichen4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    311.1,
+    374.2,
+    579.4,
+    388.3
+   ],
+   "tooltip": "Vornamen Rufname unterstreichen4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Vornamen (Rufname unterstreichen) "
+  },
+  {
+   "name": "4Tag der Geburt-Tag 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    321.2,
+    344.8,
+    331.9,
+    361.8
+   ],
+   "tooltip": "4Tag der Geburt-Tag 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  |  "
+  },
+  {
+   "name": "4Tag der Geburt-Monat 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    331.9,
+    344.6,
+    342.7,
+    361.7
+   ],
+   "tooltip": "4Tag der Geburt-Monat 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "4Tag der Geburt-Monat 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    342.8,
+    344.6,
+    353.6,
+    361.7
+   ],
+   "tooltip": "4Tag der Geburt-Monat 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "4Tag der Geburt-Jahr 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    354.2,
+    344.6,
+    365.0,
+    361.7
+   ],
+   "tooltip": "4Tag der Geburt-Jahr 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "4Tag der Geburt-Jahr 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    365.4,
+    344.6,
+    376.2,
+    361.7
+   ],
+   "tooltip": "4Tag der Geburt-Jahr 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "4Tag der Geburt-Jahr 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    387.5,
+    344.6,
+    398.2,
+    361.7
+   ],
+   "tooltip": "4Tag der Geburt-Jahr 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "4Tag der Geburt-Tag 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    310.6,
+    344.6,
+    321.3,
+    361.6
+   ],
+   "tooltip": "4Tag der Geburt-Tag 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Tag der Geburt  |  "
+  },
+  {
+   "name": "4Tag der Geburt-Jahr 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.8,
+    344.5,
+    387.5,
+    361.5
+   ],
+   "tooltip": "4 Tag der Geburt-Jahr 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "3 Tag der Geburt-Monat 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.6,
+    344.7,
+    69.4,
+    361.3
+   ],
+   "tooltip": "3Tag der Geburt-Monat 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "3 Tag der Geburt-Jahr 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    113.7,
+    344.7,
+    124.5,
+    361.3
+   ],
+   "tooltip": "3Tag der Geburt-Jahr 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "3 Tag der Geburt-Tag 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.7,
+    344.3,
+    47.5,
+    361.1
+   ],
+   "tooltip": "3Tag der Geburt-Tag 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "  | Tag der Geburt  |  "
+  },
+  {
+   "name": "3 Tag der Geburt-Tag 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.6,
+    344.6,
+    58.4,
+    361.1
+   ],
+   "tooltip": "3 Tag der Geburt-Tag 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt  |  "
+  },
+  {
+   "name": "3Tag der Geburt-Jahr 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    80.6,
+    344.9,
+    91.4,
+    361.1
+   ],
+   "tooltip": "3 Tag der Geburt-Jahr 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "3 Tag der Geburt-Jahr 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    91.4,
+    344.9,
+    102.2,
+    361.1
+   ],
+   "tooltip": "3 Tag der Geburt-Jahr 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "3 Tag der Geburt-Jahr 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.6,
+    344.9,
+    113.3,
+    361.1
+   ],
+   "tooltip": "3 Tag der Geburt-Jahr 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "3 Tag der Geburt-Monat 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    69.5,
+    344.5,
+    80.3,
+    361.0
+   ],
+   "tooltip": "3 Tag der Geburt-Monat 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Tag der Geburt "
+  },
+  {
+   "name": "neue Wohnung Gemeinde, Straße usw",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    106.9,
+    275.3,
+    524.5,
+    292.3
+   ],
+   "tooltip": "neue Wohnung Gemeinde, Straße usw",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "    / Gemeinde / Straße und Hausnummer"
+  },
+  {
+   "name": "PLZ neue Wohnung-1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.1,
+    274.7,
+    49.6,
+    291.7
+   ],
+   "tooltip": "PLZ neue Wohnung-1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  "
+  },
+  {
+   "name": "PLZ neue Wohnung-2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    50.7,
+    274.7,
+    63.8,
+    291.7
+   ],
+   "tooltip": "PLZ neue Wohnung-2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  "
+  },
+  {
+   "name": "PLZ neue Wohnung-3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    63.9,
+    274.7,
+    77.6,
+    291.7
+   ],
+   "tooltip": "PLZ neue Wohnung-3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  "
+  },
+  {
+   "name": "PLZ neue Wohnung-4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    78.8,
+    274.7,
+    91.9,
+    291.7
+   ],
+   "tooltip": "PLZ neue Wohnung-4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  "
+  },
+  {
+   "name": "PLZ neue Wohnung-5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    92.6,
+    274.7,
+    105.7,
+    291.7
+   ],
+   "tooltip": "PLZ neue Wohnung-5",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "    / Gemeinde / Straße und Hausnummer | Postleitzahl  "
+  },
+  {
+   "name": "neue Hauptwohnung zu Nummer 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    524.6,
+    274.7,
+    537.4,
+    290.3
+   ],
+   "tooltip": "neue Hauptwohnung zu Nummer 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "zu Nummer: | wohnung  "
+  },
+  {
+   "name": "neue Hauptwohnung zu Nummer 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    538.9,
+    274.7,
+    551.7,
+    290.3
+   ],
+   "tooltip": "neue Hauptwohnung zu Nummer 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "zu Nummer: | wohnung  "
+  },
+  {
+   "name": "neue Hauptwohnung zu Nummer 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    553.0,
+    274.7,
+    565.8,
+    290.3
+   ],
+   "tooltip": "neue Hauptwohnung zu Nummer 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "zu Nummer: | wohnung  "
+  },
+  {
+   "name": "neue Hauptwohnung zu Nummer 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    567.3,
+    274.7,
+    580.1,
+    290.3
+   ],
+   "tooltip": "neue Hauptwohnung zu Nummer 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "zu Nummer: | wohnung  "
+  },
+  {
+   "name": "1 weitere Wohnung PLZ 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.8,
+    210.5,
+    50.3,
+    227.5
+   ],
+   "tooltip": "1 weitere Wohnung PLZ 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weitere Wohnung PLZ 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    50.8,
+    210.5,
+    63.9,
+    227.5
+   ],
+   "tooltip": "1 weitere Wohnung PLZ 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weitere Wohnung PLZ 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    64.6,
+    210.5,
+    78.3,
+    227.5
+   ],
+   "tooltip": "1 weitere Wohnung PLZ 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weitere Wohnung PLZ 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    78.9,
+    210.5,
+    92.0,
+    227.5
+   ],
+   "tooltip": "1 weitere Wohnung PLZ 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weitere Wohnung PLZ 5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    93.0,
+    210.5,
+    106.2,
+    227.5
+   ],
+   "tooltip": "1 weitere Wohnung PLZ 5",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "   / Gemeinde / Straße und Hausnummer | Postleitzahl  | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weiter Wohnung Gemeinde, Straße usw",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    106.3,
+    210.2,
+    523.9,
+    227.2
+   ],
+   "tooltip": "1 weitere Wohnung Gemeinde, Straße usw",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "   / Gemeinde / Straße und Hausnummer | Weitere Wohnungen bestehen in Deutschland: "
+  },
+  {
+   "name": "1 weitere Wohnung zu Nummer 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    552.8,
+    210.0,
+    565.5,
+    225.5
+   ],
+   "tooltip": "1 weitere Wohnung zu Nummer 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 weitere Wohnung zu Nummer 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    525.0,
+    209.6,
+    537.8,
+    225.2
+   ],
+   "tooltip": "1 weitere Wohnung zu Nummer 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 weitere Wohnung zu Nummer 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    539.3,
+    209.6,
+    552.1,
+    225.2
+   ],
+   "tooltip": "1 weitere Wohnung zu Nummer 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "1 weitere Wohnung zu Nummer 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    567.1,
+    209.6,
+    579.9,
+    225.2
+   ],
+   "tooltip": "1 weitere Wohnung zu Nummer 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 weitere Wohnung PLZ -1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    36.6,
+    174.3,
+    50.1,
+    191.3
+   ],
+   "tooltip": "2 weitere Wohnung PLZ -1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl "
+  },
+  {
+   "name": "2 weitere Wohnung PLZ -2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    51.1,
+    174.2,
+    64.2,
+    191.2
+   ],
+   "tooltip": "2 weitere Wohnung PLZ -2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl "
+  },
+  {
+   "name": "2 weitere Wohnung PLZ -3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    64.6,
+    174.2,
+    78.3,
+    191.2
+   ],
+   "tooltip": "2 weitere Wohnung PLZ -3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl "
+  },
+  {
+   "name": "2 weitere Wohnung PLZ -4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    79.6,
+    174.2,
+    92.7,
+    191.2
+   ],
+   "tooltip": "2 weitere Wohnung zu Numme 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl "
+  },
+  {
+   "name": "2 weitere Wohnung PLZ -5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    93.0,
+    174.2,
+    106.2,
+    191.2
+   ],
+   "tooltip": "2 weitere Wohnung PLZ -5",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": "   / Gemeinde / Straße und Hausnummer | Postleitzahl "
+  },
+  {
+   "name": "2 weiter Wohnung Gemeinde, Straße usw",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    107.3,
+    173.8,
+    524.9,
+    190.9
+   ],
+   "tooltip": "2 weitere Wohnung Gemeinde, Straße usw",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "   / Gemeinde / Straße und Hausnummer"
+  },
+  {
+   "name": "2 weitere Wohnung zu Nummer 1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    525.0,
+    174.3,
+    537.8,
+    189.9
+   ],
+   "tooltip": "2 weitere Wohnung zu Nummer 1",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 weitere Wohnung zu Nummer 2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    539.3,
+    174.3,
+    552.1,
+    189.9
+   ],
+   "tooltip": "2 weitere Wohnung zu Nummer 2",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 weitere Wohnung zu Nummer 3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    553.4,
+    174.3,
+    566.2,
+    189.9
+   ],
+   "tooltip": "2 weitere Wohnung zu Nummer 3",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "2 weitere Wohnung zu Nummer 4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    567.7,
+    174.3,
+    580.5,
+    189.9
+   ],
+   "tooltip": "2 weitere Wohnung zu Nummer 4",
+   "max_len": 1,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Drucken",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    519.5,
+    16.4,
+    580.1,
+    36.2
+   ],
+   "tooltip": "Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unsere Datenschutzerklärung und allgemeinen Informationen nach den Art. 12-14 der Datenschutzgrundverordnung finden Sie hier:  | Landes verpflichtet, sich innerhalb von zwei Wochen bei der für Ihre neue Wohnung zuständigen Meldebehörde anzumelden. "
+  },
+  {
+   "name": "Speichern",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    456.6,
+    16.0,
+    513.3,
+    35.8
+   ],
+   "tooltip": "Speichern",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unsere Datenschutzerklärung und allgemeinen Informationen nach den Art. 12-14 der Datenschutzgrundverordnung finden Sie hier:  | Landes verpflichtet, sich innerhalb von zwei Wochen bei der für Ihre neue Wohnung zuständigen Meldebehörde anzumelden. "
+  }
+ ]
+}

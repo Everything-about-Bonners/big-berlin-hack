@@ -1,0 +1,17 @@
+{
+ "form_id": "dortmund-fuehrerschein",
+ "city": "Dortmund",
+ "city_key": "dortmund",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Führerschein (Umtausch / Umschreibung von ausländischem Führerschein)",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://www.dortmund.de/services/fuehrerschein-umtausch-umschreibung-von-auslaendischem-fuehrerschein.html",
+ "source_page": "https://www.dortmund.de/services/fuehrerschein-umtausch-umschreibung-von-auslaendischem-fuehrerschein.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No application PDF offered (appointment only).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

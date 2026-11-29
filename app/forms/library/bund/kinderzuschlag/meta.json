@@ -1,0 +1,21 @@
+{
+ "form_id": "kinderzuschlag-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "kinderzuschlag",
+ "title_de": "Antrag auf Kinderzuschlag (KiZ 1)",
+ "title_en": "Child supplement application (Kinderzuschlag, KiZ 1)",
+ "source_url": "https://www.arbeitsagentur.de/datei/kiz1-antrag_ba036540.pdf",
+ "source_page": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kinderzuschlag",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "KiZ 1 - 02.24 - Stand September 2024",
+ "stand_note": "Footer of form page 1 (PDF page 2); cover sheet (PDF page 1) reads \"KiZ 1 Vorblatt - 01.25 - Stand Januar 2025\".",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "79b4523234c0f1d62f1d81a1ece268d234c26fdadcbee1f1105e242c03756582",
+ "pages": 3,
+ "encrypted": true,
+ "online_url": "https://web.arbeitsagentur.de/kiz/ui/start"
+}

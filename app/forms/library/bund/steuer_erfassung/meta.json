@@ -1,0 +1,17 @@
+{
+ "form_id": "steuer_erfassung-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "steuer_erfassung",
+ "title_de": "Fragebogen zur steuerlichen Erfassung für Einzelunternehmen",
+ "title_en": "Tax registration questionnaire (sole traders)",
+ "source_url": "https://www.elster.de/eportal/formulare-leistungen/alleformulare/fseeun",
+ "source_page": "https://www.elster.de/eportal/formulare-leistungen/alleformulare/fseeun",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "ELSTER online form; no fillable PDF downloaded.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

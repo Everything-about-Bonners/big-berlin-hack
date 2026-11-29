@@ -1,0 +1,19 @@
+{
+ "form_id": "elterngeld-sl",
+ "city": "Saarland",
+ "city_key": "land-sl",
+ "scope": "land",
+ "land": "Saarland",
+ "land_key": "sl",
+ "service": "elterngeld",
+ "title_de": "Elterngeld-Onlineantrag Saarland",
+ "title_en": "",
+ "source_url": "https://service.buergerdienste-saar.de/Elterngeld-Onlineantrag/",
+ "source_page": "https://familienportal.de/familienportal/rechner-antraege/elterngeld-digital",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": null,
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

@@ -1,0 +1,17 @@
+{
+ "form_id": "frankfurt-gewerbe",
+ "city": "Frankfurt am Main",
+ "city_key": "frankfurt",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "GewA 1 Gewerbe-Anmeldung",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://frankfurt.de/leistungen/Gewerbe-und-Wirtschaft-8957822/GenehmigungenBescheinigungen-10136943/Gewerbeanmeldung-ummeldung-abmeldung",
+ "source_page": "https://frankfurt.de/leistungen/Gewerbe-und-Wirtschaft-8957822/GenehmigungenBescheinigungen-10136943/Gewerbeanmeldung-ummeldung-abmeldung",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "Not downloadable from this VM.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

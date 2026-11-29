@@ -1,0 +1,17 @@
+{
+ "form_id": "frankfurt-fuehrerschein",
+ "city": "Frankfurt am Main",
+ "city_key": "frankfurt",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Antrag auf Umschreibung einer ausländischen Fahrerlaubnis",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://frankfurt.de/Leistungen/Fahrzeug-und-Verkehr-8957833/Fahrerlaubnis-Fuehrerschein-8958393/Fahrerlaubnis-Umschreibung-einer-auslaendischen-Drittstaaten",
+ "source_page": "https://frankfurt.de/Leistungen/Fahrzeug-und-Verkehr-8957833/Fahrerlaubnis-Fuehrerschein-8958393/Fahrerlaubnis-Umschreibung-einer-auslaendischen-Drittstaaten",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "Not downloadable from this VM.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

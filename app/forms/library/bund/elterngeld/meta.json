@@ -1,0 +1,16 @@
+{
+ "form_id": "elterngeld-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "elterngeld",
+ "title_de": "Elterngeld online beantragen (Mein Elterngeldantrag)",
+ "title_en": "Apply for parental allowance online (federal service)",
+ "source_url": "https://www.mein-elterngeldantrag.de/",
+ "source_page": "https://www.familienportal.de/familienportal/familienleistungen/elterngeld",
+ "source_verified": true,
+ "source_note": "federal online application (formerly ElterngeldDigital, renamed 01.09.2026), fallback when the Bundesland is not known; checked 2026-11-29",
+ "stand": "Online-Dienst des Bundes, geprüft am 29.11.2026",
+ "retrieved": "2026-11-29",
+ "kind": "link"
+}

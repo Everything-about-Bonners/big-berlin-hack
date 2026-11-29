@@ -1,0 +1,21 @@
+{
+ "form_id": "berlin-gewerbe",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "Gewerbe-Anmeldung (GewA 1)",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://www.berlin.de/formularverzeichnis/?formular=/wirtschaft/gewerberecht/_assets/gewa1-gewerbeanmeldung-1.pdf",
+ "source_page": "https://service.berlin.de/dienstleistung/121921/",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "",
+ "stand_note": "No printed Stand found (text layer is OCR-like/garbled). PDF metadata: Title \"Gewerbe-Anmeldung (GewA 1)\", Author SenWiEnBe-II E 25, ModDate 2023-07-27.",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "34211680a995400f381b96744d7f254015d3f24918651362710a603afe604614",
+ "pages": 2,
+ "encrypted": true,
+ "online_url": "https://gewerbemeldung.berlin.de/emeldung/emeldung/?op=emeldung-start-meldeart"
+}

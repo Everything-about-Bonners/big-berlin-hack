@@ -1,0 +1,19 @@
+{
+ "form_id": "elterngeld-sn",
+ "city": "Sachsen",
+ "city_key": "land-sn",
+ "scope": "land",
+ "land": "Sachsen",
+ "land_key": "sn",
+ "service": "elterngeld",
+ "title_de": "Elterngeld-Onlineantrag Sachsen",
+ "title_en": "",
+ "source_url": "https://www.elterngeld.sachsen.de/Elterngeld-Onlineantrag/",
+ "source_page": "https://fs.egov.sachsen.de/formserv/findform?shortname=ksv_062&formtecid=2&areashortname=KSV",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Antrag, geprüft am 29.11.2026",
+ "stand_note": "Seite 1 oben",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

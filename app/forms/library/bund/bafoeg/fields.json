@@ -1,0 +1,3857 @@
+{
+ "file": "form.pdf",
+ "pages": 8,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Förderungsnummer (falls vorhanden)",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    116.2,
+    780.4,
+    396.9,
+    803.0
+   ],
+   "tooltip": "Förderungsnummer (falls vorhanden)",
+   "max_len": 15,
+   "options": null,
+   "export_values": [],
+   "near": "Förderungsnummer (falls vorhanden)"
+  },
+  {
+   "name": "Ausbildungsstätte und Ausbildungsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    557.8,
+    396.9,
+    572.0
+   ],
+   "tooltip": "Ausbildungsstätte und Ausbildungsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Ausbildungsstätte und Ausbildungsort  | 1"
+  },
+  {
+   "name": "Klasse/Fachrichtung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    529.1,
+    396.9,
+    543.3
+   ],
+   "tooltip": "Klasse/Fachrichtung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Klasse/Fachrichtung | 2"
+  },
+  {
+   "name": "angestrebter Abschluss",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    500.4,
+    396.9,
+    514.6
+   ],
+   "tooltip": "angestrebter Abschluss",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "angestrebter Abschluss | 3"
+  },
+  {
+   "name": "Vollzeitausbildung",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    322.8,
+    483.7,
+    334.1,
+    495.0
+   ],
+   "tooltip": "Vollzeitausbildung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      322.8,
+      483.7,
+      334.1,
+      495.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      359.7,
+      483.7,
+      371.1,
+      495.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "  | Es handelt sich um eine Vollzeitausbildung "
+  },
+  {
+   "name": "früherer BAföG-Antrag",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    322.8,
+    469.0,
+    334.1,
+    480.3
+   ],
+   "tooltip": "früherer BAföG-Antrag",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      322.8,
+      469.0,
+      334.1,
+      480.3
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      360.7,
+      469.0,
+      372.1,
+      480.3
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Ich habe bereits früher einen BAföG-Antrag gestellt"
+  },
+  {
+   "name": "bisheriges Amt für Ausbildungsförderung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    440.3,
+    221.2,
+    454.5
+   ],
+   "tooltip": "bisheriges Amt für Ausbildungsförderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bisheriges Amt für Ausbildungsförderung | 6 | Ich habe bereits früher einen BAföG-Antrag gestellt"
+  },
+  {
+   "name": "bisherige Förderungsnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.6,
+    439.0,
+    393.6,
+    453.2
+   ],
+   "tooltip": "bisherige Förderungsnummer",
+   "max_len": 15,
+   "options": null,
+   "export_values": [],
+   "near": "bisherige Förderungsnummer | bisheriges Amt für Ausbildungsförderung | Ich habe bereits früher einen BAföG-Antrag gestellt"
+  },
+  {
+   "name": "Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.3,
+    388.4,
+    396.9,
+    402.4
+   ],
+   "tooltip": "Name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name | 7 | ANGABEN ZU MEINER PERSON "
+  },
+  {
+   "name": "Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.3,
+    360.0,
+    221.2,
+    373.9
+   ],
+   "tooltip": "Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname | 8"
+  },
+  {
+   "name": "Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.7,
+    360.0,
+    396.9,
+    373.9
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname | Vorname"
+  },
+  {
+   "name": "Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    331.2,
+    147.4,
+    345.4
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | 9"
+  },
+  {
+   "name": "Familienstand",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    152.8,
+    330.7,
+    219.4,
+    344.9
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Familienstand  | Geburtsdatum"
+  },
+  {
+   "name": "bei Änderung seit",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    306.3,
+    330.3,
+    397.3,
+    344.3
+   ],
+   "tooltip": "bei Änderung seit",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "seit | gegenüber der  |  "
+  },
+  {
+   "name": "Geburtsort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    302.6,
+    221.1,
+    316.8
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort | 10"
+  },
+  {
+   "name": "Geschlecht",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.7,
+    302.4,
+    396.9,
+    316.5
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Geschlecht  | Geburtsort"
+  },
+  {
+   "name": "eigene Staatsangehörigkeit",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.3,
+    272.6,
+    221.2,
+    286.5
+   ],
+   "tooltip": "eigene Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "eigene Staatsangehörigkeit | 2 | 11"
+  },
+  {
+   "name": "Staatsangehörigkeit Ehegatte/eingetr. Lebenspartner/-in",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.4,
+    272.6,
+    396.9,
+    286.5
+   ],
+   "tooltip": "Staatsangehörigkeit Ehegatte/eingetr. Lebenspartner/-in",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit Ehegatte/eingetr. Lebenspartner/-in | 2 | eigene Staatsangehörigkeit"
+  },
+  {
+   "name": "eigene Kinder",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    228.9,
+    258.0,
+    240.2,
+    269.4
+   ],
+   "tooltip": "eigene Kinder",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja"
+   ],
+   "near": "  | Ich habe eigene Kinder  | Staatsangehörigkeit Ehegatte/eingetr. Lebenspartner/-in"
+  },
+  {
+   "name": "Anschrift Straße",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    204.8,
+    229.5,
+    219.0
+   ],
+   "tooltip": "Straße",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße | 13 | ANSCHRIFT AM STÄNDIGEN WOHNSITZ"
+  },
+  {
+   "name": "Anschrift Hausnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.6,
+    204.8,
+    287.3,
+    219.0
+   ],
+   "tooltip": "Anschrift Hausnummer",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer | Straße | ANSCHRIFT AM STÄNDIGEN WOHNSITZ"
+  },
+  {
+   "name": "Anschrift Adresszusatz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    286.3,
+    204.8,
+    396.9,
+    219.0
+   ],
+   "tooltip": "Anschrift Adresszusatz",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz | Hausnummer"
+  },
+  {
+   "name": "Anschrift Ort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    147.4,
+    176.6,
+    396.9,
+    190.8
+   ],
+   "tooltip": "Anschrift Ort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  |   | Land "
+  },
+  {
+   "name": "Anschrift Land",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    176.4,
+    90.7,
+    190.5
+   ],
+   "tooltip": "Anschrift Land",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "  | Land  | 14"
+  },
+  {
+   "name": "Anschrift Postleitzahl",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    90.7,
+    176.4,
+    147.4,
+    190.5
+   ],
+   "tooltip": "Anschrift Ausbildung Postleitzahl",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl |   | Land "
+  },
+  {
+   "name": "häusliche Gemeinschaft mit Eltern",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    322.0,
+    129.0,
+    333.3,
+    140.4
+   ],
+   "tooltip": "häusliche Gemeinschaft mit Eltern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      322.0,
+      129.0,
+      333.3,
+      140.4
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      360.0,
+      129.0,
+      371.3,
+      140.4
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Ich wohne während der Ausbildung, für die ich hier Ausbildungsförderung "
+  },
+  {
+   "name": "Eigentum/Miteigentum der Eltern",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    322.0,
+    111.0,
+    333.3,
+    122.4
+   ],
+   "tooltip": "Eigentum/Miteigentum der Eltern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      322.0,
+      111.0,
+      333.3,
+      122.4
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      360.0,
+      111.0,
+      371.3,
+      122.4
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Eigentum/Miteigentum  | Mein  | Wohnraum "
+  },
+  {
+   "name": "Anschrift Ausbildung Straße",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    73.9,
+    229.0,
+    88.1
+   ],
+   "tooltip": "Anschrift Ausbildung Straße",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Straße | 17 |  Eltern/eines Elternteils"
+  },
+  {
+   "name": "Anschrift Ausbildung Hausnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    229.1,
+    73.9,
+    286.6,
+    88.1
+   ],
+   "tooltip": "Anschrift Ausbildung Hausnummer",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer |  Straße"
+  },
+  {
+   "name": "Anschrift Ausbildung Adresszusatz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    286.3,
+    73.9,
+    395.4,
+    88.1
+   ],
+   "tooltip": "Anschrift Ausbildung Adresszusatz",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz | Hausnummer"
+  },
+  {
+   "name": "Anschrift Ausbildung Land",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.7,
+    45.8,
+    91.3,
+    60.0
+   ],
+   "tooltip": "Anschrift Land",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "  | Land  | 18"
+  },
+  {
+   "name": "Anschrift Ausbildung Postleitzahl",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    91.3,
+    45.8,
+    147.2,
+    60.0
+   ],
+   "tooltip": "Anschrift Ausbildung Postleitzahl",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl |   | Land "
+  },
+  {
+   "name": "Anschrift Ausbildung Ort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    146.9,
+    45.8,
+    397.2,
+    60.0
+   ],
+   "tooltip": "Anschrift Ausbildung Ort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  |   | Land "
+  },
+  {
+   "name": "auszubildende Person",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    58.3,
+    793.1,
+    395.2,
+    806.5
+   ],
+   "tooltip": "auszubildende Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      58.3,
+      793.1,
+      395.2,
+      806.5
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      58.3,
+      793.1,
+      395.2,
+      806.5
+     ],
+     "export": null
+    },
+    {
+     "page": 3,
+     "rect": [
+      58.3,
+      793.1,
+      395.2,
+      806.5
+     ],
+     "export": null
+    },
+    {
+     "page": 4,
+     "rect": [
+      58.3,
+      793.1,
+      395.2,
+      806.5
+     ],
+     "export": null
+    },
+    {
+     "page": 5,
+     "rect": [
+      58.3,
+      793.1,
+      395.2,
+      806.5
+     ],
+     "export": null
+    }
+   ],
+   "near": "auszubildende Person | Zeile"
+  },
+  {
+   "name": "Kontaktdaten Telefon",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.7,
+    730.9,
+    396.9,
+    745.0
+   ],
+   "tooltip": "Kontaktdaten Telefon",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefon  | 19 | MEINE KONTAKTDATEN"
+  },
+  {
+   "name": "Kontaktdaten E-Mail",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.7,
+    703.4,
+    396.9,
+    717.6
+   ],
+   "tooltip": "Kontaktdaten E-Mail",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail  | 20"
+  },
+  {
+   "name": "Der Bescheid soll übermittelt werden an",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    56.8,
+    674.7,
+    68.1,
+    686.0
+   ],
+   "tooltip": "Der Bescheid soll übermittelt werden an",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/mich (st鋘diger Wohnsitz)",
+    "/mich (Wohnsitz am Ausbildungsort)",
+    "/meinen ersten Elternteil",
+    "/meinen zweiten Elternteil",
+    "/die von mir bevollm鋍htigte Person",
+    "/meine/-n Sorgeberechtigte/-n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      56.8,
+      674.7,
+      68.1,
+      686.0
+     ],
+     "export": "/mich (st鋘diger Wohnsitz)"
+    },
+    {
+     "page": 1,
+     "rect": [
+      183.7,
+      674.7,
+      195.1,
+      686.0
+     ],
+     "export": "/mich (Wohnsitz am Ausbildungsort)"
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.8,
+      657.0,
+      68.1,
+      668.4
+     ],
+     "export": "/meinen ersten Elternteil"
+    },
+    {
+     "page": 1,
+     "rect": [
+      183.7,
+      657.0,
+      195.1,
+      668.4
+     ],
+     "export": "/meinen zweiten Elternteil"
+    },
+    {
+     "page": 1,
+     "rect": [
+      183.7,
+      640.3,
+      195.1,
+      651.7
+     ],
+     "export": "/die von mir bevollm鋍htigte Person"
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.8,
+      640.3,
+      68.1,
+      651.7
+     ],
+     "export": "/meine/-n Sorgeberechtigte/-n"
+    }
+   ],
+   "near": "21 | Der Bescheid sowie sonstige Schreiben sollen übermittelt werden an"
+  },
+  {
+   "name": "IBAN 1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.0,
+    585.4,
+    107.0,
+    598.7
+   ],
+   "tooltip": "IBAN 1",
+   "max_len": 4,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN  | 24 | BANKVERBINDUNG"
+  },
+  {
+   "name": "IBAN 2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    119.5,
+    585.4,
+    170.5,
+    598.7
+   ],
+   "tooltip": "IBAN 2",
+   "max_len": 4,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN  | 24 | BANKVERBINDUNG"
+  },
+  {
+   "name": "IBAN 3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    182.3,
+    585.4,
+    233.3,
+    598.7
+   ],
+   "tooltip": "IBAN 3",
+   "max_len": 4,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN  | 24"
+  },
+  {
+   "name": "IBAN 4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    245.1,
+    585.4,
+    296.1,
+    598.7
+   ],
+   "tooltip": "IBAN 4",
+   "max_len": 4,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN "
+  },
+  {
+   "name": "IBAN 5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    308.3,
+    585.4,
+    359.3,
+    598.7
+   ],
+   "tooltip": "IBAN 5",
+   "max_len": 4,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "IBAN 6",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    371.1,
+    585.4,
+    396.9,
+    598.7
+   ],
+   "tooltip": "IBAN 6",
+   "max_len": 2,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name Geldistitut",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.0,
+    556.6,
+    396.6,
+    570.5
+   ],
+   "tooltip": "Name Geldistitut",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des Geldinstituts | 25"
+  },
+  {
+   "name": "Name, Vorname Kontoinhaber",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.0,
+    529.5,
+    396.6,
+    543.4
+   ],
+   "tooltip": "Name, Vorname Kontoinhaber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Sofern dies nicht Ihr eigenes Konto ist: Name, Vorname des Kontoinhabers/der Kontoinhaberin    | 26"
+  },
+  {
+   "name": "Krankenversicherung",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    227.9,
+    484.6,
+    239.3,
+    495.9
+   ],
+   "tooltip": "Krankenversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/gesetzlich familienversichert",
+    "/studentisch familienversichert",
+    "/privat versichert",
+    "/freiwillig gesetzlich versichert",
+    "/anders versichert"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      227.9,
+      484.6,
+      239.3,
+      495.9
+     ],
+     "export": "/gesetzlich familienversichert"
+    },
+    {
+     "page": 1,
+     "rect": [
+      315.0,
+      484.6,
+      326.3,
+      495.9
+     ],
+     "export": "/studentisch familienversichert"
+    },
+    {
+     "page": 1,
+     "rect": [
+      227.9,
+      464.6,
+      239.3,
+      475.9
+     ],
+     "export": "/privat versichert"
+    },
+    {
+     "page": 1,
+     "rect": [
+      315.0,
+      464.6,
+      326.3,
+      475.9
+     ],
+     "export": "/freiwillig gesetzlich versichert"
+    },
+    {
+     "page": 1,
+     "rect": [
+      227.9,
+      449.8,
+      239.3,
+      461.2
+     ],
+     "export": "/anders versichert"
+    }
+   ],
+   "near": "Krankenversicherung: Ich bin während der  | KRANKEN- UND PFLEGEVERSICHERUNG"
+  },
+  {
+   "name": "Pflegeversicherung",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    227.9,
+    419.1,
+    239.3,
+    430.5
+   ],
+   "tooltip": "Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      227.9,
+      419.1,
+      239.3,
+      430.5
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      263.0,
+      419.1,
+      274.3,
+      430.5
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Ausbildung  | beitragspflichtig  | pflege-"
+  },
+  {
+   "name": "Steueridentifikationsnummer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    227.9,
+    386.3,
+    397.4,
+    399.7
+   ],
+   "tooltip": "Steueridentifikationsnummer",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "Steueridentifikationsnummer  | ja | nein"
+  },
+  {
+   "name": "Name 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.4,
+    335.8,
+    397.0,
+    349.7
+   ],
+   "tooltip": "Name 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des 1. Elternteils   | 32 | MEINE LEIBLICHEN ELTERN ODER ADOPTIVELTERN"
+  },
+  {
+   "name": "Vorname Name 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    307.2,
+    220.9,
+    321.1
+   ],
+   "tooltip": "Vorname Name 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname | 33"
+  },
+  {
+   "name": "Geschlecht 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    229.7,
+    306.4,
+    396.9,
+    320.5
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht  | Vorname"
+  },
+  {
+   "name": "Staatsangehörigkeit 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    228.2,
+    278.4,
+    396.4,
+    292.3
+   ],
+   "tooltip": "Staatsangehörigkeit 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit | Geburtsdatum | Sterbedatum"
+  },
+  {
+   "name": "Geburtsdatum 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    278.1,
+    136.1,
+    292.0
+   ],
+   "tooltip": "Geburtsdatum 1. Elternteil ",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | 34"
+  },
+  {
+   "name": "Sterbedatum 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    142.0,
+    278.1,
+    221.5,
+    292.0
+   ],
+   "tooltip": "Sterbedatum 1. Elternteil ",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Sterbedatum | Geburtsdatum | 34"
+  },
+  {
+   "name": "Straße 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    250.2,
+    229.4,
+    264.2
+   ],
+   "tooltip": "Straße 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße  | 35"
+  },
+  {
+   "name": "Hausnummer 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    228.8,
+    250.2,
+    286.6,
+    264.2
+   ],
+   "tooltip": "Hausnummer 1. Elternteil",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer | Straße "
+  },
+  {
+   "name": "Adresszusatz 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    287.0,
+    250.2,
+    396.9,
+    264.2
+   ],
+   "tooltip": "Adresszusatz 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz | Hausnummer"
+  },
+  {
+   "name": "Land 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    221.8,
+    90.6,
+    235.7
+   ],
+   "tooltip": "Land  1. Elternteil",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "Land   | 36"
+  },
+  {
+   "name": "Postleitzahl 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    90.3,
+    221.8,
+    147.6,
+    235.7
+   ],
+   "tooltip": "Postleitzahl 1. Elternteil",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl | Land   | 36"
+  },
+  {
+   "name": "Ort 1. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    146.9,
+    221.4,
+    397.3,
+    235.3
+   ],
+   "tooltip": "Ort 1. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | Land   | Postleitzahl"
+  },
+  {
+   "name": "Name 2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    186.7,
+    397.3,
+    200.7
+   ],
+   "tooltip": "Name 2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des 2. Elternteils  | 37"
+  },
+  {
+   "name": "Vorname Name 2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    158.6,
+    220.9,
+    172.5
+   ],
+   "tooltip": "Vorname Name 2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname | 38"
+  },
+  {
+   "name": "Geschlecht 2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    229.7,
+    157.9,
+    396.9,
+    172.0
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht  | Vorname"
+  },
+  {
+   "name": "Staatsangehörigkeit  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    229.4,
+    129.8,
+    397.6,
+    143.7
+   ],
+   "tooltip": "Staatsangehörigkeit  2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit | Geburtsdatum | Sterbedatum"
+  },
+  {
+   "name": "Geburtsdatum 2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    129.5,
+    136.1,
+    143.4
+   ],
+   "tooltip": "Geburtsdatum  2. Elternteil",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | 39"
+  },
+  {
+   "name": "Sterbedatum  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    142.0,
+    129.5,
+    221.5,
+    143.4
+   ],
+   "tooltip": "Sterbedatum  2. Elternteil",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Sterbedatum | Geburtsdatum | 39"
+  },
+  {
+   "name": "Straße  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.3,
+    101.6,
+    229.0,
+    115.6
+   ],
+   "tooltip": "Straße  2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße  | 40"
+  },
+  {
+   "name": "Hausnummer  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    228.8,
+    101.6,
+    286.6,
+    115.6
+   ],
+   "tooltip": "Hausnummer  2. Elternteil",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer | Straße "
+  },
+  {
+   "name": "Adresszusatz  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    287.0,
+    101.6,
+    396.9,
+    115.6
+   ],
+   "tooltip": "Adresszusatz  2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz | Hausnummer"
+  },
+  {
+   "name": "Land  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    56.6,
+    72.2,
+    90.6,
+    86.1
+   ],
+   "tooltip": "Land   2. Elternteil",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "Land   | 41"
+  },
+  {
+   "name": "Postleitzahl  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    90.3,
+    72.2,
+    145.6,
+    86.1
+   ],
+   "tooltip": "Postleitzahl  2. Elternteil",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl | Land   | 41"
+  },
+  {
+   "name": "Ort  2. Elternteil",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    147.4,
+    71.8,
+    397.3,
+    85.7
+   ],
+   "tooltip": "Ort  2. Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | Land   | 41"
+  },
+  {
+   "name": "Verhältnis Elternteile",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    232.9,
+    53.5,
+    244.3,
+    64.9
+   ],
+   "tooltip": "Verhältnis Elternteile",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/ja, aber dauernd getrennt lebend",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      232.9,
+      53.5,
+      244.3,
+      64.9
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      270.9,
+      53.5,
+      282.2,
+      64.9
+     ],
+     "export": "/ja, aber dauernd getrennt lebend"
+    },
+    {
+     "page": 1,
+     "rect": [
+      232.9,
+      38.5,
+      244.3,
+      49.8
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Elternteile  | Meine  | leben "
+  },
+  {
+   "name": "Anwärterbezüge oder ähnliche Leistungen aus öffentlichen Mitteln",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    56.9,
+    713.7,
+    68.3,
+    725.4
+   ],
+   "tooltip": "Anwärterbezüge oder ähnliche Leistungen aus öffentlichen Mitteln",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "44 |  beantrage, konkurrierende Leistungen oder habe solche beantragt  | Ich "
+  },
+  {
+   "name": "Leistungen SGB II oder SGB III",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    56.9,
+    690.1,
+    68.3,
+    701.8
+   ],
+   "tooltip": "Leistungen SGB II oder SGB III",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "45"
+  },
+  {
+   "name": "Leistungen Begabtenförderungswerk",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    56.9,
+    649.5,
+    68.3,
+    661.2
+   ],
+   "tooltip": "Leistungen Begabtenförderungswerk",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "46"
+  },
+  {
+   "name": "nein, keine der vorstehenden Leistungen",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    56.9,
+    628.3,
+    68.3,
+    640.0
+   ],
+   "tooltip": "nein, keine der vorstehenden Leistungen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "47"
+  },
+  {
+   "name": "Bewilligungszeitraum von",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    172.1,
+    552.9,
+    232.0,
+    567.0
+   ],
+   "tooltip": "Bewilligungszeitraum von",
+   "max_len": 6,
+   "options": null,
+   "export_values": [],
+   "near": "  | für den Bewilligungszeitraum  | von"
+  },
+  {
+   "name": "Bewilligungszeitraum bis",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    253.3,
+    552.9,
+    311.6,
+    567.0
+   ],
+   "tooltip": "Bewilligungszeitraum bis",
+   "max_len": 6,
+   "options": null,
+   "export_values": [],
+   "near": "  | für den Bewilligungszeitraum  | bis"
+  },
+  {
+   "name": "Sozialleistungen 1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.7,
+    512.7,
+    311.9,
+    535.9
+   ],
+   "tooltip": " 1Sozialleistungen 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ich  | bewilligte  | folgende "
+  },
+  {
+   "name": "Sozialleistungen 2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.7,
+    483.9,
+    311.9,
+    507.1
+   ],
+   "tooltip": " 1Sozialleistungen 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unter- | [AFBG]  | dem "
+  },
+  {
+   "name": "Riester Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.7,
+    448.8,
+    311.9,
+    462.6
+   ],
+   "tooltip": "Riester Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | 7 | (EStG) "
+  },
+  {
+   "name": "voraussichtliche Einnahmen",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    233.0,
+    421.2,
+    244.4,
+    432.5
+   ],
+   "tooltip": "voraussichtliche Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      233.0,
+      421.2,
+      244.4,
+      432.5
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 2,
+     "rect": [
+      263.8,
+      421.2,
+      275.1,
+      432.5
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "Bewilligungszeitraum  | Im  | genannten "
+  },
+  {
+   "name": "Bruttoeinnahmen Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    357.9,
+    311.6,
+    371.6
+   ],
+   "tooltip": "Bruttoeinnahmen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |  ruhenden Arbeitsverhältnissen, Gelegenheits- | Bewilligungszeitraum"
+  },
+  {
+   "name": "Abeitgeberanteil enthalten Euro",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    233.7,
+    334.0,
+    245.0,
+    345.7
+   ],
+   "tooltip": "Ausbildungs- und Praktikumsvergütung Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Darin ist ein Arbeitgeberanteil zu vermögens-"
+  },
+  {
+   "name": "Ausbildungs- und Praktikumsvergütung brutto Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    296.0,
+    311.6,
+    309.7
+   ],
+   "tooltip": "Ausbildungs- und Praktikumsvergütung brutto Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   |  brutto – auch Sachbezüge "
+  },
+  {
+   "name": "Einkünfte Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    262.0,
+    311.6,
+    275.7
+   ],
+   "tooltip": "Einkünfte Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | Land-  | Vermietung "
+  },
+  {
+   "name": "Kapitalvermögen  Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    228.6,
+    311.6,
+    242.3
+   ],
+   "tooltip": "Kapitalvermögen  Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | zinsen) vor Abzug des Sparerpauschbetrages  | Einnahmen aus Kapitalvermögen (z. B. Spar-"
+  },
+  {
+   "name": "Waisenrente / Waisengeld / Renten  Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    194.5,
+    311.6,
+    208.3
+   ],
+   "tooltip": "Waisenrente / Waisengeld / Renten  Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | Renten  | Weihnachtszuwendung), "
+  },
+  {
+   "name": "Ausbildungsbeihilfen Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    160.2,
+    311.6,
+    173.9
+   ],
+   "tooltip": "Ausbildungsbeihilfen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   | gen sowie Leistungen nach dem AFBG "
+  },
+  {
+   "name": "Unterhaltsleistungen Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    126.8,
+    311.6,
+    140.5
+   ],
+   "tooltip": "Unterhaltsleistungen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   | mich bestimmt sind "
+  },
+  {
+   "name": "Unterhaltsvorschussleistungen Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.3,
+    93.1,
+    311.6,
+    106.8
+   ],
+   "tooltip": "Unterhaltsvorschussleistungen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   |  Unterhaltsvorschussgesetz (UhVorschG) "
+  },
+  {
+   "name": "Weitere Einnahmen Euro",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    233.7,
+    59.4,
+    311.9,
+    73.1
+   ],
+   "tooltip": "Weitere Einnahmen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   | Zahlungen) "
+  },
+  {
+   "name": "u30J+Verm u10.000E",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    233.8,
+    705.7,
+    245.1,
+    717.0
+   ],
+   "tooltip": "u30J+Verm u10.000E",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      233.8,
+      705.7,
+      245.1,
+      717.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      271.7,
+      705.7,
+      283.1,
+      717.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "65 bis 75 betragen insgesamt weniger als 10.000 Euro. | mögenswerte der nachfolgenden Positionen in den Zeilen "
+  },
+  {
+   "name": "ü30J+Verm u30.000E",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    271.7,
+    649.7,
+    283.1,
+    661.1
+   ],
+   "tooltip": "ü30J+Verm u30.000E",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      271.7,
+      649.7,
+      283.1,
+      661.1
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      233.8,
+      649.7,
+      245.1,
+      661.1
+     ],
+     "export": "/ja"
+    }
+   ],
+   "near": "ja  | 65 bis 75 betragen insgesamt weniger als 30.000 Euro. | mögenswerte der nachfolgenden Positionen in den Zeilen "
+  },
+  {
+   "name": "Barvermögen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    587.5,
+    293.4,
+    601.7
+   ],
+   "tooltip": "Barvermögen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | Höhe des Barvermögens (Bargeld) | von insgesamt mehr als 10.000/30.000 Euro:"
+  },
+  {
+   "name": "Barvermögen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    590.8,
+    307.3,
+    599.3
+   ],
+   "tooltip": "Lebensversicherungen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "nein | Euro | Höhe des Barvermögens (Bargeld)"
+  },
+  {
+   "name": "Bank- und Sparguthaben nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    556.2,
+    306.3,
+    564.7
+   ],
+   "tooltip": "Bank- und Sparguthaben nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "lich der Guthaben auf Girokonten und Online- | nein | Euro"
+  },
+  {
+   "name": "Bank- und Sparguthaben Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    566.3,
+    293.4,
+    552.1
+   ],
+   "tooltip": "Bank- und Sparguthaben Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Konten  | Euro"
+  },
+  {
+   "name": "Bauspar- und Prämienguthaben nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    523.3,
+    307.3,
+    531.8
+   ],
+   "tooltip": "Bauspar- und Prämienguthaben nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Prämienspargut haben | nein | Euro"
+  },
+  {
+   "name": "Bauspar- und Prämienguthaben Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    532.6,
+    293.4,
+    518.4
+   ],
+   "tooltip": "Bauspar- und Prämienguthaben Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Wertpapiere nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    489.8,
+    307.3,
+    498.3
+   ],
+   "tooltip": "Wertpapiere nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "  | anweisungen, Wechsel, Schecks)  | nein"
+  },
+  {
+   "name": "Wertpapiere Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    498.9,
+    293.4,
+    484.7
+   ],
+   "tooltip": "Wertpapiere Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Kraftfahrzeuge nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    454.9,
+    307.3,
+    463.4
+   ],
+   "tooltip": "Kraftfahrzeuge nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "nein | Euro | Kraftfahrzeuge "
+  },
+  {
+   "name": "Kraftfahrzeuge Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    465.2,
+    293.4,
+    451.0
+   ],
+   "tooltip": "Kraftfahrzeige Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Lebensversicherungen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    421.3,
+    307.3,
+    429.8
+   ],
+   "tooltip": "Lebensversicherungen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "nein | Euro | Lebensversicherungen "
+  },
+  {
+   "name": "Lebensversicherungen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    430.8,
+    293.4,
+    416.6
+   ],
+   "tooltip": "Lebensversicherungen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Altersvorsorgevermögen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    388.1,
+    307.3,
+    396.6
+   ],
+   "tooltip": "Altersvorsorgevermögen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "sorge vermögen („Riester-Rente“)  | nein | Euro"
+  },
+  {
+   "name": "Altersvorsorgevermögen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    397.4,
+    293.4,
+    383.3
+   ],
+   "tooltip": "Altersvorsorgevermögen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Grundstücke, Wohnungen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    357.2,
+    307.3,
+    365.7
+   ],
+   "tooltip": "Grundstücke, Wohnungen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "  | (auch Miteigentumsanteile)  | nein"
+  },
+  {
+   "name": "Grundstücke, Wohnungen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    366.7,
+    293.4,
+    352.5
+   ],
+   "tooltip": "Grundstücke, Wohnungen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betriebsvermögen (auch Miteigentumsanteile)  | Euro"
+  },
+  {
+   "name": "Betriebsvermögen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    327.1,
+    307.3,
+    335.6
+   ],
+   "tooltip": "Betriebsvermögen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "nein | Euro"
+  },
+  {
+   "name": "Betriebsvermögen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    336.9,
+    293.4,
+    322.7
+   ],
+   "tooltip": "Betriebsvermögen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Geldforderungen nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    293.6,
+    307.3,
+    302.1
+   ],
+   "tooltip": "Geldforderungen nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "  | Kryptowährungen) und sonstige Rechte  | nein"
+  },
+  {
+   "name": "Geldforderungen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    304.2,
+    293.4,
+    290.0
+   ],
+   "tooltip": "Geldforderungen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Vermögensgegenstände nein",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    298.8,
+    263.1,
+    307.3,
+    271.6
+   ],
+   "tooltip": "Vermögensgegenstände nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "nein | Euro | Sonstige Vermögensgegenstände "
+  },
+  {
+   "name": "Vermögensgegenstände Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.9,
+    272.7,
+    293.4,
+    258.6
+   ],
+   "tooltip": "Vermögensgegenstände Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Vermögenswerte anrechnungsfrei Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.6,
+    186.5,
+    313.0,
+    200.6
+   ],
+   "tooltip": "Vermögenswerte anrechnungsfrei Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro |   | lichen Gründen ausgeschlossen ist "
+  },
+  {
+   "name": "Übergangsbeihilfen Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.6,
+    152.0,
+    313.0,
+    166.2
+   ],
+   "tooltip": "Übergangsbeihilfen Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | Soldatenversorgungsgesetz (SVG)"
+  },
+  {
+   "name": "Schulden Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.6,
+    90.1,
+    313.0,
+    104.3
+   ],
+   "tooltip": "Schulden Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro | Schulden  | Ich habe folgende Schulden und Lasten: "
+  },
+  {
+   "name": "Lasten Euro",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    233.6,
+    55.8,
+    313.0,
+    70.0
+   ],
+   "tooltip": "Lasten Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro"
+  },
+  {
+   "name": "Monat / Jahr von 1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    397.2,
+    115.0,
+    418.1
+   ],
+   "tooltip": "Monat / Jahr von 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "80 | 09/25"
+  },
+  {
+   "name": "Monat / Jahr bis 1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    397.2,
+    155.1,
+    418.1
+   ],
+   "tooltip": "Monat / Jahr bis 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "80"
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    397.2,
+    418.8,
+    418.1
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Elektrotechnik, BA"
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    397.2,
+    569.6,
+    418.1
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    396.7,
+    308.1,
+    417.7
+   ],
+   "tooltip": "Name und Ort 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "80 | Hochschule, Musterstadt"
+  },
+  {
+   "name": "Monat / Jahr von 2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    374.4,
+    115.0,
+    395.4
+   ],
+   "tooltip": "Monat / Jahr von 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    374.4,
+    155.1,
+    395.4
+   ],
+   "tooltip": "Monat / Jahr bis 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    374.4,
+    308.1,
+    395.4
+   ],
+   "tooltip": "Name und Ort 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    374.5,
+    418.8,
+    395.4
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    374.5,
+    569.6,
+    395.4
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    352.0,
+    115.0,
+    372.9
+   ],
+   "tooltip": "Monat / Jahr von 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    352.0,
+    155.1,
+    372.9
+   ],
+   "tooltip": "Monat / Jahr bis 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    352.0,
+    308.1,
+    372.9
+   ],
+   "tooltip": "Name und Ort 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    351.3,
+    418.8,
+    372.3
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    351.3,
+    569.6,
+    372.3
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    329.1,
+    418.8,
+    350.1
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    329.1,
+    569.6,
+    350.1
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    77.1,
+    328.8,
+    115.4,
+    349.8
+   ],
+   "tooltip": "Monat / Jahr von 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    328.8,
+    155.1,
+    349.8
+   ],
+   "tooltip": "Monat / Jahr bis 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    328.8,
+    308.1,
+    349.8
+   ],
+   "tooltip": "Name und Ort 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 5",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    307.3,
+    308.1,
+    328.2
+   ],
+   "tooltip": "Name und Ort 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 5",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    306.8,
+    418.8,
+    327.8
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 5",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    306.8,
+    569.6,
+    327.8
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 5",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    306.4,
+    115.0,
+    327.4
+   ],
+   "tooltip": "Monat / Jahr von 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 5",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    306.4,
+    155.1,
+    327.4
+   ],
+   "tooltip": "Monat / Jahr bis 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 6",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    284.1,
+    418.8,
+    305.1
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 6",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    284.1,
+    569.6,
+    305.1
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 6",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    284.0,
+    115.0,
+    305.0
+   ],
+   "tooltip": "Monat / Jahr von 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 6",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    284.0,
+    155.1,
+    305.0
+   ],
+   "tooltip": "Monat / Jahr bis 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 6",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    284.0,
+    308.1,
+    305.0
+   ],
+   "tooltip": "Name und Ort 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 7",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    261.5,
+    418.8,
+    282.4
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 7",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    261.5,
+    569.6,
+    282.4
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 7",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    261.2,
+    115.0,
+    282.2
+   ],
+   "tooltip": "Monat / Jahr von 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 7",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    261.2,
+    155.1,
+    282.2
+   ],
+   "tooltip": "Monat / Jahr bis 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 7",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    261.2,
+    308.1,
+    282.2
+   ],
+   "tooltip": "Name und Ort 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 8",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    238.8,
+    115.0,
+    259.7
+   ],
+   "tooltip": "Monat / Jahr von 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 8",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    238.8,
+    155.1,
+    259.7
+   ],
+   "tooltip": "Monat / Jahr bis 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 8",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    238.8,
+    308.1,
+    259.7
+   ],
+   "tooltip": "Name und Ort 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 8",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    238.8,
+    418.8,
+    259.7
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 8",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.7,
+    238.3,
+    570.1,
+    259.3
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 9",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    215.6,
+    115.0,
+    236.6
+   ],
+   "tooltip": "Monat / Jahr von 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 9",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    215.6,
+    155.1,
+    236.6
+   ],
+   "tooltip": "Monat / Jahr bis 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 9",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    215.6,
+    308.1,
+    236.6
+   ],
+   "tooltip": "Name und Ort 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 9",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    215.2,
+    418.8,
+    236.2
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 9",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    215.2,
+    569.6,
+    236.2
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 10",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    193.6,
+    115.0,
+    214.5
+   ],
+   "tooltip": "Monat / Jahr von 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 10",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    193.6,
+    155.1,
+    214.5
+   ],
+   "tooltip": "Monat / Jahr bis 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 10",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    193.6,
+    308.1,
+    214.5
+   ],
+   "tooltip": "Name und Ort 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 10",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    193.4,
+    418.8,
+    214.4
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 10",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    193.4,
+    569.6,
+    214.4
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 11",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    170.8,
+    115.0,
+    191.8
+   ],
+   "tooltip": "Monat / Jahr von 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 11",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    170.8,
+    155.1,
+    191.8
+   ],
+   "tooltip": "Monat / Jahr bis 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 11",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    170.8,
+    308.1,
+    191.8
+   ],
+   "tooltip": "Name und Ort 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 11",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    170.7,
+    418.8,
+    191.7
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 11",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    170.7,
+    569.6,
+    191.7
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 12",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    148.4,
+    418.8,
+    169.4
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 12",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    148.4,
+    569.6,
+    169.4
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 12",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    148.0,
+    115.0,
+    169.0
+   ],
+   "tooltip": "Monat / Jahr von 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 12",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    148.0,
+    155.1,
+    169.0
+   ],
+   "tooltip": "Monat / Jahr bis 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 12",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    148.0,
+    308.1,
+    169.0
+   ],
+   "tooltip": "Name und Ort 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 13",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    419.9,
+    125.7,
+    569.2,
+    146.7
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 13",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    125.3,
+    418.8,
+    146.3
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 13",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    124.9,
+    115.0,
+    145.8
+   ],
+   "tooltip": "Monat / Jahr von 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 13",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    124.9,
+    155.1,
+    145.8
+   ],
+   "tooltip": "Monat / Jahr bis 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 13",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    124.9,
+    308.1,
+    145.8
+   ],
+   "tooltip": "Name und Ort 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 14",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    102.1,
+    115.0,
+    123.1
+   ],
+   "tooltip": "Monat / Jahr von 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 14",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    102.1,
+    155.1,
+    123.1
+   ],
+   "tooltip": "Monat / Jahr bis 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 14",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    102.1,
+    308.1,
+    123.1
+   ],
+   "tooltip": "Name und Ort 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 14",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    102.1,
+    418.8,
+    123.0
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 14",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    102.1,
+    569.6,
+    123.0
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 15",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    79.0,
+    115.0,
+    100.0
+   ],
+   "tooltip": "Monat / Jahr von 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 15",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    79.0,
+    155.1,
+    100.0
+   ],
+   "tooltip": "Monat / Jahr bis 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 15",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    79.0,
+    308.1,
+    100.0
+   ],
+   "tooltip": "Name und Ort 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 15",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    78.8,
+    418.8,
+    99.8
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 15",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    78.8,
+    569.6,
+    99.8
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Abschluss / Bruttolohn /Leistung 16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    420.3,
+    56.5,
+    569.6,
+    77.5
+   ],
+   "tooltip": "Abschluss / Bruttolohn /Leistung 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Schulart/Fachrichtung/Tätigkeit 16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.2,
+    56.1,
+    418.8,
+    77.1
+   ],
+   "tooltip": "Schulart/Fachrichtung/Tätigkeit 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr von 16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    76.7,
+    55.9,
+    115.0,
+    76.8
+   ],
+   "tooltip": "Monat / Jahr von 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Monat / Jahr bis 16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    116.8,
+    55.9,
+    155.1,
+    76.8
+   ],
+   "tooltip": "Monat / Jahr bis 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Name und Ort 16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    55.9,
+    308.1,
+    76.8
+   ],
+   "tooltip": "Name und Ort 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Sorgeberechtigte/r",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    56.6,
+    734.0,
+    68.0,
+    745.3
+   ],
+   "tooltip": "Sorgeberechtigte/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja, und zwar"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      56.6,
+      734.0,
+      68.0,
+      745.3
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 5,
+     "rect": [
+      93.3,
+      734.0,
+      104.6,
+      745.3
+     ],
+     "export": "/ja, und zwar"
+    }
+   ],
+   "near": "81 | Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
+  },
+  {
+   "name": "Name, Vorname Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    56.7,
+    706.2,
+    566.7,
+    720.1
+   ],
+   "tooltip": "Name, Vorname Sorgeberechtigte/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name, Vorname des/der Sorgeberechtigten | 82 | ja, und zwar"
+  },
+  {
+   "name": "Straße Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    56.7,
+    677.8,
+    393.3,
+    691.8
+   ],
+   "tooltip": "Straße Sorgeberechtigte/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße | 83"
+  },
+  {
+   "name": "Hausnummer Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    394.7,
+    677.8,
+    471.1,
+    691.8
+   ],
+   "tooltip": "Hausnummer Sorgeberechtigte/r",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer"
+  },
+  {
+   "name": "Adresszusatz Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    470.8,
+    677.8,
+    567.1,
+    691.8
+   ],
+   "tooltip": "Adresszusatz Sorgeberechtigte/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz | Hausnummer"
+  },
+  {
+   "name": "Land Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    56.7,
+    649.5,
+    92.8,
+    663.4
+   ],
+   "tooltip": "Land Sorgeberechtigte/r",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "Land   | 84"
+  },
+  {
+   "name": "Postleitzahl Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    92.9,
+    649.5,
+    147.3,
+    663.4
+   ],
+   "tooltip": "Postleitzahl Sorgeberechtigte/r",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl | 84 | Land  "
+  },
+  {
+   "name": "Ort Sorgeberechtigte/r",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    147.1,
+    649.5,
+    393.9,
+    663.4
+   ],
+   "tooltip": "Ort Sorgeberechtigte/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | Postleitzahl | 84"
+  },
+  {
+   "name": "Datum UnterschriftNamensangabe derdes gesetzlichen VertreterinVertreters bei Minderjährigen",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    313.9,
+    81.7,
+    567.0,
+    105.8
+   ],
+   "tooltip": "Datum, Unterschrift/Namensangabe der/des gesetzlichen Vertreterin/Vertreters (bei Minderjährigen)*",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum, Unterschrift/Namensangabe der/des gesetzlichen Vertreterin/Vertreters (bei Minderjährigen)* | Datum, Unterschrift/Namensangabe durch die auszubildende Person | Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+  },
+  {
+   "name": "Datum UnterschriftNamensangabe durch die auszubildende Person",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    58.7,
+    81.7,
+    311.0,
+    105.7
+   ],
+   "tooltip": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum, Unterschrift/Namensangabe durch die auszubildende Person | 85 | Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+  }
+ ]
+}

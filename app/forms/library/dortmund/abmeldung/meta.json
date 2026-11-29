@@ -1,0 +1,18 @@
+{
+ "form_id": "dortmund-abmeldung",
+ "city": "Dortmund",
+ "city_key": "dortmund",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "Wohnsitz abmelden",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://www.dortmund.de/services/wohnsitzabmeldung.html",
+ "source_page": "https://www.dortmund.de/services/wohnsitzabmeldung.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No Abmeldung PDF offered by dortmund.de (page offers appointment booking only; only a DSGVO info PDF is linked).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29",
+ "online_url": "https://serviceportal.gemeinsamonline.de/Onlinedienste/"
+}

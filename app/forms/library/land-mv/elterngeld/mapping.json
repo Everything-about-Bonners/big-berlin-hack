@@ -1,0 +1,350 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Kind_Nachname",
+   "value": "{children.0.surname}"
+  },
+  {
+   "pdf": "Kind_Vornamen",
+   "value": "{child_1_first_name}"
+  },
+  {
+   "pdf": "Kind_Geburtsdatum",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "Kind_Geburtsort",
+   "value": "{child_1_birth_place}"
+  },
+  {
+   "pdf": "Elternteil1_Geschlecht",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/Frau"
+  },
+  {
+   "pdf": "Elternteil1_Geschlecht",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/Herr"
+  },
+  {
+   "pdf": "Elternteil1_Geschlecht",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "Elternteil1_Geschlecht",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angabe"
+  },
+  {
+   "pdf": "Elternteil2_Geschlecht",
+   "when": {
+    "p2_sex": [
+     "female"
+    ]
+   },
+   "export": "/Frau"
+  },
+  {
+   "pdf": "Elternteil2_Geschlecht",
+   "when": {
+    "p2_sex": [
+     "male"
+    ]
+   },
+   "export": "/Herr"
+  },
+  {
+   "pdf": "Elternteil2_Geschlecht",
+   "when": {
+    "p2_sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "Elternteil2_Geschlecht",
+   "when": {
+    "p2_sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angabe"
+  },
+  {
+   "pdf": "Elternteil1_Nachname Titel",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Elternteil2_Nachname Titel",
+   "value": "{p2_family_name}"
+  },
+  {
+   "pdf": "Elternteil1_Geburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Elternteil2_Geburtsname",
+   "value": "{p2_birth_name}"
+  },
+  {
+   "pdf": "Elternteil1_Vornamen",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Elternteil2_Vornamen",
+   "value": "{p2_first_names}"
+  },
+  {
+   "pdf": "Elternteil1_Geburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Elternteil2_Geburtsdatum",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "Elternteil1_Straße HausNr",
+   "value": "{street}"
+  },
+  {
+   "pdf": "Elternteil2_Straße HausNr",
+   "value": "{street}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "Elternteil1_PLZ  Wohnort",
+   "value": "{postcode} {city}"
+  },
+  {
+   "pdf": "Elternteil2_PLZ  Wohnort",
+   "value": "{postcode} {city}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "Elternteil1_Steueridentifikationsnummer",
+   "value": "{tax_id}",
+   "secure": true,
+   "label": "Elterngeldantrag MV: Steuer-ID"
+  },
+  {
+   "pdf": "Elternteil2_Steueridentifikationsnummer",
+   "value": "{p2_tax_id}",
+   "secure": true,
+   "label": "Elterngeldantrag MV: p2_Steuer-ID"
+  },
+  {
+   "pdf": "Elternteil1_andere Staatsangehörigkeiten",
+   "value": "{citizenship}",
+   "when": {
+    "citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "Elternteil2_andere Staatsangehörigkeiten",
+   "value": "{p2_citizenship}",
+   "when": {
+    "p2_citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "chk_ET1_KindschaftsverhältnisLeiblich",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "chk_ET2_KindschaftsverhältnisLeiblich",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents"
+    ]
+   }
+  },
+  {
+   "pdf": "chk_ET1_KindschaftsverhältnisAdoptivkind",
+   "when": {
+    "child_1_relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "chk_ET2_KindschaftsverhältnisAdoptivkind",
+   "when": {
+    "child_1_relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "Elternteil1_Familienstand",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   },
+   "export": "/verheiratet"
+  },
+  {
+   "pdf": "Elternteil1_Familienstand",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   },
+   "export": "/eingetrageneLebenspartnerschaft"
+  },
+  {
+   "pdf": "Elternteil1_Familienstand",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/geschieden"
+  },
+  {
+   "pdf": "Elternteil1_Familienstand",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/verwitwet"
+  },
+  {
+   "pdf": "Elternteil2_Familienstand",
+   "when": {
+    "marital_status": [
+     "married"
+    ],
+    "p2_first_names": "*"
+   },
+   "export": "/verheiratet"
+  },
+  {
+   "pdf": "Elternteil2_Familienstand",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ],
+    "p2_first_names": "*"
+   },
+   "export": "/eingetrageneLebenspartnerschaft"
+  },
+  {
+   "pdf": "Elternteil2_Familienstand",
+   "when": {
+    "p2_marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/geschieden"
+  },
+  {
+   "pdf": "Elternteil2_Familienstand",
+   "when": {
+    "p2_marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/verwitwet"
+  },
+  {
+   "pdf": "Elternteil1_IBAN",
+   "value": "{iban}",
+   "secure": true,
+   "label": "Elterngeldantrag MV: IBAN"
+  },
+  {
+   "pdf": "Elternteil1_BIC Konto im Ausland",
+   "value": "{bic}"
+  },
+  {
+   "pdf": "Elternteil1_Geldinstitut",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "Elternteil1_EMail",
+   "value": "{email}"
+  },
+  {
+   "pdf": "Elternteil1_TelefonNr",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "Elternteil1_KV_KK",
+   "value": "{health_insurance}"
+  },
+  {
+   "pdf": "Elternteil1_Basiselterngeld",
+   "when": {
+    "elterngeld_variant": [
+     "Basiselterngeld",
+     "both"
+    ]
+   }
+  },
+  {
+   "pdf": "Elternteil1_ElterngeldPlus",
+   "when": {
+    "elterngeld_variant": [
+     "ElterngeldPlus",
+     "both"
+    ]
+   }
+  },
+  {
+   "pdf": "Elternteil1_NameVollst",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Kind_NameVollst",
+   "value": "{children.0.surname}, {child_1_first_name}"
+  },
+  {
+   "pdf": "Anlage2_Antragsteller_NameVorname",
+   "value": "{family_name}, {first_names}"
+  }
+ ]
+}

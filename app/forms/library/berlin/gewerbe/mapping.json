@@ -1,0 +1,151 @@
+{
+ "reviewed": "2026-11-29: written by hand against the field names, tooltips and export values of Berlin's GewA 1 (scan.py); Neugründung + Hauptniederlassung for a new business",
+ "rules": [
+  {
+   "pdf": "Name",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Vornamen",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Geburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Geburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Geburtsort und -land",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Geschlecht",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "Geschlecht",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "Geschlecht",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "Geschlecht",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angabe"
+  },
+  {
+   "pdf": "deutsche Staatsangehörigkeit",
+   "when": {
+    "citizenship": [
+     "deutsch",
+     "Deutsch",
+     "German",
+     "german",
+     "Deutschland"
+    ]
+   }
+  },
+  {
+   "pdf": "andere Staatsangehörigkeit",
+   "value": "{citizenship}",
+   "when": {
+    "citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "german",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "Anschrift der Wohnung (Straße, Hausnummer, Postleitzahl, Ort)",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "(Mobil-)Telefon-, Telefaxnummer, E-Mail-Adresse, Internetadresse",
+   "value": "{phone}, {email}"
+  },
+  {
+   "pdf": "Name des Geschäfts wenn er vom eingetragenen Namen in Feld 1 abweicht Geschäftsbezeichnung z B Gaststätte zum grünen Baum Friseur Haargenau",
+   "value": "{business_name}"
+  },
+  {
+   "pdf": "Anschrift der Betriebsstätte",
+   "value": "{business_street}, {business_postcode} {business_city}"
+  },
+  {
+   "pdf": "Angemeldete Tätigkeit",
+   "value": "{business_activity}"
+  },
+  {
+   "pdf": "Datum des Beginns der Tätigkeit_af_date",
+   "value": "{business_start|date}"
+  },
+  {
+   "pdf": "Wird die Tätigkeit vorerst im Nebenerwerb betrieben?",
+   "when": {
+    "business_parttime": [
+     "yes"
+    ]
+   },
+   "export": "/ja"
+  },
+  {
+   "pdf": "Wird die Tätigkeit vorerst im Nebenerwerb betrieben?",
+   "when": {
+    "business_parttime": [
+     "no"
+    ]
+   },
+   "export": "/nein"
+  },
+  {
+   "pdf": "keine",
+   "when": {
+    "employees": [
+     "0"
+    ]
+   }
+  },
+  {
+   "pdf": "Anmeldung für Hauptniederlassung",
+   "when": {
+    "business_activity": "*"
+   }
+  },
+  {
+   "pdf": "Grund der Neuerrichtung/Übernahme",
+   "when": {
+    "business_activity": "*"
+   },
+   "export": "/Neugr黱dung"
+  }
+ ]
+}

@@ -1,0 +1,2793 @@
+{
+ "file": "form.pdf",
+ "pages": 8,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "txtfPersonVorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    382.9,
+    300.0,
+    400.9
+   ],
+   "tooltip": "1 - Vorname der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1 Vorname | A. Persönliche Daten der antragstellenden Person"
+  },
+  {
+   "name": "txtfPersonNachname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.0,
+    382.9,
+    552.0,
+    400.9
+   ],
+   "tooltip": "2 - Nachname der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2 Nachname | A. Persönliche Daten der antragstellenden Person"
+  },
+  {
+   "name": "datePersonGebDatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    346.9,
+    300.0,
+    364.9
+   ],
+   "tooltip": "3 - Geburtsdatum (TT.MM.JJJJ) der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3 Geburtsdatum (TT.MM.JJJJ)"
+  },
+  {
+   "name": "txtfPersonGebName",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.0,
+    346.9,
+    552.0,
+    364.9
+   ],
+   "tooltip": "4 - Geburtsname/früherer Name der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4 Geburtsname/früherer Name"
+  },
+  {
+   "name": "txtfPersonGebOrt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    310.9,
+    300.0,
+    328.9
+   ],
+   "tooltip": "5 - Geburtsort der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "5 Geburtsort"
+  },
+  {
+   "name": "txtfPersonGebLand",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.0,
+    310.9,
+    552.0,
+    328.9
+   ],
+   "tooltip": "6 - Geburtsland der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "6 Geburtsland"
+  },
+  {
+   "name": "txtfPersonStaat",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    274.9,
+    300.0,
+    292.9
+   ],
+   "tooltip": "7 - Staatsangehörigkeit der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "7 Staatsangehörigkeit"
+  },
+  {
+   "name": "chbxMaennlich",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    309.0,
+    278.3,
+    321.0,
+    290.3
+   ],
+   "tooltip": "8 - Option 1 von 4 - Geschlecht der antragstellenden Person - Männlich",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "8 Geschlecht"
+  },
+  {
+   "name": "chbxWeiblich",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    367.6,
+    278.3,
+    379.6,
+    290.3
+   ],
+   "tooltip": "8 - Option 2 von 4 - Geschlecht der antragstellenden Person - Weiblich",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "  | Männlich | 8 Geschlecht"
+  },
+  {
+   "name": "chbxDivers",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    426.0,
+    278.3,
+    438.0,
+    290.3
+   ],
+   "tooltip": "8 - Option 3 von 4 - Geschlecht der antragstellenden Person - Divers",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "  |   | Männlich"
+  },
+  {
+   "name": "chbxKeineAngabe",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    477.0,
+    278.3,
+    489.0,
+    290.3
+   ],
+   "tooltip": "8 - Option 4 von 4 - Geschlecht der antragstellenden Person - Keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "txtfPersonStr",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    238.9,
+    216.0,
+    256.9
+   ],
+   "tooltip": "9 - Straße der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "9 Straße"
+  },
+  {
+   "name": "txtfPersonHausNr",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    225.0,
+    238.9,
+    300.0,
+    256.9
+   ],
+   "tooltip": "10 - Hausnummer der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "10 Hausnummer"
+  },
+  {
+   "name": "txtfPersonPlz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.0,
+    238.9,
+    384.0,
+    256.9
+   ],
+   "tooltip": "11 - Postleitzahl der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "11 Postleitzahl"
+  },
+  {
+   "name": "txtfPersonOrt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    393.0,
+    238.9,
+    552.0,
+    256.9
+   ],
+   "tooltip": "12 - Wohnort der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "12 Wohnort"
+  },
+  {
+   "name": "txtfPersonPostfach",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    202.9,
+    552.0,
+    220.9
+   ],
+   "tooltip": "13 - Postfachanschrift der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "13 Postfachanschrift"
+  },
+  {
+   "name": "txtfPersonTel",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    166.9,
+    300.0,
+    184.9
+   ],
+   "tooltip": "14 - Telefon der antragstellenden Person (freiwillige Angabe für Rückfragen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "14 Telefon (freiwillige Angabe für Rückfragen, Hinweis Telefonnummer im Abschnitt I)"
+  },
+  {
+   "name": "rbtnWohnsitz",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    57.0,
+    134.3,
+    69.0,
+    146.3
+   ],
+   "tooltip": "15 - Haben Sie keinen festen Wohnsitz?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      57.0,
+      134.3,
+      69.0,
+      146.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 0,
+     "rect": [
+      57.0,
+      116.3,
+      69.0,
+      128.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "15 Haben Sie keinen festen Wohnsitz?"
+  },
+  {
+   "name": "txtareaWohnhaft",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.0,
+    64.9,
+    552.0,
+    97.9
+   ],
+   "tooltip": "16 - Gegebenenfalls wohnhaft bei (Name und Anschrift Person/Einrichtung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "16 Gegebenenfalls wohnhaft bei (Name und Anschrift Person/Einrichtung) |   | Nein"
+  },
+  {
+   "name": "txtfKonto",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    718.9,
+    552.0,
+    736.9
+   ],
+   "tooltip": "17 - Kontoinhaberin/Kontoinhaber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "17 Kontoinhaberin/Kontoinhaber | Geben Sie bitte Ihre Bankverbindung an. (Hinweis Konto)"
+  },
+  {
+   "name": "txtfKontoIBAN",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    682.9,
+    384.0,
+    700.9
+   ],
+   "tooltip": "18 - IBAN (22-stellig)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "18 IBAN (22-stellig)"
+  },
+  {
+   "name": "txtareaKontoGrund",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    616.9,
+    552.0,
+    652.9
+   ],
+   "tooltip": "19 - Wenn Sie keine Bankverbindung angeben können, teilen Sie dem Jobcenter mit, weshalb Sie kein Basiskonto eröffnen können.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "eröffnen können. (Hinweis Konto). | 19 Wenn Sie keine Bankverbindung angeben können, teilen Sie dem Jobcenter mit, weshalb Sie kein Basiskonto "
+  },
+  {
+   "name": "txtfRVNr",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    199.5,
+    565.8,
+    442.5,
+    583.8
+   ],
+   "tooltip": "20 - Meine Rentenversicherungsnummer/Sozialversicherungsnummer lautet:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Diese ist vorhanden und lautet: | (Hinweis Persönliche Identifikationsnummern)"
+  },
+  {
+   "name": "chbxRVNrVorhanden",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    57.0,
+    569.3,
+    69.0,
+    581.3
+   ],
+   "tooltip": "20 - Option 1 von 3 - Machen Sie Angaben zu Ihrer Rentenversicherungsnummer/Sozialversicherungsnummer. - Diese ist vorhanden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "(Hinweis Persönliche Identifikationsnummern) | 20 Bitte machen Sie Angaben zu Ihrer Rentenversicherungsnummer/Sozialversicherungsnummer. "
+  },
+  {
+   "name": "chbxRVNrKeine",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    57.0,
+    551.3,
+    69.0,
+    563.3
+   ],
+   "tooltip": "20 - Option 2 von 3 - Machen Sie Angaben zu Ihrer Rentenversicherungsnummer/Sozialversicherungsnummer. - Diese ist nicht vorhanden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxRVNrBeantragt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    57.0,
+    533.3,
+    69.0,
+    545.3
+   ],
+   "tooltip": "20 - Option 3 von 3 - Machen Sie Angaben zu Ihrer Rentenversicherungsnummer/Sozialversicherungsnummer. - Diese wurde beantragt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "numfStIDNr",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    496.9,
+    300.0,
+    514.9
+   ],
+   "tooltip": "21 - Geben Sie Ihre (steuerliche) Identifikationsnummer an.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "21 Bitte geben Sie Ihre (steuerliche) Identifikationsnummer an. (Hinweis Persönliche Identifikationsnummern) |   | Diese wurde beantragt."
+  },
+  {
+   "name": "rbtnBetreuer",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    57.0,
+    452.3,
+    69.0,
+    464.3
+   ],
+   "tooltip": "22 - Haben Sie eine gesetzlich bestellte Betreuerin/einen gesetzlich bestellten Betreuer, eine Bevollmächtigte/einen Bevollmächtigten oder Vormund?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie die Bestellungsurkunde, die Vollmacht oder den Betreuerausweis bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      452.3,
+      69.0,
+      464.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      434.3,
+      69.0,
+      446.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "einen Bevollmächtigten oder Vormund? | 22 Haben Sie eine gesetzlich bestellte Betreuerin/einen gesetzlich bestellten Betreuer, eine Bevollmächtigte/"
+  },
+  {
+   "name": "rbtnAufenthalt",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    57.0,
+    377.3,
+    69.0,
+    389.3
+   ],
+   "tooltip": "23 - Haben Sie einen gültigen Aufenthaltstitel?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie den Aufenthaltstitel bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      377.3,
+      69.0,
+      389.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      359.3,
+      69.0,
+      371.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "23 Haben Sie einen gültigen Aufenthaltstitel?"
+  },
+  {
+   "name": "rbtnAsylbLG",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    57.0,
+    314.3,
+    69.0,
+    326.3
+   ],
+   "tooltip": "24 - Erhalten Sie Leistungen nach dem Asylbewerberleistungsgesetz?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie einen Nachweis ueber den aufenthaltsrechtlichen Status und den Bescheid bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      314.3,
+      69.0,
+      326.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      296.3,
+      69.0,
+      308.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Berechtigte nach dem Asylbewerberleistungsgesetz) | 24 Erhalten Sie Leistungen nach dem Asylbewerberleistungsgesetz? "
+  },
+  {
+   "name": "dateAsylbLG",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    141.0,
+    256.9,
+    216.0,
+    274.9
+   ],
+   "tooltip": "25 - Bis wann erhalten Sie Asylbewerberleistungen? - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | 25 Bis wann erhalten Sie Asylbewerberleistungen?"
+  },
+  {
+   "name": "txtfAZRNr",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    220.9,
+    300.0,
+    238.9
+   ],
+   "tooltip": "26 - Geben Sie Ihre Ausländerzentralregisternummer an, falls vorhanden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "26 Bitte geben Sie Ihre Ausländerzentralregisternummer an, falls vorhanden."
+  },
+  {
+   "name": "rbtnKostenUebernahme",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    57.0,
+    176.3,
+    69.0,
+    188.3
+   ],
+   "tooltip": "27 - Hat jemand gegenüber der Ausländerbehörde oder der Auslandsvertretung zugesagt, alle Kosten während Ihres Aufenthalts in Deutschland zu übernehmen (Verpflichtungserklärung)?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie die Verpflichtungserklaerung oder einen anderen Nachweis bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      176.3,
+      69.0,
+      188.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 1,
+     "rect": [
+      57.0,
+      158.3,
+      69.0,
+      170.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "Aufenthalts in Deutschland zu übernehmen (Verpflichtungserklärung)? (Hinweis Verpflichtungserklärung) | 27 Hat jemand gegenüber der Ausländerbehörde oder der Auslandsvertretung zugesagt, alle Kosten während Ihres "
+  },
+  {
+   "name": "txtfNatIDNr",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.0,
+    109.9,
+    300.0,
+    127.9
+   ],
+   "tooltip": "28 - Geben Sie Ihre nationale Personenidentifikationsnummer Ihres Herkunftslandes an, falls vorhanden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Hinweis Persönliche Identifikationsnummern) | 28 Bitte geben Sie Ihre nationale Personenidentifikationsnummer Ihres Herkunftslandes an, falls vorhanden. "
+  },
+  {
+   "name": "chbxBUEGSofort",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    743.3,
+    69.0,
+    755.3
+   ],
+   "tooltip": "29 - Option 1 von 2 - Ab welchem Zeitpunkt möchten Sie Grundsicherungsgeld beantragen? - Ab sofort",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "29 Ab welchem Zeitpunkt möchten Sie Grundsicherungsgeld beantragen? (Hinweis Antragstellung)"
+  },
+  {
+   "name": "chbxBUEGSpaeter",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    141.0,
+    743.3,
+    153.0,
+    755.3
+   ],
+   "tooltip": "29 - Option 2 von 2 - Ab welchem Zeitpunkt möchten Sie Grundsicherungsgeld beantragen? - Ab einem späteren Zeitpunkt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "  |   | Ab sofort "
+  },
+  {
+   "name": "dateBUEGSpaeter",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.0,
+    706.9,
+    132.0,
+    724.9
+   ],
+   "tooltip": "30 - Geben Sie den späteren Zeitpunkt der Beantragung von Grundsicherungsgeld an. - Datum ab (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "30 Bitte geben Sie den späteren Zeitpunkt an (TT.MM.JJJJ). |   |  "
+  },
+  {
+   "name": "dateEinreise",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.0,
+    670.9,
+    132.0,
+    688.9
+   ],
+   "tooltip": "31 - Wenn Sie zuvor im Ausland gelebt haben, geben Sie das Datum Ihrer Einreise nach Deutschland an (TT.MM.JJJJ).",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "31 Wenn Sie zuvor im Ausland gelebt haben, geben Sie bitte das Datum Ihrer Einreise nach Deutschland an (TT.MM.JJJJ)."
+  },
+  {
+   "name": "chbxFamStandLedig",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    611.3,
+    69.0,
+    623.3
+   ],
+   "tooltip": "32 - Option 1 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Ledig",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "32 Bitte geben Sie Ihren aktuellen Familienstand an."
+  },
+  {
+   "name": "chbxFamStandVerheiratet",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    593.3,
+    69.0,
+    605.3
+   ],
+   "tooltip": "32 - Option 2 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Verheiratet",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxFamStandVerwitwet",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    575.3,
+    69.0,
+    587.3
+   ],
+   "tooltip": "32 - Option 3 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Verwitwet",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxFamStandEingetragen",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    557.3,
+    69.0,
+    569.3
+   ],
+   "tooltip": "32 - Option 4 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Eingetragene Lebenspartnerschaft",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxFamStandGetrennt",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    539.3,
+    69.0,
+    551.3
+   ],
+   "tooltip": "32 - Option 5 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Dauernd getrennt lebend (füllen Sie auch die Anlage UH1 aus)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxFamStandGeschieden",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    521.3,
+    69.0,
+    533.3
+   ],
+   "tooltip": "32 - Option 6 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Geschieden (füllen Sie auch die Anlage UH1 aus)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxFamStandAufgehoben",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    57.0,
+    503.3,
+    69.0,
+    515.3
+   ],
+   "tooltip": "32 - Option 7 von 7 - Geben Sie Ihren aktuellen Familienstand an. - Aufgehobene Lebenspartnerschaft (füllen Sie auch die Anlage UH1 aus)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "dateGetrennt",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    160.0,
+    463.9,
+    235.0,
+    481.9
+   ],
+   "tooltip": "33 - Seit wann sind Sie dauernd getrennt lebend, geschieden oder wann wurde Ihre Lebenspartnerschaft aufgehoben? - Datum am/seit (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "am/seit (TT.MM.JJJJ) | 33 Seit wann sind Sie dauernd getrennt lebend, geschieden oder wann wurde Ihre Lebenspartnerschaft aufgehoben?"
+  },
+  {
+   "name": "rtbnErwerbsfaehig",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    419.3,
+    69.0,
+    431.3
+   ],
+   "tooltip": "34 - Sind Sie erwerbsfähig? Dies bedeutet, Sie sind grundsätzlich gesundheitlich in der Lage, regelmäßig eine Tätigkeit von mindestens drei Stunden täglich auszuüben.",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      419.3,
+      69.0,
+      431.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      401.3,
+      69.0,
+      413.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "von mindestens drei Stunden täglich auszuüben. (Hinweis Erwerbsfähigkeit) | 34 Sind Sie erwerbsfähig? Dies bedeutet, Sie sind grundsätzlich gesundheitlich in der Lage, regelmäßig eine Tätigkeit "
+  },
+  {
+   "name": "rbtnAlleinerziehend",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    368.3,
+    69.0,
+    380.3
+   ],
+   "tooltip": "35 - Sind Sie alleinerziehend?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      368.3,
+      69.0,
+      380.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      350.3,
+      69.0,
+      362.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "35 Sind Sie alleinerziehend?"
+  },
+  {
+   "name": "rbtnSchwanger",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    317.3,
+    69.0,
+    329.3
+   ],
+   "tooltip": "36 - Sind Sie schwanger?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      317.3,
+      69.0,
+      329.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      299.3,
+      69.0,
+      311.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "36 Sind Sie schwanger? (Hinweis Mehrbedarfe)"
+  },
+  {
+   "name": "dateEntbindung",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    141.0,
+    259.9,
+    216.0,
+    277.9
+   ],
+   "tooltip": "37 - Wann ist der voraussichtliche Entbindungstermin? - Datum am (TT.MM.JJJJ) - Falls Sie nicht verheiratet sind, füllen Sie auch die Anlage UH2 aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "am (TT.MM.JJJJ) | 37 Wann ist der voraussichtliche Entbindungstermin?"
+  },
+  {
+   "name": "rbtnElternAusserhalb",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    197.3,
+    69.0,
+    209.3
+   ],
+   "tooltip": "38 - Sind Sie unter 25 Jahre alt und mindestens ein Elternteil lebt außerhalb der Bedarfsgemeinschaft?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie die Anlage UH3 aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      197.3,
+      69.0,
+      209.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      179.3,
+      69.0,
+      191.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Bedarfsgemeinschaft) | 38 Sind Sie unter 25 Jahre alt und lebt mindestens ein Elternteil außerhalb der Bedarfsgemeinschaft? "
+  },
+  {
+   "name": "rbtnSchueler",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    134.3,
+    69.0,
+    146.3
+   ],
+   "tooltip": "39 - Sind Sie Schülerin/Schüler, Studentin/Student oder Auszubildende/Auszubildender?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie Nachweise bei",
+    "nein - weiter mit 42"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      134.3,
+      69.0,
+      146.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      116.3,
+      69.0,
+      128.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Schule/Studium/Ausbildung) | 39 Sind Sie Schülerin/Schüler, Studentin/Student oder Auszubildende/Auszubildender? "
+  },
+  {
+   "name": "rbtnKostenBuecher",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    57.0,
+    83.3,
+    69.0,
+    95.3
+   ],
+   "tooltip": "40 - Fallen Kosten für Schulbücher/Arbeitshefte an?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie Nachweise bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      83.3,
+      69.0,
+      95.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 2,
+     "rect": [
+      57.0,
+      65.3,
+      69.0,
+      77.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "40 Fallen Kosten für Schulbücher/Arbeitshefte an? (Hinweis Schulbücher/Arbeitshefte)"
+  },
+  {
+   "name": "rbtnAusbildungUneterkunft",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    737.3,
+    69.0,
+    749.3
+   ],
+   "tooltip": "41 - Sind Sie während der Ausbildung auswärts untergebracht?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      737.3,
+      69.0,
+      749.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      719.3,
+      69.0,
+      731.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "41 Sind Sie während der Ausbildung auswärts untergebracht? (Hinweis Schule/Studium/Ausbildung)"
+  },
+  {
+   "name": "rbtnLeistungAndere",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    686.3,
+    69.0,
+    698.3
+   ],
+   "tooltip": "42 - Haben Sie schon andere Leistungen beantragt oder beabsichtigen Sie, Leistungen zu beantragen?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      686.3,
+      69.0,
+      698.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      668.3,
+      69.0,
+      680.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "42 Haben Sie schon andere Leistungen beantragt oder beabsichtigen Sie, Leistungen zu beantragen? "
+  },
+  {
+   "name": "chbxLeistungBafoeg",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    623.3,
+    69.0,
+    635.3
+   ],
+   "tooltip": "43 - Option 1 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - BaföG (Leistungen nach dem Bundesausbildungsförderungsgesetz) - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "Bitte fügen Sie soweit möglich Nachweise bei. | 43 Bitte geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. "
+  },
+  {
+   "name": "chbxLeistungBAB",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    605.3,
+    69.0,
+    617.3
+   ],
+   "tooltip": "43 - Option 2 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - BAB (Berufsausbildungsbeihilfe) - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungWohngeld",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    587.3,
+    69.0,
+    599.3
+   ],
+   "tooltip": "43 - Option 3 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Wohngeld - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungArbeitslosengeld",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    569.3,
+    69.0,
+    581.3
+   ],
+   "tooltip": "43 - Option 4 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Arbeitslosengeld - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungRente",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    551.3,
+    69.0,
+    563.3
+   ],
+   "tooltip": "43 - Option 5 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Rente - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungKRG",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    533.3,
+    69.0,
+    545.3
+   ],
+   "tooltip": "43 - Option 6 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Krankengeld - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungKG",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    515.3,
+    69.0,
+    527.3
+   ],
+   "tooltip": "43 - Option 7 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Kindergeld - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxLeistungKIZ",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    497.3,
+    69.0,
+    509.3
+   ],
+   "tooltip": "43 - Option 8 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Kinderzuschlag - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "txtfLeistungSonstiges",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    132.0,
+    475.9,
+    552.0,
+    493.9
+   ],
+   "tooltip": "43 - Geben Sie hier sonstige Leistung(en) an, die Sie beantragt haben oder beantragen möchten. - Fügen Sie soweit möglich Nachweise bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Sonstiges | Kinderzuschlag"
+  },
+  {
+   "name": "chbxLeistungSonstiges",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    57.0,
+    479.3,
+    69.0,
+    491.3
+   ],
+   "tooltip": "43 - Option 9 von 9 - Geben Sie an, welche Leistungen Sie beantragt haben oder beantragen möchten. - Sonstiges",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "rbtnMEB",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    431.3,
+    69.0,
+    443.3
+   ],
+   "tooltip": "44 - Benötigen Sie aus medizinischen Gründen eine kostenaufwändige Ernährung?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie auch die Anlage MEB aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      431.3,
+      69.0,
+      443.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      413.3,
+      69.0,
+      425.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Mehrbedarfe)  | 44 Benötigen Sie aus medizinischen Gründen eine kostenaufwändige Ernährung? "
+  },
+  {
+   "name": "rbtnBehinderung",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    380.3,
+    69.0,
+    392.3
+   ],
+   "tooltip": "45 - Haben Sie eine Behinderung?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein - weiter mit 47"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      380.3,
+      69.0,
+      392.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      362.3,
+      69.0,
+      374.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "45 Haben Sie eine Behinderung?"
+  },
+  {
+   "name": "rbtnLeistungTeilhabe",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    317.3,
+    69.0,
+    329.3
+   ],
+   "tooltip": "46 - Erhalten Sie Leistungen zur Teilhabe am Arbeitsleben nach Paragraf 49 Neuntes Buch Sozialgesetzbuch oder sonstige Hilfen zur Erlangung eines geeigneten Arbeitsplatzes oder Eingliederungshilfen nach Paragraf 112 Neuntes Buch Sozialgesetzbuch?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie den Bescheid bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      317.3,
+      69.0,
+      329.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      299.3,
+      69.0,
+      311.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "sonstige Hilfen zur Erlangung eines geeigneten Arbeitsplatzes oder Eingliederungshilfen nach § 112 SGB IX? | 46 Erhalten Sie Leistungen zur Teilhabe am Arbeitsleben nach § 49 Neuntes Buch Sozialgesetzbuch (SGB IX) oder "
+  },
+  {
+   "name": "rbtnBB",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    242.3,
+    69.0,
+    254.3
+   ],
+   "tooltip": "47 - Haben Sie einen unabweisbaren besonderen Bedarf, den Sie nicht durch Einsparungen oder auf andere Weise abdecken können, zum Beispiel Kosten zur Wahrnehmung des Umgangsrechts bei getrennt lebenden Eltern?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie auch die Anlage BB aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      242.3,
+      69.0,
+      254.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      224.3,
+      69.0,
+      236.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Unabweisbarer besonderer Bedarf) | abdecken können, zum Beispiel Kosten zur Wahrnehmung des Umgangsrechts bei getrennt lebenden Eltern? "
+  },
+  {
+   "name": "rbtnStationaer",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    57.0,
+    179.3,
+    69.0,
+    191.3
+   ],
+   "tooltip": "48 - Befinden Sie sich derzeit oder demnächst in einer stationären Einrichtung, zum Beispiel Krankenhaus, Altenheim, Justizvollzugsanstalt?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      179.3,
+      69.0,
+      191.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 3,
+     "rect": [
+      57.0,
+      161.3,
+      69.0,
+      173.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "Altenheim, Justizvollzugsanstalt? (Hinweis Stationäre Einrichtung) | 48 Befinden Sie sich derzeit oder demnächst in einer stationären Einrichtung, zum Beispiel Krankenhaus, "
+  },
+  {
+   "name": "txtfStationaerArt",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    57.0,
+    124.9,
+    552.0,
+    142.9
+   ],
+   "tooltip": "49 - Geben Sie die Art der stationären Einrichtung an.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "49 Bitte geben Sie die Art der stationären Einrichtung an. |   | Nein"
+  },
+  {
+   "name": "dateStationaerVon",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    141.0,
+    85.9,
+    216.0,
+    103.9
+   ],
+   "tooltip": "50 - Geben Sie die (voraussichtliche) Dauer des stationären Aufenthalts an. - Datum von (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "von (TT.MM.JJJJ) | 50 Bitte geben Sie die (voraussichtliche) Dauer des Aufenthalts an."
+  },
+  {
+   "name": "dateStationaerBis",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    309.0,
+    85.9,
+    384.0,
+    103.9
+   ],
+   "tooltip": "50 - Geben Sie die (voraussichtliche) Dauer des stationären Aufenthalts an. - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | von (TT.MM.JJJJ) | 50 Bitte geben Sie die (voraussichtliche) Dauer des Aufenthalts an."
+  },
+  {
+   "name": "rbtnBUEG",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    56.6,
+    722.3,
+    68.6,
+    734.3
+   ],
+   "tooltip": "51 - Haben Sie innerhalb der letzten drei Jahre bereits Bürgergeld, Grundsicherungsgeld oder Sozialhilfe beantragt oder bezogen?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      56.6,
+      722.3,
+      68.6,
+      734.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 4,
+     "rect": [
+      56.6,
+      704.3,
+      68.6,
+      716.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "51 Haben Sie innerhalb der letzten drei Jahre bereits Bürgergeld, Grundsicherungsgeld oder Sozialhilfe beantragt oder bezogen? | E. Angaben zur bisherigen Lebenssituation"
+  },
+  {
+   "name": "txtfLeistungArt",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    664.9,
+    384.0,
+    682.9
+   ],
+   "tooltip": "52 - Geben Sie die Art der Leistung an.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "52 Bitte geben Sie die Art der Leistung an."
+  },
+  {
+   "name": "dateLeistungVon",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    141.0,
+    625.9,
+    216.0,
+    643.9
+   ],
+   "tooltip": "53 - Geben Sie den Zeitraum an, in dem Sie Leistungen erhalten haben - Datum von (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "von (TT.MM.JJJJ) | 53 Bitte geben Sie den Zeitraum an, in dem Sie Leistungen erhalten haben."
+  },
+  {
+   "name": "dateLeistungBis",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    625.9,
+    384.0,
+    643.9
+   ],
+   "tooltip": "53 - Geben Sie den Zeitraum an, in dem Sie Leistungen erhalten haben - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | von (TT.MM.JJJJ) | 53 Bitte geben Sie den Zeitraum an, in dem Sie Leistungen erhalten haben."
+  },
+  {
+   "name": "txtfTraegerName",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    574.9,
+    552.0,
+    592.9
+   ],
+   "tooltip": "54 - Name des Leistungsträgers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "54 Name des Leistungsträgers | Bitte geben Sie Name und Anschrift des Leistungsträgers an."
+  },
+  {
+   "name": "txtfTraegerStr",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    538.9,
+    216.0,
+    556.9
+   ],
+   "tooltip": "55 - Straße des Leistungsträgers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "55 Straße"
+  },
+  {
+   "name": "txtfTraegerHausNr",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    225.0,
+    538.9,
+    300.0,
+    556.9
+   ],
+   "tooltip": "56 - Hausnummer des Leistungsträgers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "56 Hausnummer"
+  },
+  {
+   "name": "txtfTraegerPlz",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    538.9,
+    384.0,
+    556.9
+   ],
+   "tooltip": "57 - Postleitzahl des Leistungsträgers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "57 Postleitzahl"
+  },
+  {
+   "name": "txtfTraegerOrt",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    393.0,
+    538.9,
+    552.0,
+    556.9
+   ],
+   "tooltip": "58 - Ort des Leistungsträgers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "58 Ort"
+  },
+  {
+   "name": "rbtnAngestellt",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    57.0,
+    476.3,
+    69.0,
+    488.3
+   ],
+   "tooltip": "59 - Waren Sie bei einer Arbeitgeberin/einem Arbeitgeber angestellt beziehungsweise beschäftigt?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein - weiter mit 67"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      476.3,
+      69.0,
+      488.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      458.3,
+      69.0,
+      470.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "59 Waren Sie bei einer Arbeitgeberin/einem Arbeitgeber angestellt beziehungsweise beschäftigt? | und fügen Sie Nachweise bei."
+  },
+  {
+   "name": "dateBeschaeftigtVon",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    141.0,
+    418.9,
+    216.0,
+    436.9
+   ],
+   "tooltip": "60 - Geben Sie den ersten Zeitraum der Beschäftigungen an. - Datum von (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "von (TT.MM.JJJJ) | 60 Bitte geben Sie den Zeitraum der Beschäftigungen an."
+  },
+  {
+   "name": "dateBeschaeftigtBis",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    418.9,
+    384.0,
+    436.9
+   ],
+   "tooltip": "60 - Geben Sie den ersten Zeitraum der Beschäftigungen an. - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | von (TT.MM.JJJJ)"
+  },
+  {
+   "name": "dateBeschaeftigt2Von",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    141.0,
+    397.9,
+    216.0,
+    415.9
+   ],
+   "tooltip": "60 - Geben Sie den zweiten Zeitraum der Beschäftigungen an. - Datum von (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "von (TT.MM.JJJJ)"
+  },
+  {
+   "name": "dateBeschaeftigt2Bis",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    397.9,
+    384.0,
+    415.9
+   ],
+   "tooltip": "60 - Geben Sie den zweiten Zeitraum der Beschäftigungen an. - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | von (TT.MM.JJJJ)"
+  },
+  {
+   "name": "rbtnLohnanspruch",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    57.0,
+    353.3,
+    69.0,
+    365.3
+   ],
+   "tooltip": "61 - Haben Sie ausstehende Lohnansprüche gegen eine (ehemalige) Arbeitgeberin/einen (ehemaligen) Arbeitgeber?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein - weiter mit 67"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      353.3,
+      69.0,
+      365.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      335.3,
+      69.0,
+      347.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Ansprüche gegenüber Dritten) | 61 Haben Sie ausstehende Lohnansprüche gegen eine (ehemalige) Arbeitgeberin/einen (ehemaligen) Arbeitgeber? "
+  },
+  {
+   "name": "txtfAGName",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    283.9,
+    552.0,
+    301.9
+   ],
+   "tooltip": "62 - Name (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "62 Name (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber | Bitte geben Sie Name und Anschrift der Arbeitgeberin/des Arbeitgebers an."
+  },
+  {
+   "name": "txtfAGStr",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    247.9,
+    216.0,
+    265.9
+   ],
+   "tooltip": "63 - Straße (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "63 Straße"
+  },
+  {
+   "name": "txtfAGHausNr",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    225.0,
+    247.9,
+    300.0,
+    265.9
+   ],
+   "tooltip": "64 - Hausnummer (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "64 Hausnummer"
+  },
+  {
+   "name": "txtfAGPlz",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    247.9,
+    384.0,
+    265.9
+   ],
+   "tooltip": "65 - Postleitzahl (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "65 Postleitzahl"
+  },
+  {
+   "name": "txtfAGOrt",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    393.0,
+    247.9,
+    552.0,
+    265.9
+   ],
+   "tooltip": "66 - Ort (ehemalige) Arbeitgeberin/(ehemaliger) Arbeitgeber",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "66 Ort"
+  },
+  {
+   "name": "rbtnSelbstaendig",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    57.0,
+    215.3,
+    69.0,
+    227.3
+   ],
+   "tooltip": "67 - Waren Sie selbständig/freiberuflich tätig?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      215.3,
+      69.0,
+      227.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      197.3,
+      69.0,
+      209.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "67 Waren Sie selbständig/freiberuflich tätig?"
+  },
+  {
+   "name": "rbtnEntgeltersatz",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    57.0,
+    164.3,
+    69.0,
+    176.3
+   ],
+   "tooltip": "68 - Haben Sie Entgeltersatzleistungen erhalten, zum Beispiel Krankengeld, Arbeitslosengeld, Übergangsgeld, Elterngeld?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein - weiter mit 71"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      164.3,
+      69.0,
+      176.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 4,
+     "rect": [
+      57.0,
+      146.3,
+      69.0,
+      158.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "68 Haben Sie Entgeltersatzleistungen erhalten, zum Beispiel Krankengeld, Arbeitslosengeld, Übergangsgeld, Elterngeld?"
+  },
+  {
+   "name": "txtfEntgeltersatz",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.0,
+    109.9,
+    552.0,
+    127.9
+   ],
+   "tooltip": "69 - Geben Sie die Entgeltersatzleistung an.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "69 Bitte geben Sie die Entgeltersatzleistung an. |   | Nein (weiter mit 71)"
+  },
+  {
+   "name": "dateEntgeltersatzVon",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    141.0,
+    70.9,
+    216.0,
+    88.9
+   ],
+   "tooltip": "70 - Geben Sie den Zeitraum an, in dem Sie die Entgeltersatzleistung erhalten haben - Datum von (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "von (TT.MM.JJJJ) | 70 Bitte geben Sie den Zeitraum an, in dem Sie die Entgeltersatzleistung erhalten haben."
+  },
+  {
+   "name": "dateEntgeltersatzBis",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    309.0,
+    70.9,
+    384.0,
+    88.9
+   ],
+   "tooltip": "70 - Geben Sie den Zeitraum an, in dem Sie die Entgeltersatzleistung erhalten haben - Datum bis (TT.MM.JJJJ)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "bis (TT.MM.JJJJ) | von (TT.MM.JJJJ) | 70 Bitte geben Sie den Zeitraum an, in dem Sie die Entgeltersatzleistung erhalten haben."
+  },
+  {
+   "name": "rbtnWehrdienst",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    725.3,
+    69.0,
+    737.3
+   ],
+   "tooltip": "71 - Haben Sie Wehrdienst oder einen freiwilligen Dienst geleistet, zum Beispiel Freiwilliges Soziales Jahr, Bundesfreiwilligendienst?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      725.3,
+      69.0,
+      737.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      707.3,
+      69.0,
+      719.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "Bundesfreiwilligendienst? | 71 Haben Sie Wehrdienst oder einen freiwilligen Dienst geleistet, zum Beispiel Freiwilliges Soziales Jahr, "
+  },
+  {
+   "name": "rbtnPflege",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    674.3,
+    69.0,
+    686.3
+   ],
+   "tooltip": "72 - Haben Sie Angehörige gepflegt (Pflege nach dem Elften Buch Sozialgesetzbuch)?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      674.3,
+      69.0,
+      686.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      656.3,
+      69.0,
+      668.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "72 Haben Sie Angehörige gepflegt (Pflege nach dem Elften Buch Sozialgesetzbuch)?"
+  },
+  {
+   "name": "txtareaLebensunterhalt",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    57.0,
+    580.9,
+    552.0,
+    625.9
+   ],
+   "tooltip": "73 - Wenn keine der obigen Aussagen innerhalb der letzten 5 Jahre auf Sie zutrifft, geben Sie an, wie Sie Ihren Lebensunterhalt bestritten haben, zum Beispiel finanzielle Unterstützung durch Verwandte/Bekannte, Ersparnisse, Erbschaft.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Lebensunterhalt bestritten haben, zum Beispiel finanzielle Unterstützung durch Verwandte/Bekannte, Ersparnisse, Erbschaft. | 73 Wenn keine der obigen Aussagen innerhalb der letzten 5 Jahre auf Sie zutrifft, geben Sie bitte an, wie Sie Ihren "
+  },
+  {
+   "name": "rbtnAnspruchDritte",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    536.3,
+    69.0,
+    548.3
+   ],
+   "tooltip": "74 - Haben Sie einen Anspruch gegenüber Dritten, zum Beispiel Schadensersatz, Erbschaft?",
+   "max_len": null,
+   "options": [
+    "ja, fuegen Sie einen Nachweis ueber den Anspruch bei",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      536.3,
+      69.0,
+      548.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      518.3,
+      69.0,
+      530.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Ansprüche gegenüber Dritten) | 74 Haben Sie einen Anspruch gegenüber Dritten, zum Beispiel Schadensersatz, Erbschaft? "
+  },
+  {
+   "name": "rbtnSchadenDritte",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    473.3,
+    69.0,
+    485.3
+   ],
+   "tooltip": "75 - Haben Sie in Ihrem bisherigen Leben einen Unfall oder einen gesundheitlichen Schaden durch einen Dritten erlitten (zum Beispiel Arbeits-, Verkehrs-, Spiel- oder Sportunfall, ärztlicher Behandlungsfehler oder tätliche Auseinandersetzung)?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie auch die Anlage UF aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      473.3,
+      69.0,
+      485.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      455.3,
+      69.0,
+      467.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(zum Beispiel Arbeits-, Verkehrs-, Spiel- oder Sportunfall, ärztlicher Behandlungsfehler oder tätliche Auseinandersetzung)? | 75 Haben Sie in Ihrem bisherigen Leben einen Unfall oder einen gesundheitlichen Schaden durch einen Dritten erlitten "
+  },
+  {
+   "name": "rbtnKVPV",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    383.3,
+    69.0,
+    395.3
+   ],
+   "tooltip": "76 - Sind Sie oder waren Sie zuletzt in der gesetzlichen Kranken- und Pflegeversicherung familien- oder pflichtversichert?",
+   "max_len": null,
+   "options": [
+    "ja",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      383.3,
+      69.0,
+      395.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      365.3,
+      69.0,
+      377.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "(Hinweis Kranken- und Pflegeversicherung) | 76 Sind Sie oder waren Sie zuletzt in der gesetzlichen Kranken- und Pflegeversicherung familien- oder pflichtversichert? "
+  },
+  {
+   "name": "txtfKV",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    57.0,
+    316.9,
+    552.0,
+    334.9
+   ],
+   "tooltip": "77 - Bei welcher Krankenkasse sind oder möchten Sie versichert werden? Geben Sie den Namen der Krankenkasse an und fügen Sie einen aktuellen Nachweis über die Versicherung bei.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bitte geben Sie den Namen der Krankenkasse an und fügen Sie einen aktuellen Nachweis über die Versicherung bei. | 77 Bei welcher Krankenkasse sind oder möchten Sie versichert werden?  "
+  },
+  {
+   "name": "rbtnPKV",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    284.3,
+    69.0,
+    296.3
+   ],
+   "tooltip": "78 - Sind Sie privat versichert, freiwillig gesetzlich versichert oder nicht versichert?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie auch die Anlage SV aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      284.3,
+      69.0,
+      296.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      266.3,
+      69.0,
+      278.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "78 Sind Sie privat versichert, freiwillig gesetzlich versichert oder nicht versichert?"
+  },
+  {
+   "name": "rbtnWohnsituation",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    57.0,
+    200.3,
+    69.0,
+    212.3
+   ],
+   "tooltip": "79 - Wohnen Sie allein?",
+   "max_len": null,
+   "options": [
+    "ja - weiter mit 81",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      200.3,
+      69.0,
+      212.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 5,
+     "rect": [
+      57.0,
+      182.3,
+      69.0,
+      194.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "79 Wohnen Sie allein? (Hinweis Bedarfsgemeinschaft)"
+  },
+  {
+   "name": "chbxWohnenEhegatte",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    57.0,
+    143.3,
+    69.0,
+    155.3
+   ],
+   "tooltip": "80 - Option 1 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Ehegattin/Ehegatte, eingetragene Lebenspartnerin/eingetragener Lebenspartner, Partnerin/Partner („eheähnliche Gemeinschaft“). Füllen Sie auch die Anlage WEP aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": "80 Bitte geben Sie an, mit welchen Personen Sie zusammen wohnen."
+  },
+  {
+   "name": "chbxWohnenKind",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    57.0,
+    113.3,
+    69.0,
+    125.3
+   ],
+   "tooltip": "80 - Option 2 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Unverheiratete Kinder zwischen 15 Jahren und 24 Jahren. Füllen Sie für jedes Kind jeweils auch eine Anlage WEP aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxWohnenKindU15",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    57.0,
+    83.3,
+    69.0,
+    95.3
+   ],
+   "tooltip": "80 - Option 3 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Kinder unter 15 Jahren. Füllen Sie für jedes Kind jeweils auch eine Anlage KI aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "chbxWohnenEltern",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    57.0,
+    752.3,
+    69.0,
+    764.3
+   ],
+   "tooltip": "80 - Option 4 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Eltern oder einem Elternteil. Sind Sie als Antragstellerin/Antragsteller unter 25 Jahre alt, füllen Sie für jeden Elternteil jeweils auch eine Anlage WEP aus. Sind Sie 25 Jahre oder älter, füllen Sie für jeden Elternteil jeweils auch eine Anlage HG aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": ""
+  },
+  {
+   "name": "chbxWohnenVerwandte",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    57.0,
+    710.3,
+    69.0,
+    722.3
+   ],
+   "tooltip": "80 - Option 5 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Sonstige Verwandte oder Verschwägerte (zum Beispiel Großeltern, Geschwister über 25 Jahre, verheiratete Kinder, Tanten oder Onkel). Füllen Sie für jeden Verwandten/Verschwägerten jeweils auch die Anlage HG aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": ""
+  },
+  {
+   "name": "chbxWohnenSonstige",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    57.0,
+    680.3,
+    69.0,
+    692.3
+   ],
+   "tooltip": "80 - Option 6 von 6 - Geben Sie an, mit welchen Personen Sie zusammen wohnen. - Sonstige Personen (zum Beispiel andere Personen in einer Wohngemeinschaft). Das Jobcenter prüft gegebenenfalls eine Verantwortungs- und Einstehensgemeinschaft und wird Sie bitten, die Anlage VE auszufüllen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/selektiert"
+   ],
+   "near": " "
+  },
+  {
+   "name": "rbtnBedarfUnterkunft",
+   "type": "radio",
+   "page": 6,
+   "rect": [
+    57.0,
+    635.3,
+    69.0,
+    647.3
+   ],
+   "tooltip": "81 - Entstehen Ihnen Bedarfe für Unterkunft und Heizung?",
+   "max_len": null,
+   "options": [
+    "ja, fuellen Sie auch die Anlage KDU aus",
+    "nein"
+   ],
+   "export_values": [
+    "/0",
+    "/1"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      57.0,
+      635.3,
+      69.0,
+      647.3
+     ],
+     "export": "/0"
+    },
+    {
+     "page": 6,
+     "rect": [
+      57.0,
+      617.3,
+      69.0,
+      629.3
+     ],
+     "export": "/1"
+    }
+   ],
+   "near": "81 Entstehen Ihnen Bedarfe für Unterkunft und Heizung?"
+  },
+  {
+   "name": "dateUnterschriftPerson",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    57.0,
+    406.9,
+    132.0,
+    424.9
+   ],
+   "tooltip": "82 - Datum (TT.MM.JJJJ) - Unterschrift antragstellende Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "82 Datum"
+  },
+  {
+   "name": "dateUnterschriftBetreuer",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    57.0,
+    349.9,
+    132.0,
+    367.9
+   ],
+   "tooltip": "84 - Datum (TT.MM.JJJJ) - Unterschrift Betreuerin/Betreuer/Vormund",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "84 Datum"
+  }
+ ]
+}

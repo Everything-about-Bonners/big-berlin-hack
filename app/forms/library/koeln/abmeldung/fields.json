@@ -1,0 +1,2081 @@
+{
+ "file": "form.pdf",
+ "pages": 4,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "1",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    226.0,
+    779.1,
+    295.1,
+    788.9
+   ],
+   "tooltip": null,
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      226.0,
+      779.1,
+      295.1,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      226.0,
+      779.1,
+      295.1,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      225.0,
+      779.4,
+      291.8,
+      788.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Bisherige | Wohnung | Tag des Auszugs"
+  },
+  {
+   "name": "2",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    302.0,
+    779.1,
+    352.9,
+    788.9
+   ],
+   "tooltip": null,
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      302.0,
+      779.1,
+      352.9,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      300.0,
+      779.1,
+      352.9,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      301.0,
+      779.4,
+      352.0,
+      788.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Postleitzahl | (Bitte Hinweise und Erläuterungen beachten) "
+  },
+  {
+   "name": "3",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    358.8,
+    779.1,
+    561.8,
+    788.9
+   ],
+   "tooltip": null,
+   "max_len": 35,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      358.8,
+      779.1,
+      561.8,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      358.8,
+      779.1,
+      561.8,
+      788.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      357.0,
+      779.4,
+      560.0,
+      788.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Gemeinde | (Bitte Hinweise und Erläuterungen beachten)  | Nebenwohnung"
+  },
+  {
+   "name": "4",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    129.9,
+    762.0,
+    561.8,
+    771.8
+   ],
+   "tooltip": null,
+   "max_len": 80,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      129.9,
+      762.0,
+      561.8,
+      771.8
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      128.9,
+      762.0,
+      564.2,
+      771.8
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      129.0,
+      761.9,
+      561.0,
+      771.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Straße, Hausnummer"
+  },
+  {
+   "name": "5",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    226.0,
+    736.0,
+    295.1,
+    745.8
+   ],
+   "tooltip": null,
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      226.0,
+      736.0,
+      295.1,
+      745.8
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      226.0,
+      736.0,
+      295.1,
+      745.8
+     ],
+     "export": null
+    }
+   ],
+   "near": "Künftige | Tag des Einzugs"
+  },
+  {
+   "name": "6",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    300.0,
+    736.0,
+    351.0,
+    745.8
+   ],
+   "tooltip": null,
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      300.0,
+      736.0,
+      351.0,
+      745.8
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      300.0,
+      736.0,
+      351.0,
+      745.8
+     ],
+     "export": null
+    }
+   ],
+   "near": "Postleitzahl"
+  },
+  {
+   "name": "7",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    356.9,
+    736.0,
+    559.8,
+    745.8
+   ],
+   "tooltip": null,
+   "max_len": 35,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      356.9,
+      736.0,
+      559.8,
+      745.8
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      356.8,
+      736.0,
+      559.8,
+      745.8
+     ],
+     "export": null
+    }
+   ],
+   "near": "Gemeinde"
+  },
+  {
+   "name": "8",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    127.9,
+    718.8,
+    561.8,
+    729.1
+   ],
+   "tooltip": null,
+   "max_len": 80,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      127.9,
+      718.8,
+      561.8,
+      729.1
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      127.9,
+      718.8,
+      563.2,
+      729.1
+     ],
+     "export": null
+    }
+   ],
+   "near": "Straße, Hausnummer | 1"
+  },
+  {
+   "name": "9",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    127.9,
+    701.2,
+    563.2,
+    711.0
+   ],
+   "tooltip": null,
+   "max_len": 80,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      127.9,
+      701.2,
+      563.2,
+      711.0
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      127.9,
+      701.2,
+      564.2,
+      711.0
+     ],
+     "export": null
+    }
+   ],
+   "near": "(PLZ, Gemeinde, Kreis, Land (falls vom Ausland: Staat) | Straße, Hausnummer"
+  },
+  {
+   "name": "10",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    649.9,
+    283.8,
+    659.9
+   ],
+   "tooltip": null,
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      649.9,
+      283.8,
+      659.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      54.0,
+      650.4,
+      282.0,
+      659.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Familienname/Doktorgrad:"
+  },
+  {
+   "name": "18",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    649.9,
+    544.8,
+    659.9
+   ],
+   "tooltip": null,
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      649.9,
+      544.8,
+      659.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      316.0,
+      650.4,
+      544.0,
+      659.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Familienname/Doktorgrad: | Familienname/Doktorgrad: | 1"
+  },
+  {
+   "name": "12",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    211.8,
+    631.1,
+    224.0,
+    643.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja",
+    "/Nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      211.8,
+      631.1,
+      224.0,
+      643.8
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      259.8,
+      631.1,
+      272.1,
+      642.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      211.8,
+      631.1,
+      224.1,
+      643.8
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      259.8,
+      631.1,
+      272.1,
+      642.9
+     ],
+     "export": "/Nein"
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen):"
+  },
+  {
+   "name": "20",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    473.0,
+    631.1,
+    485.3,
+    643.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja",
+    "/Nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      473.0,
+      631.1,
+      485.3,
+      643.8
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      521.1,
+      631.1,
+      533.3,
+      642.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      473.1,
+      631.1,
+      485.3,
+      643.8
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      521.1,
+      631.1,
+      533.4,
+      642.9
+     ],
+     "export": "/Nein"
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | weibl."
+  },
+  {
+   "name": "11",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    55.9,
+    632.1,
+    209.8,
+    641.9
+   ],
+   "tooltip": null,
+   "max_len": 27,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      55.9,
+      632.1,
+      209.8,
+      641.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      53.9,
+      633.1,
+      207.9,
+      642.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | Familienname/Doktorgrad:"
+  },
+  {
+   "name": "19",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    632.4,
+    471.0,
+    641.9
+   ],
+   "tooltip": null,
+   "max_len": 27,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      632.4,
+      471.0,
+      641.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      316.2,
+      633.1,
+      470.1,
+      642.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | männl. | weibl."
+  },
+  {
+   "name": "13",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    615.9,
+    303.0,
+    625.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      615.9,
+      303.0,
+      625.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      615.9,
+      304.0,
+      625.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Geburtsdatum/Geburtsort: | weibl. | männl."
+  },
+  {
+   "name": "21",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    615.9,
+    565.0,
+    625.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      615.9,
+      565.0,
+      625.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      615.9,
+      566.0,
+      625.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Geburtsdatum/Geburtsort: | Geburtsdatum/Geburtsort: | weibl."
+  },
+  {
+   "name": "14",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    56.9,
+    595.8,
+    69.1,
+    607.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1",
+    "/2",
+    "/3",
+    "/4"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.9,
+      595.8,
+      69.1,
+      607.1
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 0,
+     "rect": [
+      99.0,
+      595.6,
+      111.2,
+      606.9
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 0,
+     "rect": [
+      155.0,
+      596.6,
+      167.2,
+      607.9
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 0,
+     "rect": [
+      211.8,
+      595.8,
+      224.0,
+      607.1
+     ],
+     "export": "/4"
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.9,
+      596.8,
+      69.2,
+      608.1
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 1,
+     "rect": [
+      99.0,
+      596.8,
+      111.3,
+      608.1
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 1,
+     "rect": [
+      155.9,
+      596.8,
+      168.2,
+      608.1
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 1,
+     "rect": [
+      211.8,
+      596.8,
+      224.1,
+      608.1
+     ],
+     "export": "/4"
+    }
+   ],
+   "near": "Familienstand: | Geburtsdatum/Geburtsort:"
+  },
+  {
+   "name": "22",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    318.1,
+    595.8,
+    330.4,
+    607.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1",
+    "/2",
+    "/3",
+    "/4"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      318.1,
+      595.8,
+      330.4,
+      607.1
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 0,
+     "rect": [
+      359.8,
+      595.8,
+      372.1,
+      607.1
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 0,
+     "rect": [
+      417.2,
+      595.8,
+      429.4,
+      607.1
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 0,
+     "rect": [
+      473.0,
+      595.8,
+      485.3,
+      607.1
+     ],
+     "export": "/4"
+    },
+    {
+     "page": 1,
+     "rect": [
+      318.1,
+      596.8,
+      330.4,
+      608.1
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 1,
+     "rect": [
+      360.8,
+      596.8,
+      373.1,
+      608.1
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 1,
+     "rect": [
+      417.2,
+      596.8,
+      429.4,
+      608.1
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 1,
+     "rect": [
+      473.0,
+      596.8,
+      485.3,
+      608.1
+     ],
+     "export": "/4"
+    }
+   ],
+   "near": "Familienstand: | geschieden | verwitwet"
+  },
+  {
+   "name": "15",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    580.9,
+    303.0,
+    590.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      580.9,
+      303.0,
+      590.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      580.9,
+      304.0,
+      590.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Religionsgesellschaft: | ledig | verheiratet"
+  },
+  {
+   "name": "23",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    580.9,
+    565.0,
+    590.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      580.9,
+      565.0,
+      590.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      580.9,
+      566.0,
+      590.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Religionsgesellschaft: | ledig | verheiratet"
+  },
+  {
+   "name": "16",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    563.9,
+    303.0,
+    573.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      563.9,
+      303.0,
+      573.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      563.9,
+      304.0,
+      573.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "2 | Staatsangehörigkeiten (bitte alle angeben): | Religionsgesellschaft:"
+  },
+  {
+   "name": "24",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    563.9,
+    565.0,
+    573.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      563.9,
+      565.0,
+      573.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      563.9,
+      566.0,
+      573.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "2 | Staatsangehörigkeiten (bitte alle angeben): | 2"
+  },
+  {
+   "name": "17",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    154.9,
+    544.8,
+    167.2,
+    556.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      154.9,
+      544.8,
+      167.2,
+      556.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      211.8,
+      544.8,
+      224.0,
+      556.1
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      154.9,
+      544.8,
+      167.2,
+      556.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      211.8,
+      544.8,
+      224.1,
+      556.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "erwerbstätig: | 3 | Staatsangehörigkeiten (bitte alle angeben):"
+  },
+  {
+   "name": "25",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    416.2,
+    544.8,
+    428.4,
+    556.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      416.2,
+      544.8,
+      428.4,
+      556.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      473.0,
+      544.8,
+      485.3,
+      556.1
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      416.2,
+      544.8,
+      428.5,
+      556.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      473.1,
+      544.8,
+      485.3,
+      556.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "erwerbstätig: | nein | 3"
+  },
+  {
+   "name": "26",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    455.1,
+    283.8,
+    464.9
+   ],
+   "tooltip": null,
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      455.1,
+      283.8,
+      464.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      52.9,
+      455.1,
+      280.9,
+      464.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Familienname/Doktorgrad:"
+  },
+  {
+   "name": "34",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    455.4,
+    545.0,
+    464.9
+   ],
+   "tooltip": null,
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      455.4,
+      545.0,
+      464.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      316.2,
+      455.1,
+      544.2,
+      464.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Familienname/Doktorgrad: | Familienname/Doktorgrad: | 3"
+  },
+  {
+   "name": "28",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    210.8,
+    436.5,
+    223.0,
+    449.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja",
+    "/Nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      210.8,
+      436.5,
+      223.0,
+      449.2
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      258.8,
+      436.0,
+      271.1,
+      447.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      210.8,
+      436.5,
+      223.1,
+      449.2
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      258.8,
+      436.0,
+      271.1,
+      447.8
+     ],
+     "export": "/Nein"
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen):"
+  },
+  {
+   "name": "36",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    474.0,
+    436.1,
+    486.2,
+    448.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja",
+    "/Nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      474.0,
+      436.1,
+      486.2,
+      448.9
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      522.0,
+      435.9,
+      534.2,
+      447.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      475.0,
+      436.5,
+      487.3,
+      449.2
+     ],
+     "export": "/Ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      523.1,
+      436.0,
+      535.3,
+      447.8
+     ],
+     "export": "/Nein"
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | weibl."
+  },
+  {
+   "name": "27",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    437.9,
+    209.8,
+    447.9
+   ],
+   "tooltip": null,
+   "max_len": 27,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      437.9,
+      209.8,
+      447.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      52.9,
+      438.0,
+      206.9,
+      447.8
+     ],
+     "export": null
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | Familienname/Doktorgrad:"
+  },
+  {
+   "name": "35",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    437.9,
+    470.8,
+    447.9
+   ],
+   "tooltip": null,
+   "max_len": 27,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      437.9,
+      470.8,
+      447.9
+     ],
+     "export": null
+    },
+    {
+     "page": 2,
+     "rect": [
+      316.2,
+      438.0,
+      470.1,
+      447.8
+     ],
+     "export": null
+    }
+   ],
+   "near": "Vornamen (Rufname unterstreichen): | männl. | weibl."
+  },
+  {
+   "name": "29",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    420.9,
+    303.0,
+    430.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      420.9,
+      303.0,
+      430.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      419.9,
+      303.0,
+      429.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Geburtsdatum/Geburtsort: | weibl. | männl."
+  },
+  {
+   "name": "37",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    420.9,
+    565.0,
+    430.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      420.9,
+      565.0,
+      430.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      420.9,
+      566.0,
+      430.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Geburtsdatum/Geburtsort: | Geburtsdatum/Geburtsort: | weibl."
+  },
+  {
+   "name": "30",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    55.9,
+    401.7,
+    68.1,
+    413.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1",
+    "/2",
+    "/3",
+    "/4"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      55.9,
+      401.7,
+      68.1,
+      413.0
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 0,
+     "rect": [
+      98.0,
+      401.7,
+      110.3,
+      413.0
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 0,
+     "rect": [
+      154.9,
+      401.7,
+      167.2,
+      413.0
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 0,
+     "rect": [
+      210.8,
+      401.7,
+      223.0,
+      413.0
+     ],
+     "export": "/4"
+    },
+    {
+     "page": 1,
+     "rect": [
+      55.9,
+      401.7,
+      68.1,
+      413.0
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 1,
+     "rect": [
+      98.0,
+      401.7,
+      110.3,
+      413.0
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 1,
+     "rect": [
+      153.9,
+      401.7,
+      166.2,
+      413.0
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 1,
+     "rect": [
+      210.8,
+      401.7,
+      223.0,
+      413.0
+     ],
+     "export": "/4"
+    }
+   ],
+   "near": "Familienstand: | Geburtsdatum/Geburtsort:"
+  },
+  {
+   "name": "38",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    318.0,
+    400.6,
+    330.2,
+    411.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1",
+    "/2",
+    "/3",
+    "/4"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      318.0,
+      400.6,
+      330.2,
+      411.9
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 0,
+     "rect": [
+      360.8,
+      400.7,
+      373.1,
+      412.0
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 0,
+     "rect": [
+      417.2,
+      401.2,
+      428.9,
+      412.0
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 0,
+     "rect": [
+      474.0,
+      400.7,
+      486.3,
+      412.0
+     ],
+     "export": "/4"
+    },
+    {
+     "page": 1,
+     "rect": [
+      320.1,
+      401.7,
+      332.4,
+      413.0
+     ],
+     "export": "/1"
+    },
+    {
+     "page": 1,
+     "rect": [
+      361.8,
+      401.7,
+      374.0,
+      413.0
+     ],
+     "export": "/2"
+    },
+    {
+     "page": 1,
+     "rect": [
+      418.2,
+      402.2,
+      430.0,
+      413.0
+     ],
+     "export": "/3"
+    },
+    {
+     "page": 1,
+     "rect": [
+      475.0,
+      401.7,
+      487.3,
+      413.0
+     ],
+     "export": "/4"
+    }
+   ],
+   "near": "Familienstand: | geschieden | verwitwet"
+  },
+  {
+   "name": "31",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    385.9,
+    303.0,
+    395.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      385.9,
+      303.0,
+      395.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      385.9,
+      303.0,
+      395.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Religionsgesellschaft: | ledig | verheiratet"
+  },
+  {
+   "name": "39",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    385.9,
+    565.0,
+    395.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      385.9,
+      565.0,
+      395.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      385.9,
+      566.0,
+      395.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "Religionsgesellschaft: | ledig | verheiratet"
+  },
+  {
+   "name": "32",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    56.0,
+    368.9,
+    303.0,
+    378.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      56.0,
+      368.9,
+      303.0,
+      378.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      56.0,
+      367.9,
+      303.0,
+      377.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "2 | Staatsangehörigkeiten (bitte alle angeben): | Religionsgesellschaft:"
+  },
+  {
+   "name": "40",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    317.0,
+    368.9,
+    565.0,
+    378.9
+   ],
+   "tooltip": null,
+   "max_len": 44,
+   "options": null,
+   "export_values": [],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      317.0,
+      368.9,
+      565.0,
+      378.9
+     ],
+     "export": null
+    },
+    {
+     "page": 1,
+     "rect": [
+      317.0,
+      368.9,
+      566.0,
+      378.9
+     ],
+     "export": null
+    }
+   ],
+   "near": "2 | Staatsangehörigkeiten (bitte alle angeben): | 2"
+  },
+  {
+   "name": "33",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    153.9,
+    350.2,
+    166.2,
+    361.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      153.9,
+      350.2,
+      166.2,
+      361.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      210.8,
+      349.7,
+      223.0,
+      361.0
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      153.5,
+      350.2,
+      165.7,
+      361.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      210.8,
+      349.7,
+      223.1,
+      361.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "erwerbstätig: | 3 | Staatsangehörigkeiten (bitte alle angeben):"
+  },
+  {
+   "name": "41",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    417.0,
+    349.6,
+    429.2,
+    360.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      417.0,
+      349.6,
+      429.2,
+      360.9
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      473.0,
+      349.7,
+      485.3,
+      361.0
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      418.2,
+      349.7,
+      430.4,
+      361.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      474.0,
+      349.7,
+      486.3,
+      361.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "erwerbstätig: | nein | 3"
+  },
+  {
+   "name": "Formular drucken",
+   "type": "button",
+   "page": 3,
+   "rect": [
+    74.0,
+    353.6,
+    241.2,
+    372.8
+   ],
+   "tooltip": "Formular drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Eingaben löschen",
+   "type": "button",
+   "page": 3,
+   "rect": [
+    354.9,
+    352.7,
+    522.6,
+    371.8
+   ],
+   "tooltip": "Eingabe löschen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  }
+ ]
+}

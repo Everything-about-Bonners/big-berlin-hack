@@ -1,0 +1,21 @@
+{
+ "form_id": "dortmund-gewerbe",
+ "city": "Dortmund",
+ "city_key": "dortmund",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "GewA 1 Gewerbe-Anmeldung nach § 14 oder § 55c der Gewerbeordnung",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/ordnungsamt/downloads/services/gewa1_042023.pdf",
+ "source_page": "https://www.dortmund.de/services/gewerbeanmeldung.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "",
+ "stand_note": "No printed Stand; filename gewa1_042023 suggests 04/2023. No PDF metadata.",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "984d848ba8aa08d7aa16c0afde2ab3aadc124304a290816554065a0e80271b5b",
+ "pages": 2,
+ "encrypted": false,
+ "online_url": "https://service.wirtschaft.nrw/online-antraege"
+}

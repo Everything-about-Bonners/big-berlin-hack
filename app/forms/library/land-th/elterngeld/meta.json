@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-th",
+ "city": "Thüringen",
+ "city_key": "land-th",
+ "scope": "land",
+ "land": "Thüringen",
+ "land_key": "th",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://thformular.thueringen.de/thueform/cfs/eject/gen?MANDANTID=18&FORMUID=BEEG-074-DE-FL",
+ "source_page": "https://thformular.thueringen.de/buerger?s=elterngeld",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Seite; Formularservice: 'BEEG-074-DE-FL Antrag auf Elterngeld (08/2025) für Geburten ab 01.04.2025'",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "e3735fd8516188073377c7b931dfc096e26c76ffdf385db5c68cb0c11ab0feff",
+ "pages": 23,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

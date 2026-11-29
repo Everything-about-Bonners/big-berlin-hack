@@ -631,3 +631,6 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
   .bc-letter-deadline strong { font-size: 19px; }
 }
 .t-letter .bc-nlabel { max-width: 180px; overflow-wrap: break-word; }
+.copy-block { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; width: 100%; }
+.copy-text { white-space: pre-wrap; font: 12px/1.5 var(--mono, monospace); background: var(--surface-2, #f6f6f4); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; max-height: 220px; overflow: auto; margin: 0; }
+.bc-form-official .copy-block { flex-basis: 100%; }

@@ -238,11 +238,38 @@ async function downloadPdf(url, filename, btn) {
   }
 }
 
+// An official ONLINE application (no PDF exists or it is filed online): link + the answers to copy into it.
+function officialLinkCard(d) {
+  const card = el("div", { class: "official-doc official-link" });
+  const info = el("div", { class: "official-doc-info" });
+  const a = el("a", { href: d.apply_url || d.source_url, target: "_blank", rel: "noopener", class: "bc-link" }, `${d.title_de} ↗`);
+  info.append(el("span", { class: "bc-faint-text" }, "Official application"), a,
+    el("div", { class: "official-source" }, `online, on ${d.source_domain}${d.stand ? ` · ${d.stand}` : ""}`));
+  if (d.summary) info.append(copyBlock(d.summary));
+  card.append(info);
+  return card;
+}
+
+// Plain-text answers with a Copy button (for official online forms we cannot fill for the user).
+function copyBlock(text) {
+  const wrap = el("div", { class: "copy-block" });
+  const pre = el("pre", { class: "copy-text" }, text);
+  const btn = el("button", { type: "button", class: "bc-ghost" }, "Copy your answers");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied ✓"; }
+    catch (_) { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = "Selected: press Ctrl+C"; }
+    setTimeout(() => { btn.textContent = "Copy your answers"; }, 2500);
+  });
+  wrap.append(pre, btn);
+  return wrap;
+}
+
 function renderOfficialDocs(containerId, legacyBtnId, docs) {
   const box = $(containerId);
   if (!box) return;
   docs = docs || [];
   box.replaceChildren(...docs.map((d) => {
+    if (d.kind === "link") return officialLinkCard(d);
     const card = el("div", { class: "official-doc" });
     const img = el("img", { src: d.thumbnail_url, alt: `First page of ${d.title_de}`, loading: "lazy", width: "90" });
     const info = el("div", { class: "official-doc-info" });

@@ -1,0 +1,17 @@
+{
+ "form_id": "gewerbe-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "gewerbe",
+ "title_de": "Gewerbe anmelden (Bundesportal: Ihre zuständige Stelle, Vordruck GewA 1)",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99050012104000",
+ "source_page": "https://www.gesetze-im-internet.de/gewanzv_2014/anlage_1.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Bundesportal, geprüft am 29.11.2026",
+ "stand_note": "Not downloaded.",
+ "kind": "link",
+ "source_note": "federal service directory entry (Leistung 99050012104000); the nationwide GewA 1 template is Anlage 1 GewAnzV (gesetze-im-internet.de, not reachable from our server, so not downloaded). Checked 2026-11-29"
+}

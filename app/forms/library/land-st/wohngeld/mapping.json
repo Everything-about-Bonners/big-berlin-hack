@@ -1,0 +1,421 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Geburtsdatum und ort",
+   "value": "{birth_date|date}, {birth_place}"
+  },
+  {
+   "pdf": "m1",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "w1",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "d1",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "k1",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "Familienname ggf Geburtsname Vornamen",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Staatsangehörigkeiten",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "Telefonnummer freiwillig",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "EMailAdresse freiwillig",
+   "value": "{email}"
+  },
+  {
+   "pdf": "geschieden",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "verwitwet",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "ledig",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "verheiratet",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "eingetragene Lebenspartnerschaft",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "Auszubildende/r oder Student/in",
+   "when": {
+    "employment_status": [
+     "student",
+     "trainee"
+    ]
+   }
+  },
+  {
+   "pdf": "Arbeitnehmer/in",
+   "when": {
+    "employment_status": [
+     "employed"
+    ]
+   }
+  },
+  {
+   "pdf": "Selbständige/r",
+   "when": {
+    "employment_status": [
+     "self-employed"
+    ]
+   }
+  },
+  {
+   "pdf": "sonstige Nichterwerbsperson",
+   "when": {
+    "employment_status": [
+     "other",
+     "parental leave"
+    ]
+   }
+  },
+  {
+   "pdf": "zurzeit arbeitslos",
+   "when": {
+    "employment_status": [
+     "unemployed"
+    ]
+   }
+  },
+  {
+   "pdf": "Rentner/in oder Pensionär/in",
+   "when": {
+    "employment_status": [
+     "pensioner"
+    ]
+   }
+  },
+  {
+   "pdf": "Straße Hausnummer ggf weitere Zusätze",
+   "value": "{street}"
+  },
+  {
+   "pdf": "Postleitzahl",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "Ort",
+   "value": "{city}"
+  },
+  {
+   "pdf": "GeburtsdatumRow1",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "GeburtsortRow1Vorname(n)",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "Staatsangehörigkeit(en)_1.0",
+   "value": "{household.0.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zu Ihnen (z. B. (Ehe-)Partner/in, (Pflege-)Kind, Schwester)_1.0",
+   "value": "{household.0.relation_de}"
+  },
+  {
+   "pdf": "GeburtsdatumRow2",
+   "value": "{household.0.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow2",
+   "value": "{household.0.birth_place}"
+  },
+  {
+   "pdf": "m2.0",
+   "when": {
+    "household.0.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "w2.0",
+   "when": {
+    "household.0.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "d2.0",
+   "when": {
+    "household.0.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "k2.0",
+   "when": {
+    "household.0.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "GeburtsdatumRow3",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "GeburtsortRow3Vorname(n)",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "Staatsangehörigkeit(en)_1.1",
+   "value": "{household.1.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zu Ihnen (z. B. (Ehe-)Partner/in, (Pflege-)Kind, Schwester)_1.1",
+   "value": "{household.1.relation_de}"
+  },
+  {
+   "pdf": "GeburtsdatumRow4",
+   "value": "{household.1.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow4",
+   "value": "{household.1.birth_place}"
+  },
+  {
+   "pdf": "m2.1",
+   "when": {
+    "household.1.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "w2.1",
+   "when": {
+    "household.1.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "d2.1",
+   "when": {
+    "household.1.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "k2.1",
+   "when": {
+    "household.1.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "GeburtsdatumRow5",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "GeburtsortRow5Vorname(n)",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "Staatsangehörigkeit(en)_1.2",
+   "value": "{household.2.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zu Ihnen (z. B. (Ehe-)Partner/in, (Pflege-)Kind, Schwester)_1.2",
+   "value": "{household.2.relation_de}"
+  },
+  {
+   "pdf": "GeburtsdatumRow6",
+   "value": "{household.2.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow6",
+   "value": "{household.2.birth_place}"
+  },
+  {
+   "pdf": "m2.2",
+   "when": {
+    "household.2.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "w2.2",
+   "when": {
+    "household.2.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "d2.2",
+   "when": {
+    "household.2.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "k2.2",
+   "when": {
+    "household.2.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "Familienname Vornamen_2.0",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Brutto in EUR monatlich M täglich T jährlich J11",
+   "value": "{income_monthly}"
+  },
+  {
+   "pdf": "Familienname Vornamen_2.1",
+   "value": "{household.0.family_name}, {household.0.first_names}"
+  },
+  {
+   "pdf": "Brutto in EUR monatlich M täglich T jährlich J12",
+   "value": "{household.0.income_monthly}"
+  },
+  {
+   "pdf": "Wie groß ist Ihre Wohnung?",
+   "value": "{living_space}"
+  },
+  {
+   "pdf": "EUR",
+   "value": "{rent_total}"
+  },
+  {
+   "pdf": "Ja in Höhe von",
+   "value": "{heating_costs}"
+  },
+  {
+   "pdf": "An mich",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   }
+  },
+  {
+   "pdf": "An ein anderes Haushaltsmitglied, an meine/n Vermieter/in",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "Familienname Vornamen Anschrift",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "IBAN1",
+   "value": "{iban|nospace|slice:0:4}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "IBAN2",
+   "value": "{iban|nospace|slice:4:8}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "IBAN3",
+   "value": "{iban|nospace|slice:8:12}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "IBAN4",
+   "value": "{iban|nospace|slice:12:16}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "IBAN5",
+   "value": "{iban|nospace|slice:16:20}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "IBAN6",
+   "value": "{iban|nospace|slice:20:22}",
+   "secure": true,
+   "label": "Wohngeldantrag Sachsen-Anhalt, Zahlung: IBAN"
+  },
+  {
+   "pdf": "Name der Bank",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "Check Box1",
+   "when": {
+    "family_name": "*"
+   }
+  }
+ ]
+}

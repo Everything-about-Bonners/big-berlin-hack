@@ -1,0 +1,20 @@
+{
+ "form_id": "koeln-abmeldung",
+ "city": "Köln",
+ "city_key": "koeln",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "Abmeldung bei der Meldebehörde",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://www.stadt-koeln.de/mediaasset/content/pdf02/abmeldeformular.pdf",
+ "source_page": "https://www.stadt-koeln.de/service/produkte/00414/index.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "",
+ "stand_note": "No printed Stand/form date; page 4 is \"Merkblatt zur ABMELDUNG Anlage 3\". PDF metadata ModDate 2009-07-16 (old spelling \"daß\").",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "a31b6010a25b1061770977ea5791fdb056ad6d7398b140b987585c0a20e7376d",
+ "pages": 4,
+ "encrypted": false
+}

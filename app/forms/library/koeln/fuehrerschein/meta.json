@@ -1,0 +1,17 @@
+{
+ "form_id": "koeln-fuehrerschein",
+ "city": "Köln",
+ "city_key": "koeln",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Führerschein - Umschreibung einer ausländischen Fahrerlaubnis aus sogenannten Drittstaaten",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://www.stadt-koeln.de/service/produkte/00836/index.html",
+ "source_page": "https://www.stadt-koeln.de/service/produkte/00836/index.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No application PDF; only translated Merkblätter (e.g. /mediaasset/content/pdf32/fahrerlaubnis/merkblatt_nicht-eu_englisch.pdf).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

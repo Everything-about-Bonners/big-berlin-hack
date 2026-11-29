@@ -1,0 +1,1405 @@
+{
+ "file": "form.pdf",
+ "pages": 2,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Gemeinde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    757.7,
+    237.8,
+    779.0
+   ],
+   "tooltip": "registration area",
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "near": "Name der entgegennehmenden Stelle"
+  },
+  {
+   "name": "Gemeindekennzahl",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    258.8,
+    757.7,
+    456.8,
+    779.0
+   ],
+   "tooltip": "municipality code number",
+   "max_len": 40,
+   "options": null,
+   "export_values": [],
+   "near": "der Betriebsstätte | Gemeindekennzahl der Gemeinde des Sitzes "
+  },
+  {
+   "name": "Register&Nummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    308.4,
+    619.1,
+    561.9,
+    642.7
+   ],
+   "tooltip": "place and number of entry in the commercial, company, cooperative, or association register, or, if applicable, number in the foundation directory",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "GbR: Angabe der weiteren geschäftsführenden Gesellschafter) | Stiftungsverzeichnis | Genossenschafts- oder Vereinsregister, gegebenenfalls Nummer im"
+  },
+  {
+   "name": "Betriebsbezeichnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    579.0,
+    562.1,
+    616.7
+   ],
+   "tooltip": "name registered in the commercial, company, cooperative, or association register, or in the foundation directory if applicable, with legal form (for unregistered GbR: Information about other managing partners)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "GbR: Angabe der weiteren geschäftsführenden Gesellschafter)"
+  },
+  {
+   "name": "Zusatzbezeichnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    540.7,
+    562.1,
+    550.6
+   ],
+   "tooltip": "name of the business, if different from the registered name in field 1 (Business name: e.g., Green Tree Restaurant, Hair Salon Precise)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Friseur Haargenau) | Name des Geschäfts, wenn er vom eingetragenen Namen in Feld 1 abweicht (Geschäftsbezeichnung: z. B. Gaststätte zum grünen Baum,"
+  },
+  {
+   "name": "Nachname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    496.3,
+    287.2,
+    506.2
+   ],
+   "tooltip": "last name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name | Angaben zur Person"
+  },
+  {
+   "name": "Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    308.4,
+    496.3,
+    561.9,
+    506.2
+   ],
+   "tooltip": "first names",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen"
+  },
+  {
+   "name": "mannlich",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    309.4,
+    467.5,
+    317.5,
+    475.5
+   ],
+   "tooltip": "gender: male",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | Geschlecht (Angabe ist entsprechend der Eintragung in der Geburtsurkunde zu machen)"
+  },
+  {
+   "name": "weiblich",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    382.3,
+    467.5,
+    390.4,
+    475.5
+   ],
+   "tooltip": "gender: female",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "divers",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    444.7,
+    467.5,
+    452.8,
+    475.5
+   ],
+   "tooltip": "gender: divers",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | männlich | weiblich"
+  },
+  {
+   "name": "ohne Angabe",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    528.9,
+    467.5,
+    537.0,
+    475.5
+   ],
+   "tooltip": "gender: not specified",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | ohne Angabe | weiblich"
+  },
+  {
+   "name": "Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    437.3,
+    231.6,
+    446.7
+   ],
+   "tooltip": "birth name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname (nur bei Abweichung vom Namen)"
+  },
+  {
+   "name": "Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    255.4,
+    437.3,
+    330.4,
+    446.7
+   ],
+   "tooltip": "date of birth",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum | männlich"
+  },
+  {
+   "name": "Geburtsort&land",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    352.6,
+    437.3,
+    561.9,
+    446.7
+   ],
+   "tooltip": "place and country of birth",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort und -land | divers | ohne Angabe"
+  },
+  {
+   "name": "Staatsangeh#C3#B6rigkeit andere",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    289.0,
+    416.1,
+    562.1,
+    425.5
+   ],
+   "tooltip": "nationality: others",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en) | andere: | deutsch"
+  },
+  {
+   "name": "Staatsangeh#C3#B6rigkeit deutsch",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    218.1,
+    416.5,
+    226.2,
+    424.5
+   ],
+   "tooltip": "nationality: german",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Staatsangehörigkeit(en) | deutsch | 10"
+  },
+  {
+   "name": "Anschrift",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    348.1,
+    287.2,
+    395.7
+   ],
+   "tooltip": "address of the apartment (street, house number, postal code, city)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift der Wohnung (Straße, Hausnummer, Postleitzahl, Ort) | Staatsangehörigkeit(en) | andere:"
+  },
+  {
+   "name": "Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    386.0,
+    562.7,
+    395.7
+   ],
+   "tooltip": "(mobile) phone number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Fax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    373.8,
+    562.7,
+    383.5
+   ],
+   "tooltip": "fax number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "E-Mail",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    361.0,
+    562.7,
+    370.7
+   ],
+   "tooltip": "e-mail address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse | Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    348.6,
+    562.7,
+    358.0
+   ],
+   "tooltip": "internet address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse | E-Mail-Adresse | Telefaxnummer"
+  },
+  {
+   "name": "Gesellschafter",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    316.9,
+    562.7,
+    326.3
+   ],
+   "tooltip": "number of managing partners (only for partnerships) ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zahl der geschäftsführenden Gesellschafter (nur bei Personengesellschaften) / "
+  },
+  {
+   "name": "Gesch#C3#A4ftsf#C3#BChrer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    304.2,
+    562.7,
+    313.6
+   ],
+   "tooltip": "number of legal representatives (only for legal entities)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zahl der gesetzlichen Vertreter (nur bei juristischen Personen)"
+  },
+  {
+   "name": "bet. #C3#B6ffentliche Hand ja",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    382.3,
+    287.6,
+    390.4,
+    295.6
+   ],
+   "tooltip": "is there any public sector involvement? yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Liegt eine Beteiligung der öffentlichen Hand vor? | ja"
+  },
+  {
+   "name": "bet. #C3#B6ffentliche Hand nein",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    444.7,
+    287.6,
+    452.8,
+    295.6
+   ],
+   "tooltip": "is there any public sector involvement? no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ja | nein"
+  },
+  {
+   "name": "bet. #C3#B6ffentliche Hand unbekannt",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    528.9,
+    287.6,
+    537.0,
+    295.6
+   ],
+   "tooltip": "is there any public sector involvement? unknown",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ja | nein | nicht bekannt"
+  },
+  {
+   "name": "vertr. Pers. Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    175.7,
+    257.4,
+    561.9,
+    266.8
+   ],
+   "tooltip": "authorized representative/operations manager: First name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen | Zweigstellen) | Vertretungsberechtigte Person/Betriebsleiter (nur bei inländischen Aktiengesellschaften, Zweigniederlassungen und unselbstständigen"
+  },
+  {
+   "name": "vertr. Pers. Nachname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    175.7,
+    245.2,
+    561.9,
+    254.6
+   ],
+   "tooltip": "authorized representative/operations manager: Last name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name | Vornamen | Vertretungsberechtigte Person/Betriebsleiter (nur bei inländischen Aktiengesellschaften, Zweigniederlassungen und unselbstständigen"
+  },
+  {
+   "name": "Betriebsst#C3#A4tte",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    162.8,
+    287.2,
+    210.2
+   ],
+   "tooltip": "address operating site (street, house number, postal code, city)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betriebsstätte | Anschriften (Straße, Hausnummer, Postleitzahl, Ort)"
+  },
+  {
+   "name": "Betriebsst#C3#A4tte Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    200.8,
+    562.7,
+    210.2
+   ],
+   "tooltip": "(mobile) phone number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Betriebsst#C3#A4tte Fax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    188.2,
+    562.7,
+    197.9
+   ],
+   "tooltip": "fax number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Betriebsst#C3#A4tte E-Mail",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    175.5,
+    562.7,
+    185.2
+   ],
+   "tooltip": "e-mail address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse | Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Betriebsst#C3#A4tte Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    163.0,
+    562.7,
+    172.4
+   ],
+   "tooltip": "internet address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse | E-Mail-Adresse | Telefaxnummer"
+  },
+  {
+   "name": "Hauptniederlassung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    99.0,
+    287.2,
+    146.4
+   ],
+   "tooltip": "address headquarters (if the permanent establishment is only a branch office or dependent branch office)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Hauptniederlassung (falls die Betriebsstätte lediglich Zweigniederlassung oder unselbstständige Zweigstelle ist)"
+  },
+  {
+   "name": "Hauptniederlassung Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    136.7,
+    562.7,
+    146.4
+   ],
+   "tooltip": "(mobile) phone number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer | Hauptniederlassung (falls die Betriebsstätte lediglich Zweigniederlassung oder unselbstständige Zweigstelle ist) | Internetadresse"
+  },
+  {
+   "name": "Hauptniederlassung Fax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    124.5,
+    562.7,
+    134.2
+   ],
+   "tooltip": "fax number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer | (Mobil-)Telefonnummer | Hauptniederlassung (falls die Betriebsstätte lediglich Zweigniederlassung oder unselbstständige Zweigstelle ist)"
+  },
+  {
+   "name": "Hauptniederlassung E-Mail",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    111.7,
+    562.7,
+    121.4
+   ],
+   "tooltip": "e-mail address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse | Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Hauptniederlassung Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    99.3,
+    562.7,
+    108.7
+   ],
+   "tooltip": "internet address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse | E-Mail-Adresse | Telefaxnummer"
+  },
+  {
+   "name": "Fr#C3#BChere Betriebsst#C3#A4tte",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    53.5,
+    35.3,
+    287.2,
+    82.7
+   ],
+   "tooltip": "address former place of business (street, house number, postal code, city)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Frühere Betriebsstätte"
+  },
+  {
+   "name": "Fr#C3#BChere Betriebsst#C3#A4tte Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    73.0,
+    562.7,
+    82.7
+   ],
+   "tooltip": "(mobile) phone number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer | Internetadresse"
+  },
+  {
+   "name": "Fr#C3#BChere Betriebsst#C3#A4tte Fax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    60.2,
+    562.7,
+    69.9
+   ],
+   "tooltip": "fax number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Fr#C3#BChere Betriebsst#C3#A4tte E-Mail",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    48.0,
+    562.7,
+    57.7
+   ],
+   "tooltip": "e-mail address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse | Telefaxnummer | (Mobil-)Telefonnummer"
+  },
+  {
+   "name": "Fr#C3#BChere Betriebsst#C3#A4tte Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    381.5,
+    35.5,
+    562.7,
+    44.9
+   ],
+   "tooltip": "internet address",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse | E-Mail-Adresse | Telefaxnummer"
+  },
+  {
+   "name": "T#C3#A4tigkeiten",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    53.7,
+    654.2,
+    559.2,
+    766.2
+   ],
+   "tooltip": "registered business activity (Please specify exactly and describe the activity as precisely as possible: e.g., manufacture of furniture, electrical installations and electrical retail, wholesale food products); If you have several activities, please underline the main focus - use an additional sheet if necessary.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "unterstreichen - ggf. ein Beiblatt verwenden. | Elektroinstallationen und Elektroeinzelhandel, Großhandel mit Lebensmitteln); bei mehreren Tätigkeiten bitte den Schwerpunkt "
+  },
+  {
+   "name": "Beginn der T#C3#A4tigkeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    367.6,
+    628.8,
+    559.4,
+    638.2
+   ],
+   "tooltip": "start date of the registered activity",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "nein | Datum des Beginns der angemeldeten Tätigkeit"
+  },
+  {
+   "name": "Nebenerwerb ja",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    163.1,
+    629.2,
+    171.2,
+    637.2
+   ],
+   "tooltip": "is the business activity (initially) being carried out as a sideline? yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ja | Wird die Tätigkeit (vorerst) im Nebenerwerb betrieben?"
+  },
+  {
+   "name": "Nebenerwerb nein",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    245.9,
+    629.2,
+    254.0,
+    637.2
+   ],
+   "tooltip": "is the business activity (initially) being carried out as a sideline? no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ja | nein | Wird die Tätigkeit (vorerst) im Nebenerwerb betrieben?"
+  },
+  {
+   "name": "Industrie",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    245.9,
+    607.9,
+    254.0,
+    616.0
+   ],
+   "tooltip": "industry",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "21 | Art des angemeldeten Betriebes | Industrie"
+  },
+  {
+   "name": "Handwerk",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    350.3,
+    607.9,
+    358.4,
+    616.0
+   ],
+   "tooltip": "craft",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Art des angemeldeten Betriebes | Handwerk | Industrie"
+  },
+  {
+   "name": "Handel",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    433.1,
+    607.9,
+    441.2,
+    616.0
+   ],
+   "tooltip": "trade",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Handel | Handwerk | Industrie"
+  },
+  {
+   "name": "Sonstiges",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    607.9,
+    543.1,
+    616.0
+   ],
+   "tooltip": "other",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Handel | Handwerk | Sonstiges"
+  },
+  {
+   "name": "Vollzeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    370.3,
+    586.3,
+    414.6,
+    595.7
+   ],
+   "tooltip": "full-time",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Vollzeit | Zahl der bei Geschäftsaufnahme tätigen Personen (einschließlich Aushilfen, | Handel"
+  },
+  {
+   "name": "Teilzeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    452.5,
+    586.3,
+    496.8,
+    595.7
+   ],
+   "tooltip": "part-time",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Teilzeit | Vollzeit | Zahl der bei Geschäftsaufnahme tätigen Personen (einschließlich Aushilfen,"
+  },
+  {
+   "name": "Mitarbeiter Keine",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    586.7,
+    543.1,
+    594.7
+   ],
+   "tooltip": "none",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Keine | Teilzeit | Vollzeit"
+  },
+  {
+   "name": "Art Hauptniederlassung",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    247.4,
+    552.7,
+    255.5,
+    560.7
+   ],
+   "tooltip": "business registration: head office",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "eine Hauptniederlassung | 23 | Die Anmeldung"
+  },
+  {
+   "name": "Art Zweigniederlassung",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    372.4,
+    552.7,
+    380.5,
+    560.7
+   ],
+   "tooltip": "business registration: branch office",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "eine Hauptniederlassung | eine Zweigniederlassung"
+  },
+  {
+   "name": "Art Zweigstelle",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    552.7,
+    543.1,
+    560.7
+   ],
+   "tooltip": "business registration: dependent branch office",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "eine Zweigniederlassung | eine unselbstständige Zweigstelle "
+  },
+  {
+   "name": "Art Reisegewerbe",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    247.4,
+    535.7,
+    255.5,
+    543.7
+   ],
+   "tooltip": "business registration: itinerant trade",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ein Reisegewerbe | 24 | wird erstattet für"
+  },
+  {
+   "name": "Grund Neugr#C3#BCndung",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    247.4,
+    514.4,
+    255.5,
+    522.5
+   ],
+   "tooltip": "new establishment ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "25 | Grund der Neuerrichtung/ | Neugründung"
+  },
+  {
+   "name": "Grund Verlegung",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    514.4,
+    543.1,
+    522.5
+   ],
+   "tooltip": "relocation of the business",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Verlegung des Betriebs aus einem anderen Meldebezirk"
+  },
+  {
+   "name": "Grund RF Wechsel",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    247.4,
+    497.4,
+    255.5,
+    505.5
+   ],
+   "tooltip": "change of the legal form",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Wechsel der Rechtsform | der Übernahme"
+  },
+  {
+   "name": "Grund Verschmelzung",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    497.4,
+    543.1,
+    505.5
+   ],
+   "tooltip": "transition according to the german transformation act (e.g. merger, division)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Übergang nach dem Umwandlungsgesetz (z.B. Verschmelzung, Spaltung)"
+  },
+  {
+   "name": "Grund Gesellschaftereintritt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    247.4,
+    480.4,
+    255.5,
+    488.5
+   ],
+   "tooltip": "joining a company",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Gesellschaftereintritt"
+  },
+  {
+   "name": "Grund #C3#9Cbernahme",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    480.4,
+    543.1,
+    488.5
+   ],
+   "tooltip": "takeover (succession, acquisition or lease)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Übernahme (Erbfolge, Kauf oder Pacht)"
+  },
+  {
+   "name": "Fr#C3#BCherer Inhaber/Firmenname",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    53.7,
+    429.0,
+    559.2,
+    438.4
+   ],
+   "tooltip": "name of the former business owner or former company name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name des früheren Gewerbetreibenden oder früherer Firmenname"
+  },
+  {
+   "name": "Unfallversicherungstr#C3#A4ger",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    53.7,
+    403.5,
+    448.7,
+    412.9
+   ],
+   "tooltip": "except for new establishments: information about the previous statutory accident insurer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Außer bei Neugründung: Angabe des bisherigen gesetzlichen Unfallversicherungsträgers"
+  },
+  {
+   "name": "Unfallversicherungstr#C3#A4ger nicht bekannt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    403.9,
+    543.1,
+    412.0
+   ],
+   "tooltip": "unkown",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "nicht bekannt"
+  },
+  {
+   "name": "Unfallversicherung",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    53.7,
+    373.8,
+    449.8,
+    383.2
+   ],
+   "tooltip": "previous company number",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angabe der bisherigen Unternehmensnummer"
+  },
+  {
+   "name": "Unfallversicherung nicht bekannt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    535.0,
+    374.2,
+    543.1,
+    382.2
+   ],
+   "tooltip": "unkown",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "nicht bekannt"
+  },
+  {
+   "name": "Erlaubnis nein",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    226.3,
+    328.8,
+    234.4,
+    336.9
+   ],
+   "tooltip": "do you have a permit? no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "28 | Liegt eine Erlaubnis vor? | nein"
+  },
+  {
+   "name": "Erlaubnis ja",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    258.5,
+    328.8,
+    266.6,
+    336.9
+   ],
+   "tooltip": "do you have a permit? yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Liegt eine Erlaubnis vor? | ja | nein"
+  },
+  {
+   "name": "Erlaubnisdatum Beh#C3#B6rde",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    271.7,
+    303.2,
+    559.5,
+    325.1
+   ],
+   "tooltip": "date of issue and issuing authority",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausstellungsdatum und erteilende Behörde:"
+  },
+  {
+   "name": "Handwerkskarte nein",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    226.3,
+    286.3,
+    234.4,
+    294.4
+   ],
+   "tooltip": "do you have a crafts card? no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "29 | Nur für Handwerksbetriebe der  | nein"
+  },
+  {
+   "name": "Handwerkskarte ja",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    258.5,
+    286.3,
+    266.6,
+    294.4
+   ],
+   "tooltip": "do you have a crafts card? yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nur für Handwerksbetriebe der  | ja | nein"
+  },
+  {
+   "name": "Handwerkskarte Datum Beh#C3#B6rde",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    271.7,
+    260.7,
+    559.5,
+    282.6
+   ],
+   "tooltip": "date of issue and name of the chamber of crafts",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anlage A der Handwerksordnung | Ausstellungsdatum und Name der Handwerkskammer:"
+  },
+  {
+   "name": "Aufenthaltstitel nein",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    226.3,
+    243.8,
+    234.4,
+    251.9
+   ],
+   "tooltip": "no you have a residence permit? no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "30 | Nur für Ausländer, die einen | nein"
+  },
+  {
+   "name": "Aufenthaltstitel ja",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    258.5,
+    243.8,
+    266.6,
+    251.9
+   ],
+   "tooltip": "do you have a residence permit? yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nur für Ausländer, die einen | ja | nein"
+  },
+  {
+   "name": "Aufenthaltstitel Datum Beh#C3#B6rde",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    271.7,
+    218.2,
+    559.5,
+    240.1
+   ],
+   "tooltip": "do you have a residence permit? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Aufenthaltstitel benötigen | Ausstellungsdatum und erteilende Behörde:"
+  },
+  {
+   "name": "Beschr#C3#A4nkung nein",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    226.3,
+    201.3,
+    234.4,
+    209.4
+   ],
+   "tooltip": "specification of the condition and/or restriction: no",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "31 | Enthält der Aufenthaltstitel eine die  | nein"
+  },
+  {
+   "name": "Beschr#C3#A4nkung ja",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    258.5,
+    201.3,
+    266.6,
+    209.4
+   ],
+   "tooltip": "specification of the condition and/or restriction: yes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Enthält der Aufenthaltstitel eine die  | ja | nein"
+  },
+  {
+   "name": "Beschr#C3#A4nkung Auflage",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    271.7,
+    175.7,
+    559.5,
+    197.6
+   ],
+   "tooltip": "specification of the condition and/or restriction",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Erwerbstätigkeit betreffende Auflage | Angabe der Auflage und/oder Beschränkung:"
+  },
+  {
+   "name": "Unterschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    148.5,
+    65.8,
+    256.7,
+    91.7
+   ],
+   "tooltip": "signatur",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Datum",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    53.7,
+    67.6,
+    125.8,
+    77.0
+   ],
+   "tooltip": "date",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  }
+ ]
+}

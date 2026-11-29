@@ -1,0 +1,22 @@
+{
+ "form_id": "rundfunk-anmeldung",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "rundfunk",
+ "title_de": "Formular zur Neuanmeldung einer Wohnung (Rundfunkbeitrag)",
+ "title_en": "Broadcasting contribution: register your flat (Rundfunkbeitrag)",
+ "source_url": "https://www.rundfunkbeitrag.de/pxy/assets/f7c918d184e4fd063a590f8ccba61506953fa3bf/Buergerinnen_und_Buerger_Neuanmeldung_Wohnung_0103.pdf",
+ "source_page": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare",
+ "source_verified": true,
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "stand": "Formular 0103 (01.09.2016)",
+ "stand_note": "printer slug at the page bottom: '0103_P_Form_Anmeldung.indd 01.09.2016'; PDF ModDate 2022-09-13",
+ "retrieved": "2026-11-29",
+ "sha256": "2a28d9b9a16ede1b809dd362f5bf3191cb92b09f4622f37df5bcdd304df1b90f",
+ "pages": 2,
+ "kind": "acroform",
+ "encrypted": false,
+ "online_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/anmelden",
+ "also": ["rundfunk-befreiung"]
+}

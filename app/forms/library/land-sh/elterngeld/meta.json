@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-sh",
+ "city": "Schleswig-Holstein",
+ "city_key": "land-sh",
+ "scope": "land",
+ "land": "Schleswig-Holstein",
+ "land_key": "sh",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/KinderUndEltern/Download/1_EinheitlicherElterngeldantrag.pdf?__blob=publicationFile&v=3",
+ "source_page": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/KinderUndEltern/Download/BEEG-Formulare?nn=dbac10f9-1f25-4333-ab65-79d1c8ff830e",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Seite",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "e3735fd8516188073377c7b931dfc096e26c76ffdf385db5c68cb0c11ab0feff",
+ "pages": 23,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

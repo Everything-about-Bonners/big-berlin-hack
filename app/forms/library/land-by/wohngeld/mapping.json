@@ -1,0 +1,428 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Name_Antragsteller",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Vorname_Antragsteller",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Geschlecht1",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/w"
+  },
+  {
+   "pdf": "Geschlecht1",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/m"
+  },
+  {
+   "pdf": "Geschlecht1",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/u"
+  },
+  {
+   "pdf": "Geschlecht1",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ka"
+  },
+  {
+   "pdf": "Staatsangehörigkeit_Antragsteller",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "Geburtsort_Antragsteller",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Geburtsdatum_Antragsteller",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "ggf Geburtsname_Antragsteller",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Anschrift Straße Hausnr ggf Wohnungsnr Postleitzahl Ort",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "Telefonnummer freiwillige Angabe_Antragsteller",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "ggf EMailAdresse freiwillige Angabe_Antragsteller",
+   "value": "{email}"
+  },
+  {
+   "pdf": "Familienstand",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   },
+   "export": "/ledig"
+  },
+  {
+   "pdf": "Familienstand",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   },
+   "export": "/verheiratet"
+  },
+  {
+   "pdf": "Familienstand",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/geschieden"
+  },
+  {
+   "pdf": "Familienstand",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/verwitwet"
+  },
+  {
+   "pdf": "Familienstand",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   },
+   "export": "/eingetragene Lebenspartnerschaft"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "employed"
+    ]
+   },
+   "export": "/Arbeitnehmer"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "self-employed"
+    ]
+   },
+   "export": "/Selbst鋘diger"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "civil servant"
+    ]
+   },
+   "export": "/Beamter"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "student",
+     "trainee"
+    ]
+   },
+   "export": "/Student oder Auszubildender"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "pensioner"
+    ]
+   },
+   "export": "/Rentner"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "unemployed"
+    ]
+   },
+   "export": "/arbeitslos"
+  },
+  {
+   "pdf": "Tätigkeit",
+   "when": {
+    "employment_status": [
+     "parental leave",
+     "other"
+    ]
+   },
+   "export": "/aus sonstigen Gr黱den nicht erwerbst鋞ig"
+  },
+  {
+   "pdf": "Derzeit ausgeübte Tätigkeit",
+   "value": "{occupation}"
+  },
+  {
+   "pdf": "Name Vorname ggf GeburtsnameRow1",
+   "value": "{household.0.family_name}, {household.0.first_names}"
+  },
+  {
+   "pdf": "GeburtsdatumRow1",
+   "value": "{household.0.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow1",
+   "value": "{household.0.birth_place}"
+  },
+  {
+   "pdf": "Geschlecht4-1",
+   "when": {
+    "household.0.sex": [
+     "female"
+    ]
+   },
+   "export": "/w"
+  },
+  {
+   "pdf": "Geschlecht4-1",
+   "when": {
+    "household.0.sex": [
+     "male"
+    ]
+   },
+   "export": "/m"
+  },
+  {
+   "pdf": "Geschlecht4-1",
+   "when": {
+    "household.0.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/u"
+  },
+  {
+   "pdf": "Geschlecht4-1",
+   "when": {
+    "household.0.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ka"
+  },
+  {
+   "pdf": "FamilienstandRow1",
+   "value": "{household.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "StaatsangehörigkeitRow1",
+   "value": "{household.0.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zur antragstellenden PersonRow1",
+   "value": "{household.0.relation_de}"
+  },
+  {
+   "pdf": "Name Vorname ggf GeburtsnameRow2",
+   "value": "{household.1.family_name}, {household.1.first_names}"
+  },
+  {
+   "pdf": "GeburtsdatumRow2",
+   "value": "{household.1.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow2",
+   "value": "{household.1.birth_place}"
+  },
+  {
+   "pdf": "Geschlecht4-2",
+   "when": {
+    "household.1.sex": [
+     "female"
+    ]
+   },
+   "export": "/w"
+  },
+  {
+   "pdf": "Geschlecht4-2",
+   "when": {
+    "household.1.sex": [
+     "male"
+    ]
+   },
+   "export": "/m"
+  },
+  {
+   "pdf": "Geschlecht4-2",
+   "when": {
+    "household.1.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/u"
+  },
+  {
+   "pdf": "Geschlecht4-2",
+   "when": {
+    "household.1.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ka"
+  },
+  {
+   "pdf": "FamilienstandRow2",
+   "value": "{household.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "StaatsangehörigkeitRow2",
+   "value": "{household.1.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zur antragstellenden PersonRow2",
+   "value": "{household.1.relation_de}"
+  },
+  {
+   "pdf": "Name Vorname ggf GeburtsnameRow3",
+   "value": "{household.2.family_name}, {household.2.first_names}"
+  },
+  {
+   "pdf": "GeburtsdatumRow3",
+   "value": "{household.2.birth_date|date}"
+  },
+  {
+   "pdf": "GeburtsortRow3",
+   "value": "{household.2.birth_place}"
+  },
+  {
+   "pdf": "Geschlecht4-3",
+   "when": {
+    "household.2.sex": [
+     "female"
+    ]
+   },
+   "export": "/w"
+  },
+  {
+   "pdf": "Geschlecht4-3",
+   "when": {
+    "household.2.sex": [
+     "male"
+    ]
+   },
+   "export": "/m"
+  },
+  {
+   "pdf": "FamilienstandRow3",
+   "value": "{household.2.marital_status|marital_de}"
+  },
+  {
+   "pdf": "StaatsangehörigkeitRow3",
+   "value": "{household.2.citizenship}"
+  },
+  {
+   "pdf": "Verhältnis zur antragstellenden PersonRow3",
+   "value": "{household.2.relation_de}"
+  },
+  {
+   "pdf": "13_1_antragsteller",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "13-1-1",
+   "value": "{employment_status|income_de}"
+  },
+  {
+   "pdf": "13-1-2",
+   "value": "{income_monthly|eur}"
+  },
+  {
+   "pdf": "13-2 Haushaltsmitglied",
+   "value": "{household.0.family_name}, {household.0.first_names}"
+  },
+  {
+   "pdf": "13-2-2",
+   "value": "{household.0.income_monthly|eur}"
+  },
+  {
+   "pdf": "Name Vorname ggf Geburtsname Anschrift",
+   "value": "{landlord_name}, {landlord_street}, {landlord_postcode} {landlord_city}"
+  },
+  {
+   "pdf": "Gesamtfläche des Wohnraums24",
+   "value": "{living_space}"
+  },
+  {
+   "pdf": "Euro25",
+   "value": "{rent_total|eur}"
+  },
+  {
+   "pdf": "EuroHeiz",
+   "value": "{heating_costs|eur}"
+  },
+  {
+   "pdf": "michfolgenden PersonLeistungsträger Name Vorname Anschrift",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   },
+   "export": "/mich"
+  },
+  {
+   "pdf": "michfolgenden PersonLeistungsträger Name Vorname Anschrift",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   },
+   "export": "/folge"
+  },
+  {
+   "pdf": "Wohngeldüberweisung32",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "IBAN",
+   "value": "{iban}",
+   "secure": true,
+   "label": "Wohngeldantrag Bayern, Überweisung: IBAN"
+  },
+  {
+   "pdf": "BIC",
+   "value": "{bic}"
+  },
+  {
+   "pdf": "Erstantrag_Weiterleistungsantrag_Erhöhungsantrag",
+   "when": {
+    "family_name": "*"
+   },
+   "export": "/erst"
+  }
+ ]
+}

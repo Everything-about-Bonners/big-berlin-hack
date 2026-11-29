@@ -1,0 +1,18 @@
+{
+ "form_id": "koeln-gewerbe",
+ "city": "Köln",
+ "city_key": "koeln",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "Gewerbeanmeldung (Online-Formular formular-server.de, 32-F76)",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://formular-server.de/Koeln_FS/findform?shortname=32-F76_Gewerbeanmeld&formtecid=3&areashortname=koeln_html",
+ "source_page": "https://www.stadt-koeln.de/service/produkte/00268/index.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No static PDF on stadt-koeln.de; the GewA 1 is offered as an online-fillable form on formular-server.de (Form-Solutions-type).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29",
+ "online_url": "https://service.wirtschaft.nrw/online-antraege"
+}

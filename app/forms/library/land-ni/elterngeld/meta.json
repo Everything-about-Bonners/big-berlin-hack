@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-ni",
+ "city": "Niedersachsen",
+ "city_key": "land-ni",
+ "scope": "land",
+ "land": "Niedersachsen",
+ "land_key": "ni",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://www.ms.niedersachsen.de/download/205792/Antrag_auf_Elterngeld_gueltig_fuer_Geburten_ab_dem_01.04.2025.pdf",
+ "source_page": "https://www.ms.niedersachsen.de/startseite/jugend_familie/familien_kinder_und_jugendliche/familien/elterngeld_elterngeld_plus/das-elterngeld-13791.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Seite",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "0eff2fa2d55b878f84f2e904d16e120e4340625c8dd529cc1d96c4e7162691e1",
+ "pages": 23,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

@@ -1,0 +1,1369 @@
+{
+ "file": "form.pdf",
+ "pages": 2,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Ort und Nr des Registereintrages",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    302.7,
+    631.2,
+    560.2,
+    645.5
+   ],
+   "tooltip": "Ort und Nr des Registereintrages",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(bei GbR:  Angabe  der  weiteren  Gesellschafter)   |   | ggf. Nummer im Stiftungsverz eic hnis "
+  },
+  {
+   "name": "Im Handels, Genossenschafts oder Vereinsregister eingetragener Name mit Rechtsform ggf bei GbR: Angabe der weiteren Gesellschafter",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.9,
+    573.3,
+    560.1,
+    631.0
+   ],
+   "tooltip": "Im Handels, Genossenschafts oder Vereinsregister eingetragener Name mit Rechtsform ggf bei GbR: Angabe der weiteren Gesellschafter",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(bei GbR:  Angabe  der  weiteren  Gesellschafter)   |   | Stiftungsverzeichnis  eingetragener  Name  mit Rechtsform   "
+  },
+  {
+   "name": "Name des Geschäfts",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.9,
+    530.1,
+    560.8,
+    552.6
+   ],
+   "tooltip": "Im Handels, Genossenschafts oder Vereinsregister eingetragener Name mit Rechtsform ggf bei GbR: Angabe der weiteren Gesellschafter",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name  des  Geschäfts, wenn er  vom  eingetragenen  Namen  in  Feld  1  abweicht  (Geschäftsbezeichnung; z.  B.  Gaststätte  zum  grünen  Baum, Friseur  Haargenau)  "
+  },
+  {
+   "name": "Angaben zur Person, Name",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    48.8,
+    482.4,
+    287.4,
+    496.8
+   ],
+   "tooltip": "Angaben zur Person, Name",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name   | Angaben  zur  Person  "
+  },
+  {
+   "name": "Angaben zur Person, Vornamen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    304.0,
+    481.7,
+    560.4,
+    496.1
+   ],
+   "tooltip": "Angaben zur Person, Vornamen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vornamen  "
+  },
+  {
+   "name": "Geschlecht.0",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    305.1,
+    454.0,
+    319.1,
+    467.9
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/m鋘nlich",
+    "/weiblich",
+    "/divers",
+    "/ohne Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      305.1,
+      454.0,
+      319.1,
+      467.9
+     ],
+     "export": "/m鋘nlich"
+    },
+    {
+     "page": 0,
+     "rect": [
+      379.4,
+      453.3,
+      393.3,
+      467.2
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 0,
+     "rect": [
+      442.7,
+      453.3,
+      456.6,
+      467.2
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 0,
+     "rect": [
+      527.8,
+      453.0,
+      541.7,
+      466.9
+     ],
+     "export": "/ohne Angabe"
+    }
+   ],
+   "near": "männlich   | Geschlecht  (Angabe  ist  entsprechend  der  Eintragung  in der  Geburtsurkunde  zu  machen)  "
+  },
+  {
+   "name": "Angaben zur Person, Geburtsort und land",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    348.4,
+    421.2,
+    561.1,
+    438.4
+   ],
+   "tooltip": "Angaben zur Person, Geburtsort und land",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort  und  -land   | en  | divers  "
+  },
+  {
+   "name": "Angaben zur Person, Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    251.0,
+    422.1,
+    329.2,
+    437.6
+   ],
+   "tooltip": "Angaben zur Person, Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum   | männlich  "
+  },
+  {
+   "name": "Abweichender Geburtsname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    48.7,
+    423.1,
+    230.6,
+    437.0
+   ],
+   "tooltip": "Abweichender Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname  (nur bei  Abweichung  vom  Namen)  "
+  },
+  {
+   "name": "deutsch",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    214.2,
+    402.9,
+    227.1,
+    415.5
+   ],
+   "tooltip": "deutsch",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Staatsangehörigkeit(en)   | deutsch   | 10  "
+  },
+  {
+   "name": "Staatsangehörigkeit andere als deutsch",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    286.6,
+    403.5,
+    560.2,
+    415.4
+   ],
+   "tooltip": "Staatsangehörigkeit andere als deutsch",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)   | andere:   | deutsch  "
+  },
+  {
+   "name": "Angaben zur Person, Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.5,
+    386.3,
+    560.4,
+    397.6
+   ],
+   "tooltip": "Angaben zur Person, Telefon",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer   | Anschrift  der  Wohnung  (Straße,  Hausnummer, Postleitzahl,  Ort)  "
+  },
+  {
+   "name": "Anschrift der Wohnung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    48.2,
+    347.8,
+    285.9,
+    385.9
+   ],
+   "tooltip": "Anschrift der Wohnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "11   | Anschrift  der  Wohnung  (Straße,  Hausnummer, Postleitzahl,  Ort)   | 10  "
+  },
+  {
+   "name": "Angaben zur Person, Telefax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.7,
+    373.9,
+    560.6,
+    385.2
+   ],
+   "tooltip": "Angaben zur Person, Telefax",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Angaben zur Person, Email",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.5,
+    361.3,
+    560.3,
+    372.6
+   ],
+   "tooltip": "Angaben zur Person, Email",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse   | Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.4,
+    349.1,
+    560.1,
+    360.4
+   ],
+   "tooltip": "Internetadresse",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse   | E-Mail-Adresse   | Telefaxnummer  "
+  },
+  {
+   "name": "Zahl der geschäftsführenden Gesellschafter",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.2,
+    314.7,
+    560.4,
+    326.4
+   ],
+   "tooltip": "Zahl der geschäftsführenden Gesellschafter",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zahl  der  geschäftsführenden  Gesellschafter  (nur  bei Personengesellschaften) /   "
+  },
+  {
+   "name": "Zahl der gesetzlichen Vertreter",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    375.9,
+    301.8,
+    560.0,
+    313.1
+   ],
+   "tooltip": "Zahl der gesetzlichen Vertreter",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zahl  der  gesetzlichen Vertreter  (nur bei juristischen Personen)  "
+  },
+  {
+   "name": "Beteiligung öff. Hand",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    378.4,
+    283.2,
+    392.4,
+    297.1
+   ],
+   "tooltip": "Beteiligung öff. Hand",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein",
+    "/nicht bekannt"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      378.4,
+      283.2,
+      392.4,
+      297.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 0,
+     "rect": [
+      442.7,
+      283.2,
+      456.6,
+      297.1
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 0,
+     "rect": [
+      527.5,
+      283.2,
+      541.5,
+      297.1
+     ],
+     "export": "/nicht bekannt"
+    }
+   ],
+   "near": "Liegt  eine  Beteiligung  der  öffentlichen  Hand  vor?   | ja  "
+  },
+  {
+   "name": "Vertretungsberechtigte Person, Name, Vornamen",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    118.3,
+    243.0,
+    561.6,
+    267.0
+   ],
+   "tooltip": "Vertretungsberechtigte Person, Name, Vornamen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name, Vornamen   | Vertretungsberechtigte  Person/Betriebsleiter  (nur bei inländischen  Aktiengesellschaften,  Zweigniederlassungen und  unselbstständigen  Zweigstellen)   | ja  "
+  },
+  {
+   "name": "Betriebsstätte Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.2,
+    209.6,
+    560.1,
+    221.0
+   ],
+   "tooltip": "Betriebsstätte Telefon",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Anschrift Betriebsstätte",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    48.0,
+    170.2,
+    287.3,
+    209.7
+   ],
+   "tooltip": "Anschriften (Straße, Hausnummer, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "15   | Betriebsstätte   | Anschriften (Straße,  Hausnummer, Postleitzahl,  Ort)  "
+  },
+  {
+   "name": "Betriebsstätte Telefax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.4,
+    197.2,
+    560.3,
+    208.6
+   ],
+   "tooltip": "Betriebsstätte Telefax",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Betriebsstätte Email",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.2,
+    184.6,
+    560.0,
+    196.0
+   ],
+   "tooltip": "Betriebsstätte  Email",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse   | Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Betriebsstätte Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.1,
+    172.4,
+    559.8,
+    183.8
+   ],
+   "tooltip": "Betriebsstätte Internetadresse",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse   | E-Mail-Adresse   | Telefaxnummer  "
+  },
+  {
+   "name": "Hauptniederlasung Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.5,
+    157.6,
+    560.4,
+    168.9
+   ],
+   "tooltip": "Hauptniederlasung Telefon",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer   | Hauptniederlassung  (falls die  Betriebsstätte  lediglich    | Internetadresse  "
+  },
+  {
+   "name": "Hauptniederlasung Telefax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.9,
+    145.0,
+    560.7,
+    156.3
+   ],
+   "tooltip": "Hauptniederlasung Telefax",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer   | Zweigniederlassung  oder  unselbstständige  Zweigstelle  ist)   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Anschrift Hauptniederlassung",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    48.1,
+    106.7,
+    287.4,
+    146.2
+   ],
+   "tooltip": "Anschriften (Straße, Hausnummer, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zweigniederlassung  oder  unselbstständige  Zweigstelle  ist)   | 16   | Hauptniederlassung  (falls die  Betriebsstätte  lediglich   "
+  },
+  {
+   "name": "Hauptniederlasung Email",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.4,
+    132.6,
+    560.2,
+    143.9
+   ],
+   "tooltip": "Hauptniederlasung Email",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse   | Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "Hauptniederlasung  Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.3,
+    120.4,
+    560.1,
+    131.7
+   ],
+   "tooltip": "Hauptniederlasung  Internetadresse",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse   | E-Mail-Adresse   | Telefaxnummer  "
+  },
+  {
+   "name": "frühere Betriebsstätte Telefon",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.5,
+    95.5,
+    560.4,
+    106.9
+   ],
+   "tooltip": "frühere Betriebsstätte Telefon",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Mobil-)Telefonnummer   | Internetadresse  "
+  },
+  {
+   "name": "Anschrift frühere Betriebsstätte",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    47.4,
+    56.0,
+    286.7,
+    95.5
+   ],
+   "tooltip": "Anschrift frühere Betriebsstätte",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "17   | Frühere  Betriebsstätte  "
+  },
+  {
+   "name": "frühere Betriebsstätte Telefax",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.6,
+    83.1,
+    560.5,
+    94.5
+   ],
+   "tooltip": "frühere Betriebsstätte Telefax",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "frühere Betriebsstätte Email",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.4,
+    70.5,
+    560.2,
+    81.9
+   ],
+   "tooltip": "Betriebsstätte  Email",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse   | Telefaxnummer   | (Mobil-)Telefonnummer  "
+  },
+  {
+   "name": "frühere Betriebsstätte Internetadresse",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.3,
+    58.3,
+    560.1,
+    69.7
+   ],
+   "tooltip": "frühere Betriebsstätte Internetadresse",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Internetadresse   | E-Mail-Adresse   | Telefaxnummer  "
+  },
+  {
+   "name": "Angemeldete Tätigkeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    49.3,
+    630.3,
+    557.3,
+    781.0
+   ],
+   "tooltip": "Angemeldete Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | und Elektroeinzelhandel,  Großhandel  mit  Lebensmitteln); bei  mehreren Tätigkeiten  bitte  den  Schwerpunkt  unterstreichen  –    ggf. ein  Beiblatt  verwenden.   | 18  "
+  },
+  {
+   "name": "Nebenerwerb",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    160.8,
+    604.1,
+    174.7,
+    618.0
+   ],
+   "tooltip": "Nebenerwerb",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      160.8,
+      604.1,
+      174.7,
+      618.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 1,
+     "rect": [
+      245.1,
+      604.1,
+      259.0,
+      618.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": "ja   |   | Wird die  Tätigkeit (vorerst) im  Nebenerwerb betrieben?  "
+  },
+  {
+   "name": "Beginn der angemeldeten Tätigkeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    365.3,
+    605.0,
+    557.8,
+    616.3
+   ],
+   "tooltip": "Beginn der angemeldeten Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | nein  "
+  },
+  {
+   "name": "Art",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.8,
+    582.7,
+    258.7,
+    596.7
+   ],
+   "tooltip": "Art",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Industrie",
+    "/Handwerk",
+    "/Handel",
+    "/sonstiges"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.8,
+      582.7,
+      258.7,
+      596.7
+     ],
+     "export": "/Industrie"
+    },
+    {
+     "page": 1,
+     "rect": [
+      348.9,
+      582.7,
+      362.8,
+      596.7
+     ],
+     "export": "/Handwerk"
+    },
+    {
+     "page": 1,
+     "rect": [
+      434.3,
+      582.7,
+      448.2,
+      596.7
+     ],
+     "export": "/Handel"
+    },
+    {
+     "page": 1,
+     "rect": [
+      531.5,
+      582.7,
+      545.5,
+      596.7
+     ],
+     "export": "/sonstiges"
+    }
+   ],
+   "near": "   |   |  "
+  },
+  {
+   "name": "Zahl der tätigen Personen Teilzeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    449.4,
+    562.7,
+    497.0,
+    575.3
+   ],
+   "tooltip": "Zahl der tätigen Personen Teilzeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "   |   |  "
+  },
+  {
+   "name": "keine tätigen Personen",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    532.5,
+    562.0,
+    545.4,
+    574.6
+   ],
+   "tooltip": "keine tätigen Personen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "   |   |  "
+  },
+  {
+   "name": "Zahl der tätigen Personen Vollzeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    367.9,
+    561.8,
+    409.9,
+    574.4
+   ],
+   "tooltip": "Zahl der tätigen Personen Vollzeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "   |   | Vollzeit  "
+  },
+  {
+   "name": "Anmeldung",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.6,
+    527.0,
+    258.6,
+    541.0
+   ],
+   "tooltip": "Anmeldung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Hauptniederlassung",
+    "/Zweigniederlassung",
+    "/unselbstst鋘dige ZweigUnselbstst鋘dige Zweigunselbstst鋘dig Zweigs"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.6,
+      527.0,
+      258.6,
+      541.0
+     ],
+     "export": "/Hauptniederlassung"
+    },
+    {
+     "page": 1,
+     "rect": [
+      370.1,
+      527.5,
+      384.0,
+      541.4
+     ],
+     "export": "/Zweigniederlassung"
+    },
+    {
+     "page": 1,
+     "rect": [
+      531.4,
+      527.5,
+      545.3,
+      541.4
+     ],
+     "export": "/unselbstst鋘dige ZweigUnselbstst鋘dige Zweigunselbstst鋘dig Zweigs"
+    }
+   ],
+   "near": "   |   | 2 "
+  },
+  {
+   "name": "Reisegewerbe",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    245.1,
+    510.8,
+    258.0,
+    523.3
+   ],
+   "tooltip": "Reisegewerbe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "   | ein  Reisegewerbe  |   "
+  },
+  {
+   "name": "Neuerrichtung",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.6,
+    489.4,
+    258.5,
+    503.3
+   ],
+   "tooltip": "Neuerrichtung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Neugr黱dung",
+    "/Wiederer鰂fnung",
+    "/Rechtsform",
+    "/躡ergang",
+    "/Gesellschaftereintritt",
+    "/躡ernahme"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.6,
+      489.4,
+      258.5,
+      503.3
+     ],
+     "export": "/Neugr黱dung"
+    },
+    {
+     "page": 1,
+     "rect": [
+      531.3,
+      489.4,
+      545.2,
+      503.3
+     ],
+     "export": "/Wiederer鰂fnung"
+    },
+    {
+     "page": 1,
+     "rect": [
+      244.4,
+      471.9,
+      258.3,
+      485.8
+     ],
+     "export": "/Rechtsform"
+    },
+    {
+     "page": 1,
+     "rect": [
+      531.4,
+      472.3,
+      545.3,
+      486.3
+     ],
+     "export": "/躡ergang"
+    },
+    {
+     "page": 1,
+     "rect": [
+      244.4,
+      455.0,
+      258.3,
+      468.9
+     ],
+     "export": "/Gesellschaftereintritt"
+    },
+    {
+     "page": 1,
+     "rect": [
+      531.2,
+      455.0,
+      545.1,
+      468.9
+     ],
+     "export": "/躡ernahme"
+    }
+   ],
+   "near": "  |   | Grund  der  Neuerrichtung/  "
+  },
+  {
+   "name": "Name des früheren Gewerbetreibenden oder früherer Firmenname",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    49.6,
+    424.9,
+    558.3,
+    439.1
+   ],
+   "tooltip": "Name des früheren Gewerbetreibenden oder früherer Firmenname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "26   | Name  des  früheren  Gewerbetreibenden  oder  früherer  Firmenname   |  "
+  },
+  {
+   "name": "Bisheriger gesetzlicher Unfallversicherungsträger",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    48.6,
+    398.0,
+    450.5,
+    412.2
+   ],
+   "tooltip": "Bisheriger gesetzlicher Unfallversicherungsträger",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | 27   | Außer bei  Neugründung:  Angabe  des  bisherigen gesetzlichen  Unfallversicherungsträgers  "
+  },
+  {
+   "name": "Unfallversicherungsträger nicht bekannt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    531.6,
+    399.1,
+    544.5,
+    411.6
+   ],
+   "tooltip": "Unfallversicherungsträger nicht bekannt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "nicht bekannt  "
+  },
+  {
+   "name": "Bisherige Versicherungsnummer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    49.3,
+    368.9,
+    451.1,
+    383.1
+   ],
+   "tooltip": "Bisherige Versicherungsnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Außer bei  Neugründung:  Angabe  der  bisherigen Unternehmensnu mmer  |   |  "
+  },
+  {
+   "name": "Versicherungsnummer nicht bekannt",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    531.4,
+    369.1,
+    544.3,
+    381.7
+   ],
+   "tooltip": "Reisegewerbe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "nicht bekannt   |   | nicht bekannt  "
+  },
+  {
+   "name": "Erlaubnis liegt vor",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.5,
+    322.7,
+    258.5,
+    336.6
+   ],
+   "tooltip": "Erlaubnis liegt vor",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.5,
+      322.7,
+      258.5,
+      336.6
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      283.9,
+      322.7,
+      297.9,
+      336.6
+     ],
+     "export": "/ja"
+    }
+   ],
+   "near": "   |   | Li egt  eine  Erlaubnis  vor?  "
+  },
+  {
+   "name": "Ausstellungsdatum und erteilende Behörde",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    299.9,
+    297.3,
+    559.2,
+    325.7
+   ],
+   "tooltip": "Ausstellungsdatum und erteilende Behörde_1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Handwerkskarte liegt vor",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.8,
+    280.6,
+    258.7,
+    294.5
+   ],
+   "tooltip": "Handwerkskarte liegt vor",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.8,
+      280.6,
+      258.7,
+      294.5
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      284.2,
+      280.6,
+      298.1,
+      294.5
+     ],
+     "export": "/ja"
+    }
+   ],
+   "near": "   | nein  | N ur für  Handwerksbetriebe  der  Anlage  A  "
+  },
+  {
+   "name": "Ausstellungsdatum und Name der Handwerkskammer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    299.9,
+    254.6,
+    559.2,
+    282.9
+   ],
+   "tooltip": "Ausstellungsdatum und Name der Handwerkskammer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "der  Handwerksordnung   |   |  "
+  },
+  {
+   "name": "Aufenthaltstitel liegt vor",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.7,
+    238.3,
+    258.6,
+    252.3
+   ],
+   "tooltip": "Aufenthaltstitel liegt vor",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.7,
+      238.3,
+      258.6,
+      252.3
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      284.1,
+      238.3,
+      298.0,
+      252.3
+     ],
+     "export": "/ja"
+    }
+   ],
+   "near": "N ur für  Ausländer,  die  einen   | nein  |   "
+  },
+  {
+   "name": "Ausstellungsdatum und erteilende Behörde_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    299.4,
+    212.1,
+    560.6,
+    240.5
+   ],
+   "tooltip": "Ausstellungsdatum und erteilende Behörde_2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Aufenthaltstitel benötigen   |   |  "
+  },
+  {
+   "name": "Beschränkung",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    244.9,
+    196.2,
+    258.8,
+    210.2
+   ],
+   "tooltip": "Beschränkung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/nein",
+    "/ja"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      244.9,
+      196.2,
+      258.8,
+      210.2
+     ],
+     "export": "/nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      284.3,
+      196.2,
+      298.2,
+      210.2
+     ],
+     "export": "/ja"
+    }
+   ],
+   "near": "E nthält  der  Aufenthaltstitel  eine  die    | nein  |   "
+  },
+  {
+   "name": "Enthält folgende Auflagen bzw. Beschränkungen",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    299.4,
+    170.3,
+    557.9,
+    198.7
+   ],
+   "tooltip": "Enthält folgende Auflagen bzw. Beschränkungen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Erwerbstätigkeit betreffende  Auflage   |   |  "
+  },
+  {
+   "name": "AktuellDatum",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    47.7,
+    104.2,
+    126.8,
+    118.3
+   ],
+   "tooltip": "AktuellDatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | 2   | D atum  "
+  },
+  {
+   "name": "Zurücksetzen",
+   "type": "button",
+   "page": 1,
+   "rect": [
+    461.6,
+    10.8,
+    546.7,
+    30.6
+   ],
+   "tooltip": "Alle Eingaben löschen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seite  2    von  2     | Unsere Datenschutzerklärung und allgemeinen Informationen nach den Art. 12-14 der Datenschutzgrundverordnung finden Sie hier: https://www.hamburg.de/bezirke/datenschutz "
+  },
+  {
+   "name": "Speichern",
+   "type": "button",
+   "page": 1,
+   "rect": [
+    80.3,
+    10.5,
+    165.3,
+    30.3
+   ],
+   "tooltip": "Speichern",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unsere Datenschutzerklärung und allgemeinen Informationen nach den Art. 12-14 der Datenschutzgrundverordnung finden Sie hier: https://www.hamburg.de/bezirke/datenschutz "
+  },
+  {
+   "name": "Drucken",
+   "type": "button",
+   "page": 1,
+   "rect": [
+    287.2,
+    10.0,
+    372.2,
+    29.8
+   ],
+   "tooltip": "Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unsere Datenschutzerklärung und allgemeinen Informationen nach den Art. 12-14 der Datenschutzgrundverordnung finden Sie hier: https://www.hamburg.de/bezirke/datenschutz "
+  }
+ ]
+}

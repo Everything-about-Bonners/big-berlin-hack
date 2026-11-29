@@ -1,0 +1,6746 @@
+{
+ "file": "form.pdf",
+ "pages": 8,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "Drucken",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    308.0,
+    818.0,
+    380.0,
+    838.0
+   ],
+   "tooltip": "Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "zurücksetzen",
+   "type": "button",
+   "page": 0,
+   "rect": [
+    114.6,
+    816.1,
+    260.6,
+    836.7
+   ],
+   "tooltip": "Alle Einträge zurücksetzen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Wohngeldnummer bitte eintragen soweit bekannt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    376.4,
+    758.8,
+    538.8,
+    787.6
+   ],
+   "tooltip": "Wohngeldnummer (bitte eintragen soweit bekannt):",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Erstantrag_Weiterleistungsantrag_Erhöhungsantrag",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    63.0,
+    762.9,
+    75.2,
+    774.5
+   ],
+   "tooltip": "Erstantrag/Weiterleistungsantrag/Erhöhungsantrag",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/erst",
+    "/weiterleistung",
+    "/erh鰄ung"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      63.0,
+      762.9,
+      75.2,
+      774.5
+     ],
+     "export": "/erst"
+    },
+    {
+     "page": 0,
+     "rect": [
+      197.7,
+      762.3,
+      209.9,
+      774.5
+     ],
+     "export": "/weiterleistung"
+    },
+    {
+     "page": 0,
+     "rect": [
+      63.0,
+      733.8,
+      74.0,
+      744.9
+     ],
+     "export": "/erh鰄ung"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Erhöhung der Personenzahl",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    262.6,
+    741.0,
+    270.2,
+    748.7
+   ],
+   "tooltip": "Erhöhung der Personenzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Verringerung des Einkommens",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    353.8,
+    741.0,
+    361.5,
+    748.7
+   ],
+   "tooltip": "Verringerung des Einkommens",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   | Erhöhung der "
+  },
+  {
+   "name": "Erhöhung der Miete",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.0,
+    741.0,
+    467.7,
+    748.7
+   ],
+   "tooltip": "Erhöhung der Miete",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Anschrift der Wohngeldbehörde",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.8,
+    613.9,
+    303.7,
+    709.4
+   ],
+   "tooltip": "Anschrift der Wohngeldbehörde",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Name_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.3,
+    462.6,
+    318.2,
+    491.4
+   ],
+   "tooltip": "Name Antragstellerin/Antragsteller",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Name  |  "
+  },
+  {
+   "name": "Vorname_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.9,
+    462.6,
+    453.4,
+    491.4
+   ],
+   "tooltip": "Vorname Antragstellerin/Antragsteller",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Vorname  |  "
+  },
+  {
+   "name": "Geschlecht1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.0,
+    480.1,
+    466.5,
+    487.2
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      460.0,
+      480.1,
+      466.5,
+      487.2
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 0,
+     "rect": [
+      496.9,
+      487.2,
+      503.4,
+      480.1
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 0,
+     "rect": [
+      460.0,
+      467.7,
+      466.5,
+      474.2
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 0,
+     "rect": [
+      497.5,
+      467.6,
+      504.0,
+      474.0
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "Geschlecht  | den Bezug einer Transferleistung (siehe Erläuterungen bzw. Nr. 11 des Antrags) selbst kein Wohngeld bekommen kann. "
+  },
+  {
+   "name": "Staatsangehörigkeit_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    453.5,
+    428.8,
+    547.4,
+    452.9
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Staatsangehörigkeit  |  "
+  },
+  {
+   "name": "Geburtsort_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    333.6,
+    428.2,
+    452.1,
+    452.3
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Geburtsort  |  "
+  },
+  {
+   "name": "Geburtsdatum_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    262.6,
+    428.0,
+    331.5,
+    452.1
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  | Geburtsdatum  |  "
+  },
+  {
+   "name": "ggf Geburtsname_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    57.2,
+    427.5,
+    260.6,
+    451.6
+   ],
+   "tooltip": "ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf. Geburtsname "
+  },
+  {
+   "name": "Anschrift Straße Hausnr ggf Wohnungsnr Postleitzahl Ort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.2,
+    369.3,
+    331.8,
+    418.9
+   ],
+   "tooltip": "Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Telefonnummer freiwillige Angabe_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    333.5,
+    399.9,
+    546.3,
+    418.5
+   ],
+   "tooltip": "Telefonnummer (freiwillige Angabe)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Telefonnummer (freiwillige Angabe) "
+  },
+  {
+   "name": "ggf EMailAdresse freiwillige Angabe_Antragsteller",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    333.5,
+    369.6,
+    546.3,
+    391.4
+   ],
+   "tooltip": "ggf. E-Mail-Adresse (freiwillige Angabe)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | ggf. E-Mail-Adresse (freiwillige Angabe) "
+  },
+  {
+   "name": "Familienstand",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    189.0,
+    355.7,
+    198.6,
+    365.3
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ledig",
+    "/verheiratet",
+    "/getrennt lebend",
+    "/geschieden",
+    "/verwitwet",
+    "/eingetragene Lebenspartnerschaft",
+    "/nichteheliche Lebensgemeinschaft"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      189.0,
+      355.7,
+      198.6,
+      365.3
+     ],
+     "export": "/ledig"
+    },
+    {
+     "page": 0,
+     "rect": [
+      231.3,
+      355.7,
+      240.9,
+      365.3
+     ],
+     "export": "/verheiratet"
+    },
+    {
+     "page": 0,
+     "rect": [
+      296.1,
+      356.5,
+      305.7,
+      366.2
+     ],
+     "export": "/getrennt lebend"
+    },
+    {
+     "page": 0,
+     "rect": [
+      377.7,
+      356.9,
+      387.4,
+      366.2
+     ],
+     "export": "/geschieden"
+    },
+    {
+     "page": 0,
+     "rect": [
+      445.0,
+      356.4,
+      454.6,
+      366.3
+     ],
+     "export": "/verwitwet"
+    },
+    {
+     "page": 0,
+     "rect": [
+      188.7,
+      340.9,
+      198.3,
+      350.6
+     ],
+     "export": "/eingetragene Lebenspartnerschaft"
+    },
+    {
+     "page": 0,
+     "rect": [
+      343.1,
+      340.0,
+      352.8,
+      349.6
+     ],
+     "export": "/nichteheliche Lebensgemeinschaft"
+    }
+   ],
+   "near": "Persönliche Verhältnisse:  |   |  "
+  },
+  {
+   "name": "Tätigkeit",
+   "type": "radio",
+   "page": 0,
+   "rect": [
+    62.6,
+    320.7,
+    72.3,
+    330.3
+   ],
+   "tooltip": "Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Arbeitnehmer",
+    "/Selbst鋘diger",
+    "/Beamter",
+    "/Student oder Auszubildender",
+    "/Rentner",
+    "/arbeitslos",
+    "/aus sonstigen Gr黱den nicht erwerbst鋞ig"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      62.6,
+      320.7,
+      72.3,
+      330.3
+     ],
+     "export": "/Arbeitnehmer"
+    },
+    {
+     "page": 0,
+     "rect": [
+      139.7,
+      320.3,
+      149.3,
+      329.9
+     ],
+     "export": "/Selbst鋘diger"
+    },
+    {
+     "page": 0,
+     "rect": [
+      212.4,
+      320.3,
+      222.1,
+      329.9
+     ],
+     "export": "/Beamter"
+    },
+    {
+     "page": 0,
+     "rect": [
+      299.4,
+      320.9,
+      309.1,
+      330.5
+     ],
+     "export": "/Student oder Auszubildender"
+    },
+    {
+     "page": 0,
+     "rect": [
+      62.4,
+      304.5,
+      72.1,
+      314.2
+     ],
+     "export": "/Rentner"
+    },
+    {
+     "page": 0,
+     "rect": [
+      190.5,
+      304.9,
+      200.1,
+      314.6
+     ],
+     "export": "/arbeitslos"
+    },
+    {
+     "page": 0,
+     "rect": [
+      249.8,
+      304.7,
+      259.4,
+      314.4
+     ],
+     "export": "/aus sonstigen Gr黱den nicht erwerbst鋞ig"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Derzeit ausgeübte Tätigkeit",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    434.6,
+    297.6,
+    547.4,
+    326.4
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "janein-2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    474.2,
+    277.9,
+    484.1,
+    287.8
+   ],
+   "tooltip": "Wohngeld beantragt oder bezogen? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      474.2,
+      277.9,
+      484.1,
+      287.8
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 0,
+     "rect": [
+      509.5,
+      277.7,
+      519.5,
+      287.6
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "  |   | Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten? "
+  },
+  {
+   "name": "janein-3",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    473.9,
+    237.8,
+    483.8,
+    247.7
+   ],
+   "tooltip": "Antrag für Wohnraum, in den Sie erst umziehen? ja/nein ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      473.9,
+      237.8,
+      483.8,
+      247.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 0,
+     "rect": [
+      509.5,
+      237.6,
+      519.5,
+      247.6
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "  | Bezieht sich der Antrag auf einen Wohnraum, in den Sie erst umziehen werden? "
+  },
+  {
+   "name": "Ab wann",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    469.4,
+    197.5,
+    546.8,
+    224.7
+   ],
+   "tooltip": "Ab wann?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Ab wann?  |  "
+  },
+  {
+   "name": "Wenn ja neue Anschrift Straße Hausnr ggf Wohnungsnr Postleitzahl Ort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    58.2,
+    196.5,
+    467.1,
+    223.7
+   ],
+   "tooltip": "Wenn ja, neue Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "janein-3-1",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    474.2,
+    182.4,
+    484.1,
+    192.3
+   ],
+   "tooltip": "Verfügen Sie noch über anderen Wohnraum? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      474.2,
+      182.4,
+      484.1,
+      192.3
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 0,
+     "rect": [
+      509.5,
+      182.4,
+      519.8,
+      192.3
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "  | Verfügen Sie noch über anderen Wohnraum? (Zweitwohnsitz)  |  "
+  },
+  {
+   "name": "Anschrift_Zweitwohnsitz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.2,
+    142.0,
+    428.9,
+    170.8
+   ],
+   "tooltip": "Anschrift anderer Wohnraum (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "janein-3-2",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    438.6,
+    140.7,
+    448.5,
+    150.7
+   ],
+   "tooltip": "Für weiteren Wohnraum Wohngeld bewilligt oder beantragt? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      438.6,
+      140.7,
+      448.5,
+      150.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 0,
+     "rect": [
+      504.3,
+      140.7,
+      514.3,
+      150.7
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Wohnraum_ anderem Wohnraum",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    63.4,
+    83.0,
+    71.4,
+    90.9
+   ],
+   "tooltip": "Mittelpunkt der Lebensbeziehungen in dem Wohnraum, für den Wohngeld beantragt wird/ in anderem Wohnraum",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On",
+    "/off"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      63.4,
+      83.0,
+      71.4,
+      90.9
+     ],
+     "export": "/On"
+    },
+    {
+     "page": 0,
+     "rect": [
+      63.0,
+      64.8,
+      71.5,
+      72.7
+     ],
+     "export": "/off"
+    }
+   ],
+   "near": "genden Lebensinteressen und persönlichen Beziehungen verbindet. "
+  },
+  {
+   "name": "Anschrift_Lebensmittelpunkt",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    296.4,
+    53.7,
+    547.8,
+    90.4
+   ],
+   "tooltip": "Anschrift des anderen Wohnraums",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "GeburtsdatumRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    723.0,
+    253.9,
+    737.5
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Geburtsort  "
+  },
+  {
+   "name": "Name Vorname ggf GeburtsnameRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.0,
+    700.3,
+    169.5,
+    736.8
+   ],
+   "tooltip": "Name, Vorname, ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | ggf.  Geburtsname  "
+  },
+  {
+   "name": "StaatsangehörigkeitRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    341.9,
+    700.2,
+    394.6,
+    736.8
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | hörigkeit  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden PersonRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    397.4,
+    700.2,
+    461.3,
+    736.8
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | den  Person  "
+  },
+  {
+   "name": "Derzeit ausgeübte TätigkeitRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    464.2,
+    700.2,
+    546.1,
+    736.8
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Tätigkeit  "
+  },
+  {
+   "name": "FamilienstandRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    255.7,
+    722.1,
+    339.8,
+    736.7
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Geschlecht  "
+  },
+  {
+   "name": "GeburtsortRow1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    170.4,
+    700.2,
+    253.3,
+    721.7
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Geschlecht4-1",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    260.8,
+    712.7,
+    267.3,
+    719.8
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      712.7,
+      267.3,
+      719.8
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.4,
+      713.4,
+      298.9,
+      720.5
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      701.1,
+      267.3,
+      708.2
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.9,
+      701.8,
+      299.4,
+      709.0
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "  |  "
+  },
+  {
+   "name": "Name Vorname ggf GeburtsnameRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.0,
+    662.6,
+    169.5,
+    699.1
+   ],
+   "tooltip": "Name, Vorname, ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "GeburtsdatumRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    684.3,
+    253.9,
+    698.8
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "StaatsangehörigkeitRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    341.9,
+    661.9,
+    394.6,
+    698.4
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden PersonRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    397.4,
+    661.8,
+    461.3,
+    698.4
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Derzeit ausgeübte TätigkeitRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    464.2,
+    661.8,
+    546.1,
+    698.4
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "FamilienstandRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    255.7,
+    683.8,
+    339.8,
+    698.3
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "GeburtsortRow2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.7,
+    661.9,
+    254.6,
+    683.3
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Geschlecht4-2",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    260.8,
+    675.4,
+    267.3,
+    682.5
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      675.4,
+      267.3,
+      682.5
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.4,
+      675.4,
+      298.9,
+      682.5
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      663.8,
+      267.3,
+      670.9
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 1,
+     "rect": [
+      293.0,
+      663.7,
+      299.5,
+      670.8
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "Name Vorname ggf GeburtsnameRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.0,
+    623.7,
+    169.5,
+    660.1
+   ],
+   "tooltip": "Name, Vorname, ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "StaatsangehörigkeitRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    341.9,
+    623.7,
+    394.6,
+    660.1
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden PersonRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    397.4,
+    623.5,
+    461.3,
+    660.1
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Derzeit ausgeübte TätigkeitRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    464.2,
+    623.5,
+    546.1,
+    660.1
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "FamilienstandRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    255.7,
+    645.5,
+    339.8,
+    660.0
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "GeburtsdatumRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    645.3,
+    253.9,
+    659.9
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "GeburtsortRow3",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    623.7,
+    253.9,
+    645.0
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Geschlecht4-3",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    260.7,
+    637.1,
+    267.2,
+    644.3
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      260.7,
+      637.1,
+      267.2,
+      644.3
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.2,
+      637.1,
+      298.7,
+      644.3
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 1,
+     "rect": [
+      260.7,
+      625.5,
+      267.2,
+      632.6
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 1,
+     "rect": [
+      291.9,
+      625.2,
+      298.4,
+      632.4
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "  |  "
+  },
+  {
+   "name": "FamilienstandRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    255.7,
+    608.5,
+    339.8,
+    623.1
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  divers |  k.A."
+  },
+  {
+   "name": "GeburtsdatumRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    608.2,
+    253.9,
+    622.7
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Name Vorname ggf GeburtsnameRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.0,
+    585.4,
+    169.5,
+    621.9
+   ],
+   "tooltip": "Name, Vorname, ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "StaatsangehörigkeitRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    341.9,
+    585.4,
+    394.6,
+    621.9
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden PersonRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    397.4,
+    585.3,
+    461.3,
+    621.9
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Derzeit ausgeübte TätigkeitRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    464.2,
+    585.3,
+    546.1,
+    621.9
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "GeburtsortRow4",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    586.0,
+    253.9,
+    607.4
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Geschlecht4-4",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    260.8,
+    598.7,
+    267.3,
+    605.8
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      598.7,
+      267.3,
+      605.8
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.4,
+      598.7,
+      298.9,
+      605.8
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 1,
+     "rect": [
+      260.8,
+      587.0,
+      267.3,
+      594.2
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.5,
+      587.1,
+      299.0,
+      594.2
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "Verhältnis zur antragstellenden PersonRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    397.4,
+    547.8,
+    461.3,
+    584.4
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Derzeit ausgeübte TätigkeitRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    464.2,
+    547.8,
+    546.1,
+    584.4
+   ],
+   "tooltip": "Derzeit ausgeübte Tätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "GeburtsdatumRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    569.8,
+    253.9,
+    584.3
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "StaatsangehörigkeitRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    341.9,
+    547.8,
+    394.6,
+    584.2
+   ],
+   "tooltip": "Staatsangehörigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Name Vorname ggf GeburtsnameRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.0,
+    547.1,
+    169.5,
+    583.6
+   ],
+   "tooltip": "Name, Vorname, ggf. Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "FamilienstandRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    255.7,
+    568.9,
+    339.8,
+    583.4
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "GeburtsortRow5",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    171.0,
+    547.1,
+    253.9,
+    568.5
+   ],
+   "tooltip": "Geburtsort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Geschlecht4-5",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    261.0,
+    560.6,
+    267.5,
+    567.7
+   ],
+   "tooltip": "Geschlecht: weiblich/männlich/unbestimmt/keine Angabe",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/w",
+    "/m",
+    "/u",
+    "/ka"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      261.0,
+      560.6,
+      267.5,
+      567.7
+     ],
+     "export": "/w"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.1,
+      559.9,
+      298.6,
+      567.1
+     ],
+     "export": "/m"
+    },
+    {
+     "page": 1,
+     "rect": [
+      261.0,
+      547.9,
+      267.5,
+      555.1
+     ],
+     "export": "/u"
+    },
+    {
+     "page": 1,
+     "rect": [
+      292.0,
+      548.6,
+      298.5,
+      555.8
+     ],
+     "export": "/ka"
+    }
+   ],
+   "near": "  |   |  divers"
+  },
+  {
+   "name": "janein-5-1",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    468.4,
+    519.7,
+    478.4,
+    529.6
+   ],
+   "tooltip": "erhöhen oder verringern? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      468.4,
+      519.7,
+      478.4,
+      529.6
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      511.4,
+      519.2,
+      521.3,
+      529.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder  auf  Dauer "
+  },
+  {
+   "name": "Wenn ja wann voraussichtlich",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.6,
+    482.1,
+    197.9,
+    500.7
+   ],
+   "tooltip": "Wenn ja, wann? (voraussichtlich)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wann?  (voraussichtlich)   |   | erhöhen oder verringern?  "
+  },
+  {
+   "name": "Grund für die Änderung",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    200.1,
+    482.1,
+    547.6,
+    500.7
+   ],
+   "tooltip": "Grund für die Änderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Grund für die  Änderung   |   |  "
+  },
+  {
+   "name": "janein-6",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    468.4,
+    459.5,
+    478.4,
+    469.4
+   ],
+   "tooltip": "gesetzliche Betreuung? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      468.4,
+      459.5,
+      478.4,
+      469.4
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      511.0,
+      459.9,
+      521.0,
+      469.9
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Stehen  Sie oder ein volljähriges Haushaltsmitglied  unter gesetzlicher  Betreuung?  "
+  },
+  {
+   "name": "Name und Anschrift des Betreuers6",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    250.3,
+    407.9,
+    547.0,
+    446.8
+   ],
+   "tooltip": "Name und Anschrift des Betreuers",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name  und Anschrift  des  Betreuers   | Wenn ja,  wer?  (Name,  Vorname)   |  ja  "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname6",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.6,
+    406.8,
+    246.2,
+    445.7
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": 160,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wer?  (Name,  Vorname)   |   | 6  "
+  },
+  {
+   "name": "janein-7",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    468.6,
+    380.6,
+    478.6,
+    390.5
+   ],
+   "tooltip": "Weiterer Wohnraum? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      468.6,
+      380.6,
+      478.6,
+      390.5
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      511.2,
+      380.6,
+      521.2,
+      390.5
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Verfügt ein unter  Nummer  4  genanntes Haushaltsmitglied noch über anderen "
+  },
+  {
+   "name": "Wo Anschrift7",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    199.0,
+    325.5,
+    437.4,
+    364.3
+   ],
+   "tooltip": "Wo? (Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wo?  (Anschrift)   |   | Wenn ja,  wer?  (Name,  Vorname)  "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname_7",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.9,
+    325.1,
+    196.9,
+    363.8
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja,  wer?  (Name,  Vorname)   | Wohnraum?   "
+  },
+  {
+   "name": "janein-7-1",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    445.9,
+    334.9,
+    455.8,
+    344.9
+   ],
+   "tooltip": "Für zusätzlichen Wohnraum Wohngeld bewilligt oder beantragt? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      445.9,
+      334.9,
+      455.8,
+      344.9
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      497.9,
+      336.0,
+      507.9,
+      346.0
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "bewilligt  oder  beantragt?   | Wurde hierfür Wohngeld   "
+  },
+  {
+   "name": "janein-8",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    468.6,
+    297.7,
+    478.6,
+    307.7
+   ],
+   "tooltip": "Weitere Personen? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      468.6,
+      297.7,
+      478.6,
+      307.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      511.1,
+      297.3,
+      521.0,
+      307.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4  genannten Haushaltsmit­"
+  },
+  {
+   "name": "Wenn ja wer Name Vorname_8_1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.6,
+    260.5,
+    332.5,
+    279.1
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wer?  (Name,  Vorname)   |   | gliedern noch weitere Personen?  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden Person8_1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    334.2,
+    260.5,
+    547.0,
+    279.1
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zur  antragstellenden  Person?   | Wenn ja,  wer?  (Name,  Vorname)   |  ja  "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname_8_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    57.6,
+    232.2,
+    332.5,
+    250.8
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wer?  (Name,  Vorname)   |   |  "
+  },
+  {
+   "name": "Verhältnis zur antragstellenden Person_8_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    334.2,
+    232.2,
+    547.0,
+    250.8
+   ],
+   "tooltip": "Verhältnis zur antragstellenden Person?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zur  antragstellenden  Person?   | Wenn ja,  wer?  (Name,  Vorname)   |  "
+  },
+  {
+   "name": "janein-9",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    468.6,
+    205.2,
+    478.6,
+    215.2
+   ],
+   "tooltip": "Teilen Sie sich die Betreuung für ein oder mehrere Kind/er? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      468.6,
+      205.2,
+      478.6,
+      215.2
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 1,
+     "rect": [
+      511.2,
+      205.2,
+      521.2,
+      215.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeeltern:   | Teilen Sie sich die Betreuung für ein oder  mehrere  Kind/er?  "
+  },
+  {
+   "name": "Name Vorname Geburtsdatum9_1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    160.7,
+    148.3,
+    353.3,
+    189.1
+   ],
+   "tooltip": "Name, Vorname, Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name,  Vorname,  Geburtsdatum   |   | Teilen Sie sich die Betreuung für ein oder  mehrere  Kind/er?  "
+  },
+  {
+   "name": "Name Vorname Geburtsdatum9_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    355.0,
+    148.3,
+    547.6,
+    189.1
+   ],
+   "tooltip": "Name, Vorname, Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name,  Vorname,  Geburtsdatum   | Name,  Vorname,  Geburtsdatum   |  ja  "
+  },
+  {
+   "name": "Name Vorname Anschrift9_1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    160.7,
+    97.0,
+    353.3,
+    137.8
+   ],
+   "tooltip": "Name, Vorname, Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anderer betreuender  | Name,  Vorname,  Anschrift   |  "
+  },
+  {
+   "name": "Name Vorname Anschrift9_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    355.0,
+    97.0,
+    547.6,
+    137.8
+   ],
+   "tooltip": "Name, Vorname, Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name,  Vorname,  Anschrift   | Name,  Vorname,  Anschrift   |  "
+  },
+  {
+   "name": "Antragsteller(in) welcher Anteil in Prozent_9_1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    161.4,
+    67.1,
+    213.8,
+    89.1
+   ],
+   "tooltip": "Betreuungsanteil Antragsteller in Prozent",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Antragsteller(in)   | Wer betreut zu  "
+  },
+  {
+   "name": "Anderer Eltern-/Pflegeelternteil_9-1",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    248.0,
+    66.7,
+    318.8,
+    88.7
+   ],
+   "tooltip": "Betreuungsanteil anderer Eltern-/Pflegeelternteil in Prozent",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Anderer  Eltern-/Pflegeelternteil   | Wer betreut zu  "
+  },
+  {
+   "name": "Anderer Eltern-/Pflegeelternteil_9-2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    449.3,
+    66.7,
+    520.1,
+    88.7
+   ],
+   "tooltip": "Betreuungsanteil anderer Eltern-/Pflegeelternteil in Prozent",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anderer  Eltern-/Pflegeelternteil   |   |  "
+  },
+  {
+   "name": "Antragsteller(in) welcher Anteil in Prozent_9_2",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    355.0,
+    88.7,
+    407.5,
+    66.7
+   ],
+   "tooltip": "Betreuungsanteil Antragsteller in Prozent",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | %   | %  "
+  },
+  {
+   "name": "janein-10",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.5,
+    800.8,
+    477.4,
+    810.7
+   ],
+   "tooltip": "Haushaltsmitglied verstorben? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.5,
+      800.8,
+      477.4,
+      810.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.9,
+      800.8,
+      519.9,
+      810.7
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Ist ein Haushaltsmitglied  innerhalb der letzten zwölf  Monate verstorben?  "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname Geburtsdatum10",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.4,
+    769.1,
+    445.8,
+    787.7
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja,  wer?  (Name,  Vorname,  Geburtsdatum)   | 10  "
+  },
+  {
+   "name": "Wann Sterbedatum",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    448.0,
+    768.5,
+    547.4,
+    787.1
+   ],
+   "tooltip": "Wann? (Sterbedatum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wann?  (Sterbedatum)   |  ja   |  nein  "
+  },
+  {
+   "name": "janein-10-1",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.0,
+    756.6,
+    476.9,
+    766.1
+   ],
+   "tooltip": "Umzug nach dem Todesfall? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.0,
+      756.6,
+      476.9,
+      766.1
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.4,
+      756.2,
+      519.4,
+      766.1
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wann?  (Sterbedatum)  "
+  },
+  {
+   "name": "janein-10-2",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.1,
+    739.5,
+    477.1,
+    749.4
+   ],
+   "tooltip": "Erhöhung der Zahl an Haushaltsmitglieder seit dem Todesfall? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.1,
+      739.5,
+      477.1,
+      749.4
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.4,
+      739.8,
+      519.4,
+      749.7
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Hat sich seit dem Todesfall  die Zahl der Haushaltsmitglieder wieder erhöht?  "
+  },
+  {
+   "name": "Wenn ja durch wen Name Vorname10",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.4,
+    708.1,
+    445.8,
+    726.7
+   ],
+   "tooltip": "Wenn ja, durch wen? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  durch  wen?  (Name,  Vorname)   |   | Hat sich seit dem Todesfall  die Zahl der Haushaltsmitglieder wieder erhöht?  "
+  },
+  {
+   "name": "Wann Einzugsdatum10",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    448.7,
+    708.1,
+    548.0,
+    726.7
+   ],
+   "tooltip": "Wann? (Einzugsdatum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wann?  (Einzugsdatum)   |  ja   |  nein  "
+  },
+  {
+   "name": "janein-10-3",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.3,
+    695.4,
+    477.3,
+    705.3
+   ],
+   "tooltip": "Transferleistungen zum Zeitpunkt des Todes? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.3,
+      695.4,
+      477.3,
+      705.3
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.9,
+      695.4,
+      519.9,
+      705.3
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Hat die verstorbene Person eine Transferleistung zum Zeitpunkt ihres  Todes bezogen?   | Wann?  (Einzugsdatum)  "
+  },
+  {
+   "name": "Von welcher Behörde110",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    313.6,
+    663.8,
+    548.0,
+    685.4
+   ],
+   "tooltip": "Von welcher Behörde?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Von  welcher  Behörde?   | Wenn ja,  welche Transferleistung?   |  ja  "
+  },
+  {
+   "name": "Wenn ja welche Transferleistung",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    56.9,
+    663.8,
+    310.3,
+    685.0
+   ],
+   "tooltip": "Wenn ja, welche Transferleistung?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  welche Transferleistung?   |   | Hat die verstorbene Person eine Transferleistung zum Zeitpunkt ihres  Todes bezogen?  "
+  },
+  {
+   "name": "janein-11",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.1,
+    632.2,
+    477.1,
+    642.8
+   ],
+   "tooltip": "Transferleistungen? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.1,
+      632.2,
+      477.1,
+      642.8
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.5,
+      632.3,
+      519.4,
+      642.3
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist "
+  },
+  {
+   "name": "Bürgergeld",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    607.9,
+    70.4,
+    615.6
+   ],
+   "tooltip": "Bürgergeld (SGB II, früher Arbeitslosengeld II oder Sozialgeld)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid beifügen)   | Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist "
+  },
+  {
+   "name": "Verletztengeld in Höhe",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    199.3,
+    607.9,
+    207.0,
+    615.6
+   ],
+   "tooltip": "Verletztengeld in Höhe  des Bürgergeldes (SGB II)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "  |  Bürgergeld (SGB  II , früher   | eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid beifügen)  "
+  },
+  {
+   "name": "Grundsicherung im Alter oder",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    312.9,
+    607.8,
+    320.5,
+    615.4
+   ],
+   "tooltip": "Grundsicherung im Alter oder bei Erwerbsminderung nach SGB XII",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "  |  Bürgergeld (SGB  II , früher   |  Verletztengeld in Höhe  "
+  },
+  {
+   "name": "Leistungen der Kinder- und Jugendhilfe nach SGB VIII",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    444.2,
+    607.6,
+    451.9,
+    615.3
+   ],
+   "tooltip": "Leistungen der Kinder- und Jugendhilfe nach SGB VIII",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": " Grundsicherung  im Alter  oder   |  Verletztengeld in Höhe  "
+  },
+  {
+   "name": "Vorschuss auf Leistung",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    199.1,
+    583.0,
+    206.8,
+    590.7
+   ],
+   "tooltip": "Vorschuss auf Leistung der Rentenversicherung in Höhe des Arbeitslosengeldes II",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Hilfe zum Lebensunterhalt",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    312.9,
+    575.5,
+    320.5,
+    583.2
+   ],
+   "tooltip": "Hilfe zum Lebensunterhalt (SGB XII)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": " der Rentenversic herun g in  | Zuschuss für Unterkunft an  |  "
+  },
+  {
+   "name": "Asylbewerberleistung",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    444.4,
+    575.5,
+    452.1,
+    583.2
+   ],
+   "tooltip": "Asylbewerberleistung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": " Hilfe  zum Lebensunterhalt   |  der Rentenversic herun g in "
+  },
+  {
+   "name": "Zuschuss für Unterkunft an",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    575.0,
+    70.4,
+    582.7
+   ],
+   "tooltip": "Zuschuss für Unterkunft an Auszubildende (SGB II)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Ergänzende Hilfe zum Lebensunterhalt",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    312.7,
+    552.2,
+    320.4,
+    559.9
+   ],
+   "tooltip": "Ergänzende Hilfe zum Lebensunterhalt nach dem BVG",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "Kosten der Unterkunft nach  |   |  "
+  },
+  {
+   "name": "Kosten der Unterkunft nach",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    551.8,
+    70.4,
+    559.5
+   ],
+   "tooltip": "Kosten der Unterkunft nach SGB II",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Wenn ja wer Name Vorname11Row1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.4,
+    460.4,
+    345.9,
+    490.3
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja, wer?  (Name,  Vorname)  "
+  },
+  {
+   "name": "Genaue Bezeichnung der Leistungsart11Row1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.8,
+    460.4,
+    546.7,
+    490.3
+   ],
+   "tooltip": "Genaue Bezeichnung der Leistungsart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Genaue Bezeichnung der Leistungsart  "
+  },
+  {
+   "name": "Genaue Bezeichnung der Leistungsart11Row2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    346.8,
+    427.0,
+    544.7,
+    456.9
+   ],
+   "tooltip": "Genaue Bezeichnung der Leistungsart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname11Row2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    58.0,
+    426.3,
+    346.5,
+    456.2
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "janein-11-1",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.1,
+    406.3,
+    477.1,
+    416.3
+   ],
+   "tooltip": "Wurden Sie von der Transferleistungsbehörde aufgefordert Wohngeld zu beantragen? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.1,
+      406.3,
+      477.1,
+      416.3
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      509.5,
+      406.2,
+      519.4,
+      416.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wurden Sie von der Transferleistungsbehörde (z.  B. Jobcenter, Sozialamt)  aufge­"
+  },
+  {
+   "name": "janein-11-2",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.0,
+    293.4,
+    476.9,
+    303.3
+   ],
+   "tooltip": "Wohngeldantrag für andere Haushaltsmitglieder? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.0,
+      293.4,
+      476.9,
+      303.3
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      510.0,
+      293.2,
+      519.9,
+      303.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Sind Sie vom Wohngeld ausgeschlossen, beantragen aber für andere  "
+  },
+  {
+   "name": "janein-12",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    467.0,
+    259.7,
+    476.9,
+    269.7
+   ],
+   "tooltip": "Folgende Sozialleistungen? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      467.0,
+      259.7,
+      476.9,
+      269.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 2,
+     "rect": [
+      510.8,
+      259.6,
+      520.8,
+      269.6
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Erhalten Sie oder ein  anderes Haushaltsmitglied eine der folgenden Leistungen  | oder ist  eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid  beifügen)  "
+  },
+  {
+   "name": "Rente",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    238.0,
+    70.4,
+    246.0
+   ],
+   "tooltip": "Rente",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "oder ist  eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid  beifügen)   | Erhalten Sie oder ein  anderes Haushaltsmitglied eine der folgenden Leistungen "
+  },
+  {
+   "name": "Berufsausbildungsbeihilfe nach SGB III",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    190.7,
+    237.8,
+    198.4,
+    245.5
+   ],
+   "tooltip": "Berufsausbildungsbeihilfe nach SGB III",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Rente   | oder ist  eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid  beifügen)   | Erhalten Sie oder ein  anderes Haushaltsmitglied eine der folgenden Leistungen "
+  },
+  {
+   "name": "Übergangsgeld nach SGB VI",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    377.0,
+    237.6,
+    384.6,
+    245.3
+   ],
+   "tooltip": "Übergangsgeld nach SGB VI*",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Berufsausbildungsbeihilfe  nach  SGB  III  |   | oder ist  eine solche beantragt?  (bitte  ankreuzen  und  ggf.  den  entsprechenden  Bescheid  beifügen)  "
+  },
+  {
+   "name": "Verletztengeld nach dem SGB VII*",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    377.0,
+    224.1,
+    384.7,
+    231.7
+   ],
+   "tooltip": "Verletztengeld nach dem SGB VII*",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Leistungen der Ausbildungsförderung  |   |  "
+  },
+  {
+   "name": "Leistungen der Ausbildungsförderung",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    189.8,
+    223.8,
+    197.4,
+    231.5
+   ],
+   "tooltip": "Leistungen der Ausbildungsförderung (BAföG)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Unterhaltsvorschuss  "
+  },
+  {
+   "name": "Unterhaltsvorschuss",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    223.7,
+    70.4,
+    231.4
+   ],
+   "tooltip": "Unterhaltsvorschuss",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Kinderzuschlag nach BKGG",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.5,
+    210.0,
+    70.2,
+    217.7
+   ],
+   "tooltip": "Kinderzuschlag nach BKGG",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Leistungen der Kinder- und Jugendhilfe",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    376.9,
+    209.9,
+    384.6,
+    217.6
+   ],
+   "tooltip": "Leistungen der Kinder- und Jugendhilfe nach SGB VIII*",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   |  (BAföG) "
+  },
+  {
+   "name": "Ausbildungsgeld SGB III",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    190.2,
+    200.6,
+    197.9,
+    208.2
+   ],
+   "tooltip": "Ausbildungsgeld (SGB III)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |   | Wohngeld"
+  },
+  {
+   "name": "Wohngeld",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    62.7,
+    195.4,
+    70.3,
+    203.1
+   ],
+   "tooltip": "Wohngeld",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  |  "
+  },
+  {
+   "name": "Leistungen aus dem MobiProEU-Programm",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    190.1,
+    186.4,
+    197.8,
+    194.0
+   ],
+   "tooltip": "Leistungen aus dem MobiProEU-Programm",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Wenn ja wer Name VornameRow12_1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    57.4,
+    99.4,
+    345.8,
+    129.3
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja, wer?  (Name,  Vorname)  "
+  },
+  {
+   "name": "Genaue Bezeichnung der LeistungsartRow12_1",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.5,
+    98.8,
+    546.5,
+    128.6
+   ],
+   "tooltip": "Genaue Bezeichnung der Leistungsart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Genaue  Bezeichnung der Leistungsart  "
+  },
+  {
+   "name": "Wenn ja wer Name VornameRow12_2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    58.0,
+    64.8,
+    346.4,
+    94.7
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "Genaue Bezeichnung der LeistungsartRow12_2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    348.5,
+    64.8,
+    546.5,
+    94.7
+   ],
+   "tooltip": "Genaue Bezeichnung der Leistungsart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "13-1-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    564.4,
+    290.0,
+    591.5
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Antragsteller(in)   | -  | Sachleistungen "
+  },
+  {
+   "name": "13-1-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    564.4,
+    374.4,
+    591.5
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Antragsteller(in)   |   |  "
+  },
+  {
+   "name": "ja_13-1",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.7,
+    567.6,
+    401.1,
+    575.1
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.7,
+      567.6,
+      401.1,
+      575.1
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.9,
+      562.4,
+      401.3,
+      554.9
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "ja_13-1-1-1",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.9,
+    567.5,
+    514.3,
+    575.0
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      567.5,
+      514.3,
+      575.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      554.5,
+      514.3,
+      562.0
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "13_1_antragsteller",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    63.3,
+    534.4,
+    153.2,
+    569.5
+   ],
+   "tooltip": "Antragsteller / Antragstellerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | (Name,  Vorname)  "
+  },
+  {
+   "name": "ja_13-1-1",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    443.3,
+    575.2,
+    450.8,
+    567.6
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      443.3,
+      575.2,
+      450.8,
+      567.6
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      443.3,
+      562.2,
+      450.8,
+      554.7
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  nein   |  ja  "
+  },
+  {
+   "name": "13-1-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    535.8,
+    290.0,
+    562.9
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "13-1-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    535.8,
+    374.4,
+    562.9
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "13-2-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    507.7,
+    290.0,
+    534.8
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "13-2-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    507.0,
+    374.4,
+    534.1
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "ja_13-2-2",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    443.2,
+    510.3,
+    450.6,
+    517.8
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      443.2,
+      510.3,
+      450.6,
+      517.8
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      443.2,
+      497.2,
+      450.6,
+      504.7
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja  "
+  },
+  {
+   "name": "ja_13-2-2-2",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.9,
+    509.9,
+    514.3,
+    517.5
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      509.9,
+      514.3,
+      517.5
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      496.9,
+      514.3,
+      504.4
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "13-2 Haushaltsmitglied",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    63.0,
+    476.3,
+    152.8,
+    511.4
+   ],
+   "tooltip": "Haushaltsmitglied (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | (Name,  Vorname)  "
+  },
+  {
+   "name": "ja_13-2",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.5,
+    517.2,
+    400.9,
+    509.7
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      517.2,
+      400.9,
+      509.7
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      504.6,
+      400.9,
+      497.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "13-2-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    477.7,
+    290.0,
+    504.8
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "13-2-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    290.5,
+    477.7,
+    373.7,
+    504.8
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "13-3-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    448.9,
+    290.0,
+    476.0
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "13-3-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.8,
+    448.9,
+    375.0,
+    476.0
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "ja_13-3-3-3",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.8,
+    452.1,
+    514.3,
+    459.6
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.8,
+      452.1,
+      514.3,
+      459.6
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      506.8,
+      439.4,
+      514.3,
+      446.9
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "ja_13-3",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.5,
+    451.8,
+    400.9,
+    459.3
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      451.8,
+      400.9,
+      459.3
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.6,
+      439.0,
+      401.1,
+      446.9
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "ja_13-3-3",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    443.2,
+    451.8,
+    450.6,
+    459.3
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      443.2,
+      451.8,
+      450.6,
+      459.3
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      442.7,
+      438.9,
+      450.1,
+      446.4
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja  "
+  },
+  {
+   "name": "13-3 Haushaltsmitglied",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    63.0,
+    419.1,
+    152.8,
+    454.2
+   ],
+   "tooltip": "Haushaltsmitglied (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | (Name,  Vorname)  "
+  },
+  {
+   "name": "13-3-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    419.2,
+    290.0,
+    446.3
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "13-3-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    419.2,
+    374.4,
+    446.3
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "13-4-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    390.2,
+    290.0,
+    417.3
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "13-4-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    390.2,
+    374.4,
+    417.3
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |   |  "
+  },
+  {
+   "name": "ja_13-4-4-4",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.9,
+    394.5,
+    514.3,
+    402.0
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      394.5,
+      514.3,
+      402.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      381.5,
+      514.3,
+      389.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "ja_13-4-4",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    442.8,
+    394.3,
+    450.3,
+    401.9
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      442.8,
+      394.3,
+      450.3,
+      401.9
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      443.2,
+      381.2,
+      450.6,
+      388.7
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja  "
+  },
+  {
+   "name": "ja_13-4",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.5,
+    394.2,
+    400.9,
+    401.8
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      394.2,
+      400.9,
+      401.8
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      381.3,
+      400.9,
+      388.8
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "13-4 Haushaltsmitglied",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    62.5,
+    361.9,
+    152.4,
+    397.0
+   ],
+   "tooltip": "Haushaltsmitglied (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | (Name,  Vorname)   | Haushaltsmitglied  "
+  },
+  {
+   "name": "13-4-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    361.4,
+    290.0,
+    388.5
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "13-4-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    361.4,
+    374.4,
+    388.5
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "13-5-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    332.1,
+    290.0,
+    359.2
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "13-5-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    332.1,
+    374.4,
+    359.2
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |   |  "
+  },
+  {
+   "name": "ja_13-5-5-5",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.9,
+    337.0,
+    514.3,
+    344.5
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      337.0,
+      514.3,
+      344.5
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      506.9,
+      323.8,
+      514.3,
+      331.4
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "ja_13-5",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.5,
+    336.3,
+    401.0,
+    344.3
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      336.3,
+      401.0,
+      344.3
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.5,
+      323.1,
+      401.0,
+      330.7
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "ja_13-5-5",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    443.0,
+    336.5,
+    450.4,
+    344.0
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      443.0,
+      336.5,
+      450.4,
+      344.0
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      442.8,
+      323.7,
+      450.3,
+      331.2
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja  "
+  },
+  {
+   "name": "13-5 Haushaltsmitglied",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    63.4,
+    303.2,
+    153.3,
+    338.3
+   ],
+   "tooltip": "Haushaltsmitglied (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | (Name,  Vorname)  "
+  },
+  {
+   "name": "13-5-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    303.7,
+    290.0,
+    330.8
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "13-5-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    303.7,
+    374.4,
+    330.8
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "13-6-1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    274.4,
+    290.0,
+    301.5
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |  "
+  },
+  {
+   "name": "13-6-2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    274.4,
+    374.4,
+    301.5
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "Haushaltsmitglied   |   |  "
+  },
+  {
+   "name": "ja_13-6",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    393.6,
+    278.7,
+    401.1,
+    286.2
+   ],
+   "tooltip": "Werden Steuern vom Einkommen entrichtet? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      393.6,
+      278.7,
+      401.1,
+      286.2
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      393.6,
+      265.6,
+      401.6,
+      273.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "ja_13-6-6",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    443.1,
+    278.4,
+    450.5,
+    285.9
+   ],
+   "tooltip": "laufende Beiträge zur Rentenversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      443.1,
+      278.4,
+      450.5,
+      285.9
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      443.1,
+      265.3,
+      450.5,
+      272.8
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja  "
+  },
+  {
+   "name": "ja_13-6-6-6",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    506.8,
+    278.4,
+    514.3,
+    285.9
+   ],
+   "tooltip": "laufende Beiträge zur Kranken- und Pflegeversicherung? ja / nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/nein"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      506.8,
+      278.4,
+      514.3,
+      285.9
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 3,
+     "rect": [
+      507.0,
+      265.6,
+      514.4,
+      273.1
+     ],
+     "export": "/nein"
+    }
+   ],
+   "near": " ja   |  ja  "
+  },
+  {
+   "name": "13-6 Haushaltsmitglied",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    61.9,
+    246.1,
+    151.8,
+    281.2
+   ],
+   "tooltip": "Haushaltsmitglied (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | (Name,  Vorname)   | Haushaltsmitglied  "
+  },
+  {
+   "name": "13-6-3",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    157.1,
+    245.3,
+    290.0,
+    272.4
+   ],
+   "tooltip": "Art der Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "13-6-4",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    291.1,
+    245.3,
+    374.4,
+    272.4
+   ],
+   "tooltip": "Bruttoeinnahmen in Euro",
+   "max_len": 10,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "janein-14",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    459.2,
+    221.0,
+    468.7,
+    231.0
+   ],
+   "tooltip": "Abfindung, Entschädigung oder ähnliches? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      459.2,
+      221.0,
+      468.7,
+      231.0
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 3,
+     "rect": [
+      510.9,
+      220.7,
+      520.9,
+      230.7
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Haben Sie oder ein  anderes  Haushaltsmitglied innerhalb der letzten zwö lf Monate eine    | ?  | Abfindun g, Entschädigung oder ähnliche Leistung erhalte n "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname_14",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    59.1,
+    167.0,
+    226.4,
+    201.7
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wer?  (Name,  Vorname)   |   | Abfindun g, Entschädigung oder ähnliche Leistung erhalte n "
+  },
+  {
+   "name": "Welche Leistung14",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    228.0,
+    167.0,
+    360.5,
+    201.7
+   ],
+   "tooltip": "Welche Leistung?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Welche Leistung?   |   |  "
+  },
+  {
+   "name": "Wann14",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    362.8,
+    172.9,
+    452.7,
+    201.7
+   ],
+   "tooltip": "Wann?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wann?   |  "
+  },
+  {
+   "name": "Gesamtbetrag in Euro14",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    454.9,
+    172.9,
+    547.2,
+    201.7
+   ],
+   "tooltip": "Gesamtbetrag in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Gesamtbetrag in Euro   |   |  ja  "
+  },
+  {
+   "name": "janein-14-1",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    459.2,
+    148.0,
+    469.2,
+    157.9
+   ],
+   "tooltip": "Entsprechende Einnahmen zu erwarten? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      459.2,
+      148.0,
+      469.2,
+      157.9
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 3,
+     "rect": [
+      511.0,
+      148.3,
+      521.0,
+      158.3
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Erwarten Sie oder  ein anderes Haushaltsmitglied in  den nächsten zwölf  Monaten entspre­"
+  },
+  {
+   "name": "janein-15",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    459.0,
+    116.0,
+    469.0,
+    126.0
+   ],
+   "tooltip": "Sonderzuwendung? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      459.0,
+      116.0,
+      469.0,
+      126.0
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 3,
+     "rect": [
+      510.9,
+      116.2,
+      520.8,
+      126.2
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "oder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?   |   | Erhalten Sie oder ein  anderes Haushaltsmitglied  Sonderzuwendungen wie  Weihnachts­"
+  },
+  {
+   "name": "Wenn ja wer Name Vorname_15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    58.6,
+    59.8,
+    225.9,
+    94.5
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja,  wer?  (Name,  Vorname)   | oder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?  "
+  },
+  {
+   "name": "Welche Leistung_15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    228.2,
+    59.8,
+    360.6,
+    94.5
+   ],
+   "tooltip": "Welche Leistung?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | Welche Leistung?  "
+  },
+  {
+   "name": "Wann_15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    362.9,
+    65.7,
+    452.8,
+    94.5
+   ],
+   "tooltip": "Wann?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wann?  "
+  },
+  {
+   "name": "Gesamtbetrag in Euro_15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    454.4,
+    65.7,
+    546.7,
+    94.5
+   ],
+   "tooltip": "Gesamtbetrag in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Gesamtbetrag in Euro   |  ja  "
+  },
+  {
+   "name": "ja-nein16",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    353.1,
+    787.3,
+    363.0,
+    798.6
+   ],
+   "tooltip": "ja, verringern/erhöhen/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ver",
+    "/erh",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      353.1,
+      787.3,
+      363.0,
+      798.6
+     ],
+     "export": "/ver"
+    },
+    {
+     "page": 4,
+     "rect": [
+      438.6,
+      788.9,
+      448.6,
+      798.9
+     ],
+     "export": "/erh"
+    },
+    {
+     "page": 4,
+     "rect": [
+      509.3,
+      788.6,
+      519.3,
+      798.6
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "haltsmitglieder  in den nächsten zwölf  Monaten verringern  "
+  },
+  {
+   "name": "Wenn ja bei wem Name Vorname16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.9,
+    746.4,
+    270.7,
+    765.0
+   ],
+   "tooltip": "Wenn ja, bei wem? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja,  bei  wem?  (Name,  Vorname)   | oder erhöhen?   "
+  },
+  {
+   "name": "Ab wann_16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    272.3,
+    745.8,
+    362.5,
+    764.4
+   ],
+   "tooltip": "Ab wann?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ab wann?   | Wenn ja,  bei  wem?  (Name,  Vorname)  "
+  },
+  {
+   "name": "Zukünftiges monatliches Einkommen in Euro16",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    364.8,
+    745.8,
+    548.1,
+    764.4
+   ],
+   "tooltip": "Zukünftiges monatliches Einkommen in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zukünftiges  monatliches  Einkommen in Euro   | Ab wann?   | Wenn ja,  bei  wem?  (Name,  Vorname)  "
+  },
+  {
+   "name": "16Grund der Veränderung der Einnahmen z B Arbeitsaufnahme Antrag auf Rente Arbeitslosengeld Sozialhilfe Ausbildungsförderung Versicherungsleistung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    58.1,
+    703.8,
+    547.2,
+    726.6
+   ],
+   "tooltip": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförderung, Versicherungsleistung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "rung,  Versicherungsleistung)   | Grund der  Veränderung der  Einnahmen  (z.  B.  Arbeitsaufnahme,  Antrag  auf  Rente,  Arbeitslosengeld,  Sozialhilfe,  Ausbildungsförde­"
+  },
+  {
+   "name": "janein-17",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    474.1,
+    682.5,
+    484.0,
+    692.5
+   ],
+   "tooltip": "Vermögenswerte? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/ja",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      474.1,
+      682.5,
+      484.0,
+      692.5
+     ],
+     "export": "/ja"
+    },
+    {
+     "page": 4,
+     "rect": [
+      509.3,
+      682.8,
+      519.2,
+      692.8
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Haben Sie oder andere Haushaltsmitglieder Vermögenswerte?  "
+  },
+  {
+   "name": "Wertangabe in Euro ca17_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    441.3,
+    644.2,
+    547.4,
+    662.8
+   ],
+   "tooltip": "Wertangabe in Euro (ca.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wertangabe  in  Euro  (ca.)   |  ja   |  nein  "
+  },
+  {
+   "name": "Immobilien_Grundbesitz17",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    63.2,
+    650.4,
+    70.9,
+    658.0
+   ],
+   "tooltip": "Immobilien, Grundbesitz (auch im Ausland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  | Falls  ja,  ergänzen  Sie bitte  die folgenden  Angaben  und  legen  Sie entsprechende  Unterlagen  bei:  "
+  },
+  {
+   "name": "Wertangabe in Euro ca_17_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    441.3,
+    624.4,
+    547.4,
+    643.0
+   ],
+   "tooltip": "Wertangabe in Euro (ca.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Geldvermögen,  Forderungen  und  sonstige  Rechte   | Wertangabe  in  Euro  (ca.)   |  "
+  },
+  {
+   "name": "Geldvermögen Forderungen und sonstige Rechte17",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    63.2,
+    630.4,
+    70.9,
+    638.1
+   ],
+   "tooltip": "Geldvermögen, Forderungen und sonstige Rechte",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Wertangabe in Euro ca_17_3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    441.3,
+    603.8,
+    547.4,
+    623.1
+   ],
+   "tooltip": "Wertangabe in Euro (ca.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Wertgegenstände,  bewegliche  Sachen  (z.  B.  Auto,  Schmuck)   | Wertangabe  in  Euro  (ca.)   |  "
+  },
+  {
+   "name": "Wertgegenstände bewegliche Sachen z B Auto Schmuck17",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    63.2,
+    610.7,
+    70.9,
+    618.4
+   ],
+   "tooltip": "Wertgegenstände, bewegliche Sachen (z. B. Auto, Schmuck)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Wertangabe in Euro ca_17_4",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    441.3,
+    583.2,
+    547.4,
+    602.5
+   ],
+   "tooltip": "Wertangabe in Euro (ca.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Sonstige  Vermögenswerte  (z.  B.  Bausparvertrag,  Lebensversicherung)   | Wertangabe  in  Euro  (ca.)   |  "
+  },
+  {
+   "name": "Sonstige Vermögenswerte z B Bausparvertrag Lebensversicherung17",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    63.2,
+    589.6,
+    70.9,
+    597.3
+   ],
+   "tooltip": "Sonstige Vermögenswerte (z. B. Bausparvertrag, Lebensversicherung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "janein-18",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    475.1,
+    557.0,
+    485.1,
+    567.0
+   ],
+   "tooltip": "Unterhaltsanspruch? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      475.1,
+      557.0,
+      485.1,
+      567.0
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 4,
+     "rect": [
+      510.7,
+      556.7,
+      520.7,
+      566.6
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Haben Sie oder andere Haushaltsmitglieder einen Anspruch auf Unterhalt, der noch "
+  },
+  {
+   "name": "Falls ja welcher Unterhaltsanspruch und für wen18",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    58.7,
+    508.4,
+    410.7,
+    535.3
+   ],
+   "tooltip": "Falls ja, welcher Unterhaltsanspruch und für wen?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Falls  ja,  welcher  Unterhaltsanspruch  und für  wen?   | nicht  durchgesetzt werden konnte?  "
+  },
+  {
+   "name": "Monatlicher Gesamtbetrag in Euro ca18",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    426.0,
+    508.4,
+    539.3,
+    528.5
+   ],
+   "tooltip": "Monatlicher Gesamtbetrag in Euro (ca.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(ca.)   |   | Monatlicher  Gesamtbetrag  in Euro  "
+  },
+  {
+   "name": "Schwerbehinderung Grad der BehinderungRow19_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    215.0,
+    401.3,
+    274.7,
+    437.3
+   ],
+   "tooltip": "Schwerbehinderung (Grad der Behinderung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Behinderung)   | (Grad  der  "
+  },
+  {
+   "name": "Name Vorname19_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.6,
+    400.9,
+    211.0,
+    436.9
+   ],
+   "tooltip": "Name, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Pflegestufe19-1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    375.9,
+    400.9,
+    412.8,
+    436.9
+   ],
+   "tooltip": "welcher Pflegegrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " häuslich  pflegebedürftig  "
+  },
+  {
+   "name": "pflege19-1",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    281.6,
+    428.4,
+    288.1,
+    434.9
+   ],
+   "tooltip": "Pflegeart/-bedürftigkeit: häuslich pflegebedürftig/teilstationäre Pflege/Kurzzeitpflege",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/h",
+    "/t",
+    "/k"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      281.6,
+      428.4,
+      288.1,
+      434.9
+     ],
+     "export": "/h"
+    },
+    {
+     "page": 4,
+     "rect": [
+      281.3,
+      415.8,
+      287.8,
+      422.3
+     ],
+     "export": "/t"
+    },
+    {
+     "page": 4,
+     "rect": [
+      281.1,
+      402.8,
+      287.6,
+      409.3
+     ],
+     "export": "/k"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des Bundesentschädigungsgesetzes_19-1",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    475.9,
+    414.1,
+    485.7,
+    424.1
+   ],
+   "tooltip": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des Bundesentschädigungsgesetzes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": "  |  in teilstationärer Pflege   | entschädigungsgesetzes  "
+  },
+  {
+   "name": "Schwerbehinderung Grad der Behinderung_Row19_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    214.2,
+    363.5,
+    273.8,
+    399.5
+   ],
+   "tooltip": "Schwerbehinderung (Grad der Behinderung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Pflegestufe_19-2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    375.5,
+    363.5,
+    412.3,
+    399.5
+   ],
+   "tooltip": "welcher Pflegegrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " häuslich  pflegebedürftig   |  "
+  },
+  {
+   "name": "Name Vorname19_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.6,
+    363.1,
+    211.0,
+    399.1
+   ],
+   "tooltip": "Name, Vorname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "pflege19-2",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    281.1,
+    391.0,
+    287.6,
+    397.4
+   ],
+   "tooltip": "häuslich pflegebedürftig/teilstationäre Pflege/Kurzzeitpflege",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/h",
+    "/t",
+    "/k"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      281.1,
+      391.0,
+      287.6,
+      397.4
+     ],
+     "export": "/h"
+    },
+    {
+     "page": 4,
+     "rect": [
+      281.1,
+      378.0,
+      287.6,
+      384.5
+     ],
+     "export": "/t"
+    },
+    {
+     "page": 4,
+     "rect": [
+      281.0,
+      365.0,
+      287.4,
+      371.5
+     ],
+     "export": "/k"
+    }
+   ],
+   "near": ""
+  },
+  {
+   "name": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des Bundesentschädigungsgesetzes_19-2",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    475.9,
+    386.3,
+    485.7,
+    376.2
+   ],
+   "tooltip": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des Bundesentschädigungsgesetzes",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/on"
+   ],
+   "near": " in Kurzzeitpflege   |  in teilstationärer Pflege  "
+  },
+  {
+   "name": "janein-20",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    475.4,
+    341.2,
+    485.3,
+    351.1
+   ],
+   "tooltip": "Kindergeld? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      475.4,
+      341.2,
+      485.3,
+      351.1
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 4,
+     "rect": [
+      510.9,
+      341.0,
+      520.9,
+      351.0
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wird für ein Haushaltsmitglied Kindergeld gezahlt?  "
+  },
+  {
+   "name": "Wenn ja für welches Kind Name Vorname20_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    56.8,
+    289.5,
+    254.6,
+    318.6
+   ],
+   "tooltip": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Wenn ja,  für  welches  Kind?  (Name,  Vorname)  "
+  },
+  {
+   "name": "An wen Name Vorname der kindergeldberechtigten Person20_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    256.8,
+    289.5,
+    545.6,
+    318.6
+   ],
+   "tooltip": "An wen? (Name, Vorname der kindergeldberechtigten Person)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | An wen?  (Name,  Vorname  der  kindergeldberechtigten  Person)  "
+  },
+  {
+   "name": "Wenn ja für welches Kind Name Vorname20_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    56.8,
+    258.2,
+    254.6,
+    287.4
+   ],
+   "tooltip": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "An wen Name Vorname der kindergeldberechtigten Person20_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    256.8,
+    258.2,
+    545.6,
+    287.4
+   ],
+   "tooltip": "An wen? (Name, Vorname der kindergeldberechtigten Person)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Wenn ja für welches Kind Name Vorname20_3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    56.8,
+    227.0,
+    254.6,
+    256.1
+   ],
+   "tooltip": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "An wen Name Vorname der kindergeldberechtigten Person20_3",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    256.8,
+    227.0,
+    545.6,
+    256.1
+   ],
+   "tooltip": "An wen? (Name, Vorname der kindergeldberechtigten Person)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "janein-21",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    473.9,
+    204.9,
+    483.9,
+    214.8
+   ],
+   "tooltip": "Unterhaltszahlung? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      473.9,
+      204.9,
+      483.9,
+      214.8
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 4,
+     "rect": [
+      510.9,
+      204.9,
+      520.8,
+      214.8
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Zahlen Sie oder ein  anderes Haushaltsmitglied Unterhalt?   "
+  },
+  {
+   "name": "An wen Name Vorname Geburtsdatum AnschriftRow21_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    141.0,
+    388.7,
+    171.2
+   ],
+   "tooltip": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   | An wen?  (Name,  Vorname,  Geburtsdatum,  Anschrift)  "
+  },
+  {
+   "name": "Wenn ja wer Name VornameRow21_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    58.2,
+    140.4,
+    154.8,
+    170.5
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | (Name,  Vorname)   | Wenn ja,  wer?  "
+  },
+  {
+   "name": "VerwandtschaftsverhältnisRow21_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    391.0,
+    140.4,
+    466.8,
+    170.5
+   ],
+   "tooltip": "Verwandtschaftsverhältnis",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "schaftsverhältnis   | Verwandt­"
+  },
+  {
+   "name": "Monatlicher Betrag in EuroRow2_1",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    469.1,
+    140.4,
+    546.5,
+    170.5
+   ],
+   "tooltip": "Monatlicher Betrag (in Euro)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | trag  (in Euro)   | Monatlicher  Be­"
+  },
+  {
+   "name": "Wenn ja wer Name VornameRow21_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    57.8,
+    104.3,
+    154.4,
+    134.7
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "An wen Name Vorname Geburtsdatum AnschriftRow21_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    156.6,
+    104.3,
+    388.7,
+    134.7
+   ],
+   "tooltip": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |   |  "
+  },
+  {
+   "name": "VerwandtschaftsverhältnisRow21_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    391.0,
+    104.3,
+    466.8,
+    134.7
+   ],
+   "tooltip": "Verwandtschaftsverhältnis",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " "
+  },
+  {
+   "name": "Monatlicher Betrag in EuroRow21_2",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    469.1,
+    104.3,
+    546.5,
+    134.7
+   ],
+   "tooltip": "Monatlicher Betrag (in Euro)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "janein-21-1",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    474.1,
+    82.4,
+    484.0,
+    92.4
+   ],
+   "tooltip": "Unterhaltsvereinbarung, -titel oder -bescheid? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      474.1,
+      82.4,
+      484.0,
+      92.4
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 4,
+     "rect": [
+      509.4,
+      82.4,
+      519.4,
+      92.4
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Liegt eine notariell beurkundete Unterhaltsvereinbarung, ein Unterhaltstitel (z.  B.  | vom Gericht) oder ein Unterhaltsbescheid vor?  "
+  },
+  {
+   "name": "Hauptmieterin22",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    762.1,
+    70.3,
+    769.8
+   ],
+   "tooltip": "Hauptmieter(in)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Der  Antrag bezieht sich auf die Nutzung des Wohnraums als  "
+  },
+  {
+   "name": "Untermieterin",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    141.0,
+    762.1,
+    148.7,
+    769.8
+   ],
+   "tooltip": "Untermieter(in)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Hauptmieter(in)    | Der  Antrag bezieht sich auf die Nutzung des Wohnraums als  "
+  },
+  {
+   "name": "Heimbewohnerin",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    217.3,
+    762.1,
+    225.0,
+    769.8
+   ],
+   "tooltip": "Heimbewohner(in)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " Hauptmieter(in)    |  Untermieter(in)    | Der  Antrag bezieht sich auf die Nutzung des Wohnraums als  "
+  },
+  {
+   "name": "Bewohnerin von Wohnraum im eigenen Mehrfamilienhaus Haus mit mehr als zwei Wohnungen",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    748.9,
+    70.3,
+    756.6
+   ],
+   "tooltip": "Bewohner(in) von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "sonstiger Nutzungsberechtigter z B Inhaberin einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    735.7,
+    70.3,
+    743.4
+   ],
+   "tooltip": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "Name Vorname ggf Geburtsname Anschrift",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    57.3,
+    660.7,
+    546.3,
+    682.3
+   ],
+   "tooltip": "Name und Anschrift des Vermieters",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | (Name,  Vorname,  ggf.  Geburtsname,  Anschrift)   | Bitte  legen  Sie  den  Mietvertrag  oder  eine  Mietbescheinigung  vor.  "
+  },
+  {
+   "name": "janein_23",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    474.0,
+    648.5,
+    484.0,
+    658.4
+   ],
+   "tooltip": "Mit dem Vermieter verwandt? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      474.0,
+      648.5,
+      484.0,
+      658.4
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 5,
+     "rect": [
+      509.7,
+      649.0,
+      519.6,
+      658.3
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Sind Sie oder ein Haushaltsmitglied mit dem  Vermieter verwandt?  "
+  },
+  {
+   "name": "Gesamtfläche des Wohnraums24",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    467.1,
+    605.2,
+    531.8,
+    627.2
+   ],
+   "tooltip": "Gesamtfläche des Wohnraums m²",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " ja   |  nein  "
+  },
+  {
+   "name": "Euro25",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    467.1,
+    545.3,
+    548.0,
+    570.9
+   ],
+   "tooltip": "Warmmiete mit Nebenkosten/Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | beträgt einschließlich der Nebenkosten monatlich  (sog. \"Warmmiete\")   | Euro  "
+  },
+  {
+   "name": "EuroHeiz",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    447.4,
+    486.5,
+    524.9,
+    501.6
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Falls  für  Nebenkosten  keine  gesonderten  Beträge  vereinbart  worden  sind,  brauchen  Sie  diese  nur  anzukreuzen.)  "
+  },
+  {
+   "name": "Kosten_Heizung_Warmwasser",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    491.9,
+    71.8,
+    500.6
+   ],
+   "tooltip": "Kosten für Heizung und Warmwasser",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "  | (Falls  für  Nebenkosten  keine  gesonderten  Beträge  vereinbart  worden  sind,  brauchen  Sie  diese  nur  anzukreuzen.)   | In der monatlichen Miete sind folgende Kosten/Gebühren enthalten  "
+  },
+  {
+   "name": "Euro_eigenst",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    447.4,
+    467.4,
+    524.9,
+    482.5
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Kosten der eigenständig  gewerblichen Lieferung von  Wärme und  Warmwasser  "
+  },
+  {
+   "name": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    63.3,
+    472.1,
+    71.4,
+    480.8
+   ],
+   "tooltip": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Euro_haushenerg",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    447.4,
+    448.6,
+    524.9,
+    463.7
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Kosten der Haushaltsenergie  (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)  "
+  },
+  {
+   "name": "Kosten der Haushaltsenergie StromGasverbrauch für HaushaltsgeräteBeleuchtung",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    452.0,
+    71.4,
+    460.2
+   ],
+   "tooltip": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Euro_garagen",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    447.4,
+    425.6,
+    524.9,
+    440.7
+   ],
+   "tooltip": "Sonstige Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Garage-Stellplatz-Carport",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.6,
+    430.2,
+    71.4,
+    439.0
+   ],
+   "tooltip": "Garage/Stellplatz/Carport",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Euro_Sonstige_Kosten",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    447.2,
+    407.1,
+    524.8,
+    422.3
+   ],
+   "tooltip": "Sonstige Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "Text_Sonstige_Kosten",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    244.0,
+    406.4,
+    430.0,
+    421.8
+   ],
+   "tooltip": "Art der sonstigen Kosten",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | sonstige Kosten (z. B. Servicepauschale): "
+  },
+  {
+   "name": "Sonstige-Kosten",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.4,
+    409.8,
+    71.1,
+    418.5
+   ],
+   "tooltip": "Sonstige Kosten",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "janein_26",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    475.7,
+    370.5,
+    485.6,
+    380.9
+   ],
+   "tooltip": "Mietminderung/vereinbarte niedrigere Miete? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      475.7,
+      370.5,
+      485.6,
+      380.9
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 5,
+     "rect": [
+      511.2,
+      370.9,
+      521.2,
+      380.4
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": " Wurde die Miete gemindert oder mit dem Vermieter e ine niedrigere Miete vereinbart? "
+  },
+  {
+   "name": "Wenn ja für welchen Zeitraum26",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    56.5,
+    341.0,
+    301.9,
+    356.4
+   ],
+   "tooltip": "Wenn ja, für welchen Zeitraum?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja, für welchen Zeitraum?  |  |  "
+  },
+  {
+   "name": "In welcher Höhe geminderte Kaltmiete in Euro26",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    304.6,
+    341.1,
+    547.0,
+    356.1
+   ],
+   "tooltip": "In welcher Höhe? (geminderte Kaltmiete in Euro)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "In welcher Höhe? (geminderte Kaltmiete in Euro)  |   | Wenn ja, für welchen Zeitraum? "
+  },
+  {
+   "name": "m2_27_1",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    489.5,
+    274.9,
+    531.7,
+    292.5
+   ],
+   "tooltip": "Anteil an Wohnfläche in m²",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "ausschließlich beruflich oder gewerblich genutzt",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.9,
+    280.3,
+    71.6,
+    289.0
+   ],
+   "tooltip": "ausschließlich beruflich oder gewerblich genutzt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": "Von der gesamten Wohnfläche werden "
+  },
+  {
+   "name": "m2_27_2",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    489.0,
+    254.8,
+    531.2,
+    272.5
+   ],
+   "tooltip": "Anteil an Wohnfläche in m²",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen "
+  },
+  {
+   "name": "anderen Personen entgeltlich bitte Untermietvertrag vorlegen oder unentgeltlich überlassen",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    63.1,
+    259.3,
+    71.9,
+    268.0
+   ],
+   "tooltip": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": ""
+  },
+  {
+   "name": "m 2_27_3",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    489.5,
+    233.2,
+    531.7,
+    250.9
+   ],
+   "tooltip": "Anteil an Wohnfläche in m²",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "eren Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt  |  "
+  },
+  {
+   "name": "von anderen Personen entgeltlich bitte Vertrag vorlegen oder unentgeltlich mitbewohnt",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    63.1,
+    238.5,
+    71.9,
+    247.3
+   ],
+   "tooltip": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " "
+  },
+  {
+   "name": "Monatliches_Entgelt aus Vermietung/Mitbewohnen27",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    468.3,
+    211.3,
+    531.9,
+    229.9
+   ],
+   "tooltip": "Monatliches Entgelt aus Vermietung oder von Mitbewohner in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro  | Wie hoch ist das monatliche  Entgelt, das Sie für die Untervermietung oder das Mitbewohnen "
+  },
+  {
+   "name": "Kosten_für_Heizung_Warmwassser_im_Entgelt_enthalten270",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    467.8,
+    163.4,
+    531.3,
+    182.0
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  "
+  },
+  {
+   "name": "Kosten-HeizenWarmwasser",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.4,
+    167.7,
+    71.2,
+    176.5
+   ],
+   "tooltip": "Kosten für Heizung und Warmwasser",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " |   | In dem Entgelt sind enthalten: "
+  },
+  {
+   "name": "Kosten_für_Haushaltsenergie_im_Entgelt_enthalten27",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    468.0,
+    141.1,
+    531.6,
+    159.7
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro  | Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)  | Euro "
+  },
+  {
+   "name": "Kosten für Haushaltsenergie StromGasverbrauch für HaushaltsgeräteBeleuchtung",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.1,
+    145.8,
+    70.9,
+    154.6
+   ],
+   "tooltip": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " |  "
+  },
+  {
+   "name": "Kosten_für_GarageStellplatzCarport27",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    468.0,
+    120.3,
+    531.6,
+    138.9
+   ],
+   "tooltip": "Kosten in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Euro  |   | Euro "
+  },
+  {
+   "name": "GarageStellplatzCarport27",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    62.4,
+    124.9,
+    71.2,
+    133.6
+   ],
+   "tooltip": "Garage/Stellplatz/Carport",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On"
+   ],
+   "near": " |  "
+  },
+  {
+   "name": "janein_28",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    473.8,
+    88.6,
+    483.7,
+    98.6
+   ],
+   "tooltip": "Wohnraum öffentlich gefördert? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      473.8,
+      88.6,
+      483.7,
+      98.6
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 5,
+     "rect": [
+      509.4,
+      89.5,
+      519.4,
+      99.5
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Wurde der Wohnraum mit öffentlichen Mitteln gefördert und unterliegt deshalb der  | Mietpreisbindung? (siehe Mietvertrag oder fragen Sie Ihren Vermieter) "
+  },
+  {
+   "name": "janien29",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    474.0,
+    794.8,
+    484.6,
+    804.7
+   ],
+   "tooltip": "Zuschüsse zur Bezahlung der Miete? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      474.0,
+      794.8,
+      484.6,
+      804.7
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 6,
+     "rect": [
+      511.2,
+      794.8,
+      521.2,
+      804.7
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Erhalten Sie private oder  öffentliche Leistungen  /  Zuschüsse zur Bezahlung  der   | Miete oder haben Sie diese beantragt?  (z. B. EOF)  "
+  },
+  {
+   "name": "Wenn ja welche29",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    58.2,
+    726.5,
+    204.4,
+    772.7
+   ],
+   "tooltip": "Wenn ja, welche?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  welche?   | Miete oder haben Sie diese beantragt?  (z. B. EOF)  "
+  },
+  {
+   "name": "Von wem Name Vorname Unternehmen oder Behörde29",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    207.1,
+    726.5,
+    395.8,
+    766.4
+   ],
+   "tooltip": "Von wem? (Name, Vorname; Unternehmen oder Behörde)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Behörde)   |  | Von  wem?  (Name,  Vorname;  Unternehmen  oder  "
+  },
+  {
+   "name": "In welcher Höhe Angabe in Euro29",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    469.4,
+    736.6,
+    546.4,
+    761.0
+   ],
+   "tooltip": "In welcher Höhe? (Angabe in Euro)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Angabe  in Euro)   | In welcher  Höhe?  "
+  },
+  {
+   "name": "Seit wann29",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    396.6,
+    735.2,
+    466.9,
+    760.5
+   ],
+   "tooltip": "Seit wann?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Seit  wann?  "
+  },
+  {
+   "name": "janein_30",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    473.8,
+    700.4,
+    483.7,
+    710.4
+   ],
+   "tooltip": "unentgeltliches Wohnrecht? Ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      473.8,
+      700.4,
+      483.7,
+      710.4
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 6,
+     "rect": [
+      511.3,
+      700.4,
+      521.2,
+      710.4
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Steht Ihnen oder einem anderen Haushaltsmitglied ein notariell verbrieftes,  unent­"
+  },
+  {
+   "name": "Anschrift_30",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    287.9,
+    643.8,
+    544.4,
+    679.3
+   ],
+   "tooltip": "Anschrift von anderen Wohnraum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " für  den  Wohnraum,  für  den  Wohngeld beantragt  wird    | Anschrift   |  ja  "
+  },
+  {
+   "name": "wohnraum30",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    63.1,
+    669.3,
+    70.5,
+    677.0
+   ],
+   "tooltip": "Wohnrecht für Wohnraum, für den Wohngeld beantragt wird oder für anderen Wohnraum",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/On",
+    "/off"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      63.1,
+      669.3,
+      70.5,
+      677.0
+     ],
+     "export": "/On"
+    },
+    {
+     "page": 6,
+     "rect": [
+      63.1,
+      655.4,
+      70.5,
+      663.1
+     ],
+     "export": "/off"
+    }
+   ],
+   "near": " | Wenn ja,   | geltliches Wohnrecht zu?  "
+  },
+  {
+   "name": "janein_31",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    447.5,
+    596.7,
+    457.4,
+    606.6
+   ],
+   "tooltip": "Verpflichtungserklärung? ja/nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/j",
+    "/n"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      447.5,
+      596.7,
+      457.4,
+      606.6
+     ],
+     "export": "/j"
+    },
+    {
+     "page": 6,
+     "rect": [
+      496.3,
+      596.6,
+      506.3,
+      606.5
+     ],
+     "export": "/n"
+    }
+   ],
+   "near": "Aufenthaltsgesetzes  verpflichtet,  die  Kosten für den  Lebensunterhalt  einschließlich des  Wohn­ | Hat  sich eine dritte  Person gegenüber der  Ausländerbehörde/Auslandsvertretung  nach §  68  des  "
+  },
+  {
+   "name": "Wenn ja wer Name Vorname Anschrift31",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    57.6,
+    517.3,
+    229.7,
+    565.8
+   ],
+   "tooltip": "Wenn ja, wer? (Name, Vorname, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja,  wer?  (Name,  Vorname, Anschrift)  "
+  },
+  {
+   "name": "Für wen Name Vorname31",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    236.5,
+    516.8,
+    440.1,
+    565.7
+   ],
+   "tooltip": "Für wen? (Name, Vorname)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Für wen?  (Name,  Vorname)  "
+  },
+  {
+   "name": "Wie hoch sind monatlich die übernommenen Kosten für den Wohnraum Angabe in Euro31",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    442.4,
+    517.2,
+    544.8,
+    546.0
+   ],
+   "tooltip": "Wie hoch sind monatlich die übernommenen Kosten für den Wohnraum? (Angabe in Euro)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Angabe  in Euro)   | ten  für  den  Wohnraum?   | die übernommenen  Kos­"
+  },
+  {
+   "name": "michfolgenden PersonLeistungsträger Name Vorname Anschrift",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    63.3,
+    465.1,
+    71.0,
+    472.8
+   ],
+   "tooltip": "mich/folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/mich",
+    "/folge"
+   ],
+   "widgets": [
+    {
+     "page": 6,
+     "rect": [
+      63.3,
+      465.1,
+      71.0,
+      472.8
+     ],
+     "export": "/mich"
+    },
+    {
+     "page": 6,
+     "rect": [
+      119.5,
+      465.0,
+      127.1,
+      472.6
+     ],
+     "export": "/folge"
+    }
+   ],
+   "near": "Das Wohngeld  soll überwiesen werden an  "
+  },
+  {
+   "name": "Wohngeldüberweisung32",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    58.2,
+    427.3,
+    545.1,
+    462.5
+   ],
+   "tooltip": "Das Wohngeld soll überwiesen werden an (Name, Vorname, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " folgende/n  Person/Leistungsträger  (Name,  Vorname,  Anschrift)   |  mich   | Das Wohngeld  soll überwiesen werden an  "
+  },
+  {
+   "name": "IBAN",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    56.8,
+    390.8,
+    375.5,
+    410.8
+   ],
+   "tooltip": "IBAN",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN  "
+  },
+  {
+   "name": "BIC",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    376.9,
+    390.8,
+    547.5,
+    410.8
+   ],
+   "tooltip": "BIC",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "BIC  "
+  },
+  {
+   "name": "Ort, Datum, Erklärung",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    60.3,
+    325.1,
+    288.9,
+    347.1
+   ],
+   "tooltip": "Ort, Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort,  Datum   | werden.  "
+  },
+  {
+   "name": "Ort, Datum, Änderung",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    59.2,
+    210.5,
+    287.7,
+    232.5
+   ],
+   "tooltip": "Ort, Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort,  Datum  "
+  },
+  {
+   "name": "Ort, Datum, Hinweise",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    59.6,
+    107.9,
+    288.1,
+    129.9
+   ],
+   "tooltip": "Ort, Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort,  Datum   | Die  Fragen,  die  Hinweise  und die  Erklärung  in  deutscher  Sprache habe  ich  verstanden bzw.  wurden mir  übersetzt.  "
+  }
+ ]
+}

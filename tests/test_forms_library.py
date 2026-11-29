@@ -175,7 +175,7 @@ def test_transforms_and_tidy():
     ("Cologne", "anmeldung", "", "koeln-wohnungsgeber"), ("Köln", "anmeldung", "", "koeln-wohnungsgeber"),
     ("Munich", "anmeldung", "", None), ("München", "anmeldung", "", None),
     ("Karlsruhe", "other", "How do I deregister (Abmeldung)?", "karlsruhe-abmeldung"),
-    ("Berlin", "other", "How do I deregister?", None), ("Berlin", "kindergeld", "", "kg1"),
+    ("Berlin", "other", "How do I deregister?", "berlin-abmeldung"), ("Berlin", "kindergeld", "", "kg1"),
 ])
 def test_determine_form_id(city, service, text, expected):
     assert forms.determine_form_id(city, service, text) == expected

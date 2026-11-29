@@ -1,0 +1,17 @@
+{
+ "form_id": "berlin-fuehrerschein",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Fahrerlaubnis - Umschreibung einer ausländischen Fahrerlaubnis aus einem Nicht-EU/EWR-Land",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://service.berlin.de/dienstleistung/327537/",
+ "source_page": "https://service.berlin.de/dienstleistung/327537/",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No application PDF offered (application made in person at LABO).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

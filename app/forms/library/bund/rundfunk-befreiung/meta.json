@@ -1,0 +1,17 @@
+{
+ "form_id": "rundfunk-befreiung",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "variant": "befreiung",
+ "service": "rundfunk",
+ "title_de": "Befreiung oder Ermäßigung beantragen (Rundfunkbeitrag)",
+ "title_en": "Broadcasting contribution: apply for exemption or reduction",
+ "source_url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen",
+ "source_page": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare",
+ "source_verified": true,
+ "source_note": "official online form (no PDF offered), checked 2026-11-29",
+ "stand": "Online-Formular, geprüft am 29.11.2026",
+ "retrieved": "2026-11-29",
+ "kind": "link"
+}

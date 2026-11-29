@@ -1,0 +1,17 @@
+{
+ "form_id": "karlsruhe-fuehrerschein",
+ "city": "Karlsruhe",
+ "city_key": "karlsruhe",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Antrag auf Umschreibung einer ausländischen Fahrerlaubnis (Form-Solutions)",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://pdf.form-solutions.net:443/metaform/Form-Solutions/sid/assistant/6864fa9ef2f17401693a82bf",
+ "source_page": "https://web1.karlsruhe.de/service/Buergerdienste/leistung.php?id=6004167",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No static PDF; Form-Solutions assistant generates the application for printing.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

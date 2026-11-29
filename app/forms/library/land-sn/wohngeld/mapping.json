@@ -1,0 +1,710 @@
+{
+ "reviewed": "2026-11-29: rules written by hand against the field tooltips and printed labels (scan.py fields.json) of the Bund model form v2.3; household rows = partner then children",
+ "notes": [
+  "Household rows (Frage 6) list the OTHER members: person 2, then the children.",
+  "Income (Frage 12): row 1 = applicant, row 2 = person 2; only the gross monthly amount we asked.",
+  "IBAN is sensitive: filled only from the secure page. Signature, date, Wohngeldbehörde, Wohngeldnummer and all yes/no questions we did not ask stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "MZ1.3-CB_AllgAntragstyp",
+   "when": {
+    "family_name": "*"
+   },
+   "export": "/Erstantrag/Weiterleistungsantrag ab Datum"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngFamilienname",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngVornamen",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngGeburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngGeburtsort",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngStaatsangehörigkeit",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "MZ1.3-DA_PersAngGeburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngGeschlecht",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngGeschlecht",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngGeschlecht",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngGeschlecht",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/keine Angabe"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngTelefonnummer",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "MZ1.3-ET_PersAngE-Mail",
+   "value": "{email}"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngFamStand",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   },
+   "export": "/Ledig"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngFamStand",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   },
+   "export": "/verheiratet"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngFamStand",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/geschieden"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngFamStand",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/verwitwet"
+  },
+  {
+   "pdf": "MZ1.1-RB_PersAngFamStand",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   },
+   "export": "/eingetragene Lebensgemeinschaft"
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbArbeitnehmer",
+   "when": {
+    "employment_status": [
+     "employed",
+     "civil servant"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbSelbständiger",
+   "when": {
+    "employment_status": [
+     "self-employed"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbAzubi",
+   "when": {
+    "employment_status": [
+     "student",
+     "trainee"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbArbeitslos",
+   "when": {
+    "employment_status": [
+     "unemployed"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbRentner",
+   "when": {
+    "employment_status": [
+     "pensioner"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngErwerbNichterwerbsperson",
+   "when": {
+    "employment_status": [
+     "other"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_WohnungAnschriftStraße",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "MZ1.3-ET_WohnungAnschriftHausnummer",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "MZ1.3-ET_WohnungAnschriftPostleitzahl",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "MZ1.3-ET_WohnungAnschriftWohnort",
+   "value": "{city}"
+  },
+  {
+   "pdf": "MZ1.3-ET_HaushaltHHM1Familienname",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1Vornamen",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1Geburtsname",
+   "value": "{household.0.birth_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1Geburtsort",
+   "value": "{household.0.birth_place}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1Staatsangehörigkeiten",
+   "value": "{household.0.citizenship}"
+  },
+  {
+   "pdf": "MZ1.3-DA_ HaushaltHHM1Geburtsdatum",
+   "value": "{household.0.birth_date|date}"
+  },
+  {
+   "pdf": "HaushaltHHM1Geschlecht",
+   "when": {
+    "household.0.sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "HaushaltHHM1Geschlecht",
+   "when": {
+    "household.0.sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "HaushaltHHM1Geschlecht",
+   "when": {
+    "household.0.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "HaushaltHHM1Geschlecht",
+   "when": {
+    "household.0.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/keine Angabe"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1FamStand",
+   "value": "{household.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM1VerhältnisAngP",
+   "value": "{household.0.relation_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_HaushaltHHM2Familienname",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2Vornamen",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2Geburtsname",
+   "value": "{household.1.birth_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2Geburtsort",
+   "value": "{household.1.birth_place}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2Staatsangehörigkeiten",
+   "value": "{household.1.citizenship}"
+  },
+  {
+   "pdf": "MZ1.3-DA_ HaushaltHHM2Geburtsdatum",
+   "value": "{household.1.birth_date|date}"
+  },
+  {
+   "pdf": "HaushaltHHM2Geschlecht",
+   "when": {
+    "household.1.sex": [
+     "male"
+    ]
+   },
+   "export": "/Auswahl1"
+  },
+  {
+   "pdf": "HaushaltHHM2Geschlecht",
+   "when": {
+    "household.1.sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "HaushaltHHM2Geschlecht",
+   "when": {
+    "household.1.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "HaushaltHHM2Geschlecht",
+   "when": {
+    "household.1.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/keine Angabe"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2FamStand",
+   "value": "{household.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM2VerhältnisAngP",
+   "value": "{household.1.relation_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_HaushaltHHM3Familienname",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3Vornamen",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3Geburtsname",
+   "value": "{household.2.birth_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3Geburtsort",
+   "value": "{household.2.birth_place}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3Staatsangehörigkeit2",
+   "value": "{household.2.citizenship}"
+  },
+  {
+   "pdf": "MZ1.3-DA_ HaushaltHHM3Geburtsdatum",
+   "value": "{household.2.birth_date|date}"
+  },
+  {
+   "pdf": "HaushaltHHM3Geschlecht",
+   "when": {
+    "household.2.sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "HaushaltHHM3Geschlecht",
+   "when": {
+    "household.2.sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "HaushaltHHM3Geschlecht",
+   "when": {
+    "household.2.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "HaushaltHHM3Geschlecht",
+   "when": {
+    "household.2.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/keine Angabe"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3FamStand",
+   "value": "{household.2.marital_status|marital_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM3VerhältnisAngP",
+   "value": "{household.2.relation_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_HaushaltHHM4Familienname",
+   "value": "{household.3.family_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4Vornamen",
+   "value": "{household.3.first_names}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4Geburtsname",
+   "value": "{household.3.birth_name}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4Geburtsort",
+   "value": "{household.3.birth_place}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4Staatsangehörigkeit2",
+   "value": "{household.3.citizenship}"
+  },
+  {
+   "pdf": "MZ1.3-DA_ HaushaltHHM4Geburtsname",
+   "value": "{household.3.birth_date|date}"
+  },
+  {
+   "pdf": "MZ1.6-RB_HHMTodHaushaltHHM4Geschlecht",
+   "when": {
+    "household.3.sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "MZ1.6-RB_HHMTodHaushaltHHM4Geschlecht",
+   "when": {
+    "household.3.sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "MZ1.6-RB_HHMTodHaushaltHHM4Geschlecht",
+   "when": {
+    "household.3.sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "MZ1.6-RB_HHMTodHaushaltHHM4Geschlecht",
+   "when": {
+    "household.3.sex": [
+     "not specified"
+    ]
+   },
+   "export": "/keine Angabe"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4FamStand",
+   "value": "{household.3.marital_status|marital_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_ HaushaltHHM4VerhältnisAngP",
+   "value": "{household.3.relation_de}"
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM1Familienname",
+   "value": "{family_name}",
+   "when": {
+    "income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM1Vorname",
+   "value": "{first_names}",
+   "when": {
+    "income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM1Art1",
+   "value": "{employment_status|income_de}",
+   "when": {
+    "income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM1Art1Brutto",
+   "value": "{income_monthly|eur}"
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM1Art1Turnus",
+   "value": "monatlich",
+   "when": {
+    "income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM2Familienname",
+   "value": "{p2_family_name}",
+   "when": {
+    "p2_income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM2Vorname",
+   "value": "{p2_first_names}",
+   "when": {
+    "p2_income_monthly": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM2Art1Brutto",
+   "value": "{p2_income_monthly|eur}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_EinnahmeHHM2Art1Turnus",
+   "value": "monatlich",
+   "when": {
+    "p2_income_monthly": "*",
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "MZ1.3-ET_MieteGrößeWohnung",
+   "value": "{living_space}"
+  },
+  {
+   "pdf": "MZ1.3-ET_MieteGesamt",
+   "value": "{rent_total|eur}"
+  },
+  {
+   "pdf": "MZ1.24-RB_MonatMieteHeizkostem",
+   "when": {
+    "heating_costs": "*"
+   },
+   "export": "/Ja"
+  },
+  {
+   "pdf": "MZ1.3-ET_MonatMieteHeizkostemBetrag",
+   "value": "{heating_costs|eur}"
+  },
+  {
+   "pdf": "MZ1.30-RB_Zahlung",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   },
+   "export": "/An Mich"
+  },
+  {
+   "pdf": "MZ1.3-ET_AuszahlungFamilienname",
+   "value": "{account_holder_name}",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN1",
+   "value": "{iban|nospace|char:0}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN2",
+   "value": "{iban|nospace|char:1}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN3",
+   "value": "{iban|nospace|char:2}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN4",
+   "value": "{iban|nospace|char:3}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN5",
+   "value": "{iban|nospace|char:4}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN6",
+   "value": "{iban|nospace|char:5}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN7",
+   "value": "{iban|nospace|char:6}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN8",
+   "value": "{iban|nospace|char:7}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN9",
+   "value": "{iban|nospace|char:8}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN10",
+   "value": "{iban|nospace|char:9}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN11",
+   "value": "{iban|nospace|char:10}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN12",
+   "value": "{iban|nospace|char:11}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN13",
+   "value": "{iban|nospace|char:12}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN14",
+   "value": "{iban|nospace|char:13}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN15",
+   "value": "{iban|nospace|char:14}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN16",
+   "value": "{iban|nospace|char:15}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN17",
+   "value": "{iban|nospace|char:16}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN18",
+   "value": "{iban|nospace|char:17}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN19",
+   "value": "{iban|nospace|char:18}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN20",
+   "value": "{iban|nospace|char:19}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN21",
+   "value": "{iban|nospace|char:20}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-AN_IBAN22",
+   "value": "{iban|nospace|char:21}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN (one character per box)"
+  },
+  {
+   "pdf": "MZ1.3-ET_AuszahlungNameBank",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "MZ1.3-CB_PersAngGeschlechtMännlich",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  }
+ ]
+}

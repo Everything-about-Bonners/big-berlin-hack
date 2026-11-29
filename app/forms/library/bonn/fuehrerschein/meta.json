@@ -1,0 +1,17 @@
+{
+ "form_id": "bonn-fuehrerschein",
+ "city": "Bonn",
+ "city_key": "bonn",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Ausländischen Führerschein prüfen und umschreiben",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://www.bonn.de/vv/produkte/Fuehrerschein-Umschreibung-auslaendischer-Fuehrerscheine.php",
+ "source_page": "https://www.bonn.de/vv/produkte/Fuehrerschein-Umschreibung-auslaendischer-Fuehrerscheine.php",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No application PDF offered.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

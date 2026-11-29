@@ -1,0 +1,17 @@
+{
+ "form_id": "frankfurt-abmeldung",
+ "city": "Frankfurt am Main",
+ "city_key": "frankfurt",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "Abmeldung einer Wohnung",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://frankfurt.de/leistungen/Umzug-8958631/Abmeldungen-Ummeldungen-Anmeldungen-8958634/Abmeldung-einer-Wohnung",
+ "source_page": "https://frankfurt.de/leistungen/Umzug-8958631/Abmeldungen-Ummeldungen-Anmeldungen-8958634/Abmeldung-einer-Wohnung",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "PDF not downloadable from this VM.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-hh",
+ "city": "Hamburg",
+ "city_key": "land-hh",
+ "scope": "land",
+ "land": "Hamburg",
+ "land_key": "hh",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://fhh1.hamburg.de/Dibis/form/pdf/Antrag_auf_Elterngeld_fuer_Geburten_ab_dem_01.04.2025_Stand_08_25.pdf",
+ "source_page": "https://www.hamburg.de/service/info/11981756/n0",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Seite; Dateiname 'Stand_08_25'",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "e3735fd8516188073377c7b931dfc096e26c76ffdf385db5c68cb0c11ab0feff",
+ "pages": 23,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

@@ -1,0 +1,21 @@
+{
+ "form_id": "berlin-abmeldung",
+ "city": "Berlin",
+ "city_key": "berlin",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "Abmeldung",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://www.berlin.de/formularverzeichnis/?formular=/labo/zentrale-einwohnerangelegenheiten/_assets/mdb-f402609-20151120_abmeldung.pdf",
+ "source_page": "https://service.berlin.de/dienstleistung/356639/",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "",
+ "stand_note": "No printed Stand; footer reads \"ABM_Blanko - HSH\". PDF metadata: created 2015-10-28, modified 2020-08-21 (LABO).",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "1525f2d7ad3585c8f52da0b9d5b6011257e3f1965c7b8390b63ec8dda98ba713",
+ "pages": 1,
+ "encrypted": false,
+ "online_url": "https://eww.berlin.de/buergerdienste/app/abmeldunghawaw"
+}

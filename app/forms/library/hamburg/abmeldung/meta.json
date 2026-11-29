@@ -1,0 +1,20 @@
+{
+ "form_id": "hamburg-abmeldung",
+ "city": "Hamburg",
+ "city_key": "hamburg",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "ABMELDUNG bei der Meldebehörde",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://fhh1.hamburg.de/Dibis/vordr/6700-14-barrierefrei_09_2020.pdf",
+ "source_page": "https://www.hamburg.de/service/info/11404965/n0",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "EA – 6700-14 – 09.20",
+ "stand_note": "Form number/version printed in the page footer (page 1).",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "24281c0413d0cc9269c92eec8e830c33308922d441eeb61d8e859ec54fc42a9e",
+ "pages": 1,
+ "encrypted": false
+}

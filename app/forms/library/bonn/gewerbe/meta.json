@@ -1,0 +1,17 @@
+{
+ "form_id": "bonn-gewerbe",
+ "city": "Bonn",
+ "city_key": "bonn",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "Gewerbeanmeldung (online)",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://navigaweb.de/bonn/emeldung/?op=emeldung-start-meldeart&gmid=84259",
+ "source_page": "https://www.bonn.de/vv/produkte/Gewerbeanmeldung.php",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "bonn.de offers no GewA 1 PDF, only the online e-Meldung.",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

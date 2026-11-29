@@ -16,8 +16,7 @@ from app.forms import filler
 from app.models import FormField, FormSchema
 
 FORMS_DIR = Path(__file__).parent
-LEGACY_FILES = {  # federal forms without an official fillable PDF yet: generated demo copy
-    "wohngeld": "wohngeld.json",
+LEGACY_FILES = {  # the "no official form" marker (the old Wohngeld demo copy is replaced by the Land forms)
     "not-supported": "not-supported.json",
 }
 FORM_FILES = {**{fid: "library" for fid in filler.library()}, **LEGACY_FILES}

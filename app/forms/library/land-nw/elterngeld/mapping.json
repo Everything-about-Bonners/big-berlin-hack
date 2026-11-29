@@ -1,0 +1,1137 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "1Nachname",
+   "value": "{children.0.surname}"
+  },
+  {
+   "pdf": "Vorname",
+   "value": "{child_1_first_name}"
+  },
+  {
+   "pdf": "VornamenGeburtsdatum",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "1GeburtsortLand",
+   "value": "{child_1_birth_place}"
+  },
+  {
+   "pdf": "Nachname",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Elternteil 2",
+   "value": "{p2_family_name}"
+  },
+  {
+   "pdf": "Vorname_2",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Vorname_3",
+   "value": "{p2_first_names}"
+  },
+  {
+   "pdf": "Geburtsort",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Geburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Geburtsort_2",
+   "value": "{p2_birth_place}"
+  },
+  {
+   "pdf": "Geburtsdatum_2",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "StraßeHausnr",
+   "value": "{street}"
+  },
+  {
+   "pdf": "StraßeHausnr_2",
+   "value": "{street}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "PLZWohnort",
+   "value": "{postcode} {city}"
+  },
+  {
+   "pdf": "PLZWohnort_2",
+   "value": "{postcode} {city}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "TelefonNr",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "EMailAdresse",
+   "value": "{email}"
+  },
+  {
+   "pdf": "1",
+   "value": "{marriage_date|date}"
+  },
+  {
+   "pdf": "1_2",
+   "value": "{p2_marriage_date|date}"
+  },
+  {
+   "pdf": "Ich bin verheiratet seit",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin verheiratet seit_2",
+   "when": {
+    "marital_status": [
+     "married"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "Ich bin geschieden seit",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin geschieden seit_2",
+   "when": {
+    "p2_marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin ledig",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin ledig_2",
+   "when": {
+    "p2_marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin verwitwet",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich bin verwitwet_2",
+   "when": {
+    "p2_marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich lebe in einer eingetragenen Lebenspartnerschaft",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "Ich lebe in einer eingetragenen Lebenspartnerschaft_2",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "undefined_12",
+   "when": {
+    "citizenship": [
+     "deutsch",
+     "Deutschland",
+     "German"
+    ]
+   }
+  },
+  {
+   "pdf": "undefined_13",
+   "when": {
+    "p2_citizenship": [
+     "deutsch",
+     "Deutschland",
+     "German"
+    ]
+   }
+  },
+  {
+   "pdf": "Staatsangehörigkeit",
+   "value": "{citizenship}",
+   "when": {
+    "citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "Staatsangehörigkeit2",
+   "value": "{p2_citizenship}",
+   "when": {
+    "p2_citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "Nachname_2",
+   "value": "{children.0.surname}"
+  },
+  {
+   "pdf": "Vornamen",
+   "value": "{child_1_first_name}"
+  },
+  {
+   "pdf": "dummyFieldName2",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "leibliches Kind",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "Kind des Ehepartners",
+   "when": {
+    "child_1_relation": [
+     "stepchild"
+    ]
+   }
+  },
+  {
+   "pdf": "Adoptivkind",
+   "when": {
+    "child_1_relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "Kind in Adoptionspflege",
+   "when": {
+    "child_1_relation": [
+     "foster child"
+    ]
+   }
+  },
+  {
+   "pdf": "Text10",
+   "value": "{health_insurance}"
+  },
+  {
+   "pdf": "Text12",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "Text13",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "IBAN",
+   "value": "{iban}",
+   "secure": true,
+   "label": "Elterngeldantrag NRW, Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "dummyFieldName16",
+   "value": "{bic}"
+  },
+  {
+   "pdf": "dummyFieldName19",
+   "value": "{children.0.surname}"
+  },
+  {
+   "pdf": "dummyFieldName20",
+   "value": "{child_1_first_name}"
+  },
+  {
+   "pdf": "dummyFieldName22",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "dummyFieldName23",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "dummyFieldName24",
+   "when": {
+    "child_1_relation": [
+     "stepchild"
+    ]
+   }
+  },
+  {
+   "pdf": "dummyFieldName25",
+   "when": {
+    "child_1_relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate1",
+   "when": {
+    "eg_months.1": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate2",
+   "when": {
+    "eg_months.2": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate3",
+   "when": {
+    "eg_months.3": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate4",
+   "when": {
+    "eg_months.4": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate5",
+   "when": {
+    "eg_months.5": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate6",
+   "when": {
+    "eg_months.6": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate7",
+   "when": {
+    "eg_months.7": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate8",
+   "when": {
+    "eg_months.8": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate9",
+   "when": {
+    "eg_months.9": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate10",
+   "when": {
+    "eg_months.10": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate11",
+   "when": {
+    "eg_months.11": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate12",
+   "when": {
+    "eg_months.12": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate13",
+   "when": {
+    "eg_months.13": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate14",
+   "when": {
+    "eg_months.14": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate15",
+   "when": {
+    "eg_months.15": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate16",
+   "when": {
+    "eg_months.16": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate17",
+   "when": {
+    "eg_months.17": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate18",
+   "when": {
+    "eg_months.18": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate1#2",
+   "when": {
+    "eg_months.1": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate2#2",
+   "when": {
+    "eg_months.2": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate3#2",
+   "when": {
+    "eg_months.3": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate4#2",
+   "when": {
+    "eg_months.4": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate5#2",
+   "when": {
+    "eg_months.5": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate6#2",
+   "when": {
+    "eg_months.6": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate7#2",
+   "when": {
+    "eg_months.7": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate8#2",
+   "when": {
+    "eg_months.8": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate9#2",
+   "when": {
+    "eg_months.9": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate10#2",
+   "when": {
+    "eg_months.10": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate11#2",
+   "when": {
+    "eg_months.11": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate12#2",
+   "when": {
+    "eg_months.12": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate13#2",
+   "when": {
+    "eg_months.13": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate14#2",
+   "when": {
+    "eg_months.14": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate15#2",
+   "when": {
+    "eg_months.15": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate16#2",
+   "when": {
+    "eg_months.16": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate17#2",
+   "when": {
+    "eg_months.17": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate18#2",
+   "when": {
+    "eg_months.18": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate19#2",
+   "when": {
+    "eg_months.19": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate20#2",
+   "when": {
+    "eg_months.20": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate21#2",
+   "when": {
+    "eg_months.21": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate22#2",
+   "when": {
+    "eg_months.22": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate23#2",
+   "when": {
+    "eg_months.23": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate24#2",
+   "when": {
+    "eg_months.24": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate25#2",
+   "when": {
+    "eg_months.25": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate26#2",
+   "when": {
+    "eg_months.26": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate27#2",
+   "when": {
+    "eg_months.27": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate28#2",
+   "when": {
+    "eg_months.28": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate29#2",
+   "when": {
+    "eg_months.29": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate30#2",
+   "when": {
+    "eg_months.30": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate31#2",
+   "when": {
+    "eg_months.31": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate32#2",
+   "when": {
+    "eg_months.32": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate1#3",
+   "when": {
+    "p2_eg_months.1": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate2#3",
+   "when": {
+    "p2_eg_months.2": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate3#3",
+   "when": {
+    "p2_eg_months.3": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate4#3",
+   "when": {
+    "p2_eg_months.4": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate5#3",
+   "when": {
+    "p2_eg_months.5": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate6#3",
+   "when": {
+    "p2_eg_months.6": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate7#3",
+   "when": {
+    "p2_eg_months.7": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate8#3",
+   "when": {
+    "p2_eg_months.8": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate9#3",
+   "when": {
+    "p2_eg_months.9": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate10#3",
+   "when": {
+    "p2_eg_months.10": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate11#3",
+   "when": {
+    "p2_eg_months.11": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate12#3",
+   "when": {
+    "p2_eg_months.12": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate13#3",
+   "when": {
+    "p2_eg_months.13": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate14#3",
+   "when": {
+    "p2_eg_months.14": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate15#3",
+   "when": {
+    "p2_eg_months.15": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate16#3",
+   "when": {
+    "p2_eg_months.16": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate17#3",
+   "when": {
+    "p2_eg_months.17": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate18#3",
+   "when": {
+    "p2_eg_months.18": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate1#4",
+   "when": {
+    "p2_eg_months.1": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate2#4",
+   "when": {
+    "p2_eg_months.2": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate3#4",
+   "when": {
+    "p2_eg_months.3": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate4#4",
+   "when": {
+    "p2_eg_months.4": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate5#4",
+   "when": {
+    "p2_eg_months.5": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate6#4",
+   "when": {
+    "p2_eg_months.6": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate7#4",
+   "when": {
+    "p2_eg_months.7": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate8#4",
+   "when": {
+    "p2_eg_months.8": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate9#4",
+   "when": {
+    "p2_eg_months.9": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate10#4",
+   "when": {
+    "p2_eg_months.10": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate11#4",
+   "when": {
+    "p2_eg_months.11": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate12#4",
+   "when": {
+    "p2_eg_months.12": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate13#4",
+   "when": {
+    "p2_eg_months.13": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate14#4",
+   "when": {
+    "p2_eg_months.14": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate15#4",
+   "when": {
+    "p2_eg_months.15": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate16#4",
+   "when": {
+    "p2_eg_months.16": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate17#4",
+   "when": {
+    "p2_eg_months.17": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate18#4",
+   "when": {
+    "p2_eg_months.18": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate19#4",
+   "when": {
+    "p2_eg_months.19": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate20#4",
+   "when": {
+    "p2_eg_months.20": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate21#4",
+   "when": {
+    "p2_eg_months.21": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate22#4",
+   "when": {
+    "p2_eg_months.22": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate23#4",
+   "when": {
+    "p2_eg_months.23": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate24#4",
+   "when": {
+    "p2_eg_months.24": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate25#4",
+   "when": {
+    "p2_eg_months.25": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate26#4",
+   "when": {
+    "p2_eg_months.26": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate27#4",
+   "when": {
+    "p2_eg_months.27": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate28#4",
+   "when": {
+    "p2_eg_months.28": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate29#4",
+   "when": {
+    "p2_eg_months.29": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate30#4",
+   "when": {
+    "p2_eg_months.30": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate31#4",
+   "when": {
+    "p2_eg_months.31": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Lebensmonate32#4",
+   "when": {
+    "p2_eg_months.32": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "Steuerliche Identifikationsnr",
+   "value": "{tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag NRW, 1.2: Steuerliche Identifikationsnr. (Elternteil 1)"
+  },
+  {
+   "pdf": "2Steuerliche Identifikationsnr",
+   "value": "{p2_tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag NRW, 1.2: Steuerliche Identifikationsnr. (Elternteil 2)"
+  }
+ ]
+}

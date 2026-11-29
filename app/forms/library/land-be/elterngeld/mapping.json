@@ -1,0 +1,1142 @@
+{
+ "reviewed": "2026-11-29: rules written by hand against field names, tooltips and rects (scan.py) of the nationwide Elterngeld application (Antragsversion August 2025); AS = left column, 2E = right",
+ "notes": [
+  "Section 10 ticks the months of the child's life we asked for, in the variant asked (Basiselterngeld or ElterngeldPlus); 'both' leaves the month table for the parents.",
+  "Tax IDs and IBAN only from the secure page. Income, employment history (sections 6-9), Elternzeit dates, signature and date stay blank: the parents fill them in."
+ ],
+ "rules": [
+  {
+   "pdf": "1a Vorname(n)",
+   "value": "{child_1_first_name}"
+  },
+  {
+   "pdf": "1a Nachname",
+   "value": "{children.0.surname}"
+  },
+  {
+   "pdf": "1a Anzahl der Kinder",
+   "value": "{children_count}"
+  },
+  {
+   "pdf": "1b Geburtsdatum Jahr",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "2b Vorname(n) AS",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "2b Nachname AS",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "2b Geburtsdatum AS Jahr",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "2b Geschlecht AS",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "2b Geschlecht AS",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/männlich"
+  },
+  {
+   "pdf": "2b Geschlecht AS",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "2b Geschlecht AS",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angaben"
+  },
+  {
+   "pdf": "2b Vorname(n) 2E",
+   "value": "{p2_first_names}"
+  },
+  {
+   "pdf": "2b Nachname 2E",
+   "value": "{p2_family_name}"
+  },
+  {
+   "pdf": "2b Geburtsdatum 2E Jahr",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "2b Geschlecht 2E",
+   "when": {
+    "p2_sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "2b Geschlecht 2E",
+   "when": {
+    "p2_sex": [
+     "male"
+    ]
+   },
+   "export": "/männlich"
+  },
+  {
+   "pdf": "2b Geschlecht 2E",
+   "when": {
+    "p2_sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "2b Geschlecht 2E",
+   "when": {
+    "p2_sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angaben"
+  },
+  {
+   "pdf": "2b Familienstand 1",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "2b Familienstand 10",
+   "when": {
+    "marital_status": [
+     "married"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2b Familienstand 4",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "2b Familienstand 11",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2b Familienstand 7",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "2b Familienstand 8",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "2b Familienstand 9",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "2b Familienstand 2",
+   "when": {
+    "marital_status": [
+     "married"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2b Familienstand 5",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2b Familienstand 15",
+   "when": {
+    "postcode": "*"
+   }
+  },
+  {
+   "pdf": "2b Familienstand 19",
+   "when": {
+    "p2_first_names": "*",
+    "postcode": "*"
+   }
+  },
+  {
+   "pdf": "2c AS Str_1",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "2c AS Hausnr",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "2c AS PLZ",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "2c AS Ort_2",
+   "value": "{city}"
+  },
+  {
+   "pdf": "2c Adr E2 wie AS",
+   "when": {
+    "p2_first_names": "*"
+   },
+   "export": "/gleiche Adr wie AS"
+  },
+  {
+   "pdf": "2e Familienstand 23",
+   "when": {
+    "child_1_first_name": "*"
+   }
+  },
+  {
+   "pdf": "2d AS Steuer-ID",
+   "value": "{tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag, 2d: Steuer-Identifikationsnummer (Sie)"
+  },
+  {
+   "pdf": "2d 2E Steuer-ID",
+   "value": "{p2_tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag, 2d: Steuer-Identifikationsnummer (anderer Elternteil)"
+  },
+  {
+   "pdf": "2f Antragstellende 1",
+   "when": {
+    "p2_elterngeld_months": "*"
+   }
+  },
+  {
+   "pdf": "2g Staatsangehörigkeit 1",
+   "when": {
+    "citizenship": [
+     "deutsch",
+     "German",
+     "german",
+     "Deutsch",
+     "Germany"
+    ]
+   }
+  },
+  {
+   "pdf": "2i Name KK AS",
+   "value": "{health_insurance}"
+  },
+  {
+   "pdf": "3b Eltern 1",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "3b Eltern 3",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "3b Eltern 2",
+   "when": {
+    "child_1_relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 1",
+   "when": {
+    "eg_months.1": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 1",
+   "when": {
+    "p2_eg_months.1": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 1",
+   "when": {
+    "eg_months.1": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 1",
+   "when": {
+    "p2_eg_months.1": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 2",
+   "when": {
+    "eg_months.2": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 2",
+   "when": {
+    "p2_eg_months.2": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 2",
+   "when": {
+    "eg_months.2": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 2",
+   "when": {
+    "p2_eg_months.2": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 3",
+   "when": {
+    "eg_months.3": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 3",
+   "when": {
+    "p2_eg_months.3": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 3",
+   "when": {
+    "eg_months.3": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 3",
+   "when": {
+    "p2_eg_months.3": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 4",
+   "when": {
+    "eg_months.4": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 4",
+   "when": {
+    "p2_eg_months.4": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 4",
+   "when": {
+    "eg_months.4": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 4",
+   "when": {
+    "p2_eg_months.4": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 5",
+   "when": {
+    "eg_months.5": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 5",
+   "when": {
+    "p2_eg_months.5": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 5",
+   "when": {
+    "eg_months.5": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 5",
+   "when": {
+    "p2_eg_months.5": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 6",
+   "when": {
+    "eg_months.6": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 6",
+   "when": {
+    "p2_eg_months.6": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 6",
+   "when": {
+    "eg_months.6": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 6",
+   "when": {
+    "p2_eg_months.6": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 7",
+   "when": {
+    "eg_months.7": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 7",
+   "when": {
+    "p2_eg_months.7": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 7",
+   "when": {
+    "eg_months.7": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 7",
+   "when": {
+    "p2_eg_months.7": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 8",
+   "when": {
+    "eg_months.8": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 8",
+   "when": {
+    "p2_eg_months.8": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 8",
+   "when": {
+    "eg_months.8": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 8",
+   "when": {
+    "p2_eg_months.8": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 9",
+   "when": {
+    "eg_months.9": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 9",
+   "when": {
+    "p2_eg_months.9": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 9",
+   "when": {
+    "eg_months.9": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 9",
+   "when": {
+    "p2_eg_months.9": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 10",
+   "when": {
+    "eg_months.10": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 10",
+   "when": {
+    "p2_eg_months.10": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 10",
+   "when": {
+    "eg_months.10": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 10",
+   "when": {
+    "p2_eg_months.10": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 11",
+   "when": {
+    "eg_months.11": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 11",
+   "when": {
+    "p2_eg_months.11": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 11",
+   "when": {
+    "eg_months.11": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 11",
+   "when": {
+    "p2_eg_months.11": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 12",
+   "when": {
+    "eg_months.12": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 12",
+   "when": {
+    "p2_eg_months.12": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 12",
+   "when": {
+    "eg_months.12": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 12",
+   "when": {
+    "p2_eg_months.12": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 13",
+   "when": {
+    "eg_months.13": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 13",
+   "when": {
+    "p2_eg_months.13": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 13",
+   "when": {
+    "eg_months.13": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 13",
+   "when": {
+    "p2_eg_months.13": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 14",
+   "when": {
+    "eg_months.14": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 14",
+   "when": {
+    "p2_eg_months.14": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 14",
+   "when": {
+    "eg_months.14": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 14",
+   "when": {
+    "p2_eg_months.14": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 15",
+   "when": {
+    "eg_months.15": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 15",
+   "when": {
+    "p2_eg_months.15": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 15",
+   "when": {
+    "eg_months.15": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 15",
+   "when": {
+    "p2_eg_months.15": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 16",
+   "when": {
+    "eg_months.16": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 16",
+   "when": {
+    "p2_eg_months.16": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 16",
+   "when": {
+    "eg_months.16": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 16",
+   "when": {
+    "p2_eg_months.16": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 17",
+   "when": {
+    "eg_months.17": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 17",
+   "when": {
+    "p2_eg_months.17": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 17",
+   "when": {
+    "eg_months.17": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 17",
+   "when": {
+    "p2_eg_months.17": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld AS Monat 18",
+   "when": {
+    "eg_months.18": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Basiselterngeld 2E Monat 18",
+   "when": {
+    "p2_eg_months.18": [
+     "Basiselterngeld"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 18",
+   "when": {
+    "eg_months.18": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 18",
+   "when": {
+    "p2_eg_months.18": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 19",
+   "when": {
+    "eg_months.19": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 19",
+   "when": {
+    "p2_eg_months.19": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 20",
+   "when": {
+    "eg_months.20": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 20",
+   "when": {
+    "p2_eg_months.20": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 21",
+   "when": {
+    "eg_months.21": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 21",
+   "when": {
+    "p2_eg_months.21": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 22",
+   "when": {
+    "eg_months.22": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 22",
+   "when": {
+    "p2_eg_months.22": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 23",
+   "when": {
+    "eg_months.23": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 23",
+   "when": {
+    "p2_eg_months.23": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 24",
+   "when": {
+    "eg_months.24": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 24",
+   "when": {
+    "p2_eg_months.24": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 25",
+   "when": {
+    "eg_months.25": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 25",
+   "when": {
+    "p2_eg_months.25": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 26",
+   "when": {
+    "eg_months.26": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 26",
+   "when": {
+    "p2_eg_months.26": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 27",
+   "when": {
+    "eg_months.27": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 27",
+   "when": {
+    "p2_eg_months.27": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 28",
+   "when": {
+    "eg_months.28": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 28",
+   "when": {
+    "p2_eg_months.28": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 29",
+   "when": {
+    "eg_months.29": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 29",
+   "when": {
+    "p2_eg_months.29": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 30",
+   "when": {
+    "eg_months.30": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 30",
+   "when": {
+    "p2_eg_months.30": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 31",
+   "when": {
+    "eg_months.31": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 31",
+   "when": {
+    "p2_eg_months.31": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus AS Monat 32",
+   "when": {
+    "eg_months.32": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "10 Elterngeld Plus 2E Monat 32",
+   "when": {
+    "p2_eg_months.32": [
+     "ElterngeldPlus"
+    ]
+   }
+  },
+  {
+   "pdf": "13a Bankname AS",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "13a IBAN AS",
+   "value": "{iban|nospace}",
+   "secure": true,
+   "label": "Elterngeldantrag, 13a: IBAN"
+  },
+  {
+   "pdf": "13a Bankverbindung 1",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   }
+  },
+  {
+   "pdf": "13a KtoInhaber Vorname AS",
+   "value": "{account_holder_name}",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "13a Bankverbindung 3",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "13b Telefon AS",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "13b E-Mail AS",
+   "value": "{email}"
+  }
+ ]
+}

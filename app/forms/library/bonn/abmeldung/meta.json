@@ -1,0 +1,17 @@
+{
+ "form_id": "bonn-abmeldung",
+ "city": "Bonn",
+ "city_key": "bonn",
+ "scope": "city",
+ "service": "abmeldung",
+ "title_de": "Abmeldung (Online-Formular, Form-Solutions)",
+ "title_en": "Deregistration (moving abroad)",
+ "source_url": "https://formulare.bonn.de/metaform/Form-Solutions/sid/assistant/5a9d4efbc2dc14af9226f39c",
+ "source_page": "https://www.bonn.de/vv/produkte/Abmeldung-nach-dem-Meldegesetz.php",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No German PDF offered; the German Abmeldevordruck is a Form-Solutions online assistant (fill, print, sign, send by post/e-mail, or submit online with BundID).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

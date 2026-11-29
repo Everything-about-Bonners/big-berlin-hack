@@ -1,0 +1,7279 @@
+{
+ "file": "form.pdf",
+ "pages": 15,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "Monat/Jahr_af_date",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    256.6,
+    749.8,
+    323.0,
+    769.3
+   ],
+   "tooltip": "ab Monat/Jahr",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Erstantrag/  Weiterleistungsantrag ab "
+  },
+  {
+   "name": "MZ1.3-CB_AllgAntragstyp",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    79.7,
+    751.0,
+    93.9,
+    765.2
+   ],
+   "tooltip": "Antragstyp",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Erstantrag/Weiterleistungsantrag ab Datum",
+    "/Erh鰄ungsantrag"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      79.7,
+      751.0,
+      93.9,
+      765.2
+     ],
+     "export": "/Erstantrag/Weiterleistungsantrag ab Datum"
+    },
+    {
+     "page": 1,
+     "rect": [
+      79.7,
+      731.3,
+      93.9,
+      745.4
+     ],
+     "export": "/Erh鰄ungsantrag"
+    }
+   ],
+   "near": "Bitte  wählen  Sie den  Antragstyp "
+  },
+  {
+   "name": "MZ1.3-MTF_AllgWoGNR_AKZ",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    375.8,
+    717.5,
+    538.7,
+    750.9
+   ],
+   "tooltip": "Wohngeldnummer/Aktenzeichen (bitte eintragen, falls bekannt)",
+   "max_len": 64,
+   "options": null,
+   "export_values": [],
+   "near": "Wohngeldnummer/Aktenzeichen "
+  },
+  {
+   "name": "MZ1.3-MTF_AllgAnschWoGB",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    94.1,
+    604.8,
+    263.0,
+    667.5
+   ],
+   "tooltip": "Anschrift der Wohngeldbehörde",
+   "max_len": 1024,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  der  Wohngeldbehörde "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngFamilienname",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    545.1,
+    297.6,
+    560.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | 1 "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngVornamen",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    545.1,
+    515.9,
+    560.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngGeburtsname",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    517.1,
+    297.6,
+    532.7
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngGeburtsort",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    517.1,
+    515.9,
+    532.7
+   ],
+   "tooltip": "Geburtsort  (zusätzlich Land, wenn nicht Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort (zusätzlich  Land,  wenn  nicht  Deutschland)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngStaatsangehörigkeit",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    489.1,
+    515.9,
+    504.7
+   ],
+   "tooltip": "Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Staatsangehörigkeit(en) "
+  },
+  {
+   "name": "MZ1.3-DA_PersAngGeburtsdatum",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    489.0,
+    198.4,
+    504.6
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Geburtsdatum "
+  },
+  {
+   "name": "MZ1.1-RB_PersAngGeschlecht",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    103.2,
+    465.9,
+    114.9,
+    477.5
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/m鋘nlich",
+    "/weiblich",
+    "/divers",
+    "/keine Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      103.2,
+      465.9,
+      114.9,
+      477.5
+     ],
+     "export": "/m鋘nlich"
+    },
+    {
+     "page": 1,
+     "rect": [
+      189.7,
+      465.9,
+      201.4,
+      477.5
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 1,
+     "rect": [
+      322.1,
+      465.9,
+      333.7,
+      477.5
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 1,
+     "rect": [
+      405.7,
+      465.9,
+      417.3,
+      477.5
+     ],
+     "export": "/keine Angabe"
+    }
+   ],
+   "near": "Geschlecht  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngTelefonnummer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    437.6,
+    297.6,
+    453.2
+   ],
+   "tooltip": "Telefonnummer (freiwillig)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefonnummer (freiwillig)  | ►  |  männlich  "
+  },
+  {
+   "name": "MZ1.3-ET_PersAngE-Mail",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    437.5,
+    515.9,
+    453.1
+   ],
+   "tooltip": "E-Mail-Adresse (freiwillig)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "E-Mail-Adresse  (freiwillig) | ►  |  divers "
+  },
+  {
+   "name": "MZ1.1-RB_PersAngFamStand",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    102.9,
+    385.1,
+    114.2,
+    396.4
+   ],
+   "tooltip": "Familienstand",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ledig",
+    "/verheiratet",
+    "/getrennt lebend",
+    "/geschieden",
+    "/verwitwet",
+    "/eingetragene Lebensgemeinschaft",
+    "/nichteheliche Lebensgemeinschaft"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      102.9,
+      385.1,
+      114.2,
+      396.4
+     ],
+     "export": "/Ledig"
+    },
+    {
+     "page": 1,
+     "rect": [
+      184.9,
+      385.1,
+      196.2,
+      396.4
+     ],
+     "export": "/verheiratet"
+    },
+    {
+     "page": 1,
+     "rect": [
+      268.5,
+      385.1,
+      279.8,
+      396.4
+     ],
+     "export": "/getrennt lebend"
+    },
+    {
+     "page": 1,
+     "rect": [
+      102.9,
+      369.2,
+      114.2,
+      380.5
+     ],
+     "export": "/geschieden"
+    },
+    {
+     "page": 1,
+     "rect": [
+      184.9,
+      369.2,
+      196.2,
+      380.5
+     ],
+     "export": "/verwitwet"
+    },
+    {
+     "page": 1,
+     "rect": [
+      368.8,
+      385.1,
+      380.1,
+      396.4
+     ],
+     "export": "/eingetragene Lebensgemeinschaft"
+    },
+    {
+     "page": 1,
+     "rect": [
+      368.8,
+      369.2,
+      380.1,
+      380.5
+     ],
+     "export": "/nichteheliche Lebensgemeinschaft"
+    }
+   ],
+   "near": "Familienstand "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbArbeitnehmer",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    102.9,
+    340.8,
+    114.2,
+    352.2
+   ],
+   "tooltip": "Arbeitnehmer/in",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Erwerbsstatus "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbSelbständiger",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    264.9,
+    340.8,
+    276.2,
+    352.2
+   ],
+   "tooltip": "Selbständige/r",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "  Arbeitnehmer/in     "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbAzubi",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    368.9,
+    340.8,
+    380.2,
+    352.2
+   ],
+   "tooltip": "Auszubildende/r oder Stundent/in",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "  Arbeitnehmer/in      |  Selbständige/r        |  nichteheliche Lebensgemeinschaft "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbArbeitslos",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    264.7,
+    326.6,
+    276.0,
+    337.9
+   ],
+   "tooltip": "zurzeit arbeitslos",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "  Rentner/in  oder Pensionär/in  "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbRentner",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    102.9,
+    324.8,
+    114.2,
+    336.2
+   ],
+   "tooltip": "Rentner/in oder Pensionär/in",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Erwerbsstatus "
+  },
+  {
+   "name": "MZ1.3-CB_PersAngErwerbNichterwerbsperson",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    368.9,
+    324.8,
+    380.2,
+    336.2
+   ],
+   "tooltip": "sonstige Nichterwerbsperson",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "  Rentner/in  oder Pensionär/in   | zurzeit arbeitslos   |    Auszubildende/r  oder Student/in "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungAnschriftStraße",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    215.0,
+    297.6,
+    230.6
+   ],
+   "tooltip": "Straße ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße  | ►  | Wie lautet  die Anschrift  der Wohnung,  für die Sie  Wohngeld  beantragen? "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungAnschriftHausnummer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    214.9,
+    515.9,
+    230.5
+   ],
+   "tooltip": "Hausnummer (ggf. weitere Zusätze)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer (ggf.  weitere  Zusätze)  | ►  | Wie lautet  die Anschrift  der Wohnung,  für die Sie  Wohngeld  beantragen? "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungAnschriftPostleitzahl",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    186.6,
+    297.6,
+    202.2
+   ],
+   "tooltip": "Postleitzahl ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungAnschriftWohnort",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    332.2,
+    186.0,
+    516.5,
+    201.6
+   ],
+   "tooltip": "Ort",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Ort "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungZKAnschriftStraße",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    133.5,
+    297.6,
+    149.1
+   ],
+   "tooltip": "Straße ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Straße  | ►  | Anschrift  und  das Datum des  geplanten  Einzugs  an. "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungZKAnschriftHausnummer",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    133.0,
+    515.9,
+    148.6
+   ],
+   "tooltip": "Hausnummer (ggf. weitere Zusätze)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer (ggf.  weitere  Zusätze)  | ►  | Anschrift  und  das Datum des  geplanten  Einzugs  an. "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungZKAnschriftPostleitzahl",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    105.2,
+    297.6,
+    120.8
+   ],
+   "tooltip": "Postleitzahl",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_WohnungZKAnschriftWohnort",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    331.7,
+    105.1,
+    515.9,
+    120.7
+   ],
+   "tooltip": "Ort ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_WohnungZKAnschriftEinzugsdatum",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    77.5,
+    212.6,
+    93.0
+   ],
+   "tooltip": "geplantes Einzugsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geplantes  Einzugsdatum  | ► "
+  },
+  {
+   "name": "MZ1.3-RB_WohnungGefördert",
+   "type": "radio",
+   "page": 1,
+   "rect": [
+    193.1,
+    36.3,
+    204.4,
+    47.6
+   ],
+   "tooltip": "Wurde die Wohnung mit öffentlichen Mitteln gefördert (z. B. Sozialwohnung) und unterliegt sie deshalb einer Mietpreisbindung?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      193.1,
+      36.3,
+      204.4,
+      47.6
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 1,
+     "rect": [
+      425.6,
+      36.6,
+      437.0,
+      47.9
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "deshalb  einer Mietpreisbindung?  (Fragen  Sie  ggf.  Ihren  Vermieter /  Ihre  Vermieterin.)  | Wurde  die Wohnung  mit  öffentlichen  Mitteln  gefördert  (z.  B.  Sozialwohnung)  und  unterliegt sie "
+  },
+  {
+   "name": "MZ1.4-RB_WohnungAndereWohnung",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    192.0,
+    749.5,
+    203.3,
+    760.9
+   ],
+   "tooltip": "Erhalten Sie für eine andere Wohnung bereits Wohngeld oder haben dieses beantragt?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      192.0,
+      749.5,
+      203.3,
+      760.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 2,
+     "rect": [
+      424.1,
+      749.6,
+      435.5,
+      760.9
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Erhalten  Sie  für eine  andere  Wohnung  bereits  Wohngeld  oder haben  dieses  beantragt? "
+  },
+  {
+   "name": "MZ1.5-RB_WohnungZweitwohnsitz",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    192.0,
+    720.6,
+    203.3,
+    732.0
+   ],
+   "tooltip": "Haben Sie einen Zweitwohnsitz? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      192.0,
+      720.6,
+      203.3,
+      732.0
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 2,
+     "rect": [
+      424.1,
+      720.0,
+      435.5,
+      731.3
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Haben  Sie  einen  Zweitwohnsitz?  |           Nein                                    "
+  },
+  {
+   "name": "MZ1.3-ET_HaushaltHHM1Familienname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    571.2,
+    297.6,
+    586.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für das  1.  Haushaltsmitglied "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1Vornamen",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    571.2,
+    515.9,
+    586.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1Geburtsname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    543.0,
+    297.6,
+    558.6
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Geburtsname "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1Geburtsort",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    543.0,
+    515.9,
+    558.6
+   ],
+   "tooltip": "Geburtsort (zusätzlich Land, wenn nicht Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Geburtsort (zusätzlich  Land,  wenn  nicht  Deutschland) "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1Staatsangehörigkeiten",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    516.4,
+    515.9,
+    532.0
+   ],
+   "tooltip": "Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_ HaushaltHHM1Geburtsdatum",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    515.8,
+    198.4,
+    531.3
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum  | ► "
+  },
+  {
+   "name": "HaushaltHHM1Geschlecht",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    101.5,
+    492.8,
+    112.8,
+    504.2
+   ],
+   "tooltip": "Geschlecht ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/m鋘nlich",
+    "/weiblich",
+    "/divers",
+    "/keine Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      101.5,
+      492.8,
+      112.8,
+      504.2
+     ],
+     "export": "/m鋘nlich"
+    },
+    {
+     "page": 2,
+     "rect": [
+      188.8,
+      492.8,
+      200.2,
+      504.2
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 2,
+     "rect": [
+      320.7,
+      492.8,
+      332.1,
+      504.2
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 2,
+     "rect": [
+      404.0,
+      492.8,
+      415.4,
+      504.2
+     ],
+     "export": "/keine Angabe"
+    }
+   ],
+   "near": "Geschlecht  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1FamStand",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    463.6,
+    297.6,
+    479.2
+   ],
+   "tooltip": "Familienstand (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand  (Beispiele  siehe  Frage  1)  | ►  |          männlich                         weiblich "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1VerhältnisAngP",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    436.4,
+    297.6,
+    452.0
+   ],
+   "tooltip": "Verhältnis zu Ihnen (z.B. (Ehe-)Partner/in, (Pflege-)Kind)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zu  Ihnen  (z.  B.  (Ehe-)Partner/in,  (Pflege-)Kind)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM1ErwerbStatus",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    436.4,
+    515.9,
+    452.0
+   ],
+   "tooltip": "Erwerbsstatus (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Erwerbsstatus  (Beispiele  siehe  Frage  1)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_HaushaltHHM2Familienname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    395.7,
+    297.8,
+    411.3
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für das  2.  Haushaltsmitglied "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2Vornamen",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    395.7,
+    515.9,
+    411.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2Geburtsname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    368.1,
+    297.8,
+    383.7
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2Geburtsort",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    368.1,
+    515.9,
+    383.7
+   ],
+   "tooltip": "Geburtsort (zusätzlich Land, wenn nicht Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort (zusätzlich  Land,  wenn  nicht  Deutschland)  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_ HaushaltHHM2Geburtsdatum",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    340.1,
+    198.6,
+    355.7
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2Staatsangehörigkeiten",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    340.1,
+    515.9,
+    355.7
+   ],
+   "tooltip": "Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)  | ► "
+  },
+  {
+   "name": "HaushaltHHM2Geschlecht",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    102.8,
+    317.2,
+    114.1,
+    328.5
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Auswahl1",
+    "/weiblich",
+    "/divers",
+    "/keine Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      102.8,
+      317.2,
+      114.1,
+      328.5
+     ],
+     "export": "/Auswahl1"
+    },
+    {
+     "page": 2,
+     "rect": [
+      188.8,
+      317.2,
+      200.2,
+      328.5
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 2,
+     "rect": [
+      321.4,
+      317.2,
+      332.7,
+      328.5
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 2,
+     "rect": [
+      404.5,
+      317.2,
+      415.8,
+      328.5
+     ],
+     "export": "/keine Angabe"
+    }
+   ],
+   "near": "Geschlecht  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2FamStand",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    288.2,
+    297.8,
+    303.8
+   ],
+   "tooltip": "Familienstand (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Familienstand  (Beispiele siehe Frag e 1)  |          männlich                         weiblich "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2VerhältnisAngP",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    261.1,
+    297.6,
+    276.7
+   ],
+   "tooltip": "Verhältnis zu Ihnen (z.B. (Ehe-)Partner/in, (Pflege-)Kind)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zu  Ihnen  (z.  B.  (Ehe-)Partner/in,  (Pflege-)Kind)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM2ErwerbStatus",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    261.0,
+    515.9,
+    276.6
+   ],
+   "tooltip": "Erwerbsstatus (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Erwerbsstatus  (Beispiele  siehe  Frage 1)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_HaushaltHHM3Familienname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    220.7,
+    297.8,
+    236.2
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für das  3.  Haushaltsmitglied "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3Vornamen",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    220.7,
+    515.9,
+    236.2
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3Geburtsname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    192.1,
+    297.8,
+    207.7
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3Geburtsort",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    192.1,
+    515.9,
+    207.7
+   ],
+   "tooltip": "Geburtsort (zusätzlich Land, wenn nicht Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort (zusätzlich  Land,  wenn  nicht  Deutschland)  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_ HaushaltHHM3Geburtsdatum",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    164.2,
+    198.6,
+    179.8
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Geburtsdatum "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3Staatsangehörigkeit2",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    164.2,
+    515.9,
+    179.8
+   ],
+   "tooltip": "Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Staatsangehörigkeit(en) "
+  },
+  {
+   "name": "HaushaltHHM3Geschlecht",
+   "type": "radio",
+   "page": 2,
+   "rect": [
+    102.1,
+    141.4,
+    113.4,
+    152.7
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/m鋘nlich",
+    "/weiblich",
+    "/divers",
+    "/keine Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 2,
+     "rect": [
+      102.1,
+      141.4,
+      113.4,
+      152.7
+     ],
+     "export": "/m鋘nlich"
+    },
+    {
+     "page": 2,
+     "rect": [
+      189.8,
+      141.4,
+      201.2,
+      152.7
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 2,
+     "rect": [
+      322.0,
+      141.4,
+      333.4,
+      152.7
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 2,
+     "rect": [
+      404.5,
+      141.4,
+      415.8,
+      152.7
+     ],
+     "export": "/keine Angabe"
+    }
+   ],
+   "near": "Geschlecht  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3FamStand",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.5,
+    112.7,
+    297.8,
+    128.3
+   ],
+   "tooltip": "Familienstand (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Familienstand  (Beispiele siehe Frag e 1)  |          männlich                         weiblich "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3VerhältnisAngP",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    85.5,
+    297.6,
+    101.1
+   ],
+   "tooltip": "Verhältnis zu Ihnen (z.B. (Ehe-)Partner/in, (Pflege-)Kind)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zu  Ihnen  (z.  B.  (Ehe-)Partner/in,  (Pflege-)Kind)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM3ErwerbStatus",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    85.5,
+    515.9,
+    101.1
+   ],
+   "tooltip": "Erwerbsstatus (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  |  Erwerbsstatus  (Beispiele  siehe  Frage 1)  | ►"
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4Vornamen",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    331.7,
+    45.1,
+    515.9,
+    60.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_HaushaltHHM4Familienname",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    113.4,
+    44.8,
+    297.6,
+    60.4
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► | Familienname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4Geburtsname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    749.7,
+    297.6,
+    765.3
+   ],
+   "tooltip": "Geburtsname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4Geburtsort",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    749.7,
+    515.9,
+    765.3
+   ],
+   "tooltip": "Geburtsort (zusätzlich Land, wenn nicht Deutschland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort (zusätzlich  Land,  wenn  nicht  Deutschland)  | ►  |  "
+  },
+  {
+   "name": "MZ1.3-DA_ HaushaltHHM4Geburtsname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    720.8,
+    198.4,
+    736.3
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4Staatsangehörigkeit2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    720.8,
+    515.9,
+    736.3
+   ],
+   "tooltip": "Staatsangehörigkeit(en)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)  | ► "
+  },
+  {
+   "name": "MZ1.6-RB_HHMTodHaushaltHHM4Geschlecht",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    102.1,
+    698.0,
+    113.4,
+    709.4
+   ],
+   "tooltip": "Geschlecht",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/m鋘nlich",
+    "/weiblich",
+    "/divers",
+    "/keine Angabe"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      102.1,
+      698.0,
+      113.4,
+      709.4
+     ],
+     "export": "/m鋘nlich"
+    },
+    {
+     "page": 3,
+     "rect": [
+      189.2,
+      698.0,
+      200.5,
+      709.4
+     ],
+     "export": "/weiblich"
+    },
+    {
+     "page": 3,
+     "rect": [
+      321.4,
+      698.0,
+      332.7,
+      709.4
+     ],
+     "export": "/divers"
+    },
+    {
+     "page": 3,
+     "rect": [
+      403.2,
+      698.0,
+      414.5,
+      709.4
+     ],
+     "export": "/keine Angabe"
+    }
+   ],
+   "near": "Geschlecht  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4FamStand",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    668.8,
+    297.6,
+    684.4
+   ],
+   "tooltip": "Familienstand (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienstand  (Beispiele siehe Frag e 1) |  ►  |  "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4VerhältnisAngP",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    640.6,
+    297.6,
+    656.2
+   ],
+   "tooltip": "Verhältnis zu Ihnen (z.B. (Ehe-) Partner/in, (Pflege-)Kind)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Verhältnis  zu  Ihnen  (z.  B.  (Ehe-)Partner/in,  (Pflege-)Kind)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ HaushaltHHM4ErwerbStatus",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    640.6,
+    515.9,
+    656.2
+   ],
+   "tooltip": "Erwerbsstatus (Beispiele siehe Frage 1)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "  | Erwerbsstatus  (Beispiele  siehe  Frage 1)  | ► "
+  },
+  {
+   "name": "MZ1.6-RB_DrittStaatKostentragen",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    192.4,
+    526.2,
+    203.7,
+    537.5
+   ],
+   "tooltip": "Hat sich eine dritte Person gegenüber der Ausländerbehörde/Auslandsvertretung nach § 68 des Aufenthaltsgesetzes verpflichtet, die Kosten für den Lebensunterhalt einschließlich des Wohnraums für Sie und/oder ein anderes Haushaltsmitglied zu tragen? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      192.4,
+      526.2,
+      203.7,
+      537.5
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      424.2,
+      526.2,
+      435.5,
+      537.5
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Wohnraums für  Sie  und/oder  ein  anderes Haushaltsmitglied  zu  tragen?  | des Aufenthaltsgesetzes  verpflichtet,  die Kosten  für  den  Lebensunterhalt  einschließlich  des "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatKostentragenWerFamilienname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    114.4,
+    484.1,
+    298.7,
+    499.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Wenn  ja,  wer hat  sich  verpflichtet? "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatKostentragenWerVorname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    484.1,
+    515.9,
+    499.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatKostentragenWerAnschrift",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    456.1,
+    515.9,
+    471.7
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, ggf. weitere Zusätze, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  (Straße,  Hausnummer,  ggf.  weitere  Zusätze,  Postleitzahl,  Ort)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatKostentragenFürWenFamilienname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    415.4,
+    297.6,
+    431.0
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Für  wen  wurde die Verpflichtung  übernommen? "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatKostentragenFürWenVornamen",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    332.2,
+    415.1,
+    516.4,
+    430.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_DrittStaatÜberKosten",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    374.1,
+    297.6,
+    389.7
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ►  | Wie hoch  sind  die  übernommenen  Kosten  für den  Wohnraum? "
+  },
+  {
+   "name": "MZ1.7-RB_WeiterePersonen",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    191.5,
+    333.6,
+    202.8,
+    344.9
+   ],
+   "tooltip": "Wohnen in Ihrer Wohnung noch weitere Personen, die nicht zu Ihrem Haushalt gehören (zum Beispiel WG-Mitglieder)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      191.5,
+      333.6,
+      202.8,
+      344.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      423.4,
+      333.6,
+      434.7,
+      344.9
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Beispiel  WG-Mitglieder)?  | Wohnen  in  Ihrer Wohnung  noch  weitere  Personen,  die nicht zu  Ihrem Haushalt  gehören  (zum "
+  },
+  {
+   "name": "MZ1.3-ET_WeiterePersonFamilienname1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    291.6,
+    297.6,
+    307.2
+   ],
+   "tooltip": "Familienname (1. Mitbewohner/Mitbewohnerin)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  (1.  Mitbewohner/Mitbewohnerin)  | ►  | Wenn  ja,  wer? "
+  },
+  {
+   "name": "MZ1.3-ET_WeiterePersonVornamename1",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    291.6,
+    515.9,
+    307.2
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_WeiterePersonFamilienname2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    264.1,
+    297.6,
+    279.7
+   ],
+   "tooltip": "Familienname (2. Mitbewohner/Mitbewohnerin)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  (2.  Mitbewohner/Mitbewohnerin)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_WeiterePersonVornamename2",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    331.7,
+    263.6,
+    515.9,
+    279.2
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.8-RB_VerändHHMVerstorben",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    192.2,
+    175.4,
+    203.5,
+    186.8
+   ],
+   "tooltip": "Ist ein Haushaltsmitglied innerhalb der letzten 12 Monate verstorben?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      192.2,
+      175.4,
+      203.5,
+      186.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      423.3,
+      175.4,
+      434.6,
+      186.8
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Ist  ein  Haushaltsmitglied  innerhalb  der letzten  12 Monate  verstorben?  | Wohngeld  bekommen  (und  dadurch  zum  Beispiel Schwierigkeiten  bei  der Mietzahlung  haben). "
+  },
+  {
+   "name": "MZ1.3-ET_VerändHHMWerFamilienname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    113.4,
+    134.1,
+    226.8,
+    149.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Wenn  ja,  wer ist  verstorben  und  wann? "
+  },
+  {
+   "name": "MZ1.3-ET_VerändHHMWerVorname",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    255.4,
+    134.1,
+    425.4,
+    149.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_VerändHHMWann",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    449.3,
+    134.1,
+    534.3,
+    149.7
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  | ►  | ► "
+  },
+  {
+   "name": "MZ1.8-RB_VerändHHMVerstorbenTransf",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    192.2,
+    92.8,
+    203.5,
+    104.1
+   ],
+   "tooltip": "Hat das verstorbene Haushaltsmitglied eine der in Frage 10 angeführten Transferleistungen bezogen? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      192.2,
+      92.8,
+      203.5,
+      104.1
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      423.3,
+      92.8,
+      434.6,
+      104.1
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Hat  das  verstorbene  Haushaltsmitglied  eine der in  Frage  10 angeführten  Transferleistungen  "
+  },
+  {
+   "name": "MZ1.8-RB_VerändHHMTodUmgezogen",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    192.7,
+    64.5,
+    204.0,
+    75.8
+   ],
+   "tooltip": "Sind Sie nach dem Tod des oben genannten Haushaltsmitgliedes umgezogen? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      192.7,
+      64.5,
+      204.0,
+      75.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      423.3,
+      64.5,
+      434.6,
+      75.8
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Sind  Sie nach  dem Tod  des oben  genannten  Haushaltsmitgliedes umgezogen? "
+  },
+  {
+   "name": "MZ1.8-RB_VerändHHMTod",
+   "type": "radio",
+   "page": 3,
+   "rect": [
+    192.2,
+    22.5,
+    203.5,
+    33.9
+   ],
+   "tooltip": "Haben Sie nach dem Tod des Haushaltsmitgliedes eine der unter Frage 6 genannten Personen in den Haushalt aufgenommen? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 3,
+     "rect": [
+      192.2,
+      22.5,
+      203.5,
+      33.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 3,
+     "rect": [
+      423.3,
+      22.5,
+      434.6,
+      33.9
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "► | in  den  Haushalt  aufgenommen?  | Haben  Sie  nach  dem Tod  des Haushaltsmitgliedes eine  der unter Frage  6 genannten  Personen  "
+  },
+  {
+   "name": "MZ1.3-ET_VerändHHMTodFamilienname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    736.5,
+    226.8,
+    752.1
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Wenn  ja,  wen  und  wann? "
+  },
+  {
+   "name": "MZ1.3-ET_VerändHHMTodVorname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    254.6,
+    736.5,
+    424.6,
+    752.1
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_VerändHHMTodWann",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    449.3,
+    736.5,
+    534.3,
+    752.1
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  | ► "
+  },
+  {
+   "name": "MZ1.9-RB_VerändHHMAnzahl",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    191.1,
+    695.1,
+    202.4,
+    706.4
+   ],
+   "tooltip": "Wird sich in den kommenden Monaten die Anzahl der Haushaltsmitglieder erhöhen oder verringern?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      191.1,
+      695.1,
+      202.4,
+      706.4
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 4,
+     "rect": [
+      421.5,
+      695.1,
+      432.9,
+      706.4
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Wird  sich  in  den  kommenden  Monaten  die  Anzahl  der Haushaltsmitglieder erhöhen  oder "
+  },
+  {
+   "name": "MZ1.3-DA_VerändHHMAnzahlWann",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    653.5,
+    198.4,
+    669.1
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  | ►  | Wenn  ja,  wann  und  warum? "
+  },
+  {
+   "name": "MZ1.3-ET_VerändHHMAnzahlGrund",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    653.4,
+    515.9,
+    669.0
+   ],
+   "tooltip": "Grund der Änderung (zum Beispiel Einzug, Umzug, Geburt)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Grund  der Änderung  (zum  Beispiel Einzug,  Umzug,  Geburt)  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_VerändHHMAnzahlDatum",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    612.5,
+    198.4,
+    628.1
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  | ►  | Innerhalb  der nächsten  12 Monate  ist  ein  Umzug/Auszug  geplant zum: "
+  },
+  {
+   "name": "MZ1.10-RB_TransfLeistung",
+   "type": "radio",
+   "page": 4,
+   "rect": [
+    190.7,
+    357.3,
+    202.1,
+    368.7
+   ],
+   "tooltip": "Erhalten Sie und/oder ein anderes Haushaltsmitglied eine der oben aufgeführten Transferleistungen? Haben Sie eine solche beantragt oder ist eine solche Leistung auf Grund einer Sanktion vollständig weggefallen oder der Antrag auf die Leistung innerhalb der letzten zwei Monate abgelehnt worden?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 4,
+     "rect": [
+      190.7,
+      357.3,
+      202.1,
+      368.7
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 4,
+     "rect": [
+      421.4,
+      356.0,
+      432.7,
+      367.3
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "zwei  Monate  abgelehnt  worden?  | einer Sanktion  vollständig  weggefallen  oder  der Antrag  auf  die Leistung  innerhalb  der letzten  "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM1Familienname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    303.1,
+    297.6,
+    318.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM1Vorname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    303.1,
+    515.9,
+    318.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM1Leistung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    275.1,
+    515.9,
+    290.7
+   ],
+   "tooltip": "Welche Leistung? (siehe oben)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Welche  Leistung?  (siehe  oben)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM1JaBeantragung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    234.5,
+    198.4,
+    250.1
+   ],
+   "tooltip": "Datum der Beantragung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Beantragung  | ►  | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM1JaBewilligung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    234.2,
+    416.7,
+    249.8
+   ],
+   "tooltip": "Datum der Bewilligung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Bewilligung  | ►  | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM1JaWegfall",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    194.2,
+    198.4,
+    209.8
+   ],
+   "tooltip": "Datum des Wegfalls",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum des  Wegfalls  | ►  | Wenn  die  Leistung  weggefallen  ist  oder abgelehnt  wurde,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM1JaAblehnung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    194.2,
+    416.7,
+    209.8
+   ],
+   "tooltip": "Datum der Ablehnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Ablehnung  | ►  | Wenn  die  Leistung  weggefallen  ist  oder abgelehnt  wurde,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM2Familienname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    154.3,
+    297.6,
+    169.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM2Vorname",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    154.3,
+    515.9,
+    169.9
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM2Leistung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    114.4,
+    127.9,
+    517.0,
+    143.5
+   ],
+   "tooltip": "Welche Leistung? (siehe oben)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Welche  Leistung?  (siehe  oben)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM2JaBewilligung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    86.3,
+    416.7,
+    101.9
+   ],
+   "tooltip": "Datum der Bewilligung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  der Bewilligung   | ►  | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM2JaBeantragung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.4,
+    85.1,
+    198.4,
+    100.7
+   ],
+   "tooltip": "Datum der Beantragung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Datum der Beantragung   | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM2JaWegfall",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    113.9,
+    45.8,
+    198.9,
+    61.4
+   ],
+   "tooltip": "Datum des Wegfalls",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum des  Wegfalls  | ► | ► "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM2JaAblehnung",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    331.7,
+    45.3,
+    416.7,
+    60.9
+   ],
+   "tooltip": "Datum der Ablehnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Ablehnung  | ►  | Wenn  die  Leistung  weggefallen  ist  oder abgelehnt  wurde,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM3Familienname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    739.3,
+    297.6,
+    754.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  3.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM3Vorname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    739.3,
+    515.9,
+    754.9
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_TransfHHM3Leistung",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    710.3,
+    515.9,
+    725.9
+   ],
+   "tooltip": "Welche Leistung? (siehe oben)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Welche  Leistung?  (siehe  oben)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM3JaBeantragung",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    670.2,
+    198.4,
+    685.8
+   ],
+   "tooltip": "Datum der Beantragung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Beantragung  | ►  | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM3JaBewilligung",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    670.2,
+    416.7,
+    685.8
+   ],
+   "tooltip": "Datum der Bewilligung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  der Bewilligung  | ►  | Wenn  die  Leistung  beantragt wurde  oder bereits  bezogen  wird,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM3JaWegfall",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    629.2,
+    198.4,
+    644.8
+   ],
+   "tooltip": "Datum des Wegfalls",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum des  Wegfalls  | ►  | Wenn  die  Leistung  weggefallen  ist  oder abgelehnt  wurde,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.3-DA_TransfHHM3JaAblehnung",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    629.2,
+    416.7,
+    644.8
+   ],
+   "tooltip": "Datum der Ablehnung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Ablehnung  | ►  | Wenn  die  Leistung  weggefallen  ist  oder abgelehnt  wurde,  tragen  Sie  bitte  ein: "
+  },
+  {
+   "name": "MZ1.11-RB_TransfWohngeldBeantragen",
+   "type": "radio",
+   "page": 5,
+   "rect": [
+    193.9,
+    562.5,
+    205.2,
+    573.8
+   ],
+   "tooltip": "Wurden Sie und/oder ein anderes Haushaltsmitglied von einer Transferleistungsbehörde (zum Beispiel Jobcenter, Sozialamt) aufgefordert, Wohngeld zu beantragen?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 5,
+     "rect": [
+      193.9,
+      562.5,
+      205.2,
+      573.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 5,
+     "rect": [
+      425.5,
+      561.9,
+      436.9,
+      573.8
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Beispiel  Jobcenter,  Sozialamt)  aufgefordert,  Wohngeld  zu  beantragen?  | Wurden  Sie  und/oder ein  anderes Haushaltsmitglied  von  einer Transferleistungsbehörde  (zum "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Familienname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    256.3,
+    297.6,
+    271.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Einnahmen  der antragstellenden  Person "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Vorname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    256.3,
+    515.9,
+    271.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art1",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    228.3,
+    297.6,
+    243.8
+   ],
+   "tooltip": "1. Art der Einnahme bzw. keine Einahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1. Art der Einnahme bzw.  keine  Einnahmen | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art1Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    228.3,
+    430.9,
+    243.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art1Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    228.3,
+    515.9,
+    243.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art2",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    200.3,
+    297.6,
+    215.8
+   ],
+   "tooltip": "2. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2. Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art2Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    200.3,
+    430.9,
+    215.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art2Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    200.3,
+    515.9,
+    215.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art3",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    172.3,
+    297.6,
+    187.8
+   ],
+   "tooltip": "3. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "3. Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art3Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    172.3,
+    430.9,
+    187.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art3Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    172.3,
+    515.9,
+    187.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art4",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    145.3,
+    297.6,
+    160.8
+   ],
+   "tooltip": "4. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "4. Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art4Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    145.3,
+    430.9,
+    160.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM1Art4Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    145.3,
+    515.9,
+    160.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM1Steuern",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    102.9,
+    117.4,
+    114.2,
+    128.8
+   ],
+   "tooltip": "Steuern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt?  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM1RVLV",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    167.5,
+    117.4,
+    178.9,
+    128.8
+   ],
+   "tooltip": "Beiträge zur Renten-/Lebensversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt? "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM1KV",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    349.8,
+    117.4,
+    361.1,
+    128.8
+   ],
+   "tooltip": "Beiträge zur Kranken- und Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Familienname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    78.3,
+    297.6,
+    93.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Einnahmen  des  1.  Haushaltsmitgliedes "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Vorname",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    78.3,
+    515.9,
+    93.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | Familienname "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art1",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    50.3,
+    297.6,
+    65.8
+   ],
+   "tooltip": "1. Art der Einnahme bzw. keine Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "1. Art der Einnahme bzw.  keine  Einnahmen | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art1Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    50.3,
+    430.9,
+    65.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ►  | 1. Art der Einnahme bzw.  keine  Einnahmen"
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art1Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    50.3,
+    515.9,
+    65.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art2",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    113.4,
+    22.3,
+    297.6,
+    37.8
+   ],
+   "tooltip": "2. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "2. Art der Einnahme | ► | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art2Brutto",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    331.7,
+    22.3,
+    430.9,
+    37.8
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art2Turnus",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    456.4,
+    22.3,
+    515.9,
+    37.8
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art3",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    749.4,
+    297.6,
+    765.0
+   ],
+   "tooltip": "3. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art3Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    749.4,
+    430.9,
+    765.0
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art3Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    749.4,
+    515.9,
+    765.0
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art4",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    721.4,
+    297.6,
+    737.0
+   ],
+   "tooltip": "4. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art4Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    721.4,
+    430.9,
+    737.0
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM2Art4Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    721.4,
+    515.9,
+    737.0
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM2Steuern",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    102.9,
+    693.8,
+    114.2,
+    705.2
+   ],
+   "tooltip": "Steuern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt?  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM2RVLV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    167.5,
+    693.8,
+    178.9,
+    705.2
+   ],
+   "tooltip": "Beiträge zur Renten-/Lebensversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Steuern   | Werden  davon  folgende  Abgaben  gezahlt? "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM2KV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    349.8,
+    693.8,
+    362.2,
+    705.2
+   ],
+   "tooltip": "Beiträge zur Kranken- und Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Beiträge  zur Renten-/Lebensversicherung  "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Familienname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    654.1,
+    297.6,
+    669.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Einnahmen  des  2.  Haushaltsmitgliedes "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Vorname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    654.1,
+    515.9,
+    669.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art1",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    626.1,
+    297.6,
+    641.7
+   ],
+   "tooltip": "1. Art der Einnahme bzw. keine Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme bzw.  keine  Einnahmen | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art1Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    626.1,
+    515.9,
+    641.7
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art1Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    332.2,
+    624.9,
+    431.4,
+    640.5
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Brutto  in  EUR "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art2",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    598.1,
+    297.6,
+    613.7
+   ],
+   "tooltip": "2. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art2Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    598.1,
+    430.9,
+    613.7
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art2Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    598.1,
+    515.9,
+    613.7
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art3",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    570.1,
+    297.6,
+    585.7
+   ],
+   "tooltip": "3. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art3Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    570.1,
+    430.9,
+    585.7
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art3Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    570.1,
+    515.9,
+    585.7
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art4",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    542.1,
+    297.6,
+    557.7
+   ],
+   "tooltip": "4. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art4Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    542.1,
+    430.9,
+    557.7
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM3Art4Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    542.1,
+    515.9,
+    557.7
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM3Steuern",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    102.9,
+    514.9,
+    114.2,
+    526.2
+   ],
+   "tooltip": "Steuern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt?  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM3RVLV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    167.5,
+    514.9,
+    178.9,
+    526.2
+   ],
+   "tooltip": "Beiträge zur Renten-/Lebensversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Steuern   | Werden  davon  folgende  Abgaben  gezahlt? "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM3KV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    349.8,
+    514.9,
+    361.1,
+    526.2
+   ],
+   "tooltip": "Beiträge zur Kranken- und Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Beiträge  zur Renten-/Lebensversicherung  "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Familienname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    474.3,
+    297.6,
+    489.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Einnahmen  des  3.  Haushaltsmitgliedes "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Vorname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    474.3,
+    515.9,
+    489.9
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art1",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    446.3,
+    297.6,
+    461.9
+   ],
+   "tooltip": "1. Art der Einnahme bzw. keine Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme bzw.  keine  Einnahmen | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art1Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    446.3,
+    430.9,
+    461.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art1Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    446.3,
+    515.9,
+    461.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art2",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    418.3,
+    297.6,
+    433.9
+   ],
+   "tooltip": "2. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art2Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    418.3,
+    430.9,
+    433.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art2Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    418.3,
+    515.9,
+    433.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art3",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    390.3,
+    297.6,
+    405.9
+   ],
+   "tooltip": "3. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art3Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    390.3,
+    430.9,
+    405.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art3Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    390.3,
+    515.9,
+    405.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art4",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    362.3,
+    297.6,
+    377.9
+   ],
+   "tooltip": "4. Art der Einnahme",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Art der Einnahme"
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art4Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    362.3,
+    430.9,
+    377.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Brutto  in  EUR "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM4Art4Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    362.3,
+    515.9,
+    377.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | ►  | Turnus "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM4Steuern",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    102.9,
+    335.5,
+    114.2,
+    346.8
+   ],
+   "tooltip": "Steuern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt?  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM4RVLV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    167.5,
+    335.5,
+    178.9,
+    346.8
+   ],
+   "tooltip": "Beiträge zur Renten-/Lebensversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Steuern   | Werden  davon  folgende  Abgaben  gezahlt? "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM4KV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    349.8,
+    335.5,
+    361.1,
+    346.8
+   ],
+   "tooltip": "Beiträge zur Kranken- und Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Beiträge  zur Renten-/Lebensversicherung  "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Familienname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    295.3,
+    297.6,
+    310.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Einnahmen  des  4.  Haushaltsmitgliedes "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Vorname",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    295.3,
+    515.9,
+    310.9
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art1",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    267.3,
+    297.6,
+    282.9
+   ],
+   "tooltip": "1. Art der Einnahme bzw. keine Einnahmen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme bzw.  keine  Einnahmen | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art1Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    267.3,
+    430.9,
+    282.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art1Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    267.3,
+    515.9,
+    282.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art2",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    239.3,
+    297.6,
+    254.9
+   ],
+   "tooltip": "2. Art der Einnahme ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art2Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    239.3,
+    430.9,
+    254.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art2Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    239.3,
+    515.9,
+    254.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art3",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    211.3,
+    297.6,
+    226.9
+   ],
+   "tooltip": "3. Art der Einnahme ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der Einnahme | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art3Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    211.3,
+    430.9,
+    226.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto  in  EUR  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art3Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    211.3,
+    515.9,
+    226.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art4",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    113.4,
+    183.3,
+    297.6,
+    198.9
+   ],
+   "tooltip": "4. Art der Einnahme ",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Art der Einnahme"
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art4Brutto",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    331.7,
+    183.3,
+    430.9,
+    198.9
+   ],
+   "tooltip": "Brutto in EUR",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Brutto  in  EUR "
+  },
+  {
+   "name": "MZ1.3-ET_EinnahmeHHM5Art4Turnus",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    456.4,
+    183.3,
+    515.9,
+    198.9
+   ],
+   "tooltip": "Turnus",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | ►  | Turnus "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM5Steuern",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    102.9,
+    155.5,
+    114.2,
+    166.8
+   ],
+   "tooltip": "Steuern",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Werden  davon  folgende  Abgaben  gezahlt?  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM5RVLV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    167.5,
+    155.5,
+    178.9,
+    166.8
+   ],
+   "tooltip": "Beiträge zur Renten-/Lebensversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Steuern   | Werden  davon  folgende  Abgaben  gezahlt? "
+  },
+  {
+   "name": "MZ1.3-CB_EinnahmeHHM5KV",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    349.8,
+    155.5,
+    361.1,
+    166.8
+   ],
+   "tooltip": "Beiträge zur Kranken- und Pflegeversicherung",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": " Beiträge  zur Renten-/Lebensversicherung  "
+  },
+  {
+   "name": "MZ1.13-RB_FreiBWerb",
+   "type": "radio",
+   "page": 7,
+   "rect": [
+    193.3,
+    680.0,
+    204.7,
+    691.3
+   ],
+   "tooltip": "Haben Sie und/oder ein anderes Haushaltsmitglied Werbungskosten, die oberhalb des jährlichen steuerlichen Pauschbetrages liegen, oder tatsächliche Aufwendungen im Falle einer geringfügigen Beschäftigung (Minijob)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 7,
+     "rect": [
+      193.3,
+      680.0,
+      204.7,
+      691.3
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 7,
+     "rect": [
+      426.3,
+      679.7,
+      437.7,
+      691.0
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Werbungskosten  sind  zum  Beispiel  Kosten  für Fahrten  zur Arbeit  oder Büromaterialien.  | geringfügigen  Beschäftigung  (Minijob)? "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM1Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    626.5,
+    226.8,
+    642.1
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM1Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    255.1,
+    626.5,
+    425.2,
+    642.1
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM1Ausgaben",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    448.7,
+    626.5,
+    547.9,
+    642.1
+   ],
+   "tooltip": "Ausgaben in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben  in  EUR/Monat  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM2Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    587.7,
+    226.8,
+    603.3
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM2Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    255.1,
+    587.7,
+    425.2,
+    603.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBWerbHHM2Ausgaben",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    448.7,
+    587.7,
+    547.9,
+    603.3
+   ],
+   "tooltip": "Ausgaben in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben  in  EUR/Monat  | ►  | ► "
+  },
+  {
+   "name": "MZ1.14-RB_FreiBKinderbetreu",
+   "type": "radio",
+   "page": 7,
+   "rect": [
+    194.0,
+    546.7,
+    205.4,
+    558.1
+   ],
+   "tooltip": "14 Zahlen Sie und/oder ein anderes Haushaltsmitglied Kinderbetreuungskosten (z. B. für den Kindergarten)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 7,
+     "rect": [
+      194.0,
+      546.7,
+      205.4,
+      558.1
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 7,
+     "rect": [
+      427.5,
+      546.7,
+      438.9,
+      558.1
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Zahlen  Sie  und/oder ein  anderes Haushaltsmitglied  Kinderbetreuungskosten  (z.  B.  für den  "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM1Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    460.3,
+    226.8,
+    475.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM1Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    254.8,
+    460.3,
+    424.9,
+    475.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM1Ausgaben",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    448.7,
+    460.3,
+    547.9,
+    475.8
+   ],
+   "tooltip": "Ausgaben in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben  in  EUR/Monat  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM2Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    420.8,
+    226.8,
+    436.3
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM2Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    255.1,
+    420.8,
+    425.2,
+    436.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiKinderbetreuHHM2Ausgaben",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    448.7,
+    420.8,
+    547.9,
+    436.3
+   ],
+   "tooltip": "Ausgaben in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben  in  EUR/Monat  | ►  | ► "
+  },
+  {
+   "name": "MZ1.5-RB_FreiBSchwerBe",
+   "type": "radio",
+   "page": 7,
+   "rect": [
+    192.6,
+    368.3,
+    203.9,
+    379.6
+   ],
+   "tooltip": "Haben Sie und/oder ein anderes Haushaltsmitglied eine Schwerbehinderung und/oder einen Pflegegrad oder sind Sie und/oder ein anderes Haushaltsmitglied Opfer nationalsozialistischer Verfolgung oder ihnen gleichgestellt im Sinne des Bundesentschädigungsgesetzes (BEG)? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 7,
+     "rect": [
+      192.6,
+      368.3,
+      203.9,
+      379.6
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 7,
+     "rect": [
+      426.4,
+      367.5,
+      437.7,
+      378.8
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Verfolgung  oder ihnen  gleichgestellt  im Sinne  des  Bundesentschädigungsgesetzes  (BEG)?  | Pflegegrad  oder  sind  Sie  und/oder ein  anderes Haushaltsmitglied  Opfer nationalsozialistischer "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM1Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    314.3,
+    297.6,
+    329.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM1Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    314.3,
+    515.9,
+    329.9
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM1Behinderungsgrad",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    286.3,
+    297.6,
+    301.9
+   ],
+   "tooltip": "Schwerbehinderung (Grad der Behinderung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Schwerbehinderung  (Grad  der Behinderung)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM1Pflegegrad",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    286.3,
+    515.9,
+    301.9
+   ],
+   "tooltip": "Pflegegrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Pflegegrad  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_FreiBSchwerBeHHM1Pflegebedürftig",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    102.9,
+    263.4,
+    114.2,
+    274.7
+   ],
+   "tooltip": "häuslich pflegebedürftig, in teilstationärer Pflege oder in Kurzzeitpflege",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          häuslich  pflegebedürftig,  in  teilstationärer  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_FreiBSchwerBeHHM1BEG",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    322.5,
+    263.4,
+    332.5,
+    274.7
+   ],
+   "tooltip": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des BEG",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Opfer nationalsozialistischer Verfolgung  oder  |           häuslich  pflegebedürftig,  in  teilstationärer  |           Pflege  oder in  Kurzzeitpflege "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM2Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    215.3,
+    297.6,
+    230.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM2Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    214.7,
+    515.9,
+    230.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Vorname(n) "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM2Behinderungsgrad",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    187.7,
+    297.6,
+    203.3
+   ],
+   "tooltip": "Schwerbehinderung (Grad der Behinderung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Schwerbehinderung  (Grad  der Behinderung)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBSchwerBeHHM2Pflegegrad",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    187.3,
+    515.9,
+    202.9
+   ],
+   "tooltip": "Pflegegrad",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Pflegegrad  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_FreiBSchwerBeHHM2Pflegebedürftig",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    102.9,
+    164.3,
+    114.2,
+    175.7
+   ],
+   "tooltip": "häuslich pflegebedürftig, in teilstationärer Pflege oder in Kurzzeitpflege",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          häuslich  pflegebedürftig,  in  teilstationärer  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_FreiBSchwerBeHHM2BEG",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    321.2,
+    164.0,
+    332.5,
+    175.3
+   ],
+   "tooltip": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des BEG",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Opfer nationalsozialistischer Verfolgung  oder  |           häuslich  pflegebedürftig,  in  teilstationärer  |           Pflege  oder in  Kurzzeitpflege "
+  },
+  {
+   "name": "MZ1.16-RB_FreiBUnterh",
+   "type": "radio",
+   "page": 7,
+   "rect": [
+    192.8,
+    128.2,
+    204.1,
+    139.6
+   ],
+   "tooltip": "Zahlen Sie und/oder ein anderes Haushaltsmitglied Unterhalt?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 7,
+     "rect": [
+      192.8,
+      128.2,
+      204.1,
+      139.6
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 7,
+     "rect": [
+      425.8,
+      128.2,
+      437.1,
+      139.6
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Zahlen  Sie  und/oder ein  anderes Haushaltsmitglied  Unterhalt?  |           Pflege  oder in  Kurzzeitpflege "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBUnterhHHM1Familienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    75.2,
+    297.6,
+    90.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angabe n für ein e 1 . Person "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhHHM1Vorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    75.2,
+    515.9,
+    90.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBUnterhHHM1FürFamilienname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    113.4,
+    34.2,
+    297.6,
+    49.8
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► | Familienname  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhHHM1FürVorname",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    331.7,
+    34.2,
+    515.9,
+    49.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | Für  wen  wird  Unterhalt  gezahlt?  (zum  Beispiel Kind) "
+  },
+  {
+   "name": "MZ1.3-DA_UnterhHHM1FürGeburtsdatum",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    749.2,
+    198.4,
+    764.8
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhHHM1FürAnschrift",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    721.4,
+    515.9,
+    737.0
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, ggf. weitere Zusätze, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  (Straße,  Hausnummer,  ggf.  weitere  Zusätze,  Postleitzahl,  Ort)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhHHM1Betrag",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    682.6,
+    430.9,
+    698.2
+   ],
+   "tooltip": "Höhe des Unterhalts in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Höhe  des  Unterhalts  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhHHM1Verwandt",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    682.0,
+    297.6,
+    697.6
+   ],
+   "tooltip": "Wie ist diese Person mit der Person, die Unterhalt zahlt, verwandt?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "verwandt?  | ►  | Wie ist diese  Person  mit der Person,  die  Unterhalt zahlt,  "
+  },
+  {
+   "name": "MZ1.3-ET_FreiBUnterhHHM2Familienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    643.1,
+    297.6,
+    658.7
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angabe n für ein e 2 . Person "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterh HHM2Vorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    643.1,
+    515.9,
+    658.7
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | Familienname "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhFürHHM2FürFamilienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    601.8,
+    297.6,
+    617.3
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Für  wen  wird  Unterhalt  gezahlt?  (zum  Beispiel Kind) "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhFürHHM2FürVorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    601.8,
+    515.9,
+    617.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | Für  wen  wird  Unterhalt  gezahlt?  (zum  Beispiel Kind) "
+  },
+  {
+   "name": "MZ1.3-DA_UnterhFürHHM2Geburtsdatum",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    573.7,
+    198.4,
+    589.3
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhFürHHM2FürAnschrift",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    545.9,
+    515.9,
+    561.5
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, ggf. weitere Zusätze, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  (Straße,  Hausnummer,  ggf.  weitere  Zusätze,  Postleitzahl,  Ort)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterh HHM2Betrag",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    506.5,
+    430.9,
+    522.1
+   ],
+   "tooltip": "Höhe des Unterhalts in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Höhe  des  Unterhalts  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_ FreiBUnterhFürHHM2Verwandt",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    505.9,
+    297.6,
+    521.5
+   ],
+   "tooltip": "Wie ist diese Person mit der Person, die Unterhalt zahlt, verwandt?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "verwandt?  | ►  | Wie ist diese  Person  mit der Person,  die  Unterhalt zahlt,  "
+  },
+  {
+   "name": "MZ1.17-RB_SonstEinUnterh",
+   "type": "radio",
+   "page": 8,
+   "rect": [
+    191.5,
+    449.9,
+    202.8,
+    461.3
+   ],
+   "tooltip": "Haben Sie und/oder ein anderes Haushaltsmitglied einen Anspruch auf Unterhalt, der noch nicht durchgesetzt werden konnte?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 8,
+     "rect": [
+      191.5,
+      449.9,
+      202.8,
+      461.3
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 8,
+     "rect": [
+      425.1,
+      449.9,
+      436.4,
+      461.2
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "nicht durchgesetzt  werden  konnte?  | Haben  Sie  und/oder ein  anderes Haushaltsmitglied  einen  Anspruch  auf Unterhalt,  der noch  "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM1Familienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    398.0,
+    297.6,
+    413.6
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM1Vorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    398.0,
+    515.9,
+    413.6
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  | Familienname "
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinUnterhHHM1AnspruchNichtbekannt",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    355.6,
+    375.9,
+    367.0,
+    387.3
+   ],
+   "tooltip": "Höhe des Anspruchs nicht bekannt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Anspruch  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM1Anspruch",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    112.7,
+    370.0,
+    211.9,
+    385.6
+   ],
+   "tooltip": "Anspruch in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anspruch  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM2Familienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    330.0,
+    297.6,
+    345.6
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM2Vorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    330.0,
+    515.9,
+    345.6
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinUnterhHHM2AnspruchNichtbekannt",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    355.6,
+    309.9,
+    367.0,
+    321.3
+   ],
+   "tooltip": "Höhe des Anspruchs nicht bekannt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Anspruch  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinUnterhHHM2Anspruch",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    302.0,
+    212.6,
+    317.6
+   ],
+   "tooltip": "Anspruch in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anspruch  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.18-RB_SonstEinEinm",
+   "type": "radio",
+   "page": 8,
+   "rect": [
+    192.0,
+    235.7,
+    203.4,
+    247.0
+   ],
+   "tooltip": "Hatten Sie und/oder ein anderes Haushaltsmitglied in den letzten 12 Monaten einmalige Einnahmen (z. B. einmalige Unterhaltszahlungen, Rentennachzahlungen, Versicherungsleistungen und Abfindungen) oder sind solche einmaligen Einnahmen in den nächsten 12 Monaten zu erwarten?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 8,
+     "rect": [
+      192.0,
+      235.7,
+      203.4,
+      247.0
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 8,
+     "rect": [
+      424.5,
+      236.2,
+      435.9,
+      247.5
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "und  Abfindungen) oder sind  solche  einmaligen  Einnahmen  in  den  nächsten  12  Monaten  zu  "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM1Familienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    182.3,
+    297.6,
+    197.9
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM1Vorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    332.2,
+    182.0,
+    516.5,
+    197.6
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM1Höhe",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    154.0,
+    212.6,
+    169.6
+   ],
+   "tooltip": "Art der einmahligen Einnahme(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Art der einmaligen  Einnahmen(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM1Art",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    154.0,
+    515.9,
+    169.6
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_SonstEinEinmHHM1DatumZahlung",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    127.0,
+    198.4,
+    142.5
+   ],
+   "tooltip": "Datum der Zahlung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Zahlung  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM2Familienname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    88.0,
+    297.6,
+    103.6
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM2Vorname",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    88.0,
+    515.9,
+    103.6
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM2Höhe",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    113.4,
+    60.0,
+    212.6,
+    75.6
+   ],
+   "tooltip": "Art der einmaligen Einnahme(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► | Art der einmaligen  Einnahme(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinEinmHHM2Art",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    331.7,
+    60.0,
+    515.9,
+    75.6
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.3-DA_SonstEinEinmHHM2DatumZahlung",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    748.5,
+    198.4,
+    764.1
+   ],
+   "tooltip": "Datum der Zahlung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum der Zahlung  | ► "
+  },
+  {
+   "name": "MZ1.19-RB_SonstEinErh",
+   "type": "radio",
+   "page": 9,
+   "rect": [
+    142.3,
+    658.3,
+    153.6,
+    669.6
+   ],
+   "tooltip": "Werden sich die Einnahmen bei Ihnen und/oder einem anderen Haushaltsmitglied in den nächsten 12 Monaten verringern oder erhöhen? Gründe für Veränderungen können zum Beispiel Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförderung oder Versicherungsleistung sein. ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja, verrigern",
+    "/Ja, erh鰄en"
+   ],
+   "widgets": [
+    {
+     "page": 9,
+     "rect": [
+      142.3,
+      658.3,
+      153.6,
+      669.6
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 9,
+     "rect": [
+      274.2,
+      658.8,
+      285.6,
+      670.1
+     ],
+     "export": "/Ja, verrigern"
+    },
+    {
+     "page": 9,
+     "rect": [
+      434.4,
+      658.8,
+      445.7,
+      670.1
+     ],
+     "export": "/Ja, erh鰄en"
+    }
+   ],
+   "near": "Ausbildungsförderung  oder Versicherungsleistung  sein.   | Gründe  für Veränderungen  können  zum  Beispiel  Arbeitsaufnahme,  Antrag auf  Rente,  Arbeitslosengeld,  Sozialhilfe,  "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1Familienname",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    605.6,
+    297.6,
+    621.2
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  1.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1Vorname",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    605.6,
+    515.9,
+    621.2
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1Einnahmeart",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    577.6,
+    419.7,
+    592.1
+   ],
+   "tooltip": "Zeitpunkt der Veränderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Zeitpunkt der Veränderung "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1ZeitpunktVeränderung",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    577.5,
+    307.2,
+    592.0
+   ],
+   "tooltip": "Einnahmeart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Einnahmeart "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1Grund",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    549.6,
+    515.9,
+    565.2
+   ],
+   "tooltip": "zukünftige Brutto-Einnahmen in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zukünftige  Brutto-Einnahmen  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM1Butto",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    549.6,
+    305.7,
+    564.2
+   ],
+   "tooltip": "Grund der Veränderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Grund  der Veränderung "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2Familienname",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    510.6,
+    297.6,
+    526.2
+   ],
+   "tooltip": "Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname  | ►  | Angaben  für eine  2.  Person "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2Vorname",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    510.6,
+    515.9,
+    526.2
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2ZeitpunktVeränderung",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    482.5,
+    303.4,
+    497.6
+   ],
+   "tooltip": "Einnahmeart",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Einnahmeart "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2Einnahmeart",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    482.6,
+    420.2,
+    495.6
+   ],
+   "tooltip": "Zeitpunkt der Veränderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Zeitpunkt der Veränderung "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2Grund",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    454.6,
+    515.9,
+    470.2
+   ],
+   "tooltip": "zukünftige Brutto-Einnahmen in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | zukünftige  Brutto-Einnahmen  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinErhHHM2Butto",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    113.4,
+    454.6,
+    306.9,
+    469.2
+   ],
+   "tooltip": "Grund der Veränderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Grund  der Veränderung "
+  },
+  {
+   "name": "MZ1.20-RB_SonstEinVermögen",
+   "type": "radio",
+   "page": 9,
+   "rect": [
+    191.6,
+    302.7,
+    202.9,
+    314.1
+   ],
+   "tooltip": "Haben Sie und/oder ein anderes Haushaltsmitglied insgesamt ein Vermögen, das 60.000 EUR für Sie plus 30.000 EUR pro weiterem Haushaltsmitglied übersteigt?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 9,
+     "rect": [
+      191.6,
+      302.7,
+      202.9,
+      314.1
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 9,
+     "rect": [
+      423.6,
+      302.2,
+      434.9,
+      313.5
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "für Sie  plus  30.000  EUR pro  weiterem Haushaltsmitglied  übersteigt?   | Haben  Sie  und/oder ein  anderes Haushaltsmitglied  insgesamt ein  Vermögen,  das  60.000 EUR"
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinVermögenImmobilie",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    104.3,
+    267.4,
+    115.7,
+    278.7
+   ],
+   "tooltip": "Immobilien, Grundbesitz (auch im Ausland)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "Wenn  ja,  welche  Art  von  Vermögen  und  in  welcher Höhe? "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinVermögenImmobilieWert",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    261.4,
+    430.9,
+    277.0
+   ],
+   "tooltip": "Wertangabe in EUR (circa)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Immobilien,  Grundbesitz  (auch  im  Ausland)  | Wertangabe  in  EUR (circa)  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinVermögenGeldvermögen",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    104.3,
+    239.4,
+    115.7,
+    250.7
+   ],
+   "tooltip": "Geldvermögen, Forderungen und sonstige Rechte ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Geldvermögen,  Forderungen  und  sonstige  |           "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinVermögenGeldvermögenWert",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    233.4,
+    430.9,
+    249.0
+   ],
+   "tooltip": "Wertangabe in EUR (circa)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wertangabe  in  EUR (circa)  |           Rechte  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinVermögenGegenstände",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    104.3,
+    211.4,
+    115.7,
+    222.7
+   ],
+   "tooltip": "Wertgegenstände, bewegliche Sachen (zum Beispiel Auto, Schmuck)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Wertgegenstände,  bewegliche  Sachen  |           Rechte "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinVermögenGegenständeWert",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    205.4,
+    430.9,
+    221.0
+   ],
+   "tooltip": "Wertangabe in EUR (circa)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wertangabe  in  EUR (circa)  |           (zum  Beispiel Auto,  Schmuck)  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_SonstEinVermögenSonstiges",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    104.3,
+    184.4,
+    115.7,
+    195.7
+   ],
+   "tooltip": "Sonstige Vermögenswerte (z.B. Bausparvertrag, Lebensversicherung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Sonstige  Vermögenswerte  |           (zum  Beispiel Auto,  Schmuck) "
+  },
+  {
+   "name": "MZ1.3-ET_SonstEinVermögenSonstigesWert",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    331.7,
+    177.4,
+    430.9,
+    193.0
+   ],
+   "tooltip": "Wertangabe in EUR (circa)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wertangabe  in  EUR (circa)  |           (z.B.  Bausparvertrag,  Lebensversicherung)  | ► "
+  },
+  {
+   "name": "MZ1.21-RB_IchBin",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    100.6,
+    748.7,
+    112.0,
+    760.1
+   ],
+   "tooltip": "21 Ich bin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Hauptmieter/Hauptmieterin",
+    "/Untermieter/Untermieterin",
+    "/Heimbewohner/Heimbewohnerin oder Bewohner/Bewohnerin in besonderer Wohnform",
+    "/Bewohner/Bewohnerin von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als 2 Wohnungen) ",
+    "/Sonstiges (zum Beispiel Inhaber/Inhaberin einer Genossenschaftswohnung oder eines miet鋒nlichen Dauerwohnrechts)"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      100.6,
+      748.7,
+      112.0,
+      760.1
+     ],
+     "export": "/Hauptmieter/Hauptmieterin"
+    },
+    {
+     "page": 10,
+     "rect": [
+      322.0,
+      749.3,
+      333.4,
+      760.7
+     ],
+     "export": "/Untermieter/Untermieterin"
+    },
+    {
+     "page": 10,
+     "rect": [
+      100.6,
+      735.2,
+      112.0,
+      746.6
+     ],
+     "export": "/Heimbewohner/Heimbewohnerin oder Bewohner/Bewohnerin in besonderer Wohnform"
+    },
+    {
+     "page": 10,
+     "rect": [
+      322.0,
+      736.3,
+      333.4,
+      747.7
+     ],
+     "export": "/Bewohner/Bewohnerin von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als 2 Wohnungen) "
+    },
+    {
+     "page": 10,
+     "rect": [
+      100.6,
+      714.5,
+      112.0,
+      725.9
+     ],
+     "export": "/Sonstiges (zum Beispiel Inhaber/Inhaberin einer Genossenschaftswohnung oder eines miet鋒nlichen Dauerwohnrechts)"
+    }
+   ],
+   "near": "Ich  bin: "
+  },
+  {
+   "name": "MZ1.3-ET_IchBinSonstiges",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    331.7,
+    695.4,
+    544.3,
+    708.1
+   ],
+   "tooltip": "Sonstiges",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "         Genossenschaftswohnung oder eines  mietähnlichen  |          Dauerwohnrechts)  | ► "
+  },
+  {
+   "name": "MZ1.21-RB_IchBinVerwandtVer",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    192.7,
+    653.8,
+    204.0,
+    665.2
+   ],
+   "tooltip": "Besteht zwischen Ihnen und Ihrem Vermieter / Ihrer Vermieterin ein Verwandtschaftsverhältnis?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      192.7,
+      653.8,
+      204.0,
+      665.2
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      425.1,
+      653.8,
+      436.4,
+      665.2
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Verwandtschaftsverhältnis?  | Besteht  zwischen  Ihnen  und  Ihrem Vermieter /  Ihrer Vermieterin  ein  "
+  },
+  {
+   "name": "MZ1.3-ET_MieteGrößeWohnung",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    113.4,
+    612.3,
+    212.6,
+    627.9
+   ],
+   "tooltip": "Fläche (in Quadratmeter)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Fläche  (in  Quadratmeter)  | ►  | Wie groß  ist  Ihre Wohnung? "
+  },
+  {
+   "name": "MZ1.3-ET_MieteGesamt",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    113.4,
+    558.6,
+    212.6,
+    574.1
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ►  | Nebenkosten)? "
+  },
+  {
+   "name": "MZ1.24-RB_MonatMieteHeizkostem",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    511.6,
+    114.2,
+    522.9
+   ],
+   "tooltip": "Heizkosten",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      511.6,
+      114.2,
+      522.9
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      511.6,
+      239.0,
+      522.9
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Heizkosten "
+  },
+  {
+   "name": "MZ1.3-CB_MonatMieteHeizkostemJaGesond",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    445.6,
+    511.1,
+    456.9,
+    522.4
+   ],
+   "tooltip": "Höhe nicht gesondert vereinbart",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Höhe  nicht  gesondert  | Ja  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_MonatMieteHeizkostemBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    334.2,
+    505.2,
+    433.4,
+    520.8
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.24-RB_MonatMieteWarmwasser",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    471.4,
+    114.2,
+    482.8
+   ],
+   "tooltip": "Warmwasserkosten",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      471.4,
+      114.2,
+      482.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      471.9,
+      239.0,
+      483.2
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Warmwasserkosten "
+  },
+  {
+   "name": "MZ1.3-CB_MonatMieteWarmwasserJaGesond",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    445.6,
+    471.2,
+    456.9,
+    482.5
+   ],
+   "tooltip": "Höhe nicht gesondert vereinbart",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Höhe  nicht  gesondert  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_MonatMieteWarmwasserBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    334.2,
+    464.4,
+    433.4,
+    480.0
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.24-RB_MonatMieteGarage",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    432.2,
+    114.2,
+    443.5
+   ],
+   "tooltip": "Miete für (Tief-)Garage/Stellplatz/Carport)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      432.2,
+      114.2,
+      443.5
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      431.7,
+      239.0,
+      443.1
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Miete  für (Tief-)Garage/Stellplatz/Carport "
+  },
+  {
+   "name": "MZ1.3-CB_MonatMieteGarageJaGesond",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    445.6,
+    432.2,
+    456.9,
+    443.5
+   ],
+   "tooltip": "Höhe nicht gesondert vereinbart",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Höhe  nicht  gesondert  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_MonatMieteGarageBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    334.2,
+    425.4,
+    433.4,
+    441.0
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.24-RB_MonatMieteService",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    375.4,
+    114.2,
+    386.8
+   ],
+   "tooltip": "Servicepauschale:: (zum Beispiel Vergütungen für allgemeine Unterstützungsleistungen wie die Vermittlung von Pflege- und Betreuungsleistungen, Leistungen der hauswirtschaftlichen Versorgung oder Notrufdienste)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      375.4,
+      114.2,
+      386.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      375.0,
+      239.0,
+      386.3
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Betreuungsleistungen,  Leistungen  der hauswirtschaftlichen  Versorgung  oder Notrufdienste)  | (zum  Beispiel Vergütungen  für allgemeine Unterstützungsleistungen  wie  die  Vermittlung von  Pflege- und  "
+  },
+  {
+   "name": "MZ1.3-CB_MonatMieteServiceJaGesond",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    445.6,
+    373.2,
+    456.9,
+    384.5
+   ],
+   "tooltip": "Höhe nicht gesondert vereinbart",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Höhe  nicht  gesondert  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-ET_MonatMieteServiceBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    334.2,
+    367.6,
+    433.4,
+    383.2
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.3-CB_MonatMieteHaushaltsenergieJaGesond",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    445.6,
+    320.2,
+    456.9,
+    331.5
+   ],
+   "tooltip": "Höhe nicht gesondert vereinbart",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          Höhe  nicht  gesondert  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.24-RB_MonatMieteHaushaltsenergie",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    320.0,
+    114.2,
+    331.3
+   ],
+   "tooltip": "Kosten für Haushaltsenergie, die Sie an den Vermieter / die Vermieterin und nicht an Dritte zahlen (zum Beispiel Strom, Gas)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      320.0,
+      114.2,
+      331.3
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      320.0,
+      239.8,
+      331.3
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "die  Sie  an  den  Vermieter /  die  Vermieterin  und  nicht  an  Dritte  zahlen  (zum  Beispiel  Strom,  Gas) "
+  },
+  {
+   "name": "MZ1.3-ET_MonatMieteHaushaltsenergieBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    334.2,
+    314.2,
+    433.4,
+    329.8
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein  | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.25-RB_MieteDritte",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    102.9,
+    265.5,
+    114.2,
+    276.8
+   ],
+   "tooltip": "Zahlen Sie sonstige Kosten an Dritte und nicht an den Vermieter / die Vermieterin? (zum Beispiel für Müllentsorgung, Kabelanschluss/Antenne, Wasser/Abwasser)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      102.9,
+      265.5,
+      114.2,
+      276.8
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      227.6,
+      266.3,
+      239.0,
+      277.7
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "(zum  Beispiel für Müllentsorgung,  Kabelanschluss/Antenne,  Wasser/Abwasser) "
+  },
+  {
+   "name": "MZ1.3-ET_MieteDritteBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    331.7,
+    259.3,
+    430.9,
+    274.9
+   ],
+   "tooltip": "Betrag im EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "          Nein                                      | Ja  | Betrag  in  EUR/Monat "
+  },
+  {
+   "name": "MZ1.26-RB_MieteAnderePers",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    192.7,
+    218.0,
+    204.1,
+    229.4
+   ],
+   "tooltip": "Erhalten Sie von einer anderen Person oder einer öffentlichen Einrichtung/Stelle einen Teil Ihrer Miete, die der Vermieter / die Vermieterin von Ihnen erhält? ",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      192.7,
+      218.0,
+      204.1,
+      229.4
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      425.3,
+      218.0,
+      436.6,
+      229.4
+     ],
+     "export": "/Ja"
+    }
+   ],
+   "near": "Ihrer Miete,  die der  Vermieter /  die  Vermieterin  von  Ihnen  erhält?  | Erhalten  Sie  von  einer anderen  Person  oder einer öffentlichen  Einrichtung/Stelle  einen  Teil  "
+  },
+  {
+   "name": "MZ1.3-ET_MieteDritteVonFamilienname",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    113.4,
+    176.2,
+    297.6,
+    191.8
+   ],
+   "tooltip": "Name/Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name/Familienname  | ►  | Wenn  ja,  von  wem? "
+  },
+  {
+   "name": "MZ1.3-ET_MieteDritteVonVornamename",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    331.7,
+    176.2,
+    515.9,
+    191.8
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_MieteDritteVonZeitraum",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    331.7,
+    148.8,
+    515.9,
+    164.4
+   ],
+   "tooltip": "Für welchen Zeitraum?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Für welchen  Zeitraum?  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_MieteDritteVonBetrag",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    113.4,
+    148.3,
+    212.6,
+    163.9
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.24-RB_MieteVerÄnd",
+   "type": "radio",
+   "page": 10,
+   "rect": [
+    144.0,
+    121.3,
+    155.9,
+    132.1
+   ],
+   "tooltip": "Wird sich die Miete für die Wohnung in den nächsten 12 Monaten verringern oder erhöhen? naten verringWird sich die Miete für die Wohnung in den nächsten 12 Monaten verringern oder erhöhen? ern oder erhöhen?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Nein",
+    "/Ja, verringern",
+    "/Ja, erh鰄en"
+   ],
+   "widgets": [
+    {
+     "page": 10,
+     "rect": [
+      144.0,
+      121.3,
+      155.9,
+      132.1
+     ],
+     "export": "/Nein"
+    },
+    {
+     "page": 10,
+     "rect": [
+      275.5,
+      120.7,
+      286.8,
+      132.1
+     ],
+     "export": "/Ja, verringern"
+    },
+    {
+     "page": 10,
+     "rect": [
+      434.3,
+      120.7,
+      445.7,
+      132.1
+     ],
+     "export": "/Ja, erh鰄en"
+    }
+   ],
+   "near": "27 Wird  sich  die Miete  für  die Wohnung  in  den  nächsten  12 Monaten  verringern  oder erhöhen? "
+  },
+  {
+   "name": "MZ1.3-ET_MieteVerÄndWann",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    112.3,
+    79.0,
+    197.4,
+    94.6
+   ],
+   "tooltip": "Zeitpunkt der Änderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zeitpunkt der Änderung  | ►  | Wenn  ja,  füllen  Sie  bitte  die folgenden  Felder aus. "
+  },
+  {
+   "name": "MZ1.3-ET_MieteVerÄndGrund",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    254.6,
+    79.0,
+    382.2,
+    94.6
+   ],
+   "tooltip": "Grund der Änderung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Grund  der Änderung  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_MieteVerÄndZukünftigeMiete",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    407.2,
+    79.0,
+    506.4,
+    94.6
+   ],
+   "tooltip": "Zukünftige Gesamtmiete in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zukünftige  Gesamtmiete  in  EUR/Monat  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_NutzWohnraumBeruflich",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    102.9,
+    28.2,
+    114.2,
+    39.6
+   ],
+   "tooltip": "ausschließlich beruflich oder gewerblich genutzt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "          ausschließlich  beruflich  oder gewerblich  | ► | Von  der gesamten  Wohnfläche  werden "
+  },
+  {
+   "name": "MZ1.3-ET_NutzWohnraumBeruflichFläche",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    331.7,
+    23.0,
+    430.9,
+    38.6
+   ],
+   "tooltip": "Fläche (in Quadratmeter)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Fläche  (in  Quadratmeter)  |           genutzt  |           ausschließlich  beruflich  oder gewerblich "
+  },
+  {
+   "name": "MZ1.3-CB_NutzWohnraumAndPersÜberlassen",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    757.5,
+    114.2,
+    768.8
+   ],
+   "tooltip": "anderen Personen entgeltlich oder unentgeltlich überlassen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "I  h   r  e    aFndreereibn  ePetrrsäongeen  /eAntbgezltluicgh  osdbere  | ►"
+  },
+  {
+   "name": "MZ1.3-ET_NutzWohnraumAndPersÜberlassenFläche",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    750.2,
+    430.9,
+    765.8
+   ],
+   "tooltip": "Fläche (in Quadratmeter)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "I  h   r  e    uFnernetgibeltelicthr   | äübgeerla/sAsebnz | träge - FortfüFhlräuchneg  (in  Quadratmeter) "
+  },
+  {
+   "name": "MZ1.3-CB_NutzWohnraumAndPersEntgeltlich",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    728.5,
+    114.2,
+    739.8
+   ],
+   "tooltip": "von anderen Personen entgeltlich oder unentgeltlich mitbewohnt",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "I  h   r  e    uFnernetgibeltelicthr  "
+  },
+  {
+   "name": "MZ1.3-ET_NutzWohnraumAndPersEntgeltlichFläche",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    722.2,
+    430.9,
+    737.8
+   ],
+   "tooltip": "Fläche (in Quadratmeter)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Fläche  (in  Quadratmeter)  |  unentgeltlich  mitbewohnt  | ► "
+  },
+  {
+   "name": "MZ1.3-ET_NutzUnterBetrag",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    114.0,
+    655.5,
+    213.3,
+    671.1
+   ],
+   "tooltip": "Betrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  | ►  | Wie hoch  ist  das Entgelt,  das Sie  für  die Untervermietung  oder das  Mitbewohnen  erhalten? "
+  },
+  {
+   "name": "MZ1.3-CB_NutzUnterHeizung",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    620.7,
+    114.2,
+    632.0
+   ],
+   "tooltip": "Kosten für Heizung und Warmwasser",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "In  dem Entgelt  sind  enthalten: "
+  },
+  {
+   "name": "MZ1.3-ET_NutzUnterHeizungBetrag",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    614.5,
+    430.9,
+    630.1
+   ],
+   "tooltip": "Beitrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " Kosten  für Heizung  und  Warmwasser  | Betrag  in  EUR/Monat  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_NutzUnterHausenergie",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    592.7,
+    114.2,
+    604.0
+   ],
+   "tooltip": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-ET_NutzUnterHausenergieBetrag",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    586.5,
+    430.9,
+    602.1
+   ],
+   "tooltip": "Beitrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag  in  EUR/Monat  |  Gasverbrauch  für Haushaltsgeräte/Beleuchtung)  | ► "
+  },
+  {
+   "name": "MZ1.3-CB_NutzUnterGarage",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    566.2,
+    114.2,
+    577.5
+   ],
+   "tooltip": "(Tief-)Garage/Stellplatz/Carport",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-ET_NutzUnterGarageBetrag",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    558.5,
+    430.9,
+    574.1
+   ],
+   "tooltip": "Beitrag in EUR/Monat",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": " (Tief-)Garage/Stellplatz/Carport  | Betrag  in  EUR/Monat  | ►"
+  },
+  {
+   "name": "MZ1.30-RB_Zahlung",
+   "type": "radio",
+   "page": 11,
+   "rect": [
+    102.9,
+    514.9,
+    114.2,
+    526.3
+   ],
+   "tooltip": "An wen soll das Wohngeld überwiesen werden?",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/An Mich",
+    "/An ein anderes Haushaltsmitglied, an meinen Vermieter/meine Vermieterin"
+   ],
+   "widgets": [
+    {
+     "page": 11,
+     "rect": [
+      102.9,
+      514.9,
+      114.2,
+      526.3
+     ],
+     "export": "/An Mich"
+    },
+    {
+     "page": 11,
+     "rect": [
+      102.9,
+      499.5,
+      114.2,
+      510.8
+     ],
+     "export": "/An ein anderes Haushaltsmitglied, an meinen Vermieter/meine Vermieterin"
+    }
+   ],
+   "near": "An  wen  soll  das Wohngeld  überwiesen  werden?  | Fragen  zur Zahlung  Ihres Wohngeldes "
+  },
+  {
+   "name": "MZ1.3-ET_AuszahlungFamilienname",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    113.4,
+    470.7,
+    297.6,
+    486.3
+   ],
+   "tooltip": "Name/Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name/Familienname  | ►  |  An  ein  anderes Haushaltsmitglied,  an  meinen Vermieter/meine Vermieterin "
+  },
+  {
+   "name": "MZ1.3-ET_AuszahlungVorname",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    331.7,
+    470.7,
+    515.9,
+    486.3
+   ],
+   "tooltip": "Vorname(n)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)  | ►  |  An  ein  anderes Haushaltsmitglied,  an  meinen Vermieter/meine Vermieterin "
+  },
+  {
+   "name": "MZ1.3-ET_AuszahlungAnschrift",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    113.4,
+    443.4,
+    515.9,
+    459.0
+   ],
+   "tooltip": "Anschrift (Straße, Hausnummer, ggf. weitere Zusätze, Postleitzahl, Ort)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift  (Straße,  Hausnummer,  ggf.  weitere  Zusätze,  Postleitzahl,  Ort)  | ►  | ► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN27",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    419.6,
+    392.8,
+    432.4,
+    409.8
+   ],
+   "tooltip": "IBAN Zusatzfeld 27",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN1",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    111.6,
+    392.7,
+    124.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | IBAN "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN2",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    122.6,
+    392.7,
+    135.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 2",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN3",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    133.6,
+    392.7,
+    146.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 3",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN4",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    144.6,
+    392.7,
+    157.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 4",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN5",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    160.6,
+    392.7,
+    173.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 5",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN6",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    171.6,
+    392.7,
+    184.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 6",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN7",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    182.6,
+    392.7,
+    195.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 7",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN8",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    193.6,
+    392.7,
+    206.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 8",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN9",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    204.6,
+    392.7,
+    217.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 9",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN10",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    215.6,
+    392.7,
+    228.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 10",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN11",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    226.6,
+    392.7,
+    239.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 11",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN12",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    237.6,
+    392.7,
+    250.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 12",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN13",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    253.6,
+    392.7,
+    266.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 13",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN14",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    264.6,
+    392.7,
+    277.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 14",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN15",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    275.6,
+    392.7,
+    288.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 15",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN16",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    286.6,
+    392.7,
+    299.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 16",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN17",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    297.6,
+    392.7,
+    310.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 17",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "► "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN18",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    308.6,
+    392.7,
+    321.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 18",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-AN_IBAN19",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    319.6,
+    392.7,
+    332.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 19",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-AN_IBAN20",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    330.6,
+    392.7,
+    343.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 20",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-AN_IBAN21",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    341.6,
+    392.7,
+    354.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 21",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-AN_IBAN22",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    352.6,
+    392.7,
+    365.4,
+    409.7
+   ],
+   "tooltip": "IBAN Ziffer 22",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "MZ1.3-AN_IBAN23",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    375.6,
+    392.7,
+    388.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 23",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN24",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    386.6,
+    392.7,
+    399.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 24",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN25",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    397.6,
+    392.7,
+    410.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 25",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN26",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    408.6,
+    392.7,
+    421.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 26",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN28",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    430.6,
+    392.7,
+    443.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 28",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN29",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    441.6,
+    392.7,
+    454.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 29",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN30",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    452.6,
+    392.7,
+    465.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 30",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN31",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    463.6,
+    392.7,
+    476.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 31",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN32",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    474.6,
+    392.7,
+    487.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 32",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-AN_IBAN33",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    485.6,
+    392.7,
+    498.4,
+    409.7
+   ],
+   "tooltip": "IBAN Zusatzfeld 33",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Zusatzfelder für ausländische IBAN) "
+  },
+  {
+   "name": "MZ1.3-ET_AuszahlungNameBank",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    113.4,
+    359.0,
+    515.9,
+    371.8
+   ],
+   "tooltip": "Name der Bank",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "►  | Name der Bank "
+  },
+  {
+   "name": "MZ1.3-CB_HinweisAbfrage",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    102.9,
+    175.1,
+    114.2,
+    186.5
+   ],
+   "tooltip": "Ich bin damit einverstanden, dass meine eingereichten Kontoauszüge zu den Akten genommen werden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Ja"
+   ],
+   "near": "31 "
+  },
+  {
+   "name": "MZ1.3-DA_HinweisDatumUnterschrift",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    113.4,
+    114.8,
+    198.4,
+    130.4
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum  | ►  | zum Datenschutz  zur Kenntnis genommen  habe. "
+  }
+ ]
+}

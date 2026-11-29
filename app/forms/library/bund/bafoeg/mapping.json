@@ -1,0 +1,121 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Ausbildungsstätte und Ausbildungsort",
+   "value": "{school_name}"
+  },
+  {
+   "pdf": "Klasse/Fachrichtung",
+   "value": "{course}"
+  },
+  {
+   "pdf": "Name",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Vorname",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Geburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Geburtsdatum",
+   "value": "{birth_date|dmy}"
+  },
+  {
+   "pdf": "Familienstand",
+   "value": "{marital_status|marital_num}"
+  },
+  {
+   "pdf": "Geburtsort",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Geschlecht",
+   "value": "{sex|sex_num}"
+  },
+  {
+   "pdf": "eigene Staatsangehörigkeit",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "Staatsangehörigkeit Ehegatte/eingetr. Lebenspartner/-in",
+   "value": "{p2_citizenship}"
+  },
+  {
+   "pdf": "Anschrift Straße",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "Anschrift Hausnummer",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "Anschrift Ort",
+   "value": "{city}"
+  },
+  {
+   "pdf": "Anschrift Postleitzahl",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "auszubildende Person",
+   "value": "{first_names} {family_name}"
+  },
+  {
+   "pdf": "Kontaktdaten Telefon",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "Kontaktdaten E-Mail",
+   "value": "{email}"
+  },
+  {
+   "pdf": "IBAN 1",
+   "value": "{iban|nospace|slice:0:4}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "IBAN 2",
+   "value": "{iban|nospace|slice:4:8}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "IBAN 3",
+   "value": "{iban|nospace|slice:8:12}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "IBAN 4",
+   "value": "{iban|nospace|slice:12:16}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "IBAN 5",
+   "value": "{iban|nospace|slice:16:20}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "IBAN 6",
+   "value": "{iban|nospace|slice:20:22}",
+   "secure": true,
+   "label": "BAföG Formblatt 1, Nr. 24 Bankverbindung: IBAN"
+  },
+  {
+   "pdf": "Name Geldistitut",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "Name, Vorname Kontoinhaber",
+   "value": "{account_holder_name}"
+  }
+ ]
+}

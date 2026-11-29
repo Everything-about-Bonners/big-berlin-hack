@@ -1,0 +1,19 @@
+{
+ "form_id": "elterngeld-bw",
+ "city": "Baden-Württemberg",
+ "city_key": "land-bw",
+ "scope": "land",
+ "land": "Baden-Württemberg",
+ "land_key": "bw",
+ "service": "elterngeld",
+ "title_de": "Elterngeld-Onlineantrag Baden-Württemberg (L-Bank, via Behörden-Serviceportal)",
+ "title_en": "",
+ "source_url": "https://www.behoerden-serviceportal.de/onlineantraege/onlineantrag?prozessKey=m6000081.elterngeldantrag3&oeId=L100022.OE.6015220&leistungId=99041006017000",
+ "source_page": "https://www.l-bank.de/download/version/b469c9f9-27c1-4f60-a819-677d2565b02f/20261119_elterngeld_papierantrag_09.2026_01-05-2025.pdf",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Antrag, geprüft am 29.11.2026",
+ "stand_note": "Formularkopf Formular 2/3 (S. 6, 10) und Datenschutzerklärung 9171-5D 09/26; L-Bank-Seite: 'Eingestellt am 19.11.2026, Gültig ab 01.05.2025'",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

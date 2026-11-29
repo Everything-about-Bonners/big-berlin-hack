@@ -1,0 +1,21 @@
+{
+ "form_id": "hamburg-gewerbe",
+ "city": "Hamburg",
+ "city_key": "hamburg",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "GewA 1 Gewerbe-Anmeldung nach § 14 oder § 55c der Gewerbeordnung",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://fhh1.hamburg.de/Dibis/vordr/7380-3-barrierefrei_09-23.pdf",
+ "source_page": "https://www.hamburg.de/service/info/11258072/n0",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "VS– 7380-3 – 09.2023",
+ "stand_note": "Footer of page 1.",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "064749d6cec3bddceed4da863abd227491b657a70053f8383ea8f2e26ab85aaa",
+ "pages": 2,
+ "encrypted": false,
+ "online_url": "https://serviceportal.hamburg.de/HamburgGateway/Service/Entry/GWR"
+}

@@ -1,0 +1,488 @@
+{
+ "file": "form.pdf",
+ "pages": 2,
+ "encrypted": false,
+ "fields": [
+  {
+   "name": "Anrede",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    659.3,
+    721.9,
+    672.6,
+    735.2
+   ],
+   "tooltip": "Frau oder Herr auswählen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Frau",
+    "/Herr"
+   ],
+   "widgets": [
+    {
+     "page": 0,
+     "rect": [
+      659.3,
+      721.9,
+      672.6,
+      735.2
+     ],
+     "export": "/Frau"
+    },
+    {
+     "page": 0,
+     "rect": [
+      716.0,
+      721.9,
+      729.3,
+      735.2
+     ],
+     "export": "/Herr"
+    }
+   ],
+   "near": "Alle Formulare finden Sie unter rundfunkbeitrag.de. Zusätzlich sind Anträge  | 1. | Allgemeine Angaben"
+  },
+  {
+   "name": "TitelNachname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    658.9,
+    682.9,
+    1056.3,
+    700.4
+   ],
+   "tooltip": "Nachname und gegebenenfalls Titel eintragen",
+   "max_len": 28,
+   "options": null,
+   "export_values": [],
+   "near": "Wie steht es um den Datenschutz bei der Erhebung des Rundfunkbeitrags?  | Titel/Nachname |  "
+  },
+  {
+   "name": "Vorname",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    658.9,
+    642.7,
+    928.7,
+    660.2
+   ],
+   "tooltip": "Vorname eintragen",
+   "max_len": 19,
+   "options": null,
+   "export_values": [],
+   "near": "bezogenen Daten werden auf der Grundlage der §§ 8 und 9 Rundfunkbei- | Vorname "
+  },
+  {
+   "name": "Geburtsdatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    942.4,
+    642.5,
+    1056.3,
+    657.2
+   ],
+   "tooltip": "Geburtsdatum eintragen",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Jahr | Monat  | Tag "
+  },
+  {
+   "name": "Anmeldedatum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    971.1,
+    589.0,
+    1056.3,
+    603.9
+   ],
+   "tooltip": "Anmeldemonat und Jahr eintragen",
+   "max_len": 6,
+   "options": null,
+   "export_values": [],
+   "near": "Jahr | Monat  | Anmeldung zum"
+  },
+  {
+   "name": "Adresszusatz",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    744.1,
+    538.1,
+    1056.5,
+    555.7
+   ],
+   "tooltip": "Gegebenenfalls Adresszusatz eintragen",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "Adresszusatz (z. B. WOHNUNGS-NR. …, HINTERHAUS RECHTS)"
+  },
+  {
+   "name": "Straße",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    658.9,
+    497.6,
+    971.3,
+    515.1
+   ],
+   "tooltip": "Straße eintragen",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "Straße"
+  },
+  {
+   "name": "Hausnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    984.9,
+    497.6,
+    1056.4,
+    515.1
+   ],
+   "tooltip": "Hausnummer eintragen",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer"
+  },
+  {
+   "name": "Ort",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    744.0,
+    457.1,
+    1056.4,
+    474.7
+   ],
+   "tooltip": "Ort eintragen",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "Ort"
+  },
+  {
+   "name": "PLZ",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    658.9,
+    457.2,
+    730.3,
+    474.6
+   ],
+   "tooltip": "Postleitzahl eintragen",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ"
+  },
+  {
+   "name": "Telefonnummer",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    659.0,
+    416.8,
+    900.5,
+    434.5
+   ],
+   "tooltip": "Telefonnummer eintragen (freiwillige Angabe)",
+   "max_len": 17,
+   "options": null,
+   "export_values": [],
+   "near": "Telefonnummer für Rückfragen (freiwillige Angabe)"
+  },
+  {
+   "name": "Datum",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    658.9,
+    307.5,
+    772.8,
+    322.0
+   ],
+   "tooltip": "Datum eintragen",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Jahr | Monat  | Tag "
+  },
+  {
+   "name": "Zahlungsrhythmus",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    64.1,
+    773.3,
+    77.4,
+    786.5
+   ],
+   "tooltip": "Zahlungszeitraum auswählen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/in der Mitte eines Dreimonatszeitraums",
+    "/viertelj鋒rlich im Voraus",
+    "/halbj鋒rlich im Voraus",
+    "/j鋒rlich im Voraus"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      64.1,
+      773.3,
+      77.4,
+      786.5
+     ],
+     "export": "/in der Mitte eines Dreimonatszeitraums"
+    },
+    {
+     "page": 1,
+     "rect": [
+      188.7,
+      773.2,
+      202.0,
+      786.5
+     ],
+     "export": "/viertelj鋒rlich im Voraus"
+    },
+    {
+     "page": 1,
+     "rect": [
+      293.6,
+      773.2,
+      306.9,
+      786.5
+     ],
+     "export": "/halbj鋒rlich im Voraus"
+    },
+    {
+     "page": 1,
+     "rect": [
+      388.6,
+      773.2,
+      401.8,
+      786.5
+     ],
+     "export": "/j鋒rlich im Voraus"
+    }
+   ],
+   "near": "Gesetzliche Zahlung "
+  },
+  {
+   "name": "Zahlungsweise",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    63.9,
+    736.3,
+    77.2,
+    749.6
+   ],
+   "tooltip": "Zahlungsart auswählen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Lastschrift",
+    "/躡erweisung"
+   ],
+   "widgets": [
+    {
+     "page": 1,
+     "rect": [
+      63.9,
+      736.3,
+      77.2,
+      749.6
+     ],
+     "export": "/Lastschrift"
+    },
+    {
+     "page": 1,
+     "rect": [
+      151.8,
+      736.2,
+      165.2,
+      749.5
+     ],
+     "export": "/躡erweisung"
+    }
+   ],
+   "near": " "
+  },
+  {
+   "name": "NameLastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.8,
+    529.0,
+    460.6,
+    545.5
+   ],
+   "tooltip": "Vollständigen Namen und gegebenenfalls Titel eintragen",
+   "max_len": 28,
+   "options": null,
+   "export_values": [],
+   "near": "Titel/Nachname/Vorname "
+  },
+  {
+   "name": "Straße_Lastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.8,
+    488.5,
+    375.5,
+    505.1
+   ],
+   "tooltip": "Straße eintragen",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "Straße "
+  },
+  {
+   "name": "HausnummerLastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    389.7,
+    488.5,
+    460.6,
+    505.1
+   ],
+   "tooltip": "Hausnummer eintragen",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "Hausnummer "
+  },
+  {
+   "name": "PLZLastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.6,
+    447.7,
+    135.0,
+    465.2
+   ],
+   "tooltip": "Postleitzahl eintragen",
+   "max_len": 5,
+   "options": null,
+   "export_values": [],
+   "near": "PLZ"
+  },
+  {
+   "name": "OrtLastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    148.7,
+    448.1,
+    460.6,
+    464.7
+   ],
+   "tooltip": "Ort eintragen",
+   "max_len": 22,
+   "options": null,
+   "export_values": [],
+   "near": "Ort"
+  },
+  {
+   "name": "IBAN",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.6,
+    407.5,
+    460.7,
+    424.1
+   ],
+   "tooltip": "IBAN eintragen",
+   "max_len": 28,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN"
+  },
+  {
+   "name": "BIC",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.8,
+    366.3,
+    219.7,
+    383.7
+   ],
+   "tooltip": "BIC eintragen",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "BIC"
+  },
+  {
+   "name": "Kreditinstitut",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    233.8,
+    366.3,
+    460.6,
+    383.7
+   ],
+   "tooltip": "Kreditinstitut eintragen",
+   "max_len": 16,
+   "options": null,
+   "export_values": [],
+   "near": "Kreditinstitut"
+  },
+  {
+   "name": "OrtUnterschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    64.6,
+    305.6,
+    218.8,
+    325.8
+   ],
+   "tooltip": "Ort eintragen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ort "
+  },
+  {
+   "name": "DatumLastschrift",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    63.6,
+    261.0,
+    177.5,
+    275.5
+   ],
+   "tooltip": "Datum eintragen",
+   "max_len": 8,
+   "options": null,
+   "export_values": [],
+   "near": "Jahr | Monat  | Tag "
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "form_id": "bafoeg-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "bafoeg",
+ "title_de": "01 – Antrag auf Ausbildungsförderung nach dem Bundesausbildungsförderungsgesetz (BAföG)",
+ "title_en": "Student finance application (BAföG Formblatt 1)",
+ "source_url": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_1.pdf?__blob=publicationFile&v=11",
+ "source_page": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare_node.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Stand 2025",
+ "stand_note": "Printed on page 1 (margin, near Geburtsdatum line); download path folder v2025, blob v=11.",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+ "pages": 8,
+ "encrypted": false,
+ "online_url": "https://www.bafoeg-digital.de/"
+}

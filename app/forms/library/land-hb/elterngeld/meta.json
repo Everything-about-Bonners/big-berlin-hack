@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-hb",
+ "city": "Bremen",
+ "city_key": "land-hb",
+ "scope": "land",
+ "land": "Bremen",
+ "land_key": "hb",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://www.bremerhaven.de/sixcms/media.php/250/Elterngeld+Antrag+BHV.pdf",
+ "source_page": "https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/dienstleistungen/elterngeld-beantragen.36406.html",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Antragsseite (S. 1-23)",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "953d9d813ea3011b7edbae8d79fb054d94245366a6c111e12fe2a5764bd9fd1a",
+ "pages": 38,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

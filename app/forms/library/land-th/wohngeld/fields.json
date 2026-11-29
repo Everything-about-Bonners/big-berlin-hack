@@ -1,0 +1,6751 @@
+{
+ "file": "form.pdf",
+ "pages": 12,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "CHECKBOX.p1.x22.y24",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    62.6,
+    759.4,
+    76.8,
+    773.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Bitte"
+  },
+  {
+   "name": "CHECKBOX.p1.x22.y30",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    62.6,
+    742.3,
+    76.8,
+    756.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Bitte"
+  },
+  {
+   "name": "TEXTFIELD.p1.x122.y31",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    347.1,
+    742.4,
+    563.3,
+    752.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Weiterleistungsantrag | / | Aktenzeichen"
+  },
+  {
+   "name": "SYSTEM_P1_DUMMY",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    11.2,
+    732.1,
+    66.7,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "CHECKBOX.p1.x22.y36",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    62.6,
+    725.2,
+    76.8,
+    739.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTAREA.p1.x24.y52",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    68.3,
+    637.0,
+    278.8,
+    694.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift | Wohngeldbehörde | der"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y87",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    582.5,
+    318.6,
+    592.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1 | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y87",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    582.5,
+    563.3,
+    592.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y95",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    559.7,
+    318.6,
+    569.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y95",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    559.7,
+    563.3,
+    569.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zusätzlich | Deutschland) | Geburtsort"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y103",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    537.0,
+    318.6,
+    547.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y103",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    537.0,
+    563.3,
+    547.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y112",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    509.0,
+    99.6,
+    523.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "CHECKBOX.p1.x60.y112",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    170.7,
+    509.0,
+    184.9,
+    523.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich"
+  },
+  {
+   "name": "CHECKBOX.p1.x90.y112",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    256.1,
+    509.0,
+    270.3,
+    523.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "CHECKBOX.p1.x118.y112",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    335.7,
+    509.0,
+    349.9,
+    523.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | weiblich"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y121",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    485.8,
+    318.6,
+    495.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(freiwillig) | Telefonnummer | divers"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y121",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    485.8,
+    563.3,
+    495.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(freiwillig) | E-Mail-Adresse | Angabe"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y142",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    423.7,
+    99.6,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Familienstand"
+  },
+  {
+   "name": "CHECKBOX.p1.x60.y142",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    170.7,
+    423.7,
+    184.9,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ledig"
+  },
+  {
+   "name": "CHECKBOX.p1.x90.y142",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    256.1,
+    423.7,
+    270.3,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "ledig | verheiratet"
+  },
+  {
+   "name": "CHECKBOX.p1.x128.y142",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    364.1,
+    423.7,
+    378.4,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "getrennt | lebend | verheiratet"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y148",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    406.6,
+    99.6,
+    420.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Familienstand"
+  },
+  {
+   "name": "CHECKBOX.p1.x60.y148",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    170.7,
+    406.6,
+    184.9,
+    420.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "geschieden"
+  },
+  {
+   "name": "CHECKBOX.p1.x128.y148",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    364.1,
+    406.6,
+    378.4,
+    420.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "verwitwet"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y160",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    372.5,
+    99.6,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Erwerbsstatus"
+  },
+  {
+   "name": "CHECKBOX.p1.x90.y160",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    256.1,
+    372.5,
+    270.3,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Arbeitnehmer/in"
+  },
+  {
+   "name": "CHECKBOX.p1.x128.y160",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    364.1,
+    372.5,
+    378.4,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Selbständige"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y166",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    355.4,
+    99.6,
+    369.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Erwerbsstatus"
+  },
+  {
+   "name": "CHECKBOX.p1.x90.y166",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    256.1,
+    355.4,
+    270.3,
+    369.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Pensionär/in | Rentner/in | oder"
+  },
+  {
+   "name": "CHECKBOX.p1.x128.y166",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    364.1,
+    355.4,
+    378.4,
+    369.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Pensionär/in | arbeitslos | zurzeit"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y209",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    235.4,
+    318.6,
+    245.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Straße | Anschrift | Sie"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y209",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    235.4,
+    563.3,
+    245.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(ggf. | Hausnummer | Zusätze)"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y217",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    212.6,
+    318.6,
+    222.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y217",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    212.6,
+    563.3,
+    222.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ort"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y235",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    161.4,
+    318.6,
+    171.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Straße | Einzugs | an."
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y235",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    161.4,
+    563.3,
+    171.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(ggf. | Hausnummer | Zusätze)"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y243",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    138.7,
+    318.6,
+    148.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Postleitzahl"
+  },
+  {
+   "name": "TEXTFIELD.p1.x116.y243",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    330.0,
+    138.7,
+    563.3,
+    148.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ort"
+  },
+  {
+   "name": "TEXTFIELD.p1.x30.y251",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    85.3,
+    115.9,
+    563.3,
+    126.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Einzugsdatum | Geplantes"
+  },
+  {
+   "name": "CHECKBOX.p1.x30.y268",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    85.3,
+    65.2,
+    99.6,
+    79.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "deshalb | Wurde"
+  },
+  {
+   "name": "CHECKBOX.p1.x60.y268",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    170.7,
+    65.2,
+    184.9,
+    79.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Mietpreisbindung? | Wohnung"
+  },
+  {
+   "name": "CHECKBOX.p2.x30.y22",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    85.3,
+    765.1,
+    99.6,
+    779.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Erhalten"
+  },
+  {
+   "name": "CHECKBOX.p2.x60.y22",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    170.7,
+    765.1,
+    184.9,
+    779.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | eine"
+  },
+  {
+   "name": "CHECKBOX.p2.x30.y38",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    85.3,
+    719.6,
+    99.6,
+    733.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Haben"
+  },
+  {
+   "name": "CHECKBOX.p2.x60.y38",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    170.7,
+    719.6,
+    184.9,
+    733.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Zweitwohnsitz?"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y97",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    554.0,
+    318.6,
+    564.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y97",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    554.0,
+    563.3,
+    564.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y105",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    531.3,
+    318.6,
+    541.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y105",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    531.3,
+    563.3,
+    541.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zusätzlich | Deutschland) | Geburtsort"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y113",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    508.5,
+    318.6,
+    518.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y113",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    508.5,
+    563.3,
+    518.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)"
+  },
+  {
+   "name": "CHECKBOX.p2.x30.y122",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    85.3,
+    480.0,
+    99.6,
+    494.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "CHECKBOX.p2.x60.y122",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    170.7,
+    480.0,
+    184.9,
+    494.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich"
+  },
+  {
+   "name": "CHECKBOX.p2.x90.y122",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    256.1,
+    480.0,
+    270.3,
+    494.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "CHECKBOX.p2.x118.y122",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    335.7,
+    480.0,
+    349.9,
+    494.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | weiblich"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y131",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    457.3,
+    563.3,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Familienstand"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y139",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    434.6,
+    318.6,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Ehe-)Partner/in, | (Pflege-)Kind) | (z."
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y139",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    434.6,
+    563.3,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Erwerbsstatus"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y155",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    389.0,
+    318.6,
+    399.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y155",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    389.0,
+    563.3,
+    399.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y163",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    366.3,
+    318.6,
+    376.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y163",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    366.3,
+    563.3,
+    376.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zusätzlich | Deutschland) | Geburtsort"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y171",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    343.5,
+    318.6,
+    353.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y171",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    343.5,
+    563.3,
+    353.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)"
+  },
+  {
+   "name": "CHECKBOX.p2.x30.y180",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    85.3,
+    315.0,
+    99.6,
+    329.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "CHECKBOX.p2.x60.y180",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    170.7,
+    315.0,
+    184.9,
+    329.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich"
+  },
+  {
+   "name": "CHECKBOX.p2.x90.y180",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    256.1,
+    315.0,
+    270.3,
+    329.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "CHECKBOX.p2.x118.y180",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    335.7,
+    315.0,
+    349.9,
+    329.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | weiblich"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y189",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    292.3,
+    563.3,
+    302.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Familienstand"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y197",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    269.5,
+    318.6,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Ehe-)Partner/in, | (Pflege-)Kind) | (z."
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y197",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    269.5,
+    563.3,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Erwerbsstatus"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y213",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    224.0,
+    318.6,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 3. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y213",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    224.0,
+    563.3,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y221",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    201.3,
+    318.6,
+    211.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y221",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    201.3,
+    563.3,
+    211.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zusätzlich | Deutschland) | Geburtsort"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y229",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    178.5,
+    318.6,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y229",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    178.5,
+    563.3,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)"
+  },
+  {
+   "name": "CHECKBOX.p2.x30.y238",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    85.3,
+    150.0,
+    99.6,
+    164.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "CHECKBOX.p2.x60.y238",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    170.7,
+    150.0,
+    184.9,
+    164.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich"
+  },
+  {
+   "name": "CHECKBOX.p2.x90.y238",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    256.1,
+    150.0,
+    270.3,
+    164.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "CHECKBOX.p2.x118.y238",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    335.7,
+    150.0,
+    349.9,
+    164.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | weiblich"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y247",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    127.3,
+    563.3,
+    137.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Familienstand"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y255",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    104.5,
+    318.6,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Ehe-)Partner/in, | (Pflege-)Kind) | (z."
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y255",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    104.5,
+    563.3,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Erwerbsstatus"
+  },
+  {
+   "name": "TEXTFIELD.p2.x30.y271",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    85.3,
+    59.0,
+    318.6,
+    69.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 4. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p2.x116.y271",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    330.0,
+    59.0,
+    563.3,
+    69.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    787.3,
+    318.6,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y15",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    787.3,
+    563.3,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zusätzlich | Deutschland) | Geburtsort"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y23",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    764.6,
+    318.6,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y23",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    764.6,
+    563.3,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit(en)"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y31",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    737.8,
+    99.6,
+    752.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y31",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    737.8,
+    184.9,
+    752.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich"
+  },
+  {
+   "name": "CHECKBOX.p3.x90.y31",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    256.1,
+    737.8,
+    270.3,
+    752.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "männlich | weiblich"
+  },
+  {
+   "name": "CHECKBOX.p3.x118.y31",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    335.7,
+    737.8,
+    349.9,
+    752.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "divers | weiblich"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y40",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    715.6,
+    563.3,
+    725.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Familienstand"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y48",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    692.9,
+    318.6,
+    703.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Ehe-)Partner/in, | (Pflege-)Kind) | (z."
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y48",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    692.9,
+    563.3,
+    703.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Beispiele | 1) | Erwerbsstatus"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y89",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    573.9,
+    99.6,
+    588.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "mitglied | verpflichtet,"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y89",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    573.9,
+    184.9,
+    588.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Kosten | für"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y105",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    531.3,
+    318.6,
+    541.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Wenn | hat"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y105",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    531.3,
+    563.3,
+    541.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y113",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    508.5,
+    563.3,
+    518.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Straße, | Anschrift | Hausnummer,"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y127",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    468.7,
+    318.6,
+    478.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Für | Verpflichtung"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y127",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    468.7,
+    563.3,
+    478.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y141",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    429.4,
+    563.3,
+    439.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y155",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    386.7,
+    99.6,
+    400.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "(zum | Wohnen"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y155",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    386.7,
+    184.9,
+    400.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | WG-Mitglieder)? | Wohnung"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y170",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    346.4,
+    318.6,
+    356.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(1. | / | Familienname"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y170",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    346.4,
+    563.3,
+    356.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y178",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    323.6,
+    318.6,
+    333.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(2. | / | Familienname"
+  },
+  {
+   "name": "TEXTFIELD.p3.x116.y178",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    330.0,
+    323.6,
+    563.3,
+    333.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y215",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    216.0,
+    99.6,
+    230.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ist"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y215",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    216.0,
+    184.9,
+    230.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Haushaltsmitglied"
+  },
+  {
+   "name": "TEXTFIELD.p3.x30.y230",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    85.3,
+    175.7,
+    267.4,
+    185.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Wenn | ist"
+  },
+  {
+   "name": "TEXTFIELD.p3.x98.y230",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    278.8,
+    175.7,
+    460.9,
+    185.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p3.x166.y230",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    472.3,
+    175.7,
+    563.3,
+    185.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y242",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    139.2,
+    99.6,
+    153.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Hat"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y242",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    139.2,
+    184.9,
+    153.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Haushaltsmitglied | verstorbene"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y255",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    102.2,
+    99.6,
+    116.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Sind"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y255",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    102.2,
+    184.9,
+    116.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Tod | dem"
+  },
+  {
+   "name": "CHECKBOX.p3.x30.y270",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    85.3,
+    59.5,
+    99.6,
+    73.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "den | in | Haben"
+  },
+  {
+   "name": "CHECKBOX.p3.x60.y270",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    170.7,
+    59.5,
+    184.9,
+    73.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | aufgenommen? | dem"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y21",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    770.2,
+    267.4,
+    780.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Wenn | ja,"
+  },
+  {
+   "name": "TEXTFIELD.p4.x98.y21",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    278.8,
+    770.2,
+    460.9,
+    780.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p4.x166.y21",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    472.3,
+    770.2,
+    563.3,
+    780.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum"
+  },
+  {
+   "name": "CHECKBOX.p4.x30.y34",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    85.3,
+    730.9,
+    99.6,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Wird"
+  },
+  {
+   "name": "CHECKBOX.p4.x60.y34",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    170.7,
+    730.9,
+    184.9,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | kommenden"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y49",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    690.6,
+    176.4,
+    700.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Wenn | ja,"
+  },
+  {
+   "name": "TEXTFIELD.p4.x66.y49",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    187.8,
+    690.6,
+    563.3,
+    700.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zum | Beispiel | Einzug,"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y63",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    650.8,
+    563.3,
+    661.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | 12 | Innerhalb"
+  },
+  {
+   "name": "CHECKBOX.p4.x30.y156",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    85.3,
+    383.9,
+    99.6,
+    398.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "abgelehnt"
+  },
+  {
+   "name": "CHECKBOX.p4.x60.y156",
+   "type": "checkbox",
+   "page": 4,
+   "rect": [
+    170.7,
+    383.9,
+    184.9,
+    398.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | worden?"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y177",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    326.4,
+    318.6,
+    336.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y177",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    326.4,
+    563.3,
+    336.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y185",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    303.7,
+    563.3,
+    313.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(siehe | Leistung? | Welche"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y199",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    263.9,
+    318.6,
+    274.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Beantragung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y199",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    263.9,
+    563.3,
+    274.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Bewilligung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y213",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    224.0,
+    318.6,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Wegfalls | des"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y213",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    224.0,
+    563.3,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ablehnung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y227",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    184.2,
+    318.6,
+    194.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y227",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    184.2,
+    563.3,
+    194.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y235",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    161.4,
+    563.3,
+    171.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(siehe | Leistung? | Welche"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y249",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    121.6,
+    318.6,
+    131.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Beantragung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y249",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    121.6,
+    563.3,
+    131.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Bewilligung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p4.x30.y263",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    85.3,
+    81.8,
+    318.6,
+    92.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Wegfalls | des"
+  },
+  {
+   "name": "TEXTFIELD.p4.x116.y263",
+   "type": "text",
+   "page": 4,
+   "rect": [
+    330.0,
+    81.8,
+    563.3,
+    92.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ablehnung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y21",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    770.2,
+    318.6,
+    780.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 3. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y21",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    770.2,
+    563.3,
+    780.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y29",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    747.5,
+    563.3,
+    757.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(siehe | Leistung? | Welche"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y43",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    707.7,
+    318.6,
+    717.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Beantragung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y43",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    707.7,
+    563.3,
+    717.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Bewilligung | Datum | der"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y57",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    667.8,
+    318.6,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Wegfalls | des"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y57",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    667.8,
+    563.3,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ablehnung | Datum | der"
+  },
+  {
+   "name": "CHECKBOX.p5.x30.y82",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    85.3,
+    594.4,
+    99.6,
+    608.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "(zum | Wurden"
+  },
+  {
+   "name": "CHECKBOX.p5.x60.y82",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    170.7,
+    594.4,
+    184.9,
+    608.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Jobcenter, | und/oder"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y197",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    269.5,
+    318.6,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Einnahmen | Person"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y197",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    269.5,
+    563.3,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y205",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    246.8,
+    318.6,
+    257.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "1. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y205",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    246.8,
+    443.8,
+    257.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y205",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    246.8,
+    563.3,
+    257.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y213",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    224.0,
+    318.6,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "2. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y213",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    224.0,
+    443.8,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y213",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    224.0,
+    563.3,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y221",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    201.3,
+    318.6,
+    211.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "3. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y221",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    201.3,
+    443.8,
+    211.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y221",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    201.3,
+    563.3,
+    211.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y229",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    178.5,
+    318.6,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "4. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y229",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    178.5,
+    443.8,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y229",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    178.5,
+    563.3,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "CHECKBOX.p5.x30.y240",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    85.3,
+    144.9,
+    99.6,
+    159.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werden"
+  },
+  {
+   "name": "CHECKBOX.p5.x60.y240",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    170.7,
+    144.9,
+    184.9,
+    159.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Steuern | folgende"
+  },
+  {
+   "name": "CHECKBOX.p5.x128.y240",
+   "type": "checkbox",
+   "page": 5,
+   "rect": [
+    364.1,
+    144.9,
+    378.4,
+    159.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Beiträge | Renten-/Lebensversicherung | zur"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y255",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    104.5,
+    318.6,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Einnahmen"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y255",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    104.5,
+    563.3,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y263",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    81.8,
+    318.6,
+    92.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "1. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y263",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    81.8,
+    443.8,
+    92.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y263",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    81.8,
+    563.3,
+    92.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p5.x30.y271",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    85.3,
+    59.0,
+    318.6,
+    69.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "2. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p5.x116.y271",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    330.0,
+    59.0,
+    443.8,
+    69.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p5.x160.y271",
+   "type": "text",
+   "page": 5,
+   "rect": [
+    455.2,
+    59.0,
+    563.3,
+    69.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y15",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    787.3,
+    318.6,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "3. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y15",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    787.3,
+    443.8,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y15",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    787.3,
+    563.3,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y23",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    764.6,
+    318.6,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "4. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y23",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    764.6,
+    443.8,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y23",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    764.6,
+    563.3,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "CHECKBOX.p6.x30.y34",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    85.3,
+    730.9,
+    99.6,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werden"
+  },
+  {
+   "name": "CHECKBOX.p6.x58.y34",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    165.0,
+    730.9,
+    179.2,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Steuern | folgende"
+  },
+  {
+   "name": "CHECKBOX.p6.x128.y34",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    364.1,
+    730.9,
+    378.4,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Beiträge | Renten-/Lebensversicherung | zur"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y49",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    690.6,
+    318.6,
+    700.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Einnahmen"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y49",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    690.6,
+    563.3,
+    700.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y57",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    667.8,
+    318.6,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "1. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y57",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    667.8,
+    443.8,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y57",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    667.8,
+    563.3,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y65",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    645.1,
+    318.6,
+    655.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "2. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y65",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    645.1,
+    443.8,
+    655.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y65",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    645.1,
+    563.3,
+    655.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y73",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    622.3,
+    318.6,
+    632.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "3. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y73",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    622.3,
+    443.8,
+    632.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y73",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    622.3,
+    563.3,
+    632.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y81",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    599.6,
+    318.6,
+    609.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "4. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y81",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    599.6,
+    443.8,
+    609.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y81",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    599.6,
+    563.3,
+    609.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "CHECKBOX.p6.x30.y92",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    85.3,
+    565.9,
+    99.6,
+    580.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werden"
+  },
+  {
+   "name": "CHECKBOX.p6.x58.y92",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    165.0,
+    565.9,
+    179.2,
+    580.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Steuern | folgende"
+  },
+  {
+   "name": "CHECKBOX.p6.x128.y92",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    364.1,
+    565.9,
+    378.4,
+    580.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Beiträge | Renten-/Lebensversicherung | zur"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y107",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    525.6,
+    318.6,
+    535.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 3. | Einnahmen"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y107",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    525.6,
+    563.3,
+    535.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y115",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    502.8,
+    318.6,
+    513.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "1. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y115",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    502.8,
+    443.8,
+    513.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y115",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    502.8,
+    563.3,
+    513.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y123",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    480.1,
+    318.6,
+    490.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "2. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y123",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    480.1,
+    443.8,
+    490.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y123",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    480.1,
+    563.3,
+    490.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y131",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    457.3,
+    318.6,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "3. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y131",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    457.3,
+    443.8,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y131",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    457.3,
+    563.3,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y139",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    434.6,
+    318.6,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "4. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y139",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    434.6,
+    443.8,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y139",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    434.6,
+    563.3,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "CHECKBOX.p6.x30.y150",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    85.3,
+    400.9,
+    99.6,
+    415.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werden"
+  },
+  {
+   "name": "CHECKBOX.p6.x58.y150",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    165.0,
+    400.9,
+    179.2,
+    415.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Steuern | folgende"
+  },
+  {
+   "name": "CHECKBOX.p6.x128.y150",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    364.1,
+    400.9,
+    378.4,
+    415.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Beiträge | Renten-/Lebensversicherung | zur"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y165",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    360.6,
+    318.6,
+    370.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 4. | Einnahmen"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y165",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    360.6,
+    563.3,
+    370.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y173",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    337.8,
+    318.6,
+    348.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "1. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y173",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    337.8,
+    443.8,
+    348.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y173",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    337.8,
+    563.3,
+    348.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y181",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    315.1,
+    318.6,
+    325.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "2. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y181",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    315.1,
+    443.8,
+    325.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y181",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    315.1,
+    563.3,
+    325.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y189",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    292.3,
+    318.6,
+    302.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "3. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y189",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    292.3,
+    443.8,
+    302.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y189",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    292.3,
+    563.3,
+    302.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "TEXTFIELD.p6.x30.y197",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    85.3,
+    269.5,
+    318.6,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "4. | Art | Einnahme"
+  },
+  {
+   "name": "TEXTFIELD.p6.x116.y197",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    330.0,
+    269.5,
+    443.8,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto | EUR | in"
+  },
+  {
+   "name": "TEXTFIELD.p6.x160.y197",
+   "type": "text",
+   "page": 6,
+   "rect": [
+    455.2,
+    269.5,
+    563.3,
+    279.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Turnus"
+  },
+  {
+   "name": "CHECKBOX.p6.x30.y208",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    85.3,
+    235.9,
+    99.6,
+    250.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werden"
+  },
+  {
+   "name": "CHECKBOX.p6.x58.y208",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    165.0,
+    235.9,
+    179.2,
+    250.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Steuern | folgende"
+  },
+  {
+   "name": "CHECKBOX.p6.x128.y208",
+   "type": "checkbox",
+   "page": 6,
+   "rect": [
+    364.1,
+    235.9,
+    378.4,
+    250.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Beiträge | Renten-/Lebensversicherung | zur"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y34",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    730.9,
+    99.6,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Werbungskosten"
+  },
+  {
+   "name": "CHECKBOX.p7.x60.y34",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    170.7,
+    730.9,
+    184.9,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Beispiel | zum"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y57",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    667.8,
+    267.4,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x98.y57",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    278.8,
+    667.8,
+    460.9,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x166.y57",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    472.3,
+    667.8,
+    563.3,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y71",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    628.0,
+    267.4,
+    638.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x98.y71",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    278.8,
+    628.0,
+    460.9,
+    638.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x166.y71",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    472.3,
+    628.0,
+    563.3,
+    638.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y88",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    577.3,
+    99.6,
+    591.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "(z. | B. | Zahlen"
+  },
+  {
+   "name": "CHECKBOX.p7.x60.y88",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    170.7,
+    577.3,
+    184.9,
+    591.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Kindergarten)? | ein"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y119",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    491.4,
+    267.4,
+    501.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x98.y119",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    278.8,
+    491.4,
+    460.9,
+    501.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x166.y119",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    472.3,
+    491.4,
+    563.3,
+    501.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y133",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    451.6,
+    267.4,
+    461.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x98.y133",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    278.8,
+    451.6,
+    460.9,
+    461.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x166.y133",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    472.3,
+    451.6,
+    563.3,
+    461.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ausgaben | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y154",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    389.5,
+    99.6,
+    403.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Verfolgung | Pflegegrad"
+  },
+  {
+   "name": "CHECKBOX.p7.x60.y154",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    170.7,
+    389.5,
+    184.9,
+    403.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | ihnen | sind"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y175",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    332.1,
+    318.6,
+    342.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y175",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    332.1,
+    563.3,
+    342.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y183",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    309.4,
+    318.6,
+    319.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Grad | Behinderung) | Schwerbehinderung"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y183",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    309.4,
+    563.3,
+    319.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Pflegegrad"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y190",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    287.1,
+    99.6,
+    301.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Schwerbehinderung"
+  },
+  {
+   "name": "CHECKBOX.p7.x116.y190",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    330.0,
+    287.1,
+    344.2,
+    301.4
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "häuslich | in | pflegebedürftig,"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y205",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    246.8,
+    318.6,
+    257.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y205",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    246.8,
+    563.3,
+    257.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y213",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    224.0,
+    318.6,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Grad | Behinderung) | Schwerbehinderung"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y213",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    224.0,
+    563.3,
+    234.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Pflegegrad"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y220",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    201.8,
+    99.6,
+    216.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Schwerbehinderung"
+  },
+  {
+   "name": "CHECKBOX.p7.x116.y220",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    330.0,
+    201.8,
+    344.2,
+    216.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "häuslich | in | pflegebedürftig,"
+  },
+  {
+   "name": "CHECKBOX.p7.x30.y234",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    85.3,
+    161.9,
+    99.6,
+    176.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Zahlen"
+  },
+  {
+   "name": "CHECKBOX.p7.x60.y234",
+   "type": "checkbox",
+   "page": 7,
+   "rect": [
+    170.7,
+    161.9,
+    184.9,
+    176.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | ein | und/oder"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y255",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    104.5,
+    318.6,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y255",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    104.5,
+    563.3,
+    114.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p7.x30.y269",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    85.3,
+    64.7,
+    318.6,
+    74.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | (zum | Beispiel"
+  },
+  {
+   "name": "TEXTFIELD.p7.x116.y269",
+   "type": "text",
+   "page": 7,
+   "rect": [
+    330.0,
+    64.7,
+    563.3,
+    74.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y15",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    787.3,
+    563.3,
+    797.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y23",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    764.6,
+    563.3,
+    774.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Straße, | Anschrift | Hausnummer,"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y31",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    741.8,
+    404.0,
+    752.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Person | Person, | Unterhalt"
+  },
+  {
+   "name": "TEXTFIELD.p8.x146.y31",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    415.4,
+    741.8,
+    563.3,
+    752.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "EUR/Monat | Höhe | Unterhalts"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y45",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    702.0,
+    318.6,
+    712.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y45",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    702.0,
+    563.3,
+    712.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y59",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    662.1,
+    318.6,
+    672.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | (zum | Beispiel"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y59",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    662.1,
+    563.3,
+    672.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y67",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    639.4,
+    563.3,
+    649.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y75",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    616.6,
+    563.3,
+    626.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Straße, | Anschrift | Hausnummer,"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y83",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    593.9,
+    404.0,
+    604.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Person | Person, | Unterhalt"
+  },
+  {
+   "name": "TEXTFIELD.p8.x146.y83",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    415.4,
+    593.9,
+    563.3,
+    604.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "EUR/Monat | Höhe | Unterhalts"
+  },
+  {
+   "name": "CHECKBOX.p8.x30.y110",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    85.3,
+    514.7,
+    99.6,
+    529.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "durchgesetzt | Haben"
+  },
+  {
+   "name": "CHECKBOX.p8.x60.y110",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    170.7,
+    514.7,
+    184.9,
+    529.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | werden | ein"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y131",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    457.3,
+    318.6,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y131",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    457.3,
+    563.3,
+    467.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "CHECKBOX.p8.x116.y138",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    330.0,
+    435.1,
+    344.2,
+    449.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "EUR/Monat | Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y139",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    434.6,
+    318.6,
+    444.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Anspruch | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y153",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    394.7,
+    318.6,
+    404.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y153",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    394.7,
+    563.3,
+    404.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "CHECKBOX.p8.x116.y160",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    330.0,
+    372.5,
+    344.2,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "EUR/Monat | Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y161",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    372.0,
+    318.6,
+    382.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Anspruch | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p8.x30.y182",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    85.3,
+    309.9,
+    99.6,
+    324.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "dungen) | (z."
+  },
+  {
+   "name": "CHECKBOX.p8.x60.y182",
+   "type": "checkbox",
+   "page": 8,
+   "rect": [
+    170.7,
+    309.9,
+    184.9,
+    324.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | sind | solche"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y203",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    252.5,
+    318.6,
+    262.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y203",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    252.5,
+    563.3,
+    262.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y211",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    229.7,
+    318.6,
+    239.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Art | Einnahmen(n) | der"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y211",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    229.7,
+    563.3,
+    239.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y219",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    206.9,
+    563.3,
+    217.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Zahlung | der"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y233",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    167.1,
+    318.6,
+    177.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y233",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    167.1,
+    563.3,
+    177.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y241",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    144.4,
+    318.6,
+    154.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Art | Einnahmen(n) | der"
+  },
+  {
+   "name": "TEXTFIELD.p8.x116.y241",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    330.0,
+    144.4,
+    563.3,
+    154.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p8.x30.y249",
+   "type": "text",
+   "page": 8,
+   "rect": [
+    85.3,
+    121.6,
+    563.3,
+    131.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Zahlung | der"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y34",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    730.9,
+    99.6,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "förderung | Gründe"
+  },
+  {
+   "name": "CHECKBOX.p9.x60.y34",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    170.7,
+    730.9,
+    184.9,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Versicherungsleistung | Veränderungen"
+  },
+  {
+   "name": "CHECKBOX.p9.x96.y34",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    273.1,
+    730.9,
+    287.3,
+    745.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ja, | Nein | verringern"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y57",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    667.8,
+    318.6,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 1. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p9.x116.y57",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    330.0,
+    667.8,
+    563.3,
+    678.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y65",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    645.1,
+    318.6,
+    655.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Einnahmeart"
+  },
+  {
+   "name": "TEXTFIELD.p9.x116.y65",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    330.0,
+    645.1,
+    563.3,
+    655.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Veränderung | Zeitpunkt | der"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y73",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    622.3,
+    404.0,
+    632.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Grund | Veränderung | der"
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y73",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    622.3,
+    563.3,
+    632.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto-Einnahmen | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y87",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    582.5,
+    318.6,
+    592.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | 2. | Angaben"
+  },
+  {
+   "name": "TEXTFIELD.p9.x116.y87",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    330.0,
+    582.5,
+    563.3,
+    592.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y95",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    559.7,
+    318.6,
+    569.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Einnahmeart"
+  },
+  {
+   "name": "TEXTFIELD.p9.x116.y95",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    330.0,
+    559.7,
+    563.3,
+    569.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Veränderung | Zeitpunkt | der"
+  },
+  {
+   "name": "TEXTFIELD.p9.x30.y103",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    85.3,
+    537.0,
+    404.0,
+    547.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Grund | Veränderung | der"
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y103",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    537.0,
+    563.3,
+    547.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Brutto-Einnahmen | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y164",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    361.1,
+    99.6,
+    375.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "plus | Haben"
+  },
+  {
+   "name": "CHECKBOX.p9.x60.y164",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    170.7,
+    361.1,
+    184.9,
+    375.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | pro | ein"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y178",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    321.3,
+    99.6,
+    335.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Wenn"
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y179",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    320.8,
+    563.3,
+    330.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(auch | Ausland) | im"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y186",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    298.5,
+    99.6,
+    312.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y187",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    298.0,
+    563.3,
+    308.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Rechte | sonstige | und"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y194",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    275.7,
+    99.6,
+    290.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y195",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    275.2,
+    563.3,
+    285.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(zum | Auto, | Beispiel"
+  },
+  {
+   "name": "CHECKBOX.p9.x30.y202",
+   "type": "checkbox",
+   "page": 9,
+   "rect": [
+    85.3,
+    253.0,
+    99.6,
+    267.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p9.x146.y203",
+   "type": "text",
+   "page": 9,
+   "rect": [
+    415.4,
+    252.5,
+    563.3,
+    262.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "B. | Bausparvertrag, | Lebensversicherung)"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y22",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    765.1,
+    99.6,
+    779.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ich"
+  },
+  {
+   "name": "CHECKBOX.p10.x116.y22",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    330.0,
+    765.1,
+    344.2,
+    779.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "/ | Hauptmieter | Hauptmieterin"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y30",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    742.3,
+    99.6,
+    756.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "CHECKBOX.p10.x116.y30",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    330.0,
+    742.3,
+    344.2,
+    756.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Heimbewohner/Heimbewohnerin | oder"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y38",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    719.6,
+    99.6,
+    733.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTAREA.p10.x116.y40",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    330.0,
+    707.6,
+    557.6,
+    728.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Genossenschaftswohnung | eines | mietähnlichen"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y58",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    662.7,
+    99.6,
+    676.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Besteht"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y58",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    662.7,
+    184.9,
+    676.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Ihnen"
+  },
+  {
+   "name": "TEXTFIELD.p10.x30.y75",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    85.3,
+    617.2,
+    563.3,
+    627.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(in | Fläche | Quadratmeter)"
+  },
+  {
+   "name": "TEXTFIELD.p10.x30.y93",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    85.3,
+    566.0,
+    563.3,
+    576.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y114",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    503.3,
+    99.6,
+    517.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Heizkosten"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y114",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    503.3,
+    184.9,
+    517.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein"
+  },
+  {
+   "name": "CHECKBOX.p10.x136.y114",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    386.9,
+    503.3,
+    401.1,
+    517.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y115",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    503.4,
+    352.8,
+    513.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y128",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    463.5,
+    99.6,
+    477.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Warmwasserkosten"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y128",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    463.5,
+    184.9,
+    477.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein"
+  },
+  {
+   "name": "CHECKBOX.p10.x136.y128",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    386.9,
+    463.5,
+    401.1,
+    477.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ja | Betrag | EUR/Monat"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y129",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    463.6,
+    352.8,
+    473.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y142",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    423.7,
+    99.6,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Miete"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y142",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    423.7,
+    184.9,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | (Tief-)Garage/Stellplatz/Carport"
+  },
+  {
+   "name": "CHECKBOX.p10.x136.y142",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    386.9,
+    423.7,
+    401.1,
+    437.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ja | Betrag | EUR/Monat"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y143",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    423.7,
+    352.8,
+    433.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y160",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    372.5,
+    99.6,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Betreuungsleistungen, | Servicepauschale"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y160",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    372.5,
+    184.9,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Leistungen | (zum"
+  },
+  {
+   "name": "CHECKBOX.p10.x136.y160",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    386.9,
+    372.5,
+    401.1,
+    386.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ja | Betrag | EUR/Monat"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y161",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    372.5,
+    352.8,
+    382.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y178",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    321.3,
+    99.6,
+    335.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Sie | die | Kosten"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y178",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    321.3,
+    184.9,
+    335.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | / | Vermieter"
+  },
+  {
+   "name": "CHECKBOX.p10.x136.y178",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    386.9,
+    321.3,
+    401.1,
+    335.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y179",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    321.3,
+    352.8,
+    331.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y196",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    270.1,
+    99.6,
+    284.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "(zum | Zahlen"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y196",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    270.1,
+    184.9,
+    284.3
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Müllentsorgung, | Kosten"
+  },
+  {
+   "name": "TEXTFIELD.p10.x90.y197",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    256.1,
+    270.1,
+    352.8,
+    280.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Ja | Nein | Betrag"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y214",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    218.8,
+    99.6,
+    233.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ihrer | Erhalten"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y214",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    218.8,
+    184.9,
+    233.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Vermieter | der"
+  },
+  {
+   "name": "TEXTFIELD.p10.x30.y229",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    85.3,
+    178.5,
+    318.6,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Wenn | ja,"
+  },
+  {
+   "name": "TEXTFIELD.p10.x116.y229",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    330.0,
+    178.5,
+    563.3,
+    188.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n)"
+  },
+  {
+   "name": "TEXTFIELD.p10.x30.y237",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    85.3,
+    155.7,
+    318.6,
+    165.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "TEXTFIELD.p10.x116.y237",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    330.0,
+    155.7,
+    563.3,
+    165.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Für | Zeitraum? | welchen"
+  },
+  {
+   "name": "CHECKBOX.p10.x30.y252",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    85.3,
+    110.7,
+    99.6,
+    125.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Wird"
+  },
+  {
+   "name": "CHECKBOX.p10.x60.y252",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    170.7,
+    110.7,
+    184.9,
+    125.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Nein | Miete | für"
+  },
+  {
+   "name": "CHECKBOX.p10.x96.y252",
+   "type": "checkbox",
+   "page": 10,
+   "rect": [
+    273.1,
+    110.7,
+    287.3,
+    125.0
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Ja, | Nein | verringern"
+  },
+  {
+   "name": "TEXTFIELD.p10.x30.y267",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    85.3,
+    70.4,
+    165.0,
+    80.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Zeitpunkt | der | Änderung"
+  },
+  {
+   "name": "TEXTFIELD.p10.x62.y267",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    176.4,
+    70.4,
+    421.1,
+    80.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Grund | der | Änderung"
+  },
+  {
+   "name": "TEXTFIELD.p10.x152.y267",
+   "type": "text",
+   "page": 10,
+   "rect": [
+    432.4,
+    70.4,
+    563.3,
+    80.6
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "EUR/Monat | Gesamtmiete | Zukünftige"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y28",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    748.0,
+    99.6,
+    762.2
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "Von"
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y29",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    747.5,
+    563.3,
+    757.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "genutzt | gewerblich | (in"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y36",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    725.2,
+    99.6,
+    739.5
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y37",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    724.7,
+    563.3,
+    734.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "unentgeltlich | überlassen | (in"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y44",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    702.5,
+    99.6,
+    716.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y45",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    702.0,
+    563.3,
+    712.2
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "mitbewohnt | oder | unentgeltlich"
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y69",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    633.7,
+    563.3,
+    643.9
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y82",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    594.4,
+    99.6,
+    608.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "In | dem"
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y83",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    593.9,
+    563.3,
+    604.0
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Warmwasser | Betrag | EUR/Monat"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y90",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    571.6,
+    99.6,
+    585.8
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y91",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    571.1,
+    563.3,
+    581.3
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Strom-/Gasverbrauch | / | Beleuchtung)"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y98",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    548.9,
+    99.6,
+    563.1
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p11.x152.y99",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    432.4,
+    548.4,
+    563.3,
+    558.5
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Betrag | EUR/Monat | in"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y121",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    483.4,
+    99.6,
+    497.6
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "An"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y128",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    463.5,
+    99.6,
+    477.7
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": ""
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y137",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    440.2,
+    318.6,
+    450.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | / | An"
+  },
+  {
+   "name": "TEXTFIELD.p11.x116.y137",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    330.0,
+    440.2,
+    563.3,
+    450.4
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname(n) | Vermieterin | meine"
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y145",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    417.5,
+    563.3,
+    427.7
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(Straße, | Anschrift | Hausnummer,"
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y159",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    377.6,
+    318.6,
+    387.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(deutsch) | IBAN | Bankverbindung"
+  },
+  {
+   "name": "TEXTFIELD.p11.x116.y159",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    330.0,
+    377.6,
+    563.3,
+    387.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "(ausländisch) | IBAN"
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y167",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    354.9,
+    563.3,
+    365.1
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Bank | Name | der"
+  },
+  {
+   "name": "CHECKBOX.p11.x30.y232",
+   "type": "checkbox",
+   "page": 11,
+   "rect": [
+    85.3,
+    167.6,
+    99.6,
+    181.9
+   ],
+   "tooltip": null,
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/Yes"
+   ],
+   "near": "31 | Bitte | lesen"
+  },
+  {
+   "name": "TEXTFIELD.p11.x30.y249",
+   "type": "text",
+   "page": 11,
+   "rect": [
+    85.3,
+    121.6,
+    563.3,
+    131.8
+   ],
+   "tooltip": null,
+   "max_len": 199,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Kenntnis | genommen"
+  }
+ ]
+}

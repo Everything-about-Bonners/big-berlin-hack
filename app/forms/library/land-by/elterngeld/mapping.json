@@ -1,0 +1,354 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "1_Nachname_Vorname",
+   "value": "{children.0.surname}, {child_1_first_name}"
+  },
+  {
+   "pdf": "1_Geburtsdatum_ort",
+   "value": "{child_1_birth_date|date}, {child_1_birth_place}"
+  },
+  {
+   "pdf": "2_Nachname_1",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "2_Nachname_2",
+   "value": "{p2_family_name}"
+  },
+  {
+   "pdf": "2_Vorname_1",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "2_Vorname_2",
+   "value": "{p2_first_names}"
+  },
+  {
+   "pdf": "2_Geburtsname_1",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "2_Geburtsname_2",
+   "value": "{p2_birth_name}"
+  },
+  {
+   "pdf": "2_Geburtsdatum_1",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "2_Geburtsdatum_2",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "2_Geschlecht_1_w",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_1_m",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_1_d",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_1_o",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_2_w",
+   "when": {
+    "p2_sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_2_m",
+   "when": {
+    "p2_sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_2_d",
+   "when": {
+    "p2_sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Geschlecht_2_o",
+   "when": {
+    "p2_sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "2_StarßeHausnummer_1",
+   "value": "{street}"
+  },
+  {
+   "pdf": "2_StraßeHausnummer_2",
+   "value": "{street}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2_PLZWohnort_1",
+   "value": "{postcode} {city}"
+  },
+  {
+   "pdf": "2_PLZWohnort_2",
+   "value": "{postcode} {city}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2_leiblich_1",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "2_leiblich_2",
+   "when": {
+    "child_1_relation": [
+     "own child of both parents"
+    ]
+   }
+  },
+  {
+   "pdf": "2_verheiratet_Datum_1",
+   "value": "{marriage_date|date}"
+  },
+  {
+   "pdf": "2_verheiratet_Datum_2",
+   "value": "{marriage_date|date}",
+   "when": {
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2_verheiratet_1",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "2_ledig_1",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "2_sonstiger_FS_1",
+   "when": {
+    "marital_status": [
+     "civil partnership",
+     "divorced",
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "2_verheiratet_2",
+   "when": {
+    "marital_status": [
+     "married"
+    ],
+    "p2_first_names": "*"
+   }
+  },
+  {
+   "pdf": "2_ledig_2",
+   "when": {
+    "p2_marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "2_sonstiger_FS_2",
+   "when": {
+    "p2_marital_status": [
+     "civil partnership",
+     "divorced",
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "Zuletzt_ausgeübter_Beruf_1",
+   "value": "{occupation}"
+  },
+  {
+   "pdf": "2_Staat_deutsch_1",
+   "when": {
+    "citizenship": [
+     "deutsch",
+     "Deutschland",
+     "German"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Staat_deutsch_2",
+   "when": {
+    "p2_citizenship": [
+     "deutsch",
+     "Deutschland",
+     "German"
+    ]
+   }
+  },
+  {
+   "pdf": "2_Staat_andere_Bez_1",
+   "value": "{citizenship}",
+   "when": {
+    "citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "2_Staat_andere_Bez_2",
+   "value": "{p2_citizenship}",
+   "when": {
+    "p2_citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "2_Telefonnummer 1",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "2_E-Mailadresse 1",
+   "value": "{email}"
+  },
+  {
+   "pdf": "10_Krankenkasse_ET1",
+   "value": "{health_insurance}"
+  },
+  {
+   "pdf": "BIC ET1",
+   "value": "{bic}"
+  },
+  {
+   "pdf": "Geldinstitut ET1",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "Kontoinhaber ET1",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "Nachname Vorname des Elternteils 1",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Nachname Vorname des Elternteils 2",
+   "value": "{p2_family_name}, {p2_first_names}"
+  },
+  {
+   "pdf": "Nachname Vornamen Geburtsdatum des Kindes",
+   "value": "{child_1_family_name}, {child_1_first_name}, {child_1_birth_date|date}"
+  },
+  {
+   "pdf": "Nachname Vorname",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "dummyFieldName1",
+   "value": "{child_1_family_name}, {child_1_first_name}, {child_1_birth_date|date}"
+  },
+  {
+   "pdf": "dummyFieldName5",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "dummyFieldName6",
+   "value": "{child_1_family_name}, {child_1_first_name}, {child_1_birth_date|date}"
+  },
+  {
+   "pdf": "dummyFieldName88",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "dummyFieldName89",
+   "value": "{child_1_family_name}, {child_1_first_name}, {child_1_birth_date|date}"
+  },
+  {
+   "pdf": "dummyFieldName188",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "dummyFieldName189",
+   "value": "{p2_family_name}, {p2_first_names}"
+  },
+  {
+   "pdf": "dummyFieldName190",
+   "value": "{child_1_family_name}, {child_1_first_name}, {child_1_birth_date|date}"
+  },
+  {
+   "pdf": "2 Steuer-Identifkationsnr_1",
+   "value": "{tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag Bayern, 2: Steuer-Identifikationsnr. (Elternteil 1)"
+  },
+  {
+   "pdf": "2 Steuer-Identifkationsnr_2",
+   "value": "{p2_tax_id|digits}",
+   "secure": true,
+   "label": "Elterngeldantrag Bayern, 2: Steuer-Identifikationsnr. (Elternteil 2)"
+  },
+  {
+   "pdf": "IBAN ET1",
+   "value": "{iban|nospace}",
+   "secure": true,
+   "label": "Elterngeldantrag Bayern, Bankverbindung Elternteil 1: IBAN"
+  }
+ ]
+}

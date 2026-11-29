@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-bb",
+ "city": "Brandenburg",
+ "city_key": "land-bb",
+ "scope": "land",
+ "land": "Brandenburg",
+ "land_key": "bb",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://mweke.brandenburg.de/media_fast/4/1_Einheitlicher_Elterngeldantrag_2025.pdf",
+ "source_page": "https://mweke.brandenburg.de/de/30977",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Antragsversion August 2025",
+ "stand_note": "Fußzeile jeder Seite",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "e3735fd8516188073377c7b931dfc096e26c76ffdf385db5c68cb0c11ab0feff",
+ "pages": 23,
+ "encrypted": false,
+ "online_url": "https://www.mein-elterngeldantrag.de/"
+}

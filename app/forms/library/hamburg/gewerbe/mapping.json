@@ -1,0 +1,107 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Angaben zur Person, Name",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Angaben zur Person, Vornamen",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Geschlecht.0",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/weiblich"
+  },
+  {
+   "pdf": "Geschlecht.0",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/m鋘nlich"
+  },
+  {
+   "pdf": "Geschlecht.0",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   },
+   "export": "/divers"
+  },
+  {
+   "pdf": "Geschlecht.0",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   },
+   "export": "/ohne Angabe"
+  },
+  {
+   "pdf": "Angaben zur Person, Geburtsort und land",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Angaben zur Person, Geburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Abweichender Geburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Staatsangehörigkeit andere als deutsch",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "Angaben zur Person, Telefon",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "Anschrift der Wohnung",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "Angaben zur Person, Email",
+   "value": "{email}"
+  },
+  {
+   "pdf": "Anschrift Betriebsstätte",
+   "value": "{business_street}, {business_postcode} {business_city}"
+  },
+  {
+   "pdf": "Angemeldete Tätigkeit",
+   "value": "{business_activity}"
+  },
+  {
+   "pdf": "Nebenerwerb",
+   "when": {
+    "business_parttime": [
+     "yes"
+    ]
+   },
+   "export": "/ja"
+  },
+  {
+   "pdf": "Nebenerwerb",
+   "when": {
+    "business_parttime": [
+     "no"
+    ]
+   },
+   "export": "/nein"
+  },
+  {
+   "pdf": "Beginn der angemeldeten Tätigkeit",
+   "value": "{business_start|date}"
+  }
+ ]
+}

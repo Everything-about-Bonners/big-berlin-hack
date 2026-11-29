@@ -1,0 +1,15 @@
+{
+ "form_id": "wohngeld-bund",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "wohngeld",
+ "title_de": "Wohngeld für Mieter: Antrag bei der Wohngeldbehörde Ihres Landes",
+ "title_en": "Housing benefit for tenants (Wohngeld): where to apply",
+ "source_url": "https://www.bmwsb.bund.de/DE/wohnen/wohngeld/wohngeld-plus/wohngeld-plus_node.html",
+ "source_verified": true,
+ "source_note": "federal fallback when the Bundesland of the city is not known; checked 2026-11-29",
+ "stand": "Bundesministerium (BMWSB), geprüft am 29.11.2026",
+ "retrieved": "2026-11-29",
+ "kind": "link"
+}

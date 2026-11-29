@@ -1,0 +1,23 @@
+{
+ "form_id": "wohngeld-st",
+ "city": "Sachsen-Anhalt",
+ "city_key": "land-st",
+ "scope": "land",
+ "land": "Sachsen-Anhalt",
+ "land_key": "st",
+ "service": "wohngeld",
+ "title_de": "Wohngeldantrag für den Mietzuschuss",
+ "title_en": "Housing benefit application for tenants (Wohngeld)",
+ "source_url": "https://mid.sachsen-anhalt.de/api/media/251001.pdf?collection=document",
+ "source_page": "https://mid.sachsen-anhalt.de/bauen-und-wohnen/wohnen/page/wohngeld",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Stand: 01/2023",
+ "stand_note": "Printed on page 1 (intro/info page). Form no. 251001 (from filename/PDF title).",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "490ac6d15de94eee4e3269f504fc9867cad1777b5479d2ede5c1bf21a9723b8e",
+ "pages": 9,
+ "encrypted": true,
+ "fill": "widgets"
+}

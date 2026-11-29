@@ -1,0 +1,18 @@
+{
+ "form_id": "karlsruhe-gewerbe",
+ "city": "Karlsruhe",
+ "city_key": "karlsruhe",
+ "scope": "city",
+ "service": "gewerbe",
+ "title_de": "Gewerbe-Anmeldung (Form-Solutions)",
+ "title_en": "Business registration (Gewerbeanmeldung, GewA 1)",
+ "source_url": "https://pdf.form-solutions.net:443/metaform/Form-Solutions/sid/assistant/5e33d4e4e4b0642c436a5a8f",
+ "source_page": "https://web1.karlsruhe.de/service/Buergerdienste/leistung.php?id=6004499",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No static PDF linked; GewA 1 is a Form-Solutions assistant (fill, print/sign or e-mail).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29",
+ "online_url": "https://www.service-bw.de/onlineantraege/onlineantrag?prozessKey=m1.p13.gewerbeanmeldungSuperprozess&regionIds=1919-2177-2133-2374-2372-2392-1954-2723-1436-1798-1611-1952-2764-2685-1938-1737-1912-2725-1713-1911-1909-1494-1350-2061-1800-1469-1689-2655-2731-1389-2136-2211-2277-2750-1807-1948-1804-1901-1889-1823&regionName=Karlsruhe&ags=08212000&leistungId=6004499"
+}

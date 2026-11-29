@@ -1,0 +1,17 @@
+{
+ "form_id": "hamburg-fuehrerschein",
+ "city": "Hamburg",
+ "city_key": "hamburg",
+ "scope": "city",
+ "service": "fuehrerschein",
+ "title_de": "Ausländischen Führerschein umschreiben (Listenstaat)",
+ "title_en": "Exchange of a foreign driving licence",
+ "source_url": "https://www.hamburg.de/service/info/11433190/n0",
+ "source_page": "https://www.hamburg.de/service/info/11433190/n0",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Online-Dienst, geprüft am 29.11.2026",
+ "stand_note": "No application PDF offered; online banner is appointment booking only (lbv-termine.de).",
+ "kind": "link",
+ "source_note": "official online application, checked 2026-11-29"
+}

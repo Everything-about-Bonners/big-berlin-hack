@@ -1,0 +1,555 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "7",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "8",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "9",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "10",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "11",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "12",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "13",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "14",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "15",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "16",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "17",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "18",
+   "value": "{email}"
+  },
+  {
+   "pdf": "19",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "20",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "24",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "32",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "33",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "34",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "35",
+   "value": "{city}"
+  },
+  {
+   "pdf": "47",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "48",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "49",
+   "value": "{household.0.birth_name}"
+  },
+  {
+   "pdf": "50",
+   "value": "{household.0.birth_place}"
+  },
+  {
+   "pdf": "51",
+   "value": "{household.0.birth_date|date}"
+  },
+  {
+   "pdf": "52",
+   "value": "{household.0.citizenship}"
+  },
+  {
+   "pdf": "53",
+   "when": {
+    "household.0.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "54",
+   "when": {
+    "household.0.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "55",
+   "when": {
+    "household.0.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "56",
+   "when": {
+    "household.0.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "57",
+   "value": "{household.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "58",
+   "value": "{household.0.relation_de}"
+  },
+  {
+   "pdf": "60",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "61",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "62",
+   "value": "{household.1.birth_name}"
+  },
+  {
+   "pdf": "63",
+   "value": "{household.1.birth_place}"
+  },
+  {
+   "pdf": "64",
+   "value": "{household.1.birth_date|date}"
+  },
+  {
+   "pdf": "65",
+   "value": "{household.1.citizenship}"
+  },
+  {
+   "pdf": "66",
+   "when": {
+    "household.1.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "67",
+   "when": {
+    "household.1.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "68",
+   "when": {
+    "household.1.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "69",
+   "when": {
+    "household.1.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "70",
+   "value": "{household.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "71",
+   "value": "{household.1.relation_de}"
+  },
+  {
+   "pdf": "73",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "74",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "75",
+   "value": "{household.2.birth_name}"
+  },
+  {
+   "pdf": "76",
+   "value": "{household.2.birth_place}"
+  },
+  {
+   "pdf": "77",
+   "value": "{household.2.birth_date|date}"
+  },
+  {
+   "pdf": "78",
+   "value": "{household.2.citizenship}"
+  },
+  {
+   "pdf": "79",
+   "when": {
+    "household.2.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "80",
+   "when": {
+    "household.2.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "81",
+   "when": {
+    "household.2.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "82",
+   "when": {
+    "household.2.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "83",
+   "value": "{household.2.marital_status|marital_de}"
+  },
+  {
+   "pdf": "84",
+   "value": "{household.2.relation_de}"
+  },
+  {
+   "pdf": "86",
+   "value": "{household.3.family_name}"
+  },
+  {
+   "pdf": "87",
+   "value": "{household.3.first_names}"
+  },
+  {
+   "pdf": "88",
+   "value": "{household.3.birth_name}"
+  },
+  {
+   "pdf": "89",
+   "value": "{household.3.birth_place}"
+  },
+  {
+   "pdf": "90",
+   "value": "{household.3.birth_date|date}"
+  },
+  {
+   "pdf": "91",
+   "value": "{household.3.citizenship}"
+  },
+  {
+   "pdf": "92",
+   "when": {
+    "household.3.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "93",
+   "when": {
+    "household.3.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "94",
+   "when": {
+    "household.3.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "95",
+   "when": {
+    "household.3.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "96",
+   "value": "{household.3.marital_status|marital_de}"
+  },
+  {
+   "pdf": "97",
+   "value": "{household.3.relation_de}"
+  },
+  {
+   "pdf": "157",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "158",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "159",
+   "value": "{employment_status|income_de}"
+  },
+  {
+   "pdf": "160",
+   "value": "{income_monthly|eur}"
+  },
+  {
+   "pdf": "174",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "175",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "177",
+   "value": "{household.0.income_monthly|eur}"
+  },
+  {
+   "pdf": "191",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "192",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "194",
+   "value": "{household.1.income_monthly|eur}"
+  },
+  {
+   "pdf": "208",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "209",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "211",
+   "value": "{household.2.income_monthly|eur}"
+  },
+  {
+   "pdf": "225",
+   "value": "{household.3.family_name}"
+  },
+  {
+   "pdf": "226",
+   "value": "{household.3.first_names}"
+  },
+  {
+   "pdf": "228",
+   "value": "{household.3.income_monthly|eur}"
+  },
+  {
+   "pdf": "345",
+   "value": "{living_space}"
+  },
+  {
+   "pdf": "346",
+   "value": "{rent_total|eur}"
+  },
+  {
+   "pdf": "349",
+   "value": "{heating_costs|eur}"
+  },
+  {
+   "pdf": "396",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   }
+  },
+  {
+   "pdf": "397",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "398",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "401",
+   "value": "{iban|nospace|slice:0:4}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN"
+  },
+  {
+   "pdf": "402",
+   "value": "{iban|nospace|slice:4:12}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN"
+  },
+  {
+   "pdf": "403",
+   "value": "{iban|nospace|slice:12:22}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN"
+  },
+  {
+   "pdf": "405",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "22",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "23",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "26",
+   "when": {
+    "employment_status": [
+     "employed",
+     "civil servant"
+    ]
+   }
+  },
+  {
+   "pdf": "27",
+   "when": {
+    "employment_status": [
+     "self-employed"
+    ]
+   }
+  },
+  {
+   "pdf": "28",
+   "when": {
+    "employment_status": [
+     "student",
+     "trainee"
+    ]
+   }
+  },
+  {
+   "pdf": "29",
+   "when": {
+    "employment_status": [
+     "pensioner"
+    ]
+   }
+  },
+  {
+   "pdf": "30",
+   "when": {
+    "employment_status": [
+     "unemployed"
+    ]
+   }
+  },
+  {
+   "pdf": "31",
+   "when": {
+    "employment_status": [
+     "other"
+    ]
+   }
+  },
+  {
+   "pdf": "1",
+   "when": {
+    "family_name": "*"
+   }
+  }
+ ]
+}

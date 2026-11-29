@@ -36,11 +36,17 @@ SCHEMA = {
     "required": ["rules"],
 }
 
-PROMPT = """You map the fields of an official German registration PDF form to our canonical data model.
+PROMPT = """You map the fields of an official German PDF form to our canonical data model.
 Canonical keys (person keys are addressed as persons.N.key, N = 0 for the first person, 1 for the second):
 {vocab}
+Computed lists: household.N.key (the OTHER members of the applicant's household in form row order: person 2,
+then the children; keys family_name, first_names, birth_name, birth_date, birth_place, citizenship, sex,
+marital_status, relation_de, income_monthly), children.N.key / child.key (child_N_* keys), household_count.
 Transforms (pipe after the key): date (DD.MM.YYYY), day, month, year, sex_de, sex_code (W/M/D/X), marital_de,
-marital_code (LD/VH/LP/GS/VW), doc_code (PA/RP), dwelling_de, upper, char:N (N-th character, for one-box-per-digit fields).
+marital_code (LD/VH/LP/GS/VW), doc_code (PA/RP), dwelling_de, upper, char:N (N-th character, for one-box-per-digit
+fields), nospace (IBAN without spaces, use with char:N), digits, slice:A:B, street_only / house_no (split "street"
+when the form has a separate house-number box), employment_de, income_de (type of income from employment_status),
+eur (amount without the currency sign).
 Rules:
 - Text/combo field: give `value` as a template, e.g. "{{new_street}}, {{new_addition}}" or "{{persons.0.birth_date|date}}".
 - Checkbox: give when_key + when_values (canonical values that tick it). Radio: also give `export`.

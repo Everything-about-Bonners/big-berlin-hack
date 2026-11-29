@@ -1,0 +1,183 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "1",
+   "value": "{move_out_date|date}"
+  },
+  {
+   "pdf": "2",
+   "value": "{prev_postcode}"
+  },
+  {
+   "pdf": "3",
+   "value": "{prev_city}"
+  },
+  {
+   "pdf": "4",
+   "value": "{prev_street} {prev_house_no}"
+  },
+  {
+   "pdf": "5",
+   "value": "{move_in_date|date}"
+  },
+  {
+   "pdf": "6",
+   "value": "{new_postcode}"
+  },
+  {
+   "pdf": "7",
+   "value": "{new_city}"
+  },
+  {
+   "pdf": "8",
+   "value": "{new_street} {new_house_no}"
+  },
+  {
+   "pdf": "9",
+   "value": "{new_country}"
+  },
+  {
+   "pdf": "10",
+   "value": "{persons.0.family_name}"
+  },
+  {
+   "pdf": "11",
+   "value": "{persons.0.first_names}"
+  },
+  {
+   "pdf": "12",
+   "when": {
+    "persons.0.sex": [
+     "male"
+    ]
+   },
+   "export": "/Ja"
+  },
+  {
+   "pdf": "12",
+   "when": {
+    "persons.0.sex": [
+     "female"
+    ]
+   },
+   "export": "/Nein"
+  },
+  {
+   "pdf": "13",
+   "value": "{persons.0.birth_date|date}, {persons.0.birth_place}"
+  },
+  {
+   "pdf": "14",
+   "when": {
+    "persons.0.marital_status": [
+     "single"
+    ]
+   },
+   "export": "/1"
+  },
+  {
+   "pdf": "14",
+   "when": {
+    "persons.0.marital_status": [
+     "married",
+     "civil partnership"
+    ]
+   },
+   "export": "/2"
+  },
+  {
+   "pdf": "14",
+   "when": {
+    "persons.0.marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/3"
+  },
+  {
+   "pdf": "14",
+   "when": {
+    "persons.0.marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/4"
+  },
+  {
+   "pdf": "16",
+   "value": "{persons.0.citizenship}"
+  },
+  {
+   "pdf": "18",
+   "value": "{persons.1.family_name}"
+  },
+  {
+   "pdf": "19",
+   "value": "{persons.1.first_names}"
+  },
+  {
+   "pdf": "20",
+   "when": {
+    "persons.1.sex": [
+     "male"
+    ]
+   },
+   "export": "/Ja"
+  },
+  {
+   "pdf": "20",
+   "when": {
+    "persons.1.sex": [
+     "female"
+    ]
+   },
+   "export": "/Nein"
+  },
+  {
+   "pdf": "21",
+   "value": "{persons.1.birth_date|date}, {persons.1.birth_place}"
+  },
+  {
+   "pdf": "22",
+   "when": {
+    "persons.1.marital_status": [
+     "single"
+    ]
+   },
+   "export": "/1"
+  },
+  {
+   "pdf": "22",
+   "when": {
+    "persons.1.marital_status": [
+     "married",
+     "civil partnership"
+    ]
+   },
+   "export": "/2"
+  },
+  {
+   "pdf": "22",
+   "when": {
+    "persons.1.marital_status": [
+     "divorced"
+    ]
+   },
+   "export": "/3"
+  },
+  {
+   "pdf": "22",
+   "when": {
+    "persons.1.marital_status": [
+     "widowed"
+    ]
+   },
+   "export": "/4"
+  },
+  {
+   "pdf": "24",
+   "value": "{persons.1.citizenship}"
+  }
+ ]
+}

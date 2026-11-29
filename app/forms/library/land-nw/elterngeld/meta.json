@@ -1,0 +1,23 @@
+{
+ "form_id": "elterngeld-nw",
+ "city": "Nordrhein-Westfalen",
+ "city_key": "land-nw",
+ "scope": "land",
+ "land": "Nordrhein-Westfalen",
+ "land_key": "nw",
+ "service": "elterngeld",
+ "title_de": "Antrag auf Elterngeld für Geburten/Adoptionen ab 01.05.2025",
+ "title_en": "Parental allowance application (Elterngeld)",
+ "source_url": "https://www.familienportal.nrw/sites/default/files/2026-09/Antrag%20auf%20Elterngeld%20%28f%C3%BCr%20Geburten%20ab%20Mai%202025%29.pdf",
+ "source_page": "https://www.familienportal.nrw/de/elterngeld",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "Stand September 2026",
+ "stand_note": "Fußzeile der Formularseiten",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "sha256": "091f1ebd303bd7a4df03f3faf24c134f93ebace6214acfd70b76893ceea83368",
+ "pages": 12,
+ "encrypted": false,
+ "online_url": "https://www.familienportal.nrw/de/elterngeld"
+}

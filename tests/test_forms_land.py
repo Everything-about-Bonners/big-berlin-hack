@@ -3,6 +3,7 @@ Every fillable form: the original is untouched, a sample case comes back in the 
 widget), sensitive values only arrive through the secure step. Every Land resolves to its own form."""
 
 import io
+from functools import cache
 
 import pytest
 from pypdf import PdfReader
@@ -41,6 +42,21 @@ ROUND3 = sorted(f for f, lf in filler.library().items()
 FILLABLE = [f for f in ROUND3 if not filler.get(f).is_link]
 
 
+def _family(form_id: str) -> str:
+    return (filler.get(form_id).path / "mapping.json").read_text("utf-8")
+
+
+# One PDF fill per mapping family (8 Länder share the nationwide Elterngeld form, 6 the Bund Wohngeld form...):
+# filling a 30-page form costs ~2 s. The other members are covered by test_every_mapped_pdf_field_exists.
+FILL_ONE_PER_FAMILY = sorted({_family(f): f for f in reversed(FILLABLE)}.values())
+
+
+@cache
+def filled(form_id: str, secure: bool = False) -> dict[str, str]:
+    """Widget values of the filled PDF (one fill per form and mode: big forms take ~1 s)."""
+    return widget_values(filler.fill(form_id, SAMPLE, SECURE if secure else None))
+
+
 def widget_values(data: bytes) -> dict[str, str]:
     reader = PdfReader(io.BytesIO(data))
     assert not reader.is_encrypted
@@ -75,29 +91,32 @@ def test_meta_is_complete(form_id):
 
 
 @pytest.mark.parametrize("form_id", FILLABLE)
-def test_sample_case_comes_back_from_the_pdf(form_id):
+def test_enough_fields_are_mapped_and_none_sensitive_without_secure_step(form_id):
     wanted = filler.field_values(form_id, SAMPLE)
     assert len(wanted) >= 10, "too few fields mapped"
-    got = widget_values(filler.fill(form_id, SAMPLE))
+    assert not any(s in v for v in wanted.values() for s in ("12345678901", "DE89"))
+
+
+@pytest.mark.parametrize("form_id", FILL_ONE_PER_FAMILY)
+def test_sample_case_comes_back_from_the_pdf(form_id):
+    """One fill with the secure values: every rule's value (plain and secure) is read back from the PDF."""
+    wanted = filler.field_values(form_id, SAMPLE, SECURE)
+    got = filled(form_id, True)
     for name, value in wanted.items():
         if value == "/On":      # checkbox: ticked with its own export value (/Yes, /Ja, ...)
             assert got.get(name, "/Off") != "/Off", name
         else:
             assert got.get(name) == value, (name, value, got.get(name))
-    joined = " ".join(got.values())
-    assert "Mustermann" in joined
-    assert "12345678901" not in joined and "DE89" not in joined  # sensitive values only via the secure step
+    assert "Mustermann" in " ".join(got.values())
 
 
 @pytest.mark.parametrize("form_id", [f for f in FILLABLE if any(r.get("secure") for r in filler.get(f).rules)])
-def test_secure_values_are_merged_only_with_the_secure_step(form_id):
+def test_secure_values_only_with_the_secure_step(form_id):
     plain = filler.field_values(form_id, SAMPLE)
     merged = filler.field_values(form_id, SAMPLE, SECURE)
     secure_fields = {r["pdf"] for r in filler.get(form_id).rules if r.get("secure")}
     assert not secure_fields & set(plain)
     assert secure_fields & set(merged)
-    got = widget_values(filler.fill(form_id, SAMPLE, SECURE))
-    assert all(got.get(n) == v for n, v in merged.items() if n in secure_fields)
 
 
 @pytest.mark.parametrize("city,land", [
@@ -123,3 +142,56 @@ def test_wohngeld_selects_the_land_form(land):
     fid = forms.determine_form_id(city, "wohngeld")
     assert filler.get(fid).meta["land_key"] == land
     assert forms.determine_form_id(city, "other", "How do I apply for housing benefit (Wohngeld)?") == fid
+
+
+LAND_CITY = {"be": "Berlin", "nw": "Dortmund", "hh": "Hamburg", "by": "Nürnberg", "he": "Kassel", "bw": "Ulm",
+             "sn": "Leipzig", "ni": "Lüneburg", "bb": "Cottbus", "hb": "Bremen", "mv": "Schwerin", "rp": "Trier",
+             "sl": "Saarbrücken", "st": "Magdeburg", "sh": "Lübeck", "th": "Jena"}
+
+
+@pytest.mark.parametrize("land", sorted(LAND_CITY))
+def test_every_land_has_wohngeld_and_elterngeld(land):
+    for service, text in (("wohngeld", "I need Wohngeld"), ("elterngeld", "How do I apply for Elterngeld?")):
+        fid = forms.determine_form_id(LAND_CITY[land], "other", text)
+        assert fid == f"{service}-{land}", (service, fid)
+    assert not filler.get(f"wohngeld-{land}").is_link       # every Land's Wohngeld form is a filled PDF
+
+
+@pytest.mark.parametrize("city,service,text,expected", [
+    ("Atlantis", "wohngeld", "", "wohngeld-bund"),                          # unknown Land: federal link
+    ("Atlantis", "other", "Elterngeld beantragen", "elterngeld-bund"),
+    ("Leipzig", "other", "Elterngeld", "elterngeld-sn"),
+    ("Kleinkleckersdorf", "other", "Bürgergeld beantragen", "buergergeld-bund"),
+    ("Berlin", "other", "I want to apply for BAföG", "bafoeg-bund"),
+    ("München", "other", "Kinderzuschlag", "kinderzuschlag-bund"),
+    ("Berlin", "other", "I want to register a business (Gewerbeanmeldung)", "berlin-gewerbe"),
+    ("Köln", "other", "Gewerbe anmelden", "koeln-gewerbe"),
+    ("Leipzig", "other", "Gewerbe anmelden", "gewerbe-bund"),
+    ("Hamburg", "other", "Rundfunkbeitrag anmelden", "rundfunk-anmeldung"),
+    ("Hamburg", "other", "Fragebogen zur steuerlichen Erfassung", "steuer_erfassung-bund"),
+    ("Bonn", "other", "exchange my driving licence", "bonn-fuehrerschein"),
+    ("Leipzig", "other", "exchange my driving licence", "fuehrerschein-bund"),
+    ("Berlin", "other", "How do I deregister? I'm moving abroad", "berlin-abmeldung"),
+    ("Hamburg", "other", "Abmeldung", "hamburg-abmeldung"), ("Köln", "other", "Abmeldung", "koeln-abmeldung"),
+    ("Bonn", "other", "Abmeldung", "bonn-abmeldung"), ("Karlsruhe", "other", "Abmeldung", "karlsruhe-abmeldung"),
+    ("Berlin", "kindergeld", "", "kg1"), ("Berlin", "anmeldung", "", "berlin-anmeldung"),
+])
+def test_selection_for_round3_services(city, service, text, expected):
+    assert forms.determine_form_id(city, service, text) == expected
+
+
+def test_link_forms_show_summary_not_pdf():
+    from app.api import _documents
+    case = {"case_id": "t1", "form": {"family_name": "Muster", "first_names": "Erika", "iban": "DE89"}}
+    docs = _documents(case, "elterngeld-sl")
+    assert docs[0].kind == "link" and docs[0].pdf_url == "" and docs[0].apply_url.startswith("https://")
+    assert "Familienname: Muster" in docs[0].summary and "DE89" not in docs[0].summary
+    both = [d.form_id for d in _documents(case, "rundfunk-anmeldung")]
+    assert both == ["rundfunk-anmeldung", "rundfunk-befreiung"]
+
+
+def test_household_rows_put_partner_first_then_children():
+    data = filler.canonical_data(SAMPLE)
+    assert [h["first_names"] for h in data["household"]] == ["Max", "Lena", "Tim"]
+    assert data["household"][1]["family_name"] == "Mustermann" and data["household"][1]["relation_de"] == "Kind"
+    assert data["eg_months"] == {str(m): "Basiselterngeld" for m in range(1, 13)}

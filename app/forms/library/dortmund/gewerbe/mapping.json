@@ -1,0 +1,131 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Nachname",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Vorname",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "mannlich",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "weiblich",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "divers",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "ohne Angabe",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "Geburtsname",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Geburtsdatum",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Geburtsort&land",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "Staatsangeh#C3#B6rigkeit deutsch",
+   "when": {
+    "citizenship": [
+     "deutsch",
+     "Deutsch",
+     "Deutschland",
+     "German"
+    ]
+   }
+  },
+  {
+   "pdf": "Staatsangeh#C3#B6rigkeit andere",
+   "value": "{citizenship}",
+   "when": {
+    "citizenship": {
+     "not": [
+      "deutsch",
+      "Deutsch",
+      "German",
+      "german",
+      "Deutschland"
+     ]
+    }
+   }
+  },
+  {
+   "pdf": "Anschrift",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "Telefon",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "E-Mail",
+   "value": "{email}"
+  },
+  {
+   "pdf": "Betriebsst#C3#A4tte",
+   "value": "{business_street}, {business_postcode} {business_city}"
+  },
+  {
+   "pdf": "T#C3#A4tigkeiten",
+   "value": "{business_activity}"
+  },
+  {
+   "pdf": "Beginn der T#C3#A4tigkeit",
+   "value": "{business_start|date}"
+  },
+  {
+   "pdf": "Nebenerwerb ja",
+   "when": {
+    "business_parttime": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "pdf": "Nebenerwerb nein",
+   "when": {
+    "business_parttime": [
+     "no"
+    ]
+   }
+  },
+  {
+   "pdf": "Mitarbeiter Keine",
+   "when": {
+    "employees": [
+     "0"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Formular1[0].Seite-1[0].Kopfzeile[0].#area[2].Name_Vorname_KGB[0]",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Kopfzeile[0].#area[2].KG-Nr[0]",
+   "value": "{kindergeld_number}",
+   "secure": true,
+   "label": "KiZ 1: kindergeld_number"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Name-KGB[0]",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Geburtsdatum-KGB[0]",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].abweichenderGeburtsname[0]",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Titel-KGB[0]",
+   "value": "{doctoral_degree}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Anschrift[0]",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Geschlecht[0]",
+   "value": "{sex|sex_de}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Telefonnr[0]",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].Staatsangeh-KGB[0]",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].ledig[0]",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].verheiratet[0]",
+   "when": {
+    "marital_status": [
+     "married",
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].geschieden[0]",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-1[0].verwitwet[0]",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-2[0].Name-Partner[0]",
+   "value": "{p2_family_name}, {p2_first_names}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-2[0].Geburtsdatum-Partner[0]",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-2[0].Staatsangeh-Partner[0]",
+   "value": "{p2_citizenship}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-3[0].IBAN[0]",
+   "value": "{iban}",
+   "secure": true,
+   "label": "KiZ 1: IBAN"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-3[0].BIC[0]",
+   "value": "{bic}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-3[0].Kontoinhaber[0]",
+   "value": "{account_holder_name}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile1[0].Zelle1[0]",
+   "value": "{children.0.surname}, {child_1_first_name}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile1[0].Zelle2[0]",
+   "value": "{child_1_birth_date|date}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile2[0].Zelle1[0]",
+   "value": "{children.1.surname}, {child_2_first_name}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile2[0].Zelle2[0]",
+   "value": "{child_2_birth_date|date}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile3[0].Zelle1[0]",
+   "value": "{children.2.surname}, {child_3_first_name}"
+  },
+  {
+   "pdf": "Formular1[0].Seite-1[0].Frage-4[0].Kindertabelle-P-4[0].Zeile3[0].Zelle2[0]",
+   "value": "{child_3_birth_date|date}"
+  }
+ ]
+}

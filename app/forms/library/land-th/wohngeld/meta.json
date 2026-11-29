@@ -1,0 +1,23 @@
+{
+ "form_id": "wohngeld-th",
+ "city": "Thüringen",
+ "city_key": "land-th",
+ "scope": "land",
+ "land": "Thüringen",
+ "land_key": "th",
+ "service": "wohngeld",
+ "title_de": "Wohngeldantrag für den Mietzuschuss",
+ "title_en": "Housing benefit application for tenants (Wohngeld)",
+ "source_url": "https://thformular.thueringen.de/thueform/cfs/eject/pdf/4366.pdf?MANDANTID=18&FORMUID=WOHNG-113-DE-FL",
+ "source_page": "https://thformular.thueringen.de/buerger?s=Mietzuschuss",
+ "source_verified": true,
+ "retrieved": "2026-11-29",
+ "stand": "PDF vom 29.11.2026",
+ "stand_note": "No Stand printed; pages \"Blatt x von 11\" after an intro page (12 pages). Form id WOHNG-113-DE-FL (Formular 4366). PDF is generated on the fly (ModDate = download time), so sha256 changes per download. no version printed on the form; stand = the PDF modification date",
+ "kind": "acroform",
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below); the Land form server generates the PDF per request, so a fresh download differs byte-wise",
+ "sha256": "1b180e476c00ed8800feb102a5db340054f36ba30552f9a261f965b8b401f3f4",
+ "pages": 12,
+ "encrypted": true,
+ "fill": "widgets"
+}

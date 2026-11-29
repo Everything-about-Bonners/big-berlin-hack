@@ -1,0 +1,59 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "Anrede",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   },
+   "export": "/Frau"
+  },
+  {
+   "pdf": "Anrede",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   },
+   "export": "/Herr"
+  },
+  {
+   "pdf": "TitelNachname",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "Vorname",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "Geburtsdatum",
+   "value": "{birth_date|dmy}"
+  },
+  {
+   "pdf": "Anmeldedatum",
+   "value": "{move_in_date|month}{move_in_date|year}"
+  },
+  {
+   "pdf": "Straße",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "Hausnummer",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "Ort",
+   "value": "{city}"
+  },
+  {
+   "pdf": "PLZ",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "Telefonnummer",
+   "value": "{phone}"
+  }
+ ]
+}

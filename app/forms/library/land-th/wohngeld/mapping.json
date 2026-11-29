@@ -1,0 +1,522 @@
+{
+ "reviewed": "2026-11-29: Gemini proposal (propose_mapping.py) reviewed rule by rule against field positions, printed labels and a filled render; wrong or unsure rules removed or corrected",
+ "rules": [
+  {
+   "pdf": "TEXTFIELD.p1.x30.y87",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y87",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x30.y95",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y95",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x30.y103",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y103",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "CHECKBOX.p1.x30.y112",
+   "when": {
+    "sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x60.y112",
+   "when": {
+    "sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x90.y112",
+   "when": {
+    "sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x118.y112",
+   "when": {
+    "sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x30.y121",
+   "value": "{phone}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y121",
+   "value": "{email}"
+  },
+  {
+   "pdf": "CHECKBOX.p1.x30.y142",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x60.y142",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x60.y148",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x30.y160",
+   "when": {
+    "employment_status": [
+     "employed"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x90.y160",
+   "when": {
+    "employment_status": [
+     "self-employed"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x30.y166",
+   "when": {
+    "employment_status": [
+     "pensioner"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x90.y166",
+   "when": {
+    "employment_status": [
+     "unemployed"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x30.y209",
+   "value": "{street|street_only}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y209",
+   "value": "{street|house_no}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x30.y217",
+   "value": "{postcode}"
+  },
+  {
+   "pdf": "TEXTFIELD.p1.x116.y217",
+   "value": "{city}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y97",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y97",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y105",
+   "value": "{household.0.birth_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y105",
+   "value": "{household.0.birth_place}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y113",
+   "value": "{household.0.birth_date|date}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y113",
+   "value": "{household.0.citizenship}"
+  },
+  {
+   "pdf": "CHECKBOX.p2.x30.y122",
+   "when": {
+    "household.0.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x60.y122",
+   "when": {
+    "household.0.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x90.y122",
+   "when": {
+    "household.0.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x118.y122",
+   "when": {
+    "household.0.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y131",
+   "value": "{household.0.marital_status|marital_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y139",
+   "value": "{household.0.relation_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y155",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y155",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y163",
+   "value": "{household.1.birth_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y163",
+   "value": "{household.1.birth_place}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y171",
+   "value": "{household.1.birth_date|date}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y171",
+   "value": "{household.1.citizenship}"
+  },
+  {
+   "pdf": "CHECKBOX.p2.x30.y180",
+   "when": {
+    "household.1.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x60.y180",
+   "when": {
+    "household.1.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x90.y180",
+   "when": {
+    "household.1.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x118.y180",
+   "when": {
+    "household.1.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y189",
+   "value": "{household.1.marital_status|marital_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y197",
+   "value": "{household.1.relation_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y213",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y213",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y221",
+   "value": "{household.2.birth_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y221",
+   "value": "{household.2.birth_place}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y229",
+   "value": "{household.2.birth_date|date}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y229",
+   "value": "{household.2.citizenship}"
+  },
+  {
+   "pdf": "CHECKBOX.p2.x30.y238",
+   "when": {
+    "household.2.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x60.y238",
+   "when": {
+    "household.2.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x90.y238",
+   "when": {
+    "household.2.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p2.x118.y238",
+   "when": {
+    "household.2.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y247",
+   "value": "{household.2.marital_status|marital_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y255",
+   "value": "{household.2.relation_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x30.y271",
+   "value": "{household.3.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p2.x116.y271",
+   "value": "{household.3.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x30.y15",
+   "value": "{household.3.birth_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x116.y15",
+   "value": "{household.3.birth_place}"
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x30.y23",
+   "value": "{household.3.birth_date|date}"
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x116.y23",
+   "value": "{household.3.citizenship}"
+  },
+  {
+   "pdf": "CHECKBOX.p3.x30.y31",
+   "when": {
+    "household.3.sex": [
+     "male"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p3.x60.y31",
+   "when": {
+    "household.3.sex": [
+     "female"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p3.x90.y31",
+   "when": {
+    "household.3.sex": [
+     "diverse"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p3.x118.y31",
+   "when": {
+    "household.3.sex": [
+     "not specified"
+    ]
+   }
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x30.y40",
+   "value": "{household.3.marital_status|marital_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p3.x30.y48",
+   "value": "{household.3.relation_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x30.y197",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x116.y197",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x30.y205",
+   "value": "{employment_status|income_de}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x116.y205",
+   "value": "{income_monthly|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x30.y255",
+   "value": "{household.0.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x116.y255",
+   "value": "{household.0.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p5.x116.y263",
+   "value": "{household.0.income_monthly|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x30.y49",
+   "value": "{household.1.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y49",
+   "value": "{household.1.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y57",
+   "value": "{household.1.income_monthly|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x30.y107",
+   "value": "{household.2.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y107",
+   "value": "{household.2.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y115",
+   "value": "{household.2.income_monthly|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x30.y165",
+   "value": "{household.3.family_name}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y165",
+   "value": "{household.3.first_names}"
+  },
+  {
+   "pdf": "TEXTFIELD.p6.x116.y173",
+   "value": "{household.3.income_monthly|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p10.x30.y75",
+   "value": "{living_space}"
+  },
+  {
+   "pdf": "TEXTFIELD.p10.x30.y93",
+   "value": "{rent_total|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p10.x90.y115",
+   "value": "{heating_costs|eur}"
+  },
+  {
+   "pdf": "TEXTFIELD.p11.x30.y159",
+   "value": "{iban}",
+   "secure": true,
+   "label": "Wohngeldantrag, Frage 30: IBAN"
+  },
+  {
+   "pdf": "TEXTFIELD.p11.x30.y167",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "CHECKBOX.p1.x30.y148",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x128.y142",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x128.y160",
+   "when": {
+    "employment_status": [
+     "student",
+     "trainee"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x128.y166",
+   "when": {
+    "employment_status": [
+     "other"
+    ]
+   }
+  },
+  {
+   "pdf": "CHECKBOX.p1.x22.y24",
+   "when": {
+    "family_name": "*"
+   }
+  }
+ ]
+}
