@@ -121,6 +121,8 @@ def dedupe_sources(items: list[ChecklistItem]) -> list[ChecklistItem]:
 
 def is_application_step(item: ChecklistItem) -> bool:
     text = f"{item.id} {item.title}".lower()
+    if any(w in text for w in ("birth", "geburt", "tax", "steuer", "passport", "ausweis", "certificate", "urkunde")):
+        return False
     return any(w in text for w in ("apply", "submit", "application", "antrag", "beantragen", "заяв", "طلب",
                                    "başvur", "solicit", "demande"))
 
