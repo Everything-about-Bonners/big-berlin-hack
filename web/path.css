@@ -544,3 +544,22 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
   .bc-cases { width: 100vw; border-left: 0; padding: 16px; }
 }
 .bc-cases-acct > .bc-link { align-self: flex-start; }
+/* Secure fields (forms2): clear inputs, which official field they fill, masked confirmation */
+.bc-secure-intro { margin: 18px 0 6px; display: flex; flex-direction: column; gap: 4px; }
+.bc-secure-intro strong { font: 600 15px var(--sans); color: var(--ink); }
+.bc-secure-list { display: flex; flex-direction: column; gap: 14px; margin: 10px 0 18px; }
+.bc-secure-row { background: var(--paper); border: 1px solid var(--rule-3); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.bc-secure-row.is-saved { border-color: var(--done); }
+.bc-secure-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.bc-secure-label { font: 600 15px var(--sans); color: var(--ink); }
+.bc-secure-de { font-size: 13px; color: var(--muted); }
+.bc-secure-target { font: 500 12px var(--mono, monospace); color: var(--text-2); letter-spacing: .01em; }
+.bc-secure-input { width: 100%; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--surface, #fff); padding: 11px 12px; font: 500 18px var(--mono, monospace); color: var(--ink); letter-spacing: .06em; outline: 0; }
+.bc-secure-input:focus { box-shadow: 0 0 0 3px var(--chip); }
+.bc-secure-saved { display: flex; align-items: center; gap: 14px; }
+.bc-secure-mask { font-size: 18px; letter-spacing: .08em; color: var(--ink); }
+.bc-secure-ok { color: var(--done); font-size: 13px; font-weight: 600; }
+.bc-form-official { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 14px; border: 1px solid var(--rule-3); border-radius: 10px; background: var(--surface, #fff); margin-bottom: 10px; }
+.bc-form-official strong { font: 600 15px var(--sans); }
+.bc-official-line { font-size: 13px; color: var(--done, #1a5e2a); }
+.bc-secure-input::placeholder { color: var(--placeholder); opacity: .45; letter-spacing: .02em; }

@@ -207,6 +207,12 @@ forms (`kg1`, `wohngeld`). `appointment_url` is the Berlin booking page for Berl
   `documents` (404 if it is not one of the case's documents). 503 if the shipped original fails its sha256 check.
 - `kg1` / `wohngeld`: a generated copy stamped "DEMO COPY – NOT FOR SUBMISSION".
 
+Secure values: `POST /api/cases/{case_id}/secure-fields` (token) validates (tax ID = 11 digits, IBAN checksum; 422
+messages never echo the value), stores, and returns `{ok, secure_fields_set, masked: {key: "•••• •••• 901"},
+added_to_pdf, message}`; an empty value removes a key. `GET /api/cases/{id}` adds `secure_masked`. With the case token,
+`/pdf` merges the secure values into the official PDF server-side (rules marked `secure`), uncached. Form schemas add
+optional `hint` and `target` (which official field a secure value fills) per field.
+
 ### `GET /api/forms/{form_id}/thumbnail.png`
 Public PNG of page 1 of the blank official form (cached 1 day). 404 for non-library forms.
 
@@ -302,7 +308,9 @@ Account sessions go in `X-Account-Session` (or `Authorization` on `/api/me/*`).
 Each integration module exposes `IMPLEMENTED` and `mode()`. Set `IMPLEMENTED = True` once live code exists.
 
 ## Form library (official PDFs)
-`app/forms/library/<city_key>/<slug>/` holds one official form each (11 forms, 7 cities):
+`app/forms/library/<city_key>/<slug>/` holds one official form each (11 city forms in 7 cities, plus federal forms
+in `bund/` with `scope: "federal"`, valid in every city: Kindergeld KG 1 and its per-child Anlage Kind, joined by the
+`bundle` entry in KG 1's meta.json):
 - `form.pdf`: the original government download, **byte-identical** (sha256 in `meta.json`, checked before every fill).
 - `meta.json`: `form_id` (`<city_key>-<service>`, e.g. `dortmund-anmeldung`; Berlin keeps `berlin-anmeldung`),
   `city`, `city_key`, `service` (`anmeldung|wohnungsgeber|beiblatt|abmeldung`), `title_de`, `title_en`, `source_url`,

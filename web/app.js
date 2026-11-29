@@ -502,7 +502,7 @@ if ($("case-app")) {
     try {
       const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
       const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-      $("case-save-status").textContent = `Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`;
+      $("case-save-status").textContent = r.message || "Added to your official form. Download the filled PDF above.";
       await loadCaseDetails();
     } finally {
       if (btn) btn.disabled = false;
@@ -634,11 +634,12 @@ if ($("case-app")) {
       const grid = el("div", { class: "bc-grid" });
       grid.append(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
         const label = el("label", { class: "bc-field" });
-        const input = el("input", { name: f.key, autocomplete: "off" });
-        if (c.secure_fields_set.includes(f.key)) {
-          input.placeholder = "(already saved, enter to update)";
-        }
-        label.append(el("span", {}, `${f.label} · ${f.label_de}`), input);
+        const input = el("input", { name: f.key, autocomplete: "off", class: "bc-secure-input" });
+        const masked = (c.secure_masked || {})[f.key];
+        input.placeholder = masked ? `saved: ${masked} (type to replace)` : (f.hint || "");
+        label.append(el("span", { class: "bc-secure-label" }, `${f.label} · ${f.label_de}`));
+        if (f.target) label.append(el("span", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
+        label.append(input);
         return label;
       }));
       const actions = el("div");

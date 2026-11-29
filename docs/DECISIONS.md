@@ -288,3 +288,18 @@ token: the login already passed the SMS factor. Progress (`cur/total`) and the g
 server-side before expiry (log out = forget it on the device); listing scans `cases` by `JSONExtractString(data,
 'account')` (fine at our size; add a column if accounts grow).
 
+## 2026-11-29 — Federal forms (Kindergeld) and secure values in the official PDF (forms2)
+- Kindergeld fills the real Familienkasse forms: KG 1 "Antrag auf Kindergeld" (01.25, Stand September 2025) plus one
+  "Anlage Kind" per child, merged into ONE PDF (each child's copy gets uniquely named fields: `...-Kind1`, `-Kind2`).
+  Both are byte-identical downloads from arbeitsagentur.de in `app/forms/library/bund/` with `scope: "federal"`:
+  any city gets them (`forms.determine_form_id(city, "kindergeld") == "kg1"`). The generated `kg1.json` demo form is
+  gone; the form id `kg1` is kept. XFA layers are removed from the filled copy so Adobe shows the AcroForm values.
+- Sensitive = tax IDs (applicant, partner, each child), IBAN, ID/passport numbers, religion. Still never sent to the AI
+  and never accepted on `/form`. CHANGE: they are no longer always blank in the PDF. Values typed on the SMS-verified
+  secure page are validated (11-digit tax ID, IBAN checksum), stored for the case and merged into the official PDF
+  server-side at download, only when the request carries the case token. Such PDFs are never put in the PDF cache.
+  Mapping rules that use a sensitive key must be marked `"secure": true` with a `label` (the official field shown
+  next to the input); a test enforces that AI-fillable rules never reference sensitive keys.
+- Responses show saved secure values only masked (`•••• •••• 901`): `secure-fields` returns `masked` + `message`,
+  the case page returns `secure_masked`. Empty value = remove.
+- No federal Abmeldung form exists (deregistration forms are municipal), so "moving abroad" keeps using the city forms.

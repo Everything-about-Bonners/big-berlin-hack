@@ -460,6 +460,7 @@ if (typeof document !== "undefined" && $("stage")) {
   async function loadCase(r, saved = {}) {
     P.r = r; state.caseId = r.case_id; state.formId = r.form_id;
     state.token = loadCaseToken(r.case_id);
+    state.secureMasked = null;
     renderModes(r.mode);
     // Carry what the user already told us into the form so they don't type it twice.
     const sit = r.situation || {};
@@ -895,7 +896,19 @@ if (typeof document !== "undefined" && $("stage")) {
       }));
     }
     syncForm();
+    renderFormOfficial();
     renderDirect($("form-direct"), directFor(P.steps[P.active]));
+  }
+  // Which real form we fill: official title, source site and printed version (from the form library).
+  function renderFormOfficial() {
+    const box = $("form-official");
+    if (!box) return;
+    const sc = state.schema;
+    const m = /^(Official form from .+?)\.\s/.exec(sc?.note || "");
+    if (!sc || !m) { box.replaceChildren(); box.hidden = true; return; }
+    const link = el("a", { href: sc.source_url, target: "_blank", rel: "noopener", class: "bc-link" }, "original ↗");
+    box.replaceChildren(el("strong", {}, sc.title_de), el("span", { class: "bc-official-line" }, m[1]), link);
+    box.hidden = false;
   }
   function syncForm() {
     const fields = editableFields();
@@ -1073,30 +1086,78 @@ if (typeof document !== "undefined" && $("stage")) {
   const backCheck = $("back-to-graphs-check");
   if (backCheck) backCheck.addEventListener("click", closePane);
 
-  function showSecureForm() {
-    const form = $("secure-form");
-    if (!form.childElementCount) {
-      const grid = el("div", { class: "bc-grid" });
-      grid.append(...(state.schema?.fields || []).filter((f) => f.sensitive).map((f) => {
-        const label = el("label", { class: "bc-field" });
-        label.append(el("span", {}, `${f.label} · ${f.label_de}`), el("input", { name: f.key, autocomplete: "off" }));
-        return label;
-      }));
-      const actions = el("div");
-      actions.append(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
-      form.append(grid, actions);
+  // Secure fields: labelled inputs that say which official form field they fill and why they are secure.
+  // Saved values come back masked ("•••• •••• 901") with an Edit option; they are merged into the official PDF
+  // on the server when you download it (never through the AI).
+  const secureFields = () => (state.schema?.fields || []).filter((f) => {
+    if (!f.sensitive) return false;
+    const child = /^child_(\d)_/.exec(f.key);
+    if (child) return Boolean(state.formValues?.[`child_${child[1]}_first_name`] || state.formValues?.[`child_${child[1]}_birth_date`]) || child[1] === "1";
+    if (f.key.startsWith("p2_")) return Boolean(state.formValues?.p2_family_name || state.formValues?.p2_first_names);
+    return true;
+  });
+  async function loadSecureMasked() {
+    if (state.secureMasked || !state.token) return;
+    try { state.secureMasked = (await api(`/api/cases/${state.caseId}`)).secure_masked || {}; } catch (_) { state.secureMasked = {}; }
+  }
+  function secureRow(f) {
+    const masked = state.secureMasked?.[f.key];
+    const row = el("div", { class: `bc-secure-row${masked ? " is-saved" : ""}`, "data-key": f.key });
+    const head = el("div", { class: "bc-secure-head" });
+    head.append(el("label", { class: "bc-secure-label", for: `sec-${f.key}` }, f.label),
+      el("span", { class: "bc-secure-de" }, f.label_de));
+    row.append(head);
+    if (f.target) row.append(el("div", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
+    if (masked) {
+      const saved = el("div", { class: "bc-secure-saved" });
+      const edit = el("button", { type: "button", class: "bc-link" }, "Edit");
+      edit.addEventListener("click", async () => {
+        delete state.secureMasked[f.key];
+        await showSecureForm();
+        document.getElementById(`sec-${f.key}`)?.focus();
+      });
+      saved.append(el("span", { class: "bc-secure-mask bc-mono" }, masked), el("span", { class: "bc-secure-ok" }, "✓ saved"), edit);
+      row.append(saved);
+    } else {
+      const input = el("input", { id: `sec-${f.key}`, name: f.key, class: "bc-secure-input", autocomplete: "off", spellcheck: "false",
+        inputmode: /tax_id/.test(f.key) ? "numeric" : "text",
+        placeholder: /tax_id/.test(f.key) ? "11 digits" : "" });
+      row.append(input);
+      if (f.hint) row.append(el("div", { class: "bc-faint-text" }, f.hint));
     }
+    return row;
+  }
+  async function showSecureForm() {
+    const form = $("secure-form");
+    await loadSecureMasked();
+    const fields = secureFields();
+    const intro = el("div", { class: "bc-secure-intro" });
+    intro.append(el("strong", {}, `For your official form: ${state.schema?.title_de || "the form"}`),
+      el("p", { class: "bc-text" }, "These numbers never go to the AI. They are stored only for your case, unlocked by your SMS code, and written into the official PDF on our server when you download it."));
+    const list = el("div", { class: "bc-secure-list" });
+    list.append(...fields.map(secureRow));
+    const actions = el("div", { class: "bc-row" });
+    const pending = fields.some((f) => !state.secureMasked?.[f.key]);
+    if (pending) actions.append(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
+    const next = el("button", { type: "button", class: pending ? "bc-ghost" : "bc-pill" }, "Next: review & download PDF →");
+    next.addEventListener("click", () => openStep(idx("review")));
+    actions.append(next);
+    form.replaceChildren(intro, list, actions);
     form.classList.remove("hidden");
   }
   $("secure-form").addEventListener("submit", guarded(async (ev) => {
     const btn = ev.target.querySelector("button[type=submit]");
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     try {
-      const fields = Object.fromEntries([...new FormData(ev.target)].filter(([, v]) => v));
+      const fields = Object.fromEntries([...new FormData(ev.target)].map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v));
+      if (!Object.keys(fields).length) { setSecureStatus("Type at least one value, then save.", "error"); return; }
       const r = await api(`/api/cases/${state.caseId}/secure-fields`, { method: "POST", body: JSON.stringify({ fields }) });
-      setSecureStatus(`Saved: ${r.secure_fields_set.join(", ")}. Not sent to the AI.`, "success");
-      ev.target.reset();
-    } finally { btn.disabled = false; }
+      state.secureMasked = r.masked || {};
+      await showSecureForm();
+      setSecureStatus(r.message || "Added to your official form. Download the filled PDF in the next step.", "success");
+    } catch (err) {
+      setSecureStatus(String(err.message || err).replace(/^Error \d+:\s*/, ""), "error");
+    } finally { if (btn) btn.disabled = false; }
   }));
 
   // ----- review -----
