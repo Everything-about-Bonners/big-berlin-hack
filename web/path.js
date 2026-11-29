@@ -962,8 +962,11 @@ if (typeof document !== "undefined" && $("stage")) {
   let resendTimer = 0;
   function fillSecure() {
     const unlocked = Boolean(state.token);
-    $("verify-start").classList.toggle("hidden", unlocked || !$("verify-check").classList.contains("hidden"));
-    if (unlocked) showSecureForm();
+    if (unlocked) {
+      window.location.href = `/case.html?id=${state.caseId}`;
+      return;
+    }
+    $("verify-start").classList.toggle("hidden", !$("verify-check").classList.contains("hidden"));
   }
   function codeBoxes(len) {
     const boxes = Array.from({ length: len }, (_, k) => el("input", { class: "bc-code", inputmode: "numeric",
@@ -1072,11 +1075,8 @@ if (typeof document !== "undefined" && $("stage")) {
       state.token = r.token;
       saveCaseToken(state.caseId, r.token);
       window.bcCases?.verified(state.caseId, r); // My cases: SMS token (+ account session if one was created)
-      $("verify-check").classList.add("hidden");
-      setSecureStatus("Access granted.", "success");
-      lockBox.classList.remove("denied");
-      lockBox.classList.add("granted");
-      showSecureForm();
+      window.location.href = `/case.html?id=${state.caseId}`;
+      return;
     } finally {
       btn.textContent = "Unlock";
       btn.disabled = false;
