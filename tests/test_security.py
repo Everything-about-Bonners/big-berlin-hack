@@ -143,3 +143,25 @@ def test_password_hash_format_and_legacy():
     legacy = f"{salt.hex()}${hashlib.pbkdf2_hmac('sha256', b'old-password', salt, 100_000).hex()}"
     assert auth.verify_password("old-password", legacy) and not auth.verify_password("other", legacy)
     assert not auth.verify_password("x", "pbkdf2_sha256$1$00$00")    # absurd iteration counts are refused
+
+# --- #528: SSRF and LFI regression tests for admin/server.py -----------------------------------------------------
+def test_admin_server_ssrf_and_lfi():
+    import pytest
+
+    from admin import server
+    
+    # SSRF test
+    # url matching CFG["public"] exactly is allowed
+    assert server.http("https://35-234-86-120.sslip.io", timeout=0.01)[0] in (0, 200, 400, 404, 502, 503, 504)
+    # url matching CFG["public"] + "/" is allowed
+    assert server.http("https://35-234-86-120.sslip.io/foo", timeout=0.01)[0] in (0, 200, 400, 404, 502, 503, 504)
+    # SSRF attempt: prefix matches but not domain
+    assert server.http("https://35-234-86-120.sslip.io.attacker.com")[1] == "SSRF attempt detected"
+    
+    # LFI/Path traversal tests
+    with pytest.raises(ValueError, match="Path traversal detected"):
+        server.read_json("/etc/passwd", None)
+        
+    with pytest.raises(ValueError, match="Path traversal detected"):
+        server.atomic_write("/etc/passwd", "{}")
+

@@ -54,7 +54,7 @@ def _add(field: str, v: float) -> None:
 def inc(name: str, by: float = 1.0, **labels: str) -> None:
     try:
         _add(_field(name, labels), by)
-    except Exception:  # noqa: BLE001 - metrics never break a request
+    except Exception:
         pass
 
 
@@ -68,7 +68,7 @@ def observe(name: str, seconds: float, **labels: str) -> None:
             _add(_field(name, labels, "_bucket|le=+Inf"), 1)
         _add(_field(name, labels, "_sum"), seconds)
         _add(_field(name, labels, "_count"), 1)
-    except Exception:  # noqa: BLE001
+    except Exception:
         pass
 
 
@@ -88,7 +88,7 @@ def flush() -> bool:
             pipe.hincrbyfloat(HASH, k, v)
         pipe.execute()
         return True
-    except Exception as e:  # noqa: BLE001 - put the deltas back, retry next round
+    except Exception as e:
         with _mu:
             for k, v in batch.items():
                 _pending[k] = _pending.get(k, 0.0) + v
@@ -124,7 +124,7 @@ def snapshot() -> tuple[dict[str, float], str]:
                 for k, v in _pending.items():
                     data[k] = data.get(k, 0.0) + v
             return data, "cluster"
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             store._redis_failed(e)
     with _mu:
         return dict(_total), "process"

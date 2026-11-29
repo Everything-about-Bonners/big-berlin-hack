@@ -22,7 +22,7 @@ CHECK_TIMEOUT_S = 7.0
 def _key() -> str | None:
     try:
         return gemini.require("GEMINI_API_KEY", "Gemini", gemini.IMPLEMENTED)
-    except Exception:  # noqa: BLE001 - missing key without stubs: no check
+    except Exception:
         return None
 
 

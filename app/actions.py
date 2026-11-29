@@ -197,7 +197,7 @@ def discover(city: str, service: str) -> CityActions:
             acts = [CityAction(**a) for a in cached["actions"]]
             return CityActions(city=city, service=service, actions=_merge(base, acts),
                                mode="live (cached)" if not cached.get("failed") else f"failed ({cached['failed']})")
-        except Exception:  # noqa: BLE001 - an old/bad cache entry is just recomputed
+        except Exception:
             pass
     from app import singleflight
     hit, lease = singleflight.lead_or_wait(cache_key, lambda: store.get(cache_key), wait_s=20, kind="actions")
@@ -219,7 +219,7 @@ def discover(city: str, service: str) -> CityActions:
 
         try:
             acts = _lookup(city, service, domains)
-        except Exception as e:  # noqa: BLE001 - Tavily/Gemini down: the UI shows the steps as before
+        except Exception as e:
             reason = type(e).__name__
             log.warning("direct actions lookup failed for %s/%s: %s", ck, service, reason)
             store.put(cache_key, {"actions": [], "failed": reason}, FAIL_TTL_S)

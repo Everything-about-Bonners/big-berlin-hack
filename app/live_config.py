@@ -43,7 +43,7 @@ def raw() -> dict:
             if p.is_file():
                 loaded = json.loads(p.read_text(encoding="utf-8"))
                 data = loaded if isinstance(loaded, dict) else {}
-        except Exception:  # noqa: BLE001 - a broken file must never break the app
+        except Exception:
             data = {}
         _cache.update(t=now, data=data)
     return data
