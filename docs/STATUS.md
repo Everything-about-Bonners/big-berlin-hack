@@ -1,4 +1,5 @@
 # Status
+- Sun 00:30 #549 QA fix: Fix header text truncation and overlap on mobile
 - Sun 00:27 #548 #536: Proof: Resolve or ignore Aikido findings for Authentication and Access Control
 - Sun 00:27 #547 Path map: no criss-crossing parallel paths
 - Sun 00:26 #520 #515: Fix dynamic text prefix translation in i18n
