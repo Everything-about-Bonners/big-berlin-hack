@@ -665,6 +665,9 @@ if ($("case-app")) {
       renderNextSteps("case-next-steps", c.preview.next_steps);
       $("case-appt-link").href = c.preview.appointment_url || "#";
       $("case-appt-link").style.display = c.preview.appointment_url ? "" : "none";
+      if ($("case-appt-sep")) {
+        $("case-appt-sep").style.display = c.preview.appointment_url ? "" : "none";
+      }
       
       if (!state.schema) {
         state.schema = await api(`/api/forms/${state.formId}`);
