@@ -5,11 +5,28 @@
   "fields": {
     "family_name": "Koval",
     "first_names": "Olena",
+    "birth_date": "1992-03-14",
+    "birth_place": "Kyjiw, Ukraine",
+    "sex": "female",
+    "citizenship": "ukrainisch",
+    "street": "Müllerstraße 12",
+    "postcode": "20095",
+    "city": "Hamburg",
+    "marital_status": "married",
+    "p2_family_name": "Koval",
+    "p2_first_names": "Taras",
+    "bank_name": "Hamburger Sparkasse",
+    "account_holder": "me (applicant)",
     "tax_id": "12345678901",
     "child_1_first_name": "Max",
     "child_1_birth_date": "2026-11-20",
+    "child_1_birth_place": "Hamburg",
+    "child_1_sex": "male",
+    "child_1_relation": "own child of both parents",
     "child_2_first_name": "Moritz",
     "child_2_birth_date": "2026-11-20",
-    "city": "Hamburg"
+    "child_2_birth_place": "Hamburg",
+    "child_2_sex": "male",
+    "child_2_relation": "own child of both parents"
   }
 }

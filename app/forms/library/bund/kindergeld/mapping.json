@@ -1,0 +1,213 @@
+{
+ "reviewed": "2026-11-29: every rule checked against fields.json tooltips (XFA-style names with German tooltips) and the rendered page; Gemini proposal corrected where wrong",
+ "notes": [
+  "Section 5/6 tables list children who ALREADY receive Kindergeld: left blank (new children go in one Anlage Kind each).",
+  "Tax IDs (applicant, partner) and the IBAN are sensitive: filled only from the secure page (rules marked secure), never by the AI.",
+  "Kindergeld-Nr., phone, section 4 (Bescheid an Dritte), dates and signatures stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "topmostSubform[0].Seite1[0].#area[0].Überschrift[0].Anzahl-Anlagen[0]",
+   "value": "{children_count}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-1[0]",
+   "value": "{tax_id|digits|slice:0:2}",
+   "secure": true,
+   "label": "KG 1, section 1: Steuerliche Identifikationsnummer der antragstellenden Person"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-2[0]",
+   "value": "{tax_id|digits|slice:2:5}",
+   "secure": true,
+   "label": "KG 1, section 1: Steuerliche Identifikationsnummer der antragstellenden Person"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-3[0]",
+   "value": "{tax_id|digits|slice:5:8}",
+   "secure": true,
+   "label": "KG 1, section 1: Steuerliche Identifikationsnummer der antragstellenden Person"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-4[0]",
+   "value": "{tax_id|digits|slice:8:11}",
+   "secure": true,
+   "label": "KG 1, section 1: Steuerliche Identifikationsnummer der antragstellenden Person"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-1[0].Name-Antragsteller[0]",
+   "value": "{family_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-1[0].Titel-Antragsteller[0]",
+   "value": "{doctoral_degree}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-2[0].Vorname-Antragsteller[0]",
+   "value": "{first_names}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-2[0].Geburtsname-Antragsteller[0]",
+   "value": "{birth_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geburtsdatum-Antragsteller[0]",
+   "value": "{birth_date|date}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geschlecht-Antragsteller[0]",
+   "value": "{sex|sex_de}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Staatsangehörigkeit-Antragsteller[0]",
+   "value": "{citizenship}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geburtsort-Antragsteller[0]",
+   "value": "{birth_place}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Anschrift-Antragsteller[0]",
+   "value": "{street}, {postcode} {city}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].verheiratet[0]",
+   "when": {
+    "marital_status": [
+     "married"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].Partner[0]",
+   "when": {
+    "marital_status": [
+     "civil partnership"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].ledig[0]",
+   "when": {
+    "marital_status": [
+     "single"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].geschieden[0]",
+   "when": {
+    "marital_status": [
+     "divorced"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].verwitwet[0]",
+   "when": {
+    "marital_status": [
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].seit[0]",
+   "value": "{marriage_date|date}",
+   "when": {
+    "marital_status": [
+     "married",
+     "civil partnership",
+     "divorced",
+     "widowed"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.1[0]",
+   "value": "{p2_tax_id|digits|slice:0:2}",
+   "secure": true,
+   "label": "KG 1, section 2: Steuer-ID des Ehepartners / anderen Elternteils"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.2[0]",
+   "value": "{p2_tax_id|digits|slice:2:5}",
+   "secure": true,
+   "label": "KG 1, section 2: Steuer-ID des Ehepartners / anderen Elternteils"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.3[0]",
+   "value": "{p2_tax_id|digits|slice:5:8}",
+   "secure": true,
+   "label": "KG 1, section 2: Steuer-ID des Ehepartners / anderen Elternteils"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.4[0]",
+   "value": "{p2_tax_id|digits|slice:8:11}",
+   "secure": true,
+   "label": "KG 1, section 2: Steuer-ID des Ehepartners / anderen Elternteils"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Vorname-Partner[0]",
+   "value": "{p2_first_names}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Name-Partner[0]",
+   "value": "{p2_family_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Staatsangehörigkeit-Partner[0]",
+   "value": "{p2_citizenship}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geburtsdatum-Partner[0]",
+   "value": "{p2_birth_date|date}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geschlecht-Partner[0]",
+   "value": "{p2_sex|sex_de}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geburtsname-Partner[0]",
+   "value": "{p2_birth_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].IBAN[0]",
+   "value": "{iban|nospace}",
+   "secure": true,
+   "label": "KG 1, section 3: IBAN"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].BIC[0]",
+   "value": "{bic|nospace}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].Bank[0]",
+   "value": "{bank_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].Antragsteller[0]",
+   "when": {
+    "account_holder": [
+     "me (applicant)"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].andere-Person[0]",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Seite1[0].Punkt-3[0].Name-Kontoinhaber[0]",
+   "value": "{account_holder_name}",
+   "when": {
+    "account_holder": [
+     "someone else"
+    ]
+   }
+  }
+ ]
+}

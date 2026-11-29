@@ -36,7 +36,7 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)   # official PDFs trigger har
 FORMS_DIR = Path(__file__).parent
 LIBRARY_DIR = FORMS_DIR / "library"
 SCHEMA_DIR = FORMS_DIR / "schemas"
-SERVICES = ("anmeldung", "wohnungsgeber", "beiblatt", "abmeldung")
+SERVICES = ("anmeldung", "wohnungsgeber", "beiblatt", "abmeldung", "kindergeld", "kindergeld_kind")
 
 
 class FormIntegrityError(RuntimeError):
@@ -63,17 +63,29 @@ def sensitive_keys() -> set[str]:
     return {f["key"] for f in vocabulary()["fields"] if f.get("sensitive")}
 
 
-def canonical_data(values: dict[str, str]) -> dict:
-    """Flat UI values -> canonical dict with persons[0..n]. Sensitive keys are dropped here, once, for every form."""
+def canonical_data(values: dict[str, str], secure: dict[str, str] | None = None, child: int | None = None) -> dict:
+    """Flat UI values -> canonical dict with persons[0..n] and children[0..n].
+    Sensitive keys in `values` (the AI/form path) are always dropped here. Sensitive values only enter through
+    `secure`: what the user typed on the verified secure page, merged server-side at download time.
+    `child` (0-based) sets `child` / `child_no` for a per-child document such as the Anlage Kind."""
     secret = sensitive_keys()
     flat = {k: str(v).strip() for k, v in values.items() if v and str(v).strip() and k not in secret}
+    flat.update({k: str(v).strip() for k, v in (secure or {}).items() if k in secret and v and str(v).strip()})
+    children = []
+    for n in range(1, vocabulary().get("child_max", 0) + 1):
+        c = {k: flat.get(f"child_{n}_{k}", "") for k in vocabulary()["child_keys"]}
+        if c["first_name"] or c["birth_date"]:
+            children.append(c)
+    extra = {"children": children, "children_count": str(len(children)) if children else ""}
+    if child is not None and child < len(children):
+        extra.update(child=children[child], child_no=str(child + 1))
     persons = []
     for prefix in vocabulary()["person_prefixes"]:
         p = {k: flat.get(prefix + k, "") for k in vocabulary()["person_keys"]}
         if prefix and not (p["family_name"] or p["first_names"]):
             continue        # optional persons only count when they have a name
         persons.append(p)
-    return {**flat, "persons": persons}
+    return {**flat, **extra, "persons": persons}
 
 
 # ---------------------------------------------------------------- transforms
@@ -116,8 +128,10 @@ TRANSFORMS = {
     "dwelling_de": lambda v: _DWELLING_DE.get(v, v),
     "upper": str.upper,
     "geb": lambda v: f"geb. {v}",          # birth name in a combined name field
+    "digits": lambda v: re.sub(r"\D", "", v),
+    "nospace": lambda v: re.sub(r"\s", "", v).upper(),
 }
-_PLACEHOLDER = re.compile(r"\{([a-z0-9_.]+)((?:\|[a-z_]+(?::\d+)?)*)\}")
+_PLACEHOLDER = re.compile(r"\{([a-z0-9_.]+)((?:\|[a-z_]+(?::\d+)*)*)\}")
 
 
 def lookup(data: dict, path: str) -> str:
@@ -139,6 +153,9 @@ def apply_transform(name: str, value: str) -> str:
     if name.startswith("char:"):     # one character of a comb field, e.g. postcode digit boxes
         i = int(name.split(":")[1])
         return value[i] if i < len(value) else ""
+    if name.startswith("slice:"):    # part of a split field, e.g. the tax ID in boxes of 2-3-3-3 digits
+        a, b = (int(x) for x in name.split(":")[1:3])
+        return value[a:b]
     return TRANSFORMS[name](value)
 
 
@@ -227,10 +244,11 @@ def _reader(form_id: str) -> PdfReader:
 
 # ---------------------------------------------------------------- filling
 
-def field_values(form_id: str, values: dict[str, str]) -> dict[str, str]:
+def field_values(form_id: str, values: dict[str, str], secure: dict[str, str] | None = None,
+                 child: int | None = None) -> dict[str, str]:
     """Rule evaluation only (no PDF): {pdf field name: value}. Checkboxes get their export value."""
     lf = get(form_id)
-    data = canonical_data(values)
+    data = canonical_data(values, secure, child)
     out: dict[str, str] = {}
     for rule in lf.rules:
         if not condition(rule.get("when"), data):
@@ -287,10 +305,29 @@ def _apply_layout(writer: PdfWriter, layout: dict[str, dict]) -> None:
                 target[NameObject("/Ff")] = NumberObject(int(target.get("/Ff", 0)) | 4096)
 
 
-def fill_acroform(form_id: str, values: dict[str, str]) -> bytes:
+def _rename_fields(writer: PdfWriter, suffix: str) -> None:
+    """Give every field of this copy a unique name, so several copies (one Anlage Kind per child) can live in one
+    PDF without sharing values. Only the top-level names change; the field structure stays as in the original."""
+    for f in writer._root_object["/AcroForm"].get_object().get("/Fields", []):
+        f = f.get_object()
+        if "/T" in f:
+            f[NameObject("/T")] = TextStringObject(f"{f['/T']}{suffix}")
+
+
+def _drop_xfa(writer: PdfWriter) -> None:
+    """Hybrid XFA forms (Familienkasse): Adobe Reader would show the empty XFA layer instead of our AcroForm values."""
+    acro = writer._root_object.get("/AcroForm")
+    acro = acro.get_object() if acro is not None else None
+    if acro is not None and "/XFA" in acro:
+        del acro[NameObject("/XFA")]
+
+
+def fill_acroform(form_id: str, values: dict[str, str], secure: dict[str, str] | None = None,
+                  child: int | None = None, suffix: str = "") -> bytes:
     reader = _reader(form_id)
     writer = PdfWriter(clone_from=reader)
-    wanted = field_values(form_id, values)
+    _drop_xfa(writer)
+    wanted = field_values(form_id, values, secure, child)
     exports = _export_values(reader)
     resolved = {}
     for name, value in wanted.items():
@@ -304,6 +341,8 @@ def fill_acroform(form_id: str, values: dict[str, str]) -> bytes:
             if page.get("/Annots"):
                 writer.update_page_form_field_values(page, resolved, auto_regenerate=False)
     writer.set_need_appearances_writer(True)   # viewers regenerate text appearances (umlauts, fonts)
+    if suffix:
+        _rename_fields(writer, suffix)
     out = io.BytesIO()
     writer.write(out)
     return out.getvalue()
@@ -324,12 +363,12 @@ def _fit(pdf, text: str, size: float, max_width: float | None) -> float:
     return size
 
 
-def fill_overlay(form_id: str, values: dict[str, str]) -> bytes:
+def fill_overlay(form_id: str, values: dict[str, str], secure: dict[str, str] | None = None) -> bytes:
     """Flat PDF: draw the values on a transparent page (fpdf2) and merge it onto the original page."""
     from fpdf import FPDF
 
     reader = _reader(form_id)
-    data = canonical_data(values)
+    data = canonical_data(values, secure)
     writer = PdfWriter(clone_from=reader)
     by_page: dict[int, list[tuple[dict, str]]] = {}
     for item in get(form_id).rules:
@@ -359,9 +398,27 @@ def fill_overlay(form_id: str, values: dict[str, str]) -> bytes:
     return out.getvalue()
 
 
-def fill(form_id: str, values: dict[str, str]) -> bytes:
+def fill(form_id: str, values: dict[str, str], secure: dict[str, str] | None = None) -> bytes:
+    """Fill one official form. `secure` = values from the verified secure page (never from the AI); they fill the
+    rules marked "secure". A form with a `bundle` in meta.json (KG 1) gets its per-child parts appended: one filled
+    Anlage Kind per child, each with uniquely named fields, all in one PDF."""
     lf = get(form_id)
-    return fill_acroform(form_id, values) if lf.kind == "acroform" else fill_overlay(form_id, values)
+    if lf.kind != "acroform":
+        return fill_overlay(form_id, values, secure)
+    main = fill_acroform(form_id, values, secure)
+    parts = lf.meta.get("bundle") or []
+    if not parts:
+        return main
+    count = len(canonical_data(values, secure)["children"])
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(main)))
+    for part in parts:
+        for i in range(max(count, 1) if part.get("repeat") == "children" else 1):
+            copy = fill_acroform(part["form_id"], values, secure, child=i, suffix=f"-{part['suffix']}{i + 1}")
+            writer.append(PdfReader(io.BytesIO(copy)))
+    writer.set_need_appearances_writer(True)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
 
 
 def mapped_keys(form_id: str) -> set[str]:
@@ -375,6 +432,29 @@ def mapped_keys(form_id: str) -> set[str]:
             if parts[0] == "persons" and len(parts) == 3:
                 idx = int(parts[1])
                 keys.add((prefixes[idx] if idx < len(prefixes) else f"p{idx + 1}_") + parts[2])
+            elif parts[0] == "child" and len(parts) == 2:
+                keys.add(f"child_1_{parts[1]}")       # per-child document: same rule for every child
+            elif parts[0] in ("children_count", "child_no"):
+                continue                              # computed in canonical_data
             else:
                 keys.add(ref)
     return keys
+
+
+def secure_targets(form_id: str) -> dict[str, str]:
+    """Sensitive canonical key -> the official field it goes into (from rules marked "secure" with a "label"),
+    including per-child bundle parts. Shown next to each input on the secure page."""
+    out: dict[str, str] = {}
+    lf = get(form_id)
+    parts = [(form_id, None)] + [(p["form_id"], p) for p in lf.meta.get("bundle") or []]
+    for fid, part in parts:
+        for rule in get(fid).rules:
+            if not rule.get("secure") or not rule.get("label"):
+                continue
+            for ref in (m.group(1) for m in _PLACEHOLDER.finditer(rule.get("value", ""))):
+                if ref.startswith("child.") and part:
+                    for n in range(1, vocabulary().get("child_max", 0) + 1):
+                        out.setdefault(f"child_{n}_{ref[6:]}", f"{rule['label']} (Anlage Kind {n})")
+                else:
+                    out.setdefault(ref, rule["label"])
+    return out

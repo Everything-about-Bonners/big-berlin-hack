@@ -1,0 +1,1545 @@
+{
+ "file": "form.pdf",
+ "pages": 5,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "topmostSubform[0].Seite1[0].#area[0].Kopfzeile[0].KG-Nr[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    788.2,
+    269.3,
+    802.4
+   ],
+   "tooltip": "Kindergeldnummer. Diese besteht aus drei Ziffern, dann folgen die Buchstaben F und K, dann kommen noch einmal sechs Ziffern.",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "Kindergeld-Nr."
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].#area[0].Kopfzeile[0].#area[3].Telefon[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    401.0,
+    708.5,
+    569.5,
+    720.2
+   ],
+   "tooltip": "Telefonnummer für Rückfragen tagsüber:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Telefonische Rückfrage tagsüber unter Nr.: | Hinweise und das Merkblatt Kindergeld."
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].#area[0].Überschrift[0].Anzahl-Anlagen[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    295.0,
+    647.5,
+    361.4,
+    661.6
+   ],
+   "tooltip": "Anzahl der beigefügten \"Anlage Kind\":",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anzahl der beigefügten \"Anlage Kind\": | Bitte fügen Sie für jedes Kind, für das Kindergeld beantragt wird, eine „Anlage Kind“ bei. "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    569.5,
+    91.9,
+    584.6
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 1",
+   "max_len": 2,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer der antragstellenden Person "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    102.2,
+    569.5,
+    151.3,
+    584.6
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 2",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer der antragstellenden Person "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-3[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    161.0,
+    569.5,
+    210.1,
+    584.6
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 3",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer der antragstellenden Person "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Steuer-ID[0].Steuer-ID-4[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    219.8,
+    569.5,
+    268.9,
+    584.6
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 4",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "Steuerliche Identifikationsnummer der antragstellenden Person "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-1[0].Name-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    537.6,
+    439.4,
+    549.6
+   ],
+   "tooltip": "Familienname der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-1[0].Titel-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    447.9,
+    537.6,
+    569.8,
+    549.3
+   ],
+   "tooltip": "Titel der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Titel"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-2[0].Vorname-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    506.4,
+    362.8,
+    518.1
+   ],
+   "tooltip": "Vorname der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-2[0].Geburtsname-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    371.3,
+    506.4,
+    569.8,
+    518.1
+   ],
+   "tooltip": "Gegebenenfalls Geburtsname und Familienname aus früherer Ehe der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ggf. Geburtsname und Familienname aus früherer Ehe"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geburtsdatum-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    475.2,
+    124.7,
+    486.9
+   ],
+   "tooltip": "Geburtsdatum der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geschlecht-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    475.2,
+    362.8,
+    486.9
+   ],
+   "tooltip": "Geschlecht der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht | Geburtsort"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Staatsangehörigkeit-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    371.3,
+    475.2,
+    569.8,
+    486.9
+   ],
+   "tooltip": "Staatsangehörigkeit der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit * (siehe Hinweise) | Geschlecht"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Pkt-1-Zeile-3[0].Geburtsort-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    133.2,
+    475.2,
+    311.8,
+    486.5
+   ],
+   "tooltip": "Geburtsort der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Anschrift-Antragsteller[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    421.4,
+    569.8,
+    433.4
+   ],
+   "tooltip": "Anschrift der antragstellenden Person, bestehend aus Straße, Platz, Hausnummer, Postleitzahl, Wohnort, Staat.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat) | * wenn nicht EU-/EWR-Staat oder Schweiz, bitte Aufenthaltstitel beifügen!"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].verheiratet[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    249.4,
+    387.8,
+    259.4,
+    397.8
+   ],
+   "tooltip": "Ankreuzen, wenn verheiratet",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].Partner[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    348.7,
+    387.8,
+    358.7,
+    397.8
+   ],
+   "tooltip": "Ankreuzen, wenn in eingetragener Lebenspartnerschaft lebend.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "verheiratet"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].seit[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    155.9,
+    371.5,
+    229.6,
+    385.7
+   ],
+   "tooltip": "Nicht ledig, sondern seit: (Bitte Datum eintragen.)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "seit: | ledig"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].ledig[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    59.5,
+    373.6,
+    69.5,
+    383.6
+   ],
+   "tooltip": "Ankreuzen, wenn ledig.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Familienstand"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].geschieden[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    249.4,
+    373.6,
+    259.4,
+    383.6
+   ],
+   "tooltip": "Ankreuzen, wenn geschieden.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "seit: | ledig"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].aufgehoben[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    348.7,
+    373.6,
+    358.7,
+    383.6
+   ],
+   "tooltip": "Ankreuzen, wenn Lebenspartnerschaft aufgehoben wurde.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "seit: | geschieden"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].verwitwet[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    249.4,
+    359.4,
+    259.4,
+    369.4
+   ],
+   "tooltip": "Ankreuzen, wenn verwitwet",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-1[0].Familienstand[0].#area[12].getrennt[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    348.7,
+    359.4,
+    358.7,
+    369.4
+   ],
+   "tooltip": "Ankreuzen, wenn dauernd getrennt lebend.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "verwitwet"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    274.7,
+    91.9,
+    289.8
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer des Partners, Teil 1",
+   "max_len": 2,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, bitte ausfüllen) | Steuerliche Identifikationsnummer "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    102.2,
+    274.7,
+    151.3,
+    289.8
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer des Partners, Teil 2",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, bitte ausfüllen) | Steuerliche Identifikationsnummer "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.3[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    161.0,
+    274.7,
+    210.1,
+    289.8
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer des Partners, Teil 3",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, bitte ausfüllen) | Steuerliche Identifikationsnummer "
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].Steuer-ID-2[1].Steuer-ID-2\\.4[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    219.8,
+    274.7,
+    268.9,
+    289.8
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer des Partners, Teil 4",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Vorname-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    254.3,
+    242.8,
+    440.0,
+    254.8
+   ],
+   "tooltip": "Vorname des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname | Familienname"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Titel-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    447.9,
+    242.8,
+    569.8,
+    254.5
+   ],
+   "tooltip": "Titel des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Titel | Vorname"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Name-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    242.8,
+    245.2,
+    254.2
+   ],
+   "tooltip": "Familienname des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Staatsangehörigkeit-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    133.2,
+    211.6,
+    311.8,
+    223.6
+   ],
+   "tooltip": "Staatsangehörigkeit des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit | Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geburtsdatum-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    211.6,
+    124.7,
+    223.3
+   ],
+   "tooltip": "Geburtsdatum des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geschlecht-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    320.3,
+    211.6,
+    362.8,
+    223.3
+   ],
+   "tooltip": "Geschlecht der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht | Staatsangehörigkeit"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Geburtsname-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    371.3,
+    211.6,
+    569.8,
+    223.3
+   ],
+   "tooltip": "Geburtsname oder Familienname aus früherer Ehe des Partners, der Partnerin oder anderen leiblichen Elternteil",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ggf. Geburtsname und Familienname aus früherer Ehe | Geschlecht | Staatsangehörigkeit"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-2[0].#area[15].Anschrift-Partner[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    180.4,
+    569.8,
+    192.0
+   ],
+   "tooltip": "Anschrift des Partners, der Partnerin oder anderen leiblichen Elternteil, wenn abweichend von antragstellender Person, zum Beispiel bei gemeinsamem Haushalt in Ausland (bestehend aus Straße, Platz, Hausnummer, Postleitzahl, Wohnort, Staat)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift, wenn abweichend von antragstellender Person, z. B. bei weiterem Wohnsitz im In- oder Ausland (Str./Platz, Hausnr., Postleitzahl, Wohnort, Staat)"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].IBAN[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    119.7,
+    535.3,
+    133.1
+   ],
+   "tooltip": "IBAN",
+   "max_len": 34,
+   "options": null,
+   "export_values": [],
+   "near": "IBAN | Angaben zum Zahlungsweg | 3"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].BIC[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    59.5,
+    89.7,
+    209.8,
+    103.1
+   ],
+   "tooltip": "BIC",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "BIC"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].Bank[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    219.7,
+    91.1,
+    569.6,
+    102.8
+   ],
+   "tooltip": "Name der Bank, des Finanzinstituts. Gegebenenfalls auch Zweigstelle.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bank, Finanzinstitut (ggf. auch Zweigstelle) | BIC"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].Antragsteller[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    60.9,
+    58.5,
+    70.9,
+    68.5
+   ],
+   "tooltip": "Kontoinhaber, Kontoinhaberin ist antragstellende Person, wie unter Nummer 1",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Kontoinhaber(in) ist"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].Name-Kontoinhaber[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    219.7,
+    46.8,
+    569.6,
+    58.5
+   ],
+   "tooltip": "Familienname und Vorname des Kontoinhabers, der Kontoinhaberin",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname | nicht antragstellende Person, sondern:"
+  },
+  {
+   "name": "topmostSubform[0].Seite1[0].Punkt-3[0].andere-Person[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    60.9,
+    46.4,
+    70.9,
+    56.4
+   ],
+   "tooltip": "Kontoinhaber, Kontoinhaberin ist nicht antragstellende Person, sondern eine andere Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Kontoinhaber(in) ist"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-4[0].Name-abweichende-Person[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    734.2,
+    300.5,
+    746.2
+   ],
+   "tooltip": "Familiennname des Steuerberaters oder Rechtsanwalts",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-4[0].Vorname-abweichende-Person[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    309.0,
+    734.2,
+    561.3,
+    746.2
+   ],
+   "tooltip": "Vorname des Steuerberaters oder Rechtsanwalts",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-4[0].Anschrift-abweichende-Person[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    704.0,
+    561.3,
+    716.0
+   ],
+   "tooltip": "Anschrift des Steuerberaters oder Rechtsanwalts, bestehend aus Straße, Platz, Hausnummer, Postleitzahl, Wohnort, Staat.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift, wenn abweichend von antragstellender Person (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    572.7,
+    187.1,
+    586.9
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ggf. abweichender Familienname | Vorname des Kindes "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile1[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    572.7,
+    249.4,
+    586.9
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile1[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    572.7,
+    292.0,
+    586.9
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile1[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    572.7,
+    561.3,
+    586.9
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte zusätzlich die Kindergeldnummer angeben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Kindergeldnummer)? | Bei welcher Familienkasse "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    552.9,
+    187.1,
+    567.1
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile2[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    552.9,
+    249.4,
+    567.1
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile2[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    552.9,
+    292.0,
+    567.1
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile2[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    552.9,
+    561.3,
+    567.1
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte zusätzlich die Kindergeldnummer angeben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    533.1,
+    187.1,
+    547.2
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile3[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    533.1,
+    249.4,
+    547.2
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile3[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    533.1,
+    292.0,
+    547.2
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile3[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    533.1,
+    561.3,
+    547.2
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte zusätzlich die Kindergeldnummer angeben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile4[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    513.2,
+    187.1,
+    527.4
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile4[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    513.2,
+    249.4,
+    527.4
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile4[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    513.2,
+    292.0,
+    527.4
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile4[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    513.2,
+    561.3,
+    527.4
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte zusätzlich die Kindergeldnummer angeben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile5[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    493.4,
+    187.1,
+    507.6
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile5[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    493.4,
+    249.4,
+    507.6
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile5[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    493.4,
+    292.0,
+    507.6
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-5[0].Tabelle1-Kinder[0].Zeile5[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    493.4,
+    561.3,
+    507.6
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte zusätzlich die Kindergeldnummer angeben.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile1[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    405.5,
+    187.1,
+    419.7
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ggf. abweichender Familienname | Vorname des Kindes "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile1[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    405.5,
+    249.4,
+    419.7
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile1[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    405.5,
+    292.0,
+    419.7
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile1[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    405.5,
+    426.6,
+    419.7
+   ],
+   "tooltip": "Wer bezieht das Kindergeld\r(Familienname, Vorname)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Familienname, Vorname)? | Wer bezieht das Kindergeld "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile1[0].Zelle5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    432.3,
+    405.5,
+    561.3,
+    419.7
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte wenn möglich, die Kindergeldnummer eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(Kindergeldnummer)? | Bei welcher Familienkasse "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile2[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    385.7,
+    187.1,
+    399.8
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile2[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    385.7,
+    249.4,
+    399.8
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile2[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    385.7,
+    292.0,
+    399.8
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile2[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    385.7,
+    426.6,
+    399.8
+   ],
+   "tooltip": "Wer bezieht das Kindergeld\r(Familienname, Vorname)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile2[0].Zelle5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    432.3,
+    385.7,
+    561.3,
+    399.8
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte wenn möglich, die Kindergeldnummer eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile3[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    365.8,
+    187.1,
+    380.0
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile3[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    365.8,
+    249.4,
+    380.0
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile3[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    365.8,
+    292.0,
+    380.0
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile3[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    365.8,
+    426.6,
+    380.0
+   ],
+   "tooltip": "Wer bezieht das Kindergeld\r(Familienname, Vorname)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile3[0].Zelle5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    432.3,
+    365.8,
+    561.3,
+    380.0
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte wenn möglich, die Kindergeldnummer eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile4[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    346.0,
+    187.1,
+    360.1
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile4[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    346.0,
+    249.4,
+    360.1
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile4[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    346.0,
+    292.0,
+    360.1
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile4[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    346.0,
+    426.6,
+    360.1
+   ],
+   "tooltip": "Wer bezieht das Kindergeld\r(Familienname, Vorname)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile4[0].Zelle5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    432.3,
+    346.0,
+    561.3,
+    360.1
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte wenn möglich, die Kindergeldnummer eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile5[0].Zelle1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    326.1,
+    187.1,
+    340.3
+   ],
+   "tooltip": "Vorname des Kindes\rgegebenenfalls abweichender Familienname",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile5[0].Zelle2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    192.8,
+    326.1,
+    249.4,
+    340.3
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile5[0].Zelle3[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    255.1,
+    326.1,
+    292.0,
+    340.3
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile5[0].Zelle4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    297.6,
+    326.1,
+    426.6,
+    340.3
+   ],
+   "tooltip": "Wer bezieht das Kindergeld\r(Familienname, Vorname)?",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Punkt-6[0].Tabelle2-Zählkinder[0].Zeile5[0].Zelle5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    432.3,
+    326.1,
+    561.3,
+    340.3
+   ],
+   "tooltip": "Bei welcher Familienkasse? Bitte wenn möglich, die Kindergeldnummer eintragen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Unterschrift-1[0].Datum-1[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    136.2,
+    187.1,
+    147.8
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | für 6 Jahre aufbewahrt."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Unterschrift-2[0].Datum-2[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    51.0,
+    70.5,
+    187.1,
+    82.1
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | Ich bin damit einverstanden, dass das Kindergeld zugunsten der antragstellenden Person festgesetzt bzw. bewilligt wird."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Actionbuttons[0].Alle_Eingaben_löschen[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    147.7,
+    26.6,
+    255.1,
+    48.3
+   ],
+   "tooltip": "Schaltfläche: Alle Eingaben löschen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Actionbuttons[0].Drucken[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    261.6,
+    26.6,
+    352.6,
+    48.3
+   ],
+   "tooltip": "Schaltfläche: Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der unter Punkt 2 genannten Person bzw. deren gesetzliche Vertretung"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Actionbuttons[0].Speichern[0]",
+   "type": "button",
+   "page": 2,
+   "rect": [
+    359.1,
+    26.6,
+    442.4,
+    48.3
+   ],
+   "tooltip": "Schaltfläche: Speichern",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der unter Punkt 2 genannten Person bzw. deren gesetzliche Vertretung"
+  }
+ ]
+}

@@ -20,6 +20,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Res
 from app import actions, agent, auth, config, forms, live_config, metrics, safety, store
 from app.forms import filler
 from app.forms import preview as fp
+from app.forms import secure as secure_values
 from app.integrations import clickhouse, gemini, gradium, vonage
 from app.models import (
     AskRequest,
@@ -439,8 +440,10 @@ def pdf(request: Request, case_id: str, doc: str | None = None, authorization: s
         if doc not in forms.documents_for(form_id, case["form"]):
             raise HTTPException(404, "no such document for this case")
         form_id = doc
+    # Secure-page values go into the PDF server-side, only for the verified owner (token), and are never cached.
+    secure = case.get("secure") if (case.get("secure") and auth.valid(case_id, _token(authorization))) else None
     try:
-        data = _render_pdf_cached(form_id, case["form"])
+        data = fp.render_pdf(form_id, case["form"], secure) if secure else _render_pdf_cached(form_id, case["form"])
     except filler.FormIntegrityError as e:
         log.error("official form integrity check failed: %s", e)
         raise HTTPException(503, "the official form file failed its integrity check; please try again later") from e
@@ -548,8 +551,19 @@ def secure_fields(case_id: str, body: SecureFieldsIn, authorization: str | None 
     extra = set(body.fields) - allowed
     if extra:
         raise HTTPException(422, f"not a sensitive field: {sorted(extra)}")
-    clickhouse.update_case(case_id, secure={**case["secure"], **body.fields})
-    return {"ok": True, "secure_fields_set": sorted({**case["secure"], **body.fields})}
+    cleaned = {k: secure_values.normalise(k, v) for k, v in body.fields.items()}
+    problems = {k: m for k, v in cleaned.items() if (m := secure_values.validate(k, v))}
+    if problems:   # messages never echo the value
+        raise HTTPException(422, "; ".join(f"{k}: {m}" for k, m in sorted(problems.items())))
+    merged = {k: v for k, v in {**case["secure"], **cleaned}.items() if v}   # empty value = remove
+    clickhouse.update_case(case_id, secure=merged)
+    return {"ok": True, "secure_fields_set": sorted(merged), "masked": _masked(merged),
+            "added_to_pdf": True,
+            "message": "Added to your official form. Download the filled PDF in the next step."}
+
+
+def _masked(secure: dict) -> dict[str, str]:
+    return {k: secure_values.mask(v) for k, v in sorted(secure.items())}
 
 
 @router.get("/cases/{case_id}", response_model=CasePage)
@@ -565,6 +579,7 @@ def case_page(case_id: str, authorization: str | None = Header(None)) -> CasePag
         checklist=[ChecklistItem(**i) for i in case["checklist"]],
         preview=_preview(case) if (has_form and case["form"]) else None,
         secure_fields_set=sorted(case["secure"]),
+        secure_masked=_masked(case["secure"]),
         reminders=case["reminders"],
         history=case.get("history", []),
         updated_at=case["updated_at"],

@@ -31,11 +31,12 @@ def _latin1(text: str) -> str:
     return text.encode("latin-1", "replace").decode("latin-1")
 
 
-def render_pdf(form_id: str, values: dict[str, str]) -> bytes:
-    """Official library forms: the real PDF filled by filler.py (sensitive fields and signature stay blank).
+def render_pdf(form_id: str, values: dict[str, str], secure: dict[str, str] | None = None) -> bytes:
+    """Official library forms: the real PDF filled by filler.py. Sensitive fields stay blank unless `secure` (values
+    from the verified secure page, never from the AI) is given; the signature always stays blank.
     Federal demo schemas (kg1, wohngeld): a generated demo copy, labelled as such."""
     if form_id in filler.library():
-        return filler.fill(form_id, values)
+        return filler.fill(form_id, values, secure)
     fields = build_fields(form_id, values, set())
     schema = load_schema(form_id)
     pdf = FPDF()

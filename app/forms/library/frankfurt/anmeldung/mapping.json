@@ -3,7 +3,8 @@
  "notes": [
   "Field names are anonymous (Text3, Check Box19 ...): each was identified by its box on the rendered page (scripts/forms/render_review.py).",
   "Sex 'diverse'/'not specified' has no box on this form (only w/m): left blank for the user.",
-  "Religion, ID serial numbers, block 15 (Übermittlungssperren), persons 3-5, the page-4 questions and the signature stay blank."
+  "Religion, ID serial numbers, block 15 (Übermittlungssperren), persons 3-5, the page-4 questions and the signature stay blank.",
+  "Secure rules (ID serial number, religion): filled only from the SMS-verified secure page at download, never by the AI."
  ],
  "rules": [
   {
@@ -256,6 +257,24 @@
   {
    "pdf": "Text83",
    "value": "{id_valid_until|year}"
+  },
+  {
+   "pdf": "12 PassAusweisart und SerienNr s Erläuterungen Art Seriennummer1_2",
+   "value": "{id_number}",
+   "secure": true,
+   "label": "Anmeldung, Feld 12: Serien-Nr. (Person 1)"
+  },
+  {
+   "pdf": "1",
+   "value": "{religion}",
+   "secure": true,
+   "label": "Anmeldung, Feld 6: Religion (Person 1)"
+  },
+  {
+   "pdf": "2",
+   "value": "{p2_religion}",
+   "secure": true,
+   "label": "Anmeldung, Feld 6: Religion (Person 2)"
   }
  ]
 }

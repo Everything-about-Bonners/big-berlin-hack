@@ -1,0 +1,27 @@
+{
+ "form_id": "kg1",
+ "city": "Deutschland",
+ "city_key": "bund",
+ "scope": "federal",
+ "service": "kindergeld",
+ "title_de": "Antrag auf Kindergeld (KG 1)",
+ "title_en": "Child benefit application (Kindergeld)",
+ "source_url": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+ "source_verified": true,
+ "source_note": "downloaded from source_url on 2026-11-29 (sha256 recorded below)",
+ "stand": "01.25 (Stand September 2025)",
+ "stand_note": "printed on page 2 margin: 'KG 1 - 01.25 - Stand September 2025'",
+ "retrieved": "2026-11-29",
+ "sha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43",
+ "pages": 5,
+ "kind": "acroform",
+ "encrypted": true,
+ "bundle": [
+  {
+   "form_id": "kg1-anlage-kind",
+   "repeat": "children",
+   "suffix": "Kind"
+  }
+ ],
+ "thumbnail_page": 1
+}

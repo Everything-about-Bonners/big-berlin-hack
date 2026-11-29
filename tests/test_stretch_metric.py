@@ -11,25 +11,15 @@ def test_calculate_metric_kg1(capsys):
     
     metrics = calculate_metric(str(persona_path), "kg1")
     
-    # demo_case_kg1 has fields: family_name, tax_id
-    # form_id = kg1 has fields:
-    # - family_name (text, required, not sensitive, not signature) -> filled
-    # - tax_id (text, required, sensitive, not signature) -> secure_link
-    # - signature (text, required, not sensitive, signature) -> signature
-    # Total fields = 3
-    
-    assert metrics["total"] == 3
-    assert metrics["filled"]["count"] == 1
-    assert metrics["filled"]["pct"] == pytest.approx(33.33333333333333)
-    
-    assert metrics["secure_link"]["count"] == 1
-    assert metrics["secure_link"]["pct"] == pytest.approx(33.33333333333333)
-    
+    # kg1 = the official KG 1 (+ Anlage Kind) canonical schema: 51 fields. The demo twins case fills 24,
+    # 6 are secure-page fields (tax IDs, IBAN), 1 signature, the rest optional/missing (child 3, partner details...).
+    assert metrics["total"] == 51
+    assert metrics["filled"]["count"] == 24
+    assert metrics["secure_link"]["count"] == 6
     assert metrics["signature"]["count"] == 1
-    assert metrics["signature"]["pct"] == pytest.approx(33.33333333333333)
-    
-    assert metrics["missing"]["count"] == 0
-    assert metrics["missing"]["pct"] == 0.0
+    assert metrics["missing"]["count"] == 20
+    assert metrics["filled"]["pct"] == pytest.approx(100 * 24 / 51)
+
 
 def test_calculate_metric_invalid_path():
     with pytest.raises(ValueError, match="persona_path must be within the fixtures directory"):

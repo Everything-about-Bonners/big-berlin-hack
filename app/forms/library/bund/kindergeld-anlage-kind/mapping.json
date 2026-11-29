@@ -1,0 +1,128 @@
+{
+ "reviewed": "2026-11-29: checked against tooltips and the rendered page",
+ "notes": [
+  "Filled once per child (meta bundle of kg1); fields get the suffix -Kind<N> so the copies don't share values.",
+  "The child's tax ID is sensitive: secure page only.",
+  "Sections 3 (adult children), 4-7 (other benefits, work abroad: yes/no questions we never guess), the other parent outside the household, date and signature stay blank."
+ ],
+ "rules": [
+  {
+   "pdf": "topmostSubform[0].Page1[0].Kopfzeile[0].Kopfangaben[0].Name_Vorname_KGB[0]",
+   "value": "{family_name}, {first_names}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Kopfzeile[0].Überschrift[0].lfd-Nr[0]",
+   "value": "{child_no}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-1[0]",
+   "value": "{child.tax_id|digits|slice:0:2}",
+   "secure": true,
+   "label": "Anlage Kind, section 1: Steuer-ID des Kindes"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-2[0]",
+   "value": "{child.tax_id|digits|slice:2:5}",
+   "secure": true,
+   "label": "Anlage Kind, section 1: Steuer-ID des Kindes"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-3[0]",
+   "value": "{child.tax_id|digits|slice:5:8}",
+   "secure": true,
+   "label": "Anlage Kind, section 1: Steuer-ID des Kindes"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-4[0]",
+   "value": "{child.tax_id|digits|slice:8:11}",
+   "secure": true,
+   "label": "Anlage Kind, section 1: Steuer-ID des Kindes"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-2[0].Familienname-Kind[0]",
+   "value": "{child.family_name}",
+   "when": {
+    "child.family_name": "*"
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-2[0].Familienname-Kind[0]",
+   "value": "{family_name}",
+   "when": {
+    "child.family_name": [
+     ""
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-3[0].Vorname-Kind[0]",
+   "value": "{child.first_name}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geschlecht[0]",
+   "value": "{child.sex|sex_de}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Staatsangehörigkeit[0]",
+   "value": "{child.citizenship}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geburtsort-Kind[0]",
+   "value": "{child.birth_place}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geburtsdatum[0]",
+   "value": "{child.birth_date|date}"
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle2[0]",
+   "when": {
+    "child.relation": [
+     "own child of both parents",
+     "own child (applicant only)"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle3[0]",
+   "when": {
+    "child.relation": [
+     "adopted child"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle4[0]",
+   "when": {
+    "child.relation": [
+     "foster child"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle5[0]",
+   "when": {
+    "child.relation": [
+     "stepchild"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle6[0]",
+   "when": {
+    "child.relation": [
+     "grandchild"
+    ]
+   }
+  },
+  {
+   "pdf": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle2[0]",
+   "when": {
+    "child.relation": [
+     "own child of both parents"
+    ],
+    "persons.1.family_name": "*"
+   }
+  }
+ ]
+}

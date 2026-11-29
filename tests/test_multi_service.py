@@ -19,8 +19,10 @@ def test_kg1_twins_arrived(client):
     ok = client.post("/api/verify/check", json={"request_id": req["request_id"], "code": vonage.STUB_CODE}).json()
     auth = {"Authorization": f"Bearer {ok['token']}"}
 
-    ok_secure = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"tax_id": "12345"}}, headers=auth)
+    ok_secure = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"tax_id": "12345678901"}},
+                            headers=auth)
     assert ok_secure.status_code == 200
+    assert ok_secure.json()["masked"]["tax_id"] == "•••• •••• 901"
 
     page = client.get(f"/api/cases/{case_id}", headers=auth).json()
     assert "tax_id" in page["secure_fields_set"]

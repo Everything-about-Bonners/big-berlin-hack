@@ -1,7 +1,8 @@
 {
  "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
  "notes": [
-  "Religion, further flats, 'vorwiegend benutzte Wohnung', persons 3-4 and the signature stay blank."
+  "Religion, further flats, 'vorwiegend benutzte Wohnung', persons 3-4 and the signature stay blank.",
+  "Secure rules (ID serial number, religion): filled only from the SMS-verified secure page at download, never by the AI."
  ],
  "rules": [
   {
@@ -67,6 +68,18 @@
   {
    "pdf": "Person 2 Staatsangehörigkeit(en)",
    "value": "{persons.1.citizenship}"
+  },
+  {
+   "pdf": "Person 1 Religion",
+   "value": "{religion}",
+   "secure": true,
+   "label": "Abmeldung, Person 1: Religion"
+  },
+  {
+   "pdf": "Person 2 Religion",
+   "value": "{p2_religion}",
+   "secure": true,
+   "label": "Abmeldung, Person 2: Religion"
   }
  ]
 }

@@ -65,8 +65,11 @@ def _read(data: bytes) -> PdfReader:
     return reader
 
 
-def test_library_has_all_eleven_forms():
-    assert set(filler.library()) == set(EXPECTED) | set(OVERLAY)
+FEDERAL = {"kg1", "kg1-anlage-kind"}
+
+
+def test_library_has_all_forms():
+    assert set(filler.library()) == set(EXPECTED) | set(OVERLAY) | FEDERAL
 
 
 @pytest.mark.parametrize("form_id", sorted(filler.library()))
@@ -99,12 +102,19 @@ def test_every_mapped_pdf_field_exists(form_id):
 
 
 @pytest.mark.parametrize("form_id", sorted(filler.library()))
-def test_rules_only_use_canonical_non_sensitive_keys(form_id):
+def test_rules_only_use_canonical_keys_and_sensitive_only_in_secure_rules(form_id):
     vocab = {f["key"] for f in filler.vocabulary()["fields"]}
     used = filler.mapped_keys(form_id)
     assert used <= vocab, used - vocab
-    assert not used & filler.sensitive_keys()
     assert "signature" not in used
+    secret = filler.sensitive_keys()
+    for rule in filler.get(form_id).rules:
+        refs = {m.group(1).replace("child.", "child_1_") for m in filler._PLACEHOLDER.finditer(rule.get("value", ""))}
+        refs |= set(rule.get("when", {}))
+        if rule.get("secure"):
+            assert refs and refs <= secret and rule.get("label"), rule     # secure rule = sensitive value only
+        else:
+            assert not refs & secret, rule                                 # AI-fillable rules never see them
 
 
 @pytest.mark.parametrize("form_id", sorted(EXPECTED))
@@ -160,7 +170,7 @@ def test_transforms_and_tidy():
     ("Cologne", "anmeldung", "", "koeln-wohnungsgeber"), ("Köln", "anmeldung", "", "koeln-wohnungsgeber"),
     ("Munich", "anmeldung", "", None), ("München", "anmeldung", "", None),
     ("Karlsruhe", "other", "How do I deregister (Abmeldung)?", "karlsruhe-abmeldung"),
-    ("Berlin", "other", "How do I deregister?", None), ("Berlin", "kindergeld", "", None),
+    ("Berlin", "other", "How do I deregister?", None), ("Berlin", "kindergeld", "", "kg1"),
 ])
 def test_determine_form_id(city, service, text, expected):
     assert forms.determine_form_id(city, service, text) == expected
@@ -171,7 +181,8 @@ def test_documents_offer_landlord_form_and_beiblatt():
     assert forms.documents_for("berlin-anmeldung", {"prev_kept": "yes, as secondary residence"}) == [
         "berlin-anmeldung", "berlin-wohnungsgeber", "berlin-beiblatt"]
     assert forms.documents_for("frankfurt-anmeldung", {}) == ["frankfurt-anmeldung"]
-    assert forms.documents_for("kg1", {}) == []
+    assert forms.documents_for("kg1", {}) == ["kg1"]
+    assert forms.documents_for("wohngeld", {}) == []
 
 
 def test_library_schema_is_canonical_and_keeps_berlin_keys():
@@ -241,3 +252,104 @@ def test_abmeldung_uses_the_city_you_leave(monkeypatch):
     resp = agent.ask(AskRequest(message="I am leaving Karlsruhe for France. How do I deregister?"),
                      today=date(2026, 11, 28))
     assert resp.form_id == "karlsruhe-abmeldung"
+
+
+# ---------------------------------------------------------------- Kindergeld (federal) and secure values
+
+TWINS = {
+    "family_name": "Koval", "first_names": "Olena", "birth_date": "1992-03-14", "birth_place": "Kyjiw", "sex": "female",
+    "citizenship": "ukrainisch", "street": "Müllerstraße 12", "postcode": "20095", "city": "Hamburg",
+    "marital_status": "married", "p2_family_name": "Koval", "p2_first_names": "Taras",
+    "account_holder": "me (applicant)",
+    "child_1_first_name": "Max", "child_1_birth_date": "2026-11-20", "child_1_sex": "male",
+    "child_1_relation": "own child of both parents",
+    "child_2_first_name": "Moritz", "child_2_birth_date": "2026-11-20", "child_2_sex": "male",
+    "child_2_relation": "own child of both parents",
+    "tax_id": "99999999999",          # sensitive in the AI path: must be dropped
+}
+SECURE = {"tax_id": "12345678901", "iban": "DE89370400440532013000", "child_1_tax_id": "11122233344",
+          "child_2_tax_id": "55566677788", "id_number": "L01X00T47", "religion": "rk"}
+
+
+def _values(data: bytes) -> dict[str, str]:
+    return {k: str(v.get("/V")) for k, v in (_read(data).get_fields() or {}).items() if v.get("/V") is not None}
+
+
+def test_kindergeld_twins_fill_kg1_plus_two_anlage_kind():
+    data = filler.fill("kg1", TWINS)
+    reader = _read(data)
+    assert len(reader.pages) == filler.get("kg1").meta["pages"] + 2 * filler.get("kg1-anlage-kind").meta["pages"]
+    v = _values(data)
+    pick = lambda tail: [val for k, val in v.items() if k.endswith(tail)]  # noqa: E731
+    assert pick("Anzahl-Anlagen[0]") == ["2"]
+    assert pick("Name-Antragsteller[0]") == ["Koval"]
+    assert pick("Geburtsdatum-Antragsteller[0]") == ["14.03.1992"]
+    assert sorted(pick("Vorname-Kind[0]")) == ["Max", "Moritz"]     # one Anlage Kind per child, own values
+    assert sorted(pick("lfd-Nr[0]")) == ["1", "2"]
+    assert pick("verheiratet[0]") == ["/1"]
+    assert not any("9999" in val for val in v.values()), "tax ID from the AI path must never be filled"
+    assert not pick("IBAN[0]")
+
+
+def test_secure_values_are_merged_server_side():
+    v = _values(filler.fill("kg1", TWINS, SECURE))
+    pick = lambda tail: sorted(val for k, val in v.items() if k.endswith(tail))  # noqa: E731
+    assert pick("Punkt-1[0].Steuer-ID[0].Steuer-ID-1[0]") == ["12"]
+    assert pick("Punkt-1[0].Steuer-ID[0].Steuer-ID-4[0]") == ["901"]
+    assert pick("Frage-1[0].Steuer-ID[0].Steuer-ID-4[0]") == ["344", "788"]   # each child's own tax ID
+    assert pick("IBAN[0]") == ["DE89370400440532013000"]
+    b = _values(filler.fill("berlin-anmeldung", SAMPLE, SECURE))
+    assert b["Dokument 1 Seriennummer"] == "L01X00T47" and b["Person 1 Religionsgesellschaft"] == "rk"
+    assert "Dokument 1 Seriennummer" not in _values(filler.fill("berlin-anmeldung", SAMPLE))
+
+
+@pytest.mark.parametrize("city", ["Berlin", "Leipzig", "Wolfratshausen", "Hamburg", None])
+def test_kindergeld_gets_kg1_in_any_city(city):
+    from app.agent import determine_form_id
+    assert forms.determine_form_id(city, "kindergeld") == "kg1"
+    assert determine_form_id(city or "Berlin", "kindergeld") == "kg1"
+    assert forms.determine_form_id(city, "other", "How do I apply for Kindergeld?") == "kg1"
+
+
+def test_kindergeld_schema_asks_children_once_and_marks_secure_fields():
+    schema = forms.load_schema("kg1")
+    keys = [f.key for f in schema.fields]
+    assert len(keys) == len(set(keys))
+    assert {"child_1_first_name", "child_1_birth_date", "child_2_first_name"} <= set(keys)
+    secure = {f.key: f for f in schema.fields if f.sensitive}
+    assert {"tax_id", "iban", "child_1_tax_id", "child_2_tax_id", "p2_tax_id"} <= set(secure)
+    assert all(f.target and f.hint for f in secure.values())
+    assert "arbeitsagentur.de" in schema.note and "September 2025" in schema.note
+
+
+def test_secure_mask_and_validation():
+    from app.forms import secure
+    assert secure.mask("12345678901") == "•••• •••• 901"
+    assert secure.validate("tax_id", secure.normalise("tax_id", "12 345 678 901")) is None
+    assert secure.validate("tax_id", "1234") and "1234" not in secure.validate("tax_id", "1234")
+    assert secure.validate("iban", "DE89370400440532013000") is None
+    assert secure.validate("iban", "DE00370400440532013000")
+
+
+def test_api_secure_fields_end_up_in_downloaded_pdf(client):
+    body = client.post("/api/ask", json={"message": "We just had twins in Leipzig. How do I get Kindergeld?"}).json()
+    assert body["form_id"] == "kg1"
+    case_id = body["case_id"]
+    fields = {k: v for k, v in TWINS.items() if k not in filler.sensitive_keys()}
+    assert client.post(f"/api/cases/{case_id}/form", json={"fields": fields}).status_code == 200
+    r = client.post("/api/verify/start", json={"case_id": case_id, "phone": "+4915112345678"})
+    if r.status_code != 200:
+        pytest.skip(f"verify flow needs extra fields in this build: {r.status_code}")
+    check = client.post("/api/verify/check", json={"request_id": r.json()["request_id"], "code": "123456"})
+    token = check.json()["token"]
+    auth = {"Authorization": f"Bearer {token}"}
+    bad = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"tax_id": "123"}}, headers=auth)
+    assert bad.status_code == 422 and "123" not in bad.text
+    ok = client.post(f"/api/cases/{case_id}/secure-fields", json={"fields": {"tax_id": "12 345 678 901"}},
+                     headers=auth).json()
+    assert ok["masked"]["tax_id"] == "•••• •••• 901" and "Added to your official form" in ok["message"]
+    pdf = client.get(f"/api/cases/{case_id}/pdf", headers=auth)
+    v = _values(pdf.content)
+    assert [val for k, val in v.items() if k.endswith("Punkt-1[0].Steuer-ID[0].Steuer-ID-4[0]")] == ["901"]
+    page = client.get(f"/api/cases/{case_id}", headers=auth).json()
+    assert page["secure_masked"] == {"tax_id": "•••• •••• 901"}

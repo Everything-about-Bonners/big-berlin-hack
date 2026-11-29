@@ -1,0 +1,114 @@
+{
+ "service": "kindergeld_kind",
+ "note": "Anlage Kind: filled once per child from the Kindergeld answers (part of KG 1, never offered alone).",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "child_1_first_name",
+   "required": true
+  },
+  {
+   "key": "child_1_family_name",
+   "required": false
+  },
+  {
+   "key": "child_1_birth_date",
+   "required": true
+  },
+  {
+   "key": "child_1_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_1_sex",
+   "required": false
+  },
+  {
+   "key": "child_1_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_1_relation",
+   "required": false
+  },
+  {
+   "key": "child_1_tax_id",
+   "required": false
+  },
+  {
+   "key": "child_2_first_name",
+   "required": false
+  },
+  {
+   "key": "child_2_family_name",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_2_sex",
+   "required": false
+  },
+  {
+   "key": "child_2_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_2_relation",
+   "required": false
+  },
+  {
+   "key": "child_2_tax_id",
+   "required": false
+  },
+  {
+   "key": "child_3_first_name",
+   "required": false
+  },
+  {
+   "key": "child_3_family_name",
+   "required": false
+  },
+  {
+   "key": "child_3_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_3_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_3_sex",
+   "required": false
+  },
+  {
+   "key": "child_3_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_3_relation",
+   "required": false
+  },
+  {
+   "key": "child_3_tax_id",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": false
+  }
+ ]
+}

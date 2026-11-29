@@ -2,7 +2,8 @@
  "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
  "notes": [
   "Seriennummer (sensitive), Religionsgesellschaft (sensitive), Gemeindekennzahl (office use), Ordens-/Künstlername and the signature stay blank.",
-  "Dokument 2 (second person's ID) is not collected: the user writes it by hand."
+  "Dokument 2 (second person's ID) is not collected: the user writes it by hand.",
+  "Secure rules (ID serial number, religion): filled only from the SMS-verified secure page at download, never by the AI."
  ],
  "rules": [
   {
@@ -209,6 +210,24 @@
   {
    "pdf": "Dokumente 1 gültig bis",
    "value": "{id_valid_until|date}"
+  },
+  {
+   "pdf": "Dokument 1 Seriennummer",
+   "value": "{id_number}",
+   "secure": true,
+   "label": "Anmeldung, Dokumente: Seriennummer (Dokument 1)"
+  },
+  {
+   "pdf": "Person 1 Religionsgesellschaft",
+   "value": "{religion}",
+   "secure": true,
+   "label": "Anmeldung, Person 1: Religionsgesellschaft"
+  },
+  {
+   "pdf": "Person 2 Religionsgesellschaft",
+   "value": "{p2_religion}",
+   "secure": true,
+   "label": "Anmeldung, Person 2: Religionsgesellschaft"
   }
  ]
 }

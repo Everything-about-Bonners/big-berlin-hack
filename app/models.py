@@ -89,6 +89,8 @@ class FormField(BaseModel):
     sensitive: bool = Field(False, description="never sent to the LLM; entered only on the verified case page")
     signature: bool = False
     options: list[str] | None = None
+    hint: str | None = Field(None, description="what to enter, e.g. '11 digits, on your tax letters' (additive)")
+    target: str | None = Field(None, description="official PDF field this value goes into (library forms, additive)")
 
 
 class FormSchema(BaseModel):
@@ -216,6 +218,8 @@ class CasePage(BaseModel):
     checklist: list[ChecklistItem]
     preview: FormPreview | None
     secure_fields_set: list[str]
+    secure_masked: dict[str, str] = Field(default_factory=dict,
+                                          description="saved secure values, masked ('•••• •••• 901'); additive")
     reminders: list[Reminder]
     history: list[HistoryMessage] = Field(default_factory=list)
     updated_at: str

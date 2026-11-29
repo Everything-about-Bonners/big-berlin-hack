@@ -1,0 +1,2135 @@
+{
+ "file": "form.pdf",
+ "pages": 4,
+ "encrypted": true,
+ "fields": [
+  {
+   "name": "topmostSubform[0].Page1[0].Kopfzeile[0].Kopfangaben[0].Name_Vorname_KGB[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    61.7,
+    773.9,
+    271.5,
+    788.0
+   ],
+   "tooltip": "Familienname und Vorname der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname und Vorname der antragstellenden Person"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Kopfzeile[0].Kopfangaben[0].KG-Nr[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    61.7,
+    745.5,
+    271.5,
+    759.7
+   ],
+   "tooltip": "Kindergeldnummer, bestehend aus drei Ziffern, dann die Buchstaben F und K, dann noch einmal sechs Ziffern.",
+   "max_len": 11,
+   "options": null,
+   "export_values": [],
+   "near": "Kindergeld-Nr."
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Kopfzeile[0].Überschrift[0].zum-Antrag-vom[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    309.0,
+    665.0,
+    397.1,
+    684.8
+   ],
+   "tooltip": "zum Antrag auf Kindergeld vom",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "zum Antrag auf Kindergeld vom"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Kopfzeile[0].Überschrift[0].lfd-Nr[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    121.9,
+    642.5,
+    167.9,
+    662.3
+   ],
+   "tooltip": "Laufende Nummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Lfd. Nr. | zum Antrag auf Kindergeld vom"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-1[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    60.1,
+    548.8,
+    92.5,
+    563.9
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 1",
+   "max_len": 2,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer des Kindes "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-2[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    102.2,
+    548.8,
+    151.3,
+    563.9
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 2",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer des Kindes "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-3[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    161.0,
+    548.8,
+    210.1,
+    563.9
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 3",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": "(soweit vergeben, zwingend auszufüllen) | Steuerliche Identifikationsnummer des Kindes "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Steuer-ID[0].Steuer-ID-4[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    219.8,
+    548.8,
+    268.9,
+    563.9
+   ],
+   "tooltip": "Steuerliche Identifikationsnummer, Teil 4",
+   "max_len": 3,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-2[0].Familienname-Kind[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.5,
+    515.6,
+    360.0,
+    527.3
+   ],
+   "tooltip": "Familienname des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-2[0].Titel[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    371.3,
+    515.6,
+    569.8,
+    527.3
+   ],
+   "tooltip": "gegebenenfalls Titel des Kindes eintragen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Titel"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-3[0].Vorname-Kind[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.5,
+    482.3,
+    360.0,
+    493.9
+   ],
+   "tooltip": "Vorname des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Vorname"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-3[0].Geburtsname-Kind[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    371.3,
+    482.3,
+    569.8,
+    493.9
+   ],
+   "tooltip": "Geburtsname des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsname"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geschlecht[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    320.3,
+    448.9,
+    360.0,
+    460.6
+   ],
+   "tooltip": "Geschlecht des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geschlecht | Geburtsort"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Staatsangehörigkeit[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    371.3,
+    448.9,
+    569.8,
+    460.6
+   ],
+   "tooltip": "Staatsangehörigkeit des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Staatsangehörigkeit | Geburtsort | Geschlecht"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geburtsort-Kind[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    136.1,
+    448.9,
+    309.0,
+    460.2
+   ],
+   "tooltip": "Geburtsort des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsort | Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Pkt-1-Zeile-4[0].Geburtsdatum[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.5,
+    448.9,
+    124.7,
+    460.1
+   ],
+   "tooltip": "Geburtsdatum des Kindes",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Anschrift-Kind[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.5,
+    415.6,
+    569.8,
+    426.8
+   ],
+   "tooltip": "Anschrift, wenn abweichend von antragstellender Person (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift, wenn abweichend von antragstellender Person (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-1[0].Grund-abw-Anschrift[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    59.5,
+    372.1,
+    569.8,
+    384.8
+   ],
+   "tooltip": "Grund der abweichenden Anschrift (zum Beispiel Unterbringung in weiterem Wohnsitz im In- oder Ausland, bei Großeltern, in einer Pflegestelle beziehungsweise einem Heim, wegen Schul- oder Berufsausbildung)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Heim, wegen Schul- oder Berufsausbildung) | Grund der abweichenden Anschrift (z. B. Unterbringung in weiterem Wohnsitz im In- oder Ausland, bei Großeltern, in einer Pflegestelle/einem "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle2[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    248.0,
+    275.6,
+    258.0,
+    285.6
+   ],
+   "tooltip": "leibliches Kind der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "zur antragstellenden Person | leibliches Kind"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle3[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    318.8,
+    275.6,
+    328.8,
+    285.6
+   ],
+   "tooltip": "Adoptivkind der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "zur antragstellenden Person | Adoptivkind *)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle4[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    389.7,
+    275.6,
+    399.7,
+    285.6
+   ],
+   "tooltip": "Pflegekind der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Pflegekind"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle5[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.6,
+    275.6,
+    470.6,
+    285.6
+   ],
+   "tooltip": "Stiefkind der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Stiefkind"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile1[0].Zelle6[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    531.4,
+    275.6,
+    541.4,
+    285.6
+   ],
+   "tooltip": "Enkelkind der antragstellenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Enkelkind"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle2[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    248.0,
+    247.3,
+    258.0,
+    257.3
+   ],
+   "tooltip": "leibliches Kind des Partners, der Partnerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "zum/zur Ehepartner(in) bzw.  | eingetragenen Lebenspartner(in)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle3[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    318.8,
+    247.3,
+    328.8,
+    257.3
+   ],
+   "tooltip": "Adoptivkind des Partners, der Partnerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "zum/zur Ehepartner(in) bzw.  | eingetragenen Lebenspartner(in)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle4[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    389.7,
+    247.3,
+    399.7,
+    257.3
+   ],
+   "tooltip": "Pflegekind des Partners, der Partnerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "eingetragenen Lebenspartner(in)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle5[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.6,
+    247.3,
+    470.6,
+    257.3
+   ],
+   "tooltip": "Stiefkind des Partners, der Partnerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile2[0].Zelle6[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    531.4,
+    247.3,
+    541.4,
+    257.3
+   ],
+   "tooltip": "Enkelkind des Partners, der Partnerin",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile4[0].Zelle2[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    248.0,
+    218.1,
+    258.0,
+    228.1
+   ],
+   "tooltip": "leibliches Kind einer anderen Person (zum Beispiel anderer Elternteil)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "5202 rebmetpeS dnatS -  52.10 -  dniK egalnA 1 GK | (z. B. anderer (Pflege-)Elternteil; bitte  | zu einer anderen Person "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile4[0].Zelle3[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    318.8,
+    218.1,
+    328.8,
+    228.1
+   ],
+   "tooltip": "Adoptivkind einer anderen Person (zum Beispiel anderer Elternteil)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "(z. B. anderer (Pflege-)Elternteil; bitte  | zu einer anderen Person "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile4[0].Zelle4[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    389.7,
+    218.1,
+    399.7,
+    228.1
+   ],
+   "tooltip": "Pflegekind einer anderen Person  (zum Beispiel anderer Elternteil)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "(z. B. anderer (Pflege-)Elternteil; bitte "
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile4[0].Zelle5[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    460.6,
+    218.1,
+    470.6,
+    228.1
+   ],
+   "tooltip": "Stiefkind einer anderen Person (zum Beispiel anderer Elternteil)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].#area[10].Kindschaftsverhältnis[0].Zeile4[0].Zelle6[0]",
+   "type": "checkbox",
+   "page": 0,
+   "rect": [
+    531.4,
+    218.1,
+    541.4,
+    228.1
+   ],
+   "tooltip": "Enkelkind einer anderen Person (zum Beispiel anderer Elternteil)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Name-and-Person[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    79.4,
+    143.5,
+    280.6,
+    157.3
+   ],
+   "tooltip": "Familienname der anderen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Angaben zur anderen Person (bitte hier eintragen)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Vorname-and-Person[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    292.0,
+    143.5,
+    490.4,
+    157.3
+   ],
+   "tooltip": "Vorname der anderen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Geburtsdatum-and-Person[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    504.6,
+    143.5,
+    569.8,
+    157.3
+   ],
+   "tooltip": "Geburtsdatum der anderen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Anschrift-and-Person[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    79.4,
+    109.4,
+    569.8,
+    123.3
+   ],
+   "tooltip": "letzte bekannte Anschrift (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname | Geburtsdatum | Vorname"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Staatsangeh-and-Person[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    79.4,
+    75.4,
+    280.6,
+    89.3
+   ],
+   "tooltip": "Staatsangehörigkeit der anderen Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "letzte bekannte Anschrift (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)"
+  },
+  {
+   "name": "topmostSubform[0].Page1[0].Frage-2[0].Angaben-and-Person[0].Zusatzang-and-Peson[0]",
+   "type": "text",
+   "page": 0,
+   "rect": [
+    292.0,
+    75.4,
+    569.8,
+    89.3
+   ],
+   "tooltip": "ggf. Zusatzangaben (z. B verstorben, Vaterschaft nicht festgestellt, unbekannt)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "letzte bekannte Anschrift (Straße/Platz, Hausnummer, Postleitzahl, Wohnort, Staat)"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Nachweise-zu-3[0].beigefügt[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    284.6,
+    741.6,
+    294.6,
+    751.6
+   ],
+   "tooltip": "Nachweise zu den Angaben von Punkt 3.1 bis 3.3 für ein volljähriges Kind sind beigefügt.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Nachweise zu den Angaben (Punkt 3.1  - 3.3)  | für ein volljähriges Kind:"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Nachweise-zu-3[0].liegen-vor[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    363.8,
+    741.6,
+    373.8,
+    751.6
+   ],
+   "tooltip": "Nachweise zu den Angaben von Punkt 3.1 bis 3.3 für ein volljähriges Kind liegen bereits vor.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "sind beigefügt | Nachweise zu den Angaben (Punkt 3.1  - 3.3)  | für ein volljähriges Kind:"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Nachweise-zu-3[0].werden-nachgereicht[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    457.2,
+    741.6,
+    467.2,
+    751.6
+   ],
+   "tooltip": "Nachweise zu den Angaben von Punkt 3.1 bis 3.3 für ein volljähriges Kind werden nachgereicht.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "liegen bereits vor | sind beigefügt | Nachweise zu den Angaben (Punkt 3.1  - 3.3) "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Schulausbildg[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.2,
+    693.2,
+    93.2,
+    704.2
+   ],
+   "tooltip": "Das Kind absolviert folgende Ausbildung.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Das Kind"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Bezeichnung-Ausbild-3\\.1\\.1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    99.2,
+    662.5,
+    405.4,
+    678.0
+   ],
+   "tooltip": "Bezeichnung der Ausbildung.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bezeichnung der Ausbildung: | absolviert(e) folgende Schul-, Hochschul- oder Berufsausbildung."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Ausbildung-von-3\\.1\\.1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    662.5,
+    491.8,
+    678.0
+   ],
+   "tooltip": "Ausbildung ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Ausbildung-bis-3\\.1\\.2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    662.5,
+    571.2,
+    678.0
+   ],
+   "tooltip": "Ausbildung bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Bezeichnung-Ausbild-3\\.1\\.2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    99.2,
+    645.2,
+    405.4,
+    660.8
+   ],
+   "tooltip": "Bezeichnung der Ausbildung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bezeichnung der Ausbildung:"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Ausbildung-von-3\\.1\\.2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    645.2,
+    491.8,
+    660.8
+   ],
+   "tooltip": "Ausbildung ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbildung[0].Ausbildung-bis-3\\.1\\.1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    645.2,
+    571.2,
+    660.8
+   ],
+   "tooltip": "Ausbildung bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].sonst-Ausbild[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.2,
+    611.2,
+    93.2,
+    622.2
+   ],
+   "tooltip": "Das Kind kann oder konnte eine Berufsausbildung mangels Ausbildungsplatz nicht beginnen oder fortsetzen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].sonst-Ausbildung-von-1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    580.8,
+    491.8,
+    596.4
+   ],
+   "tooltip": "Ausbildung ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].sonst-Ausbildung-bis-2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    580.8,
+    571.2,
+    596.4
+   ],
+   "tooltip": "Ausbildung bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].Bezeichnung-sonst\\.Ausbild-1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    99.2,
+    578.3,
+    405.4,
+    594.8
+   ],
+   "tooltip": "Bezeichnung der Ausbildung.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bezeichnung der Ausbildung: | mit Sprachunterricht, Grundausbildung freiwilliger Wehrdienst)."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].Bezeichnung-sonst-Ausbild-2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    99.2,
+    561.3,
+    405.4,
+    576.9
+   ],
+   "tooltip": "Bezeichnung der Ausbildung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Bezeichnung der Ausbildung:"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].sonst-Ausbildung-von-2[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    560.6,
+    491.8,
+    576.2
+   ],
+   "tooltip": "Ausbildung ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].sonstige-Ausbildung[0].sonst-Ausbildung-bis-1[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    560.6,
+    571.2,
+    576.2
+   ],
+   "tooltip": "Ausbildung bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbild\\.platzsuche[0].Ausbildungssuche-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    524.7,
+    491.8,
+    540.3
+   ],
+   "tooltip": "Ausbildungssuche ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "konnte/kann eine Berufsausbildung mangels Ausbildungsplatz nicht beginnen "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbild\\.platzsuche[0].Ausbildungssuche-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    524.7,
+    571.2,
+    540.3
+   ],
+   "tooltip": "Ausbildungssuche bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "konnte/kann eine Berufsausbildung mangels Ausbildungsplatz nicht beginnen "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Ausbild\\.platzsuche[0].Ausbildungsplatzsuche[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.2,
+    526.7,
+    93.2,
+    537.7
+   ],
+   "tooltip": "Das Kind kann oder konnte eine Berufsausbildung mangels Ausbildungsplatz nicht beginnen oder fortsetzen.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Freiwill\\.dienst[0].Freiwilligendienst[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.0,
+    487.7,
+    93.0,
+    498.7
+   ],
+   "tooltip": "Das Kind absolviert beziehungsweise absolvierte einen der folgenden freiwilligen Dienste: freiwilliges soziales Jahr oder freiwilliges ökologisches Jahr, Bundesfreiwilligendienst, Freiwilligentätigkeit im Rahmen des Europäischen Solidaritätskorps, anderer Dienst im Ausland nach Paragraph 5 Bundesfreiwilligendienstgesetz, entwicklungspolitischer Freiwilligendienst weltwärts, Freiwilligendienst aller Generationen Internationalen Jugendfreiwilligendienst",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Freiwill\\.dienst[0].Freiwilligendienst-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    448.4,
+    491.8,
+    464.0
+   ],
+   "tooltip": "Freiwilligendienst ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Freiwilligentätigkeit im Rahmen des Europäischen Solidaritätskorps "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Freiwill\\.dienst[0].Freiwilligendienst-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    448.4,
+    571.2,
+    464.0
+   ],
+   "tooltip": "Freiwilligendienst bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Freiwilligentätigkeit im Rahmen des Europäischen Solidaritätskorps "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Übergangszeit[0].Übergangszeit-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    366.5,
+    491.8,
+    382.1
+   ],
+   "tooltip": "Übergangszeit ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Monaten  | einer  | höchstens "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Übergangszeit[0].Übergangszeit-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    366.5,
+    571.2,
+    382.1
+   ],
+   "tooltip": "Übergangszeit bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Monaten  | höchstens  | vier "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Übergangszeit[0].Überg-zeit[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.2,
+    370.8,
+    93.2,
+    381.8
+   ],
+   "tooltip": "Das Kind befindet oder befand sich in einer Übergangszeit von höchstens vier Monaten, zum Beispiel zwischen zwei Ausbildungsabschnitten.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Arbeitssuche[0].arbeitslos-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    341.6,
+    491.8,
+    357.2
+   ],
+   "tooltip": "Ohne Beschäftigung ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Agentur  | Arbeit  | bei "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Arbeitssuche[0].arbeitslos-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    341.6,
+    571.2,
+    357.2
+   ],
+   "tooltip": "Ohne Beschäftigung bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Agentur  | Arbeit  | einem "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.1[0].Arbeitssuche[0].Arbeitsplatzsuche[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    82.2,
+    345.3,
+    93.2,
+    356.3
+   ],
+   "tooltip": "Das Kind ist oder war ohne Beschäftigung und bei einer Agentur für Arbeit war/ist ohne Beschäftigung und bei einer Agentur für Arbeit oder einem Jobcenter als arbeitsuchend gemeldet.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Frage-3\\.2\\.a[0].Pkt-3\\.2\\.a[0].abgeschlossen-Ja[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    419.6,
+    273.4,
+    429.6,
+    283.4
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Das Kind hat bereits eine Berufsausbildung oder ein Studium  | abgeschlossen bzw. wird diese(s) in Kürze abschließen."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Frage-3\\.2\\.a[0].Pkt-3\\.2\\.a[0].abgeschlossen-Nein[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    475.2,
+    273.4,
+    485.2,
+    283.4
+   ],
+   "tooltip": "nein (weiter bei 3.3)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | Das Kind hat bereits eine Berufsausbildung oder ein Studium  | abgeschlossen bzw. wird diese(s) in Kürze abschließen."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Frage-3\\.2\\.a[0].Fr-3\\.2\\.a-Zeile-2[0].Abschluss[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    96.4,
+    238.1,
+    405.4,
+    253.7
+   ],
+   "tooltip": "Berufsabschluss/Studienabschluss (mit Angabe des Fachs):",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Berufsabschluss/Studienabschluss (mit Angabe des Fachs): | abgeschlossen bzw. wird diese(s) in Kürze abschließen."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Frage-3\\.2\\.a[0].Fr-3\\.2\\.a-Zeile-2[0].Ausbildungsende[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    420.0,
+    238.1,
+    570.5,
+    253.7
+   ],
+   "tooltip": "Ausbildungsende:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Ausbildungsende: | Berufsabschluss/Studienabschluss (mit Angabe des Fachs): | ja"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Frage-3\\.2\\.a[0].Berufsziel[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    96.4,
+    209.8,
+    405.4,
+    225.4
+   ],
+   "tooltip": "Berufsziel, falls dieses vom oben genannten Abschluss abweicht:",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Berufsziel, falls dieses vom o. g. Abschluss abweicht:"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Pkt-3\\.2\\.b[0].erwerbstät-Ja[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    419.6,
+    191.9,
+    429.6,
+    201.9
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Das Kind war/ist erwerbstätig bzw. wird erwerbstätig sein."
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Pkt-3\\.2\\.b[0].erwerbstät-Nein[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    475.2,
+    191.9,
+    485.2,
+    201.9
+   ],
+   "tooltip": "nein (weiter bei 3.3)",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Das Kind war/ist erwerbstätig bzw. wird erwerbstätig sein. | ja"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-Minijob[0].Minijob[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    99.2,
+    152.9,
+    110.2,
+    163.9
+   ],
+   "tooltip": "Das Kind hat einen oder mehrere Minijobs (geringfügige Beschäftigung im Sinne der Paragrafen 8 und 8a des Vierten Buches Sozialgesetzbuch).",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Tätigkeit"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-Minijob[0].Minijob-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    144.6,
+    491.8,
+    160.2
+   ],
+   "tooltip": "Minijob ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "eine oder mehrere geringfügige Beschäftigung(en)  | ab/von "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-Minijob[0].Minijob-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    144.6,
+    571.2,
+    160.2
+   ],
+   "tooltip": "Minijob bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "eine oder mehrere geringfügige Beschäftigung(en)  | bis "
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-and-Erwerbstätigkeit[0].andere-Erwerbstät-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    125.7,
+    571.2,
+    141.2
+   ],
+   "tooltip": "andere Erwerbstätigkeit bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-and-Erwerbstätigkeit[0].andere-Erwerbstät-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    125.5,
+    491.8,
+    141.1
+   ],
+   "tooltip": "andere Erwerbstätigkeit ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-and-Erwerbstätigkeit[0].andere-Erwerbstätigkeit[0]",
+   "type": "checkbox",
+   "page": 1,
+   "rect": [
+    99.2,
+    128.5,
+    110.2,
+    139.5
+   ],
+   "tooltip": "Das Kind übt oder übte eine andere Erwerbstätigkeit aus.",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Arbeitgeber-Pkt-3\\.2-andere-Erwerbstät\\.[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    96.3,
+    571.2,
+    111.9
+   ],
+   "tooltip": "Dienstherr beziehungsweise Arbeitgeber (Name, Anschrift):",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Dienstherr bzw. Arbeitgeber (Name, Anschrift): | andere Erwerbstätigkeit"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-weitere-Erwerbstätigkeit[0].weitere-Erwerbstät-von[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    76.3,
+    491.8,
+    91.8
+   ],
+   "tooltip": "weitere Erwerbstätigkeit ab oder von (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-weitere-Erwerbstätigkeit[0].weitere-Erwerbstät-bis[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    498.9,
+    76.3,
+    571.2,
+    91.8
+   ],
+   "tooltip": "weitere Erwerbstätigkeit bis (Datum)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Arbeitgeber-Pkt-3\\.2-weitere-Erwerbstätigkeit[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    113.4,
+    45.9,
+    571.2,
+    61.4
+   ],
+   "tooltip": "Dienstherr beziehungsweise Arbeitgeber (Name, Anschrift)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Dienstherr bzw. Arbeitgeber (Name, Anschrift): | (bei mehr als zwei Beschäftigungen Angaben auf gesondertem Blatt)"
+  },
+  {
+   "name": "topmostSubform[0].Page2[0].Frage-3\\.2[0].Zeile-Arbeitszeit[0].Wochenarbeitszeit[0]",
+   "type": "text",
+   "page": 1,
+   "rect": [
+    419.5,
+    27.3,
+    493.2,
+    42.9
+   ],
+   "tooltip": "Insgesamt (vereinbarte) regelmäßige wöchentliche Arbeitszeit (in Stunden):",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Insgesamt (vereinbarte) regelmäßige wöchentliche Arbeitszeit:"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-3\\.3[0].Frage-3\\.3-Zeile-1[0].Ja-3\\.3[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    450.7,
+    735.7,
+    460.7,
+    745.7
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "welche vor Vollendung des 25. Lebensjahres eingetreten ist? | (Nur ausfüllen, wenn das Kind volljährig ist bzw. in Kürze das 18. Lebensjahr vollenden wird.)"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-3\\.3[0].Frage-3\\.3-Zeile-1[0].Nein-3\\.3[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    507.4,
+    735.7,
+    517.4,
+    745.7
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | welche vor Vollendung des 25. Lebensjahres eingetreten ist?"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-1[0].Ja-4[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    82.2,
+    629.5,
+    92.2,
+    639.5
+   ],
+   "tooltip": "ja, bitte hier Angaben machen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "beantragt oder erhalten? | Haben "
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-1[0].Nein-4[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    291.9,
+    629.5,
+    301.9,
+    639.5
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja, bitte hier Angaben machen | genannte "
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-2[0].Name-Pkt-4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    608.0,
+    362.8,
+    620.8
+   ],
+   "tooltip": "Familienname, Vorname der antragstellenden bzw. kindergeldbeziehenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ja, bitte hier Angaben machen | nein"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-2[0].Geburtsdatum-Pkt-4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    374.2,
+    608.0,
+    439.4,
+    620.8
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-2[0].Zeitraum-Pkt-4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    608.0,
+    569.8,
+    620.8
+   ],
+   "tooltip": "Zeitraum (ab beziehungsweise von bis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-3[0].FamKa-Pkt-4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    582.5,
+    439.4,
+    595.3
+   ],
+   "tooltip": "Familienkasse, Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname der antragstellenden bzw. kindergeldbeziehenden Person | Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-4[0].Pkt-4-Zeile-3[0].KGNr-Pkt-4[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    582.5,
+    569.8,
+    595.3
+   ],
+   "tooltip": "Kindergeldnummer",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zeitraum (ab/von - bis)"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-1[0].Ja-5\\.1[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    82.2,
+    458.5,
+    92.2,
+    468.5
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "verhältnis steht, im öffentlichen Dienst tätig? | Sind Sie oder eine unter Punkt 22  genannte Person, zu der das Kind in einem Kindschafts-"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-1[0].Nein-5\\.1[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    292.0,
+    458.5,
+    302.0,
+    468.5
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja, bitte Folgefragen a) und b) beantworten | verhältnis steht, im öffentlichen Dienst tätig? | Sind Sie oder eine unter Punkt 22  genannte Person, zu der das Kind in einem Kindschafts-"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-2[0].Ja-5\\.2[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    450.7,
+    441.5,
+    460.7,
+    451.5
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Wird die Beschäftigung in einer Einrichtung des Bundes ausgeübt?"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-2[0].Nein-5\\.2[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    507.4,
+    441.5,
+    517.4,
+    451.5
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Wird die Beschäftigung in einer Einrichtung des Bundes ausgeübt? | ja"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-3[0].Ja-5\\.3[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    450.7,
+    418.8,
+    460.7,
+    428.8
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "(gemeinsamen Einrichtung nach §44b SGB II) ausgeübt?"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].Frage-5-Zeile-3[0].Nein-5\\.3[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    507.4,
+    418.8,
+    517.4,
+    428.8
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | (gemeinsamen Einrichtung nach §44b SGB II) ausgeübt?"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].#area[13].Name-Pkt-5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    398.3,
+    439.4,
+    411.0
+   ],
+   "tooltip": "Familienname, Vorname der betreffenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "(gemeinsamen Einrichtung nach §44b SGB II) ausgeübt? | Wird die Beschäftigung bei der Bundesagentur für Arbeit oder einem Jobcenter  | b) "
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-5[0].#area[13].Geburtsdatum-Pkt-5[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    398.3,
+    569.8,
+    411.0
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ja | nein"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-1[0].Ja-6[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    82.2,
+    274.5,
+    92.2,
+    284.5
+   ],
+   "tooltip": "ja, bitte Angaben machen",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "einer Stelle außerhalb Deutschlands oder von einer zwischen- oder überstaatlichen Einrichtung? | letzten 5 Jahren vor der Antragstellung ein Anspruch auf eine kindbezogene Geldleistung von "
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-1[0].Nein-6[0]",
+   "type": "checkbox",
+   "page": 2,
+   "rect": [
+    292.0,
+    274.5,
+    302.0,
+    284.5
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja, bitte hier Angaben machen | einer Stelle außerhalb Deutschlands oder von einer zwischen- oder überstaatlichen Einrichtung? | letzten 5 Jahren vor der Antragstellung ein Anspruch auf eine kindbezogene Geldleistung von "
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-2[0].Name-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    253.7,
+    439.4,
+    266.5
+   ],
+   "tooltip": "Familienname, Vorname der beziehenden Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "ja, bitte hier Angaben machen | nein"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-2[0].Geburtsdatum-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    253.7,
+    569.8,
+    266.5
+   ],
+   "tooltip": "Geburtsdatum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-3[0].Leistung-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    228.2,
+    348.7,
+    240.9
+   ],
+   "tooltip": "Leistung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname der beziehenden Person"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-3[0].Betrag-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    360.0,
+    228.2,
+    442.2,
+    240.9
+   ],
+   "tooltip": "monatlicher Betrag in Euro",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-3[0].Zeitraum-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    228.2,
+    569.8,
+    240.9
+   ],
+   "tooltip": "Zeitraum (ab beziehungsweise von bis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Geburtsdatum"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-4[0].Stelle-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    79.4,
+    202.7,
+    439.4,
+    215.4
+   ],
+   "tooltip": "leistende Stelle, Anschrift",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Leistung | monatlicher Betrag (Euro)"
+  },
+  {
+   "name": "topmostSubform[0].Page3[0].Frage-6[0].Frage-6-Zeile-4[0].AZ-Pkt-6[0]",
+   "type": "text",
+   "page": 2,
+   "rect": [
+    450.7,
+    202.7,
+    569.8,
+    215.4
+   ],
+   "tooltip": "Aktenzeichen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Zeitraum (ab/von - bis)"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.a[0].Ja-7\\.a[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    450.7,
+    733.4,
+    460.7,
+    743.4
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "außerhalb Deutschlands als Arbeitnehmer(in), Selbständige(r),  | Kindschaftsverhältnis steht, in den letzten 5 Jahren vor der Antragstellung"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.a[0].Nein-7\\.a[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    507.4,
+    733.4,
+    517.4,
+    743.4
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | außerhalb Deutschlands als Arbeitnehmer(in), Selbständige(r), "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.b[0].Ja-7\\.b[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    450.7,
+    710.7,
+    460.7,
+    720.7
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "oder als Angehörige(r) der NATO-Streitkräfte tätig? | in Deutschland bei einer Dienststelle oder Einrichtung eines anderen Staates "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.b[0].Nein-7\\.b[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    507.4,
+    710.7,
+    517.4,
+    720.7
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | in Deutschland bei einer Dienststelle oder Einrichtung eines anderen Staates "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.c[0].Ja-7\\.c[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    450.7,
+    688.1,
+    460.7,
+    698.1
+   ],
+   "tooltip": "ja",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "Deutschlands beschäftigt (z. B. entsandte Person)? | in Deutschland auf Veranlassung eines Arbeitgebers mit Sitz außerhalb "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Pkt-7-Fragen-a-bis-c[0].Zeile-7\\.c[0].Nein-7\\.c[0]",
+   "type": "checkbox",
+   "page": 3,
+   "rect": [
+    507.4,
+    688.1,
+    517.4,
+    698.1
+   ],
+   "tooltip": "nein",
+   "max_len": null,
+   "options": null,
+   "export_values": [
+    "/1"
+   ],
+   "near": "ja | in Deutschland auf Veranlassung eines Arbeitgebers mit Sitz außerhalb "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Frage-7-Angaben[0].Pkt-7-Zeile-5[0].Name-Pkt-7[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    79.4,
+    650.6,
+    436.5,
+    663.3
+   ],
+   "tooltip": "Familienname, Vorname des beziehungsweise der Beschäftigten Person",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Wenn ja, bitte hier Angaben machen: "
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Frage-7-Angaben[0].Pkt-7-Zeile-5[0].Zeitraum-Pkt-7[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    447.9,
+    650.6,
+    569.8,
+    663.3
+   ],
+   "tooltip": "Zeitraum (ab beziehungsweise von bis)",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Frage-7-Angaben[0].Arbeitgeber-Pkt-7[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    79.4,
+    625.0,
+    569.8,
+    637.8
+   ],
+   "tooltip": "Name beziehungsweise Bezeichnung des Dienstherrn, Arbeitgebers (gegebenenfalls Personalnummer) beziehungsweise des Unternehmens, der Dienststelle oder Einrichtung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Familienname, Vorname des/der Beschäftigten | Zeitraum (ab/von - bis)"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Frage-7-Angaben[0].Anschrift-Pkt-7[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    79.4,
+    599.5,
+    569.8,
+    612.3
+   ],
+   "tooltip": "Anschrift des Dienstherrn, Arbeitgebers, des Unternehmens, der Dienststelle oder Einrichtung",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Name/Bezeichnung des Dienstherrn/Arbeitgebers (ggf. Personalnummer) bzw. des Unternehmens, der Dienststelle oder Einrichtung"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Frage-7[0].Frage-7-Angaben[0].Arbeitsort-Pkt-7[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    79.4,
+    574.0,
+    569.8,
+    586.8
+   ],
+   "tooltip": "Ort beziehungsweise Land der Erwerbstätigkeit",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Anschrift des Dienstherrn/Arbeitgebers, des Unternehmens, der Dienststelle oder Einrichtung"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Erklärung[0].#area[9].Datum-1[0]",
+   "type": "text",
+   "page": 3,
+   "rect": [
+    59.5,
+    385.5,
+    195.6,
+    399.7
+   ],
+   "tooltip": "Datum",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Datum | auf der auch die Kontaktdaten der/des Datenschutzbeauftragten bereitgestellt sind. Kindergeldakten werden in der Regel nach dem Ende der Kindergeldzahlung noch für 6 Jahre aufbewahrt."
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Actionbuttons[0].Alle_Eingaben_löschen[0]",
+   "type": "button",
+   "page": 3,
+   "rect": [
+    155.9,
+    338.2,
+    263.4,
+    360.0
+   ],
+   "tooltip": "Schaltfläche: Alle Eingaben löschen",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": ""
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Actionbuttons[0].Drucken[0]",
+   "type": "button",
+   "page": 3,
+   "rect": [
+    270.9,
+    338.2,
+    361.9,
+    360.0
+   ],
+   "tooltip": "Schaltfläche: Drucken",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der antragstellenden Person bzw. der gesetzlichen Vertretung"
+  },
+  {
+   "name": "topmostSubform[0].Page4[0].Actionbuttons[0].Speichern[0]",
+   "type": "button",
+   "page": 3,
+   "rect": [
+    369.5,
+    338.2,
+    452.7,
+    360.0
+   ],
+   "tooltip": "Schaltfläche: Speichern.",
+   "max_len": null,
+   "options": null,
+   "export_values": [],
+   "near": "Unterschrift der antragstellenden Person bzw. der gesetzlichen Vertretung"
+  }
+ ]
+}

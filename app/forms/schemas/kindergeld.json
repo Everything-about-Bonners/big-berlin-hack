@@ -1,0 +1,210 @@
+{
+ "service": "kindergeld",
+ "note": "Kindergeld application (KG 1) with one 'Anlage Kind' per child. Person 2 = your spouse/partner or the child's other parent in your household. Tax IDs and the IBAN are entered only on the secure page.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "doctoral_degree",
+   "required": false
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": true
+  },
+  {
+   "key": "sex",
+   "required": true
+  },
+  {
+   "key": "citizenship",
+   "required": true
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "marriage_date",
+   "required": false
+  },
+  {
+   "key": "tax_id",
+   "required": true
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "p2_birth_name",
+   "required": false
+  },
+  {
+   "key": "p2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_sex",
+   "required": false
+  },
+  {
+   "key": "p2_citizenship",
+   "required": false
+  },
+  {
+   "key": "p2_tax_id",
+   "required": false
+  },
+  {
+   "key": "iban",
+   "required": true
+  },
+  {
+   "key": "bic",
+   "required": false
+  },
+  {
+   "key": "bank_name",
+   "required": false
+  },
+  {
+   "key": "account_holder",
+   "required": false
+  },
+  {
+   "key": "account_holder_name",
+   "required": false
+  },
+  {
+   "key": "child_1_first_name",
+   "required": true
+  },
+  {
+   "key": "child_1_family_name",
+   "required": false
+  },
+  {
+   "key": "child_1_birth_date",
+   "required": true
+  },
+  {
+   "key": "child_1_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_1_sex",
+   "required": true
+  },
+  {
+   "key": "child_1_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_1_relation",
+   "required": true
+  },
+  {
+   "key": "child_1_tax_id",
+   "required": true
+  },
+  {
+   "key": "child_2_first_name",
+   "required": false
+  },
+  {
+   "key": "child_2_family_name",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_2_sex",
+   "required": false
+  },
+  {
+   "key": "child_2_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_2_relation",
+   "required": false
+  },
+  {
+   "key": "child_2_tax_id",
+   "required": false
+  },
+  {
+   "key": "child_3_first_name",
+   "required": false
+  },
+  {
+   "key": "child_3_family_name",
+   "required": false
+  },
+  {
+   "key": "child_3_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_3_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_3_sex",
+   "required": false
+  },
+  {
+   "key": "child_3_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_3_relation",
+   "required": false
+  },
+  {
+   "key": "child_3_tax_id",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

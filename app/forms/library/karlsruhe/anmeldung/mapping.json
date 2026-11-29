@@ -2,7 +2,8 @@
  "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
  "notes": [
   "Person rows combine name, birth name, marital status code and marriage date/place as the printed column header asks.",
-  "Serial numbers, religion, 'vorwiegend benutzte Wohnung' (only for several flats, decided by the office with you), persons 3-4, relatives not registered and the signature stay blank."
+  "Serial numbers, religion, 'vorwiegend benutzte Wohnung' (only for several flats, decided by the office with you), persons 3-4, relatives not registered and the signature stay blank.",
+  "Secure rules (ID serial number, religion): filled only from the SMS-verified secure page at download, never by the AI."
  ],
  "rules": [
   {
@@ -137,6 +138,26 @@
   {
    "pdf": "gültig bis1",
    "value": "{id_valid_until|date}"
+  },
+  {
+   "pdf": "Seriennummer1",
+   "value": "{id_number}",
+   "secure": true,
+   "label": "Meldeschein, Personalausweis/Pass 1.1: Seriennummer"
+  },
+  {
+   "pdf": "Reli gion1",
+   "value": "{religion}",
+   "secure": true,
+   "label": "Meldeschein, Person 1: Religion",
+   "font_size": 7
+  },
+  {
+   "pdf": "Reli gion2",
+   "value": "{p2_religion}",
+   "secure": true,
+   "label": "Meldeschein, Person 2: Religion",
+   "font_size": 7
   }
  ]
 }

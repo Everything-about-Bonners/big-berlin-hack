@@ -17,7 +17,6 @@ from app.models import FormField, FormSchema
 
 FORMS_DIR = Path(__file__).parent
 LEGACY_FILES = {  # federal forms without an official fillable PDF yet: generated demo copy
-    "kg1": "kg1.json",
     "wohngeld": "wohngeld.json",
     "not-supported": "not-supported.json",
 }
@@ -51,6 +50,14 @@ def is_fillable(form_id: str | None) -> bool:
     return bool(form_id) and form_id != "not-supported" and form_id in FORM_FILES
 
 
+def federal_form(service: str) -> str | None:
+    """Forms valid in every city (meta scope "federal", e.g. Kindergeld KG 1 from the Familienkasse)."""
+    for fid, lf in filler.library().items():
+        if lf.meta.get("scope") == "federal" and lf.service == service:
+            return fid
+    return None
+
+
 def library_form(city: str | None, service: str) -> str | None:
     key = city_key(city)
     for fid, lf in filler.library().items():
@@ -70,6 +77,10 @@ def determine_form_id(city: str | None, service: str, text: str = "") -> str | N
     """Official library form for this city and goal, or None. Anmeldung without the city's own registration form
     falls back to its landlord confirmation (Bonn, Köln); the multiple-flats supplement (Beiblatt, Hamburg) only
     when the message mentions a second home: it is never the registration form itself."""
+    if fid := federal_form(service):
+        return fid
+    if service == "other" and re.search(r"kindergeld|child benefit|\bkg ?1\b", text or "", re.IGNORECASE):
+        return federal_form("kindergeld")
     if service in ("other", "anmeldung") and any(w in text.lower() for w in ABMELDUNG_WORDS):
         if fid := library_form(city, "abmeldung"):
             return fid
@@ -130,11 +141,14 @@ def load_schema(form_id: str) -> FormSchema:
     if form_id in filler.library():
         meta = filler.get(form_id).meta
         svc = filler.service_schema(meta["service"])
+        targets = filler.secure_targets(form_id)
+        fields = [FormField(**{k: v for k, v in f.items() if k in FormField.model_fields},
+                            hint=f.get("secure_hint"), target=targets.get(f["key"]))
+                  for f in svc["fields"]]
         return FormSchema(form_id=form_id, title=f"{meta['title_en']} ({meta['city']})", title_de=meta["title_de"],
                           source_url=meta["source_url"], as_of=meta["retrieved"],
                           note=f"{official_label(form_id)}. {svc['note']}",
-                          fields=[FormField(**{k: v for k, v in f.items() if k in FormField.model_fields})
-                                  for f in svc["fields"]])
+                          fields=fields)
     if form_id not in LEGACY_FILES:
         raise KeyError(form_id)
     return FormSchema.model_validate(json.loads((FORMS_DIR / LEGACY_FILES[form_id]).read_text("utf-8")))

@@ -2,7 +2,8 @@
  "reviewed": "2026-11-28: every rule checked against fields.json (names, tooltips, rects) and the rendered page; Gemini proposal (mapping.proposed.json) corrected where wrong",
  "notes": [
   "Checkboxes use export value /AW (handled automatically).",
-  "Serial numbers, religion, Passname, Ordens-/Künstlername, persons 3-4, relatives not registered and the signature stay blank."
+  "Serial numbers, religion, Passname, Ordens-/Künstlername, persons 3-4, relatives not registered and the signature stay blank.",
+  "Secure rules (ID serial number, religion): filled only from the SMS-verified secure page at download, never by the AI."
  ],
  "rules": [
   {
@@ -286,6 +287,24 @@
      "yes, as secondary residence"
     ]
    }
+  },
+  {
+   "pdf": "SeriennummerRow1",
+   "value": "{id_number}",
+   "secure": true,
+   "label": "Meldeschein, Dokumente: Seriennummer (Person 1)"
+  },
+  {
+   "pdf": "Religionsgesellschaft",
+   "value": "{religion}",
+   "secure": true,
+   "label": "Meldeschein, Person 1: Religionsgesellschaft"
+  },
+  {
+   "pdf": "Religionsgesellschaft_2",
+   "value": "{p2_religion}",
+   "secure": true,
+   "label": "Meldeschein, Person 2: Religionsgesellschaft"
   }
  ]
 }
