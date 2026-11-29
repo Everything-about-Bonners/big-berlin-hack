@@ -1,4 +1,5 @@
 # Status
+- Sun 00:18 #518 #516: Fix URL deduplication regex
 - Sun 00:10 #521 #514: Bug: case.html and style.css still contain old markup classes missed in #503
 - Sun 00:05 #519 CI: run the Aikido scan (#478)
 - Sun 00:04 #517 QA fix: Fix URL normalisation and midnight test failure
