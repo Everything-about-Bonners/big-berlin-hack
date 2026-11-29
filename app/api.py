@@ -406,12 +406,17 @@ def _render_pdf_cached(form_id: str, form: dict) -> bytes:
 
 
 @router.get("/cases/{case_id}/pdf")
-def pdf(case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
+def pdf(request: Request, case_id: str, doc: str | None = None, authorization: str | None = Header(None)) -> Response:
     """The case's official PDF, filled. `doc` picks a second document of the case (e.g. the landlord confirmation)."""
     _require_flag("form_filling", "Form filling")
+    is_fetch = (request.headers.get("sec-fetch-dest") in ("empty", "script") or
+                request.query_params.get("type") == "official" or
+                bool(authorization))
     try:
         case = _case(case_id)
     except config.IntegrationError as e:
+        if is_fetch:
+            raise e
         return HTMLResponse(
             "<!DOCTYPE html><html><body style='font-family: sans-serif; padding: 2rem;'>"
             "<h2>Document temporarily unavailable</h2>"

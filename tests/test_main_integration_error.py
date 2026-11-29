@@ -16,5 +16,16 @@ def test_integration_error_graceful_degrade(monkeypatch):
         response = client.get("/api/cases/test-case-id")
         assert response.status_code == 503
         assert response.json()["detail"] == "the case database is currently unreachable; please try again later"
+        
+        # Test /pdf endpoint fetch (download button or authenticated fetch) -> JSON
+        response = client.get("/api/cases/test-case-id/pdf?type=official", headers={"sec-fetch-dest": "empty"})
+        assert response.status_code == 503
+        assert response.json()["detail"] == "the case database is currently unreachable; please try again later"
+        
+        # Test /pdf endpoint iframe -> HTML
+        response = client.get("/api/cases/test-case-id/pdf", headers={"sec-fetch-dest": "iframe"})
+        assert response.status_code == 503
+        assert response.headers["content-type"].startswith("text/html")
+        assert "Document temporarily unavailable" in response.text
 
 
