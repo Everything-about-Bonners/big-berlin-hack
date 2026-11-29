@@ -718,7 +718,7 @@ if (typeof document !== "undefined" && $("stage")) {
       }
       
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
-      const inset = Math.min(gw / 2, phone ? 78 : 82);
+      const inset = Math.min(gw / 2, phone ? 104 : 82);
       pos[n.id] = { x: Math.min(gw - inset, Math.max(inset, mix(wx, nx) * gw)), y: mix(wy, ny) * H, r: n.r * s };
     });
     P.steps.forEach((n) => { const p = pos[n.id]; n.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${s})`; });

@@ -117,7 +117,7 @@ a { color: var(--ink); }
 .bc-node.cur .bc-shape { background: var(--ink); border-color: var(--ink); outline-color: var(--ink); }
 .bc-node.done .bc-glyph, .bc-node.cur .bc-glyph { color: #fff; }
 .bc-node:not(.up).t-secure .bc-shape { border-style: solid; }
-.bc-nlabel { position: absolute; left: 0; transform: translateX(-50%); width: max-content; max-width: 145px; text-align: center; display: flex; flex-direction: column; gap: 3px; pointer-events: none; overflow-wrap: break-word; word-break: break-word; hyphens: auto; }
+.bc-nlabel { position: absolute; left: 0; transform: translateX(-50%); width: max-content; max-width: 145px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; pointer-events: none; overflow-wrap: break-word; word-break: break-word; hyphens: auto; }
 .bc-title { font: 500 14px/1.3 var(--sans); color: var(--ink); }
 .bc-node.up .bc-title { color: var(--muted); }
 .bc-title, .bc-sub { background: var(--paper); border-radius: 3px; } /* edges pass behind label text, not through it */
