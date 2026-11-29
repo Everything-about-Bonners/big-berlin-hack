@@ -1,4 +1,5 @@
 # Status
+- Sun 01:42 #565 Fix blocked verified PDF preview
 - Sun 01:35 #562 Path pane: papers open to say what each is and where to get it
 - Sun 01:34 #561 Contract: per-paper notes + translated paper names
 - Sun 01:27 #560 Proof: Resolve or ignore Aikido findings for Authentication and Access Control
