@@ -1,4 +1,5 @@
 # Status
+- Sun 02:41 #576 QA fix: Fix horizontal scroll on mobile
 - Sun 02:38 #575 #572: Proof: Resolve or ignore Aikido findings for Generic API Keys in test_admin.py
 - Sun 02:05 #571 Path strip: no label overlapping the branch below
 - Sun 02:00 #569 #568: Bug: Aikido report and pitch scripts are out of sync with new ops/ vulnerabilities
