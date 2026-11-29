@@ -1,4 +1,5 @@
 # Status
+- Sun 01:03 #555 Fix remaining Aikido XSS vulnerabilities in cases.js
 - Sun 00:56 #544 #535: Proof: Resolve or ignore Aikido findings for Input Validation, LFI, and SSRF
 - Sun 00:49 #542 #529: Experience: Fix recurring Aikido XSS vulnerabilities in web frontend
 - Sun 00:46 #552 #537: Proof: Resolve or ignore Aikido findings for Data Exposure and Credentials
