@@ -5,8 +5,7 @@ BureauCat is an AI agent for German bureaucracy: describe your situation in one 
 **sourced personal checklist** with deadlines and a **pre-filled official form** to review. You sign
 and submit it yourself; the agent never submits anything.
 
-Inspired by Ukraine's Diia.AI, but for Germany, where there are no state registers to plug into.
-BureauCat works from public official pages and the user's own words.
+Built for Germany, where there are no state registers to plug into. BureauCat works from public official pages and the user's own words.
 
 ## User and problem
 - **Who exactly:** people who just moved to or within Berlin, especially newcomers from abroad who
@@ -30,7 +29,7 @@ BureauCat works from public official pages and the user's own words.
 - **Track entered:** our own custom challenge (no track brief).
 - **Scoring we optimise for (main jury):** creativity, technical complexity, and effective use of
   partner tech (at least 4). No published weights, so we treat the three as equal.
-  - Creativity: Diia.AI for Germany, and every claim carries a source and an "as of" date.
+  - Creativity: an AI agent for German bureaucracy, and every claim carries a source and an "as of" date.
   - Complexity: an agent pipeline (understand, search, cite, map to form), privacy by design, SMS 2FA.
   - Partner tech: each partner does a job the demo can't work without.
 - **Side challenges we also enter:**
@@ -52,7 +51,7 @@ BureauCat works from public official pages and the user's own words.
 
 ## Demo script (5 minutes on stage, 2-minute video)
 1. **(0:00) Problem, 30 s.** 186k people moved to Berlin last year. Each has 14 days, a German
-   form and a fine of up to €1,000. Ukraine has Diia.AI. Germany has 100+ portals. BureauCat: German bureaucracy made easy.
+   form and a fine of up to €1,000. Germany has 100+ portals. BureauCat: German bureaucracy made easy.
 2. **(0:30) One sentence in.** Open the deployed app with `?reset_terms=1` in the URL (or click the "Berlin Anmeldung" preset). Type *"I moved from Bonn to Berlin. How do I register?"* into the deployed app. Click the "I agree" checkbox on the agreement interstitial screen and continue.
 3. **(0:45) Sourced checklist.** It appears with:
    - the deadline ("by 4 Dec", computed from the move-in date),
