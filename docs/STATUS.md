@@ -1,4 +1,5 @@
 # Status
+- Sun 00:43 #546 #539: Resolve or ignore Aikido finding for Insecure CI/CD Pipeline
 - Sun 00:32 #551 #538: Resolve Aikido findings for Rate Limiting and Resource Consumption
 - Sun 00:31 #550 #528: Core: Fix recurring Aikido SAST vulnerabilities in backend
 - Sun 00:30 #549 QA fix: Fix header text truncation and overlap on mobile
