@@ -1,4 +1,5 @@
 # Status
+- Sun 07:21 #613 #611: Proof: Create docs/pitch/partner-proof.md for live partner verification
 - Sun 07:07 #610 QA fix: Fix continue button text truncation on mobile
 - Sun 06:41 #609 QA fix: Use industrial ghost buttons for case PDF and appointment links
 - Sun 06:22 #607 #606: Bug: 'Book appointment' button incorrectly appears and links to PDF for Kindergeld and Wohngeld forms
