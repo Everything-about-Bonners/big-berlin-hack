@@ -107,7 +107,11 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
   const mk = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else n.setAttribute(k, v); }
-    n.append(...kids.filter((k) => k !== null && k !== undefined));
+    for (const k of kids) {
+      if (k !== null && k !== undefined) {
+        n.appendChild(typeof k === "object" && "nodeType" in k ? k : document.createTextNode(String(k)));
+      }
+    }
     return n;
   };
   const lang = () => document.documentElement.lang || "en";
@@ -286,10 +290,13 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     statusEl = mk("p", { class: "bc-cases-status", "aria-live": "polite" }); statusEl.hidden = true;
     listEl = mk("ol", { class: "bc-cases-list", id: "cases-list" });
     acctEl = mk("div", { class: "bc-cases-acct", id: "cases-account" });
-    drawer.append(
-      mk("div", { class: "bc-cases-head" }, mk("div", { class: "bc-mono bc-label", id: "cases-title" }, "My cases"), closeBtn),
-      newBtn, statusEl, listEl, acctEl);
-    document.body.append(scrim, drawer);
+    drawer.appendChild(mk("div", { class: "bc-cases-head" }, mk("div", { class: "bc-mono bc-label", id: "cases-title" }, "My cases"), closeBtn));
+    drawer.appendChild(newBtn);
+    drawer.appendChild(statusEl);
+    drawer.appendChild(listEl);
+    drawer.appendChild(acctEl);
+    document.body.appendChild(scrim);
+    document.body.appendChild(drawer);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.hidden) close(); });
   }
 
@@ -301,10 +308,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       const li = mk("li", { class: `bc-case${c.id === cur ? " is-current" : ""}`, "data-case": c.id });
       const goal = mk("div", { class: "bc-case-goal", "data-no-i18n": "1" }, c.goal || c.service || "Case");
       const meta = mk("div", { class: "bc-case-meta bc-mono" });
-      if (c.city) meta.append(mk("span", { "data-no-i18n": "1" }, c.city));
+      if (c.city) meta.appendChild(mk("span", { "data-no-i18n": "1" }, c.city));
       const p = progressText(c);
-      if (p) meta.append(mk("span", { class: "bc-case-prog" }, mk("b", { "data-no-i18n": "1" }, p), " ", mk("span", {}, "steps done")));
-      if (c.updated) meta.append(mk("span", {}, mk("span", {}, "Updated"), " ", mk("span", { "data-no-i18n": "1" }, timeAgo(c.updated, lang()))));
+      if (p) meta.appendChild(mk("span", { class: "bc-case-prog" }, mk("b", { "data-no-i18n": "1" }, p), " ", mk("span", {}, "steps done")));
+      if (c.updated) meta.appendChild(mk("span", {}, mk("span", {}, "Updated"), " ", mk("span", { "data-no-i18n": "1" }, timeAgo(c.updated, lang()))));
       const bar = mk("div", { class: "bc-case-bar" }, mk("div"));
       if (c.total) bar.firstChild.style.width = `${Math.round(100 * Math.min(c.cur || 0, c.total) / c.total)}%`;
       const open = mk("button", { type: "button", class: c.id === cur ? "bc-ghost" : "bc-pill", "data-open": c.id }, c.id === cur ? "Current" : "Open");
@@ -312,7 +319,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       const del = mk("button", { type: "button", class: "bc-link bc-case-del", "data-del": c.id }, "Delete");
       del.addEventListener("click", () => confirmDelete(li, c));
       const page = mk("a", { class: "bc-link", href: `case.html?id=${encodeURIComponent(c.id)}` }, "Case page");
-      li.append(goal, meta, bar, mk("div", { class: "bc-case-actions" }, open, page, del));
+      li.appendChild(goal);
+      li.appendChild(meta);
+      li.appendChild(bar);
+      li.appendChild(mk("div", { class: "bc-case-actions" }, open, page, del));
       return li;
     }) : [mk("li", { class: "bc-case-empty" }, "No cases yet. Ask your first goal to start one.")]));
     if (had) {   // a background refresh re-rendered the list: keep keyboard focus where it was
@@ -330,7 +340,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       mk("p", {}, "Delete this case? Its steps, form values and chat are removed. This cannot be undone."), mk("div", { class: "bc-case-actions" }, yes, no));
     yes.addEventListener("click", () => deleteCase(c.id));
     no.addEventListener("click", () => box.remove());
-    li.append(box); no.focus();
+    li.appendChild(box); no.focus();
   }
 
   function field(label, attrs) {
