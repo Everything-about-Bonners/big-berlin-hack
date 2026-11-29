@@ -1,4 +1,5 @@
 # Status
+- Sun 07:37 #570 Case page: main-map look with deadlines calendar and progress charts
 - Sun 07:33 #615 QA fix: Prevent graph nodes from overlapping on mobile
 - Sun 07:21 #613 #611: Proof: Create docs/pitch/partner-proof.md for live partner verification
 - Sun 07:07 #610 QA fix: Fix continue button text truncation on mobile
