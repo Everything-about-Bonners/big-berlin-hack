@@ -114,7 +114,7 @@ fi
 
 if [ -n "$verify_phone" ]; then
     VERIFY_PAYLOAD_FILE="$TEMP_DIR/verify.json"
-    jq -n --arg case_id "$case_id" --arg phone "$verify_phone" '{case_id: $case_id, phone: $phone}' > "$VERIFY_PAYLOAD_FILE"
+    jq -n --arg case_id "$case_id" --arg phone "$verify_phone" --arg username "smoketest_user" --arg password "smoketest_pass" '{case_id: $case_id, phone: $phone, username: $username, password: $password}' > "$VERIFY_PAYLOAD_FILE"
     run_step "POST /api/verify/start" "POST" "${BASE_URL}/api/verify/start" "$VERIFY_PAYLOAD_FILE" || exit 1
 else
     echo "Step: POST /api/verify/start ... skip (vonage ${vonage_mode} — real SMS; set SMOKE_VERIFY_PHONE to run it)"
