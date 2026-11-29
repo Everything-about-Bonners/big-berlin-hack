@@ -45,8 +45,13 @@ FIRST_WAIT_S = 3.0            # the clerk usually speaks first ("Bürgeramt, gut
 FIRST_WAIT_MAX_S = 9.0        # ... but while they are still talking we keep waiting up to this long
 SILENCE_PROMPT_S = 14.0       # no answer for this long: ask once whether they are still there
 SILENCE_END_S = 30.0
+NOISE_TRACK = 2.0             # packets below 2x the floor update the noise floor estimate
+NOISE_MARGIN = 3.0            # voice = 3x louder than the line's own hiss (and above VOICE_RMS)
 VOICE_RMS = 600               # 16-bit RMS above which a 20 ms packet counts as voice (phone line)
 MERGE_WAIT_S = 15.0           # max wait for the rest of a sentence the clerk paused in (while they keep talking)
+MERGE_LOUD_FRAMES = 25        # >= 500 ms of voice after their turn may be more speech (STT words lag ~1 s); the VAD
+                              # fires ~0.3 s before the last syllable ends, so a shorter tail is the same word ...
+MERGE_NO_WORDS_S = 1.2        # ... but if no recognised word follows within this, it was line noise/echo: answer
 BARGE_IN_WORDS = 2            # the clerk talks over us: stop our audio after this many recognised words
 CALL_LANGS = ("en", "de", "uk", "ar", "ru", "tr", "es", "fr")
 DEBUG = bool(env("CALL_DEBUG"))   # timing trace on stdout (no transcript text, no numbers)
@@ -366,7 +371,9 @@ class Bridge:
         self.speech_end = 0.0               # when the clerk's current turn ended (VAD)
         self.last_voice = 0.0               # last loud packet from the line: the real end of the clerk's speech
         self.vad_high = 0
-        self.voice_after_turn = False       # the clerk spoke again after we took their turn
+        self.loud_after_turn = 0            # loud 20 ms packets since we took their turn (more speech, or noise)
+        self.greet_pcm: asyncio.Task | None = None
+        self.noise_floor: float | None = None   # running estimate of the line's hiss (RMS)
         self.flush_id = 0
         self.flush_wait: asyncio.Task | None = None
         self.flushed = asyncio.Event()
@@ -451,6 +458,14 @@ class Bridge:
         metrics.inc("bbh_calls_total", event=f"ended_{outcome.get('result', 'none')}")
 
     async def converse(self) -> None:
+        # Warm start, while the clerk says hello: Gemini connections, the fixed disclosure already synthesised, the
+        # opening request already written, so the first real turn is as fast as all later ones.
+        greet = BRAIN.greeting(self.facts)
+        await asyncio.to_thread(BRAIN.warm)
+        self.greet_pcm = asyncio.create_task(self.synth(greet))
+        opener = asyncio.create_task(asyncio.to_thread(
+            BRAIN.next_turn, self.facts, [{"who": "agent", "de": greet}], self.lang))
+        g_tr = asyncio.create_task(asyncio.to_thread(BRAIN.translate, greet, self.lang))
         # The clerk usually speaks first; otherwise we start after FIRST_WAIT_S.
         first = None
         t0 = time.monotonic()
@@ -461,21 +476,17 @@ class Bridge:
                 talking = self.heard_voice or self.words
                 if time.monotonic() - t0 >= FIRST_WAIT_S and not talking:
                     break
-        greet = BRAIN.greeting(self.facts)
         if first and not first[0]:      # ended while waiting
             return
         if first:
-            self.add("clerk", first[0])
-        g_tr = asyncio.create_task(asyncio.to_thread(BRAIN.translate, greet, self.lang))
-        f_tr = asyncio.create_task(asyncio.to_thread(BRAIN.translate, first[0], self.lang)) if first else None
-        opener = asyncio.create_task(asyncio.to_thread(
-            BRAIN.next_turn, self.facts, [*self.rec["transcript"], {"who": "agent", "de": greet}], self.lang))
-        entry = self.add("agent", greet)
-        await self.speak(greet)
-        entry["tr"] = await g_tr
+            self.later(self.add("clerk", first[0]), asyncio.to_thread(BRAIN.translate, first[0], self.lang))
+        self.later(self.add("agent", greet), g_tr)        # translations never hold up the call
+        ready = self.greet_pcm.done() and not self.greet_pcm.cancelled()
+        pcm = self.greet_pcm.result() if ready else None
+        if not ready:
+            self.greet_pcm.cancel()         # not synthesised yet (the clerk answered at once): stream it instead
+        await self.speak(greet, pcm=pcm)
         res = await opener
-        if f_tr is not None:
-            self.rec["transcript"][0]["tr"] = await f_tr
         self.add("agent", res["say"], res.get("say_translation", ""))
         await self.speak(res["say"])
         if res.get("done"):
@@ -500,28 +511,33 @@ class Bridge:
             prompted = False
             entry = self.add("clerk", text)
             await self.save()
+            merge_ms = 0
             while True:
                 res = await asyncio.to_thread(BRAIN.next_turn, self.facts, self.rec["transcript"], self.lang)
-                t_llm = time.monotonic()
                 if self.ended or self.end_reason:
                     return
                 # The clerk only paused ("Ich ... hätte Dienstag frei"): they kept talking while we were thinking.
-                # Drop this reply, wait for the rest of their sentence and answer the whole thing.
-                if not (self.words or self.voice_after_turn):
+                # Drop this reply, wait for the rest of their sentence and answer the whole thing. Only recognised
+                # words count as "kept talking": loud audio alone (line noise, echo of our voice) waits at most
+                # MERGE_NO_WORDS_S for a word.
+                if not (self.words or self.loud_after_turn >= MERGE_LOUD_FRAMES):
                     break
                 more, t_wait = None, time.monotonic()
                 while more is None and time.monotonic() - t_wait < MERGE_WAIT_S:
                     try:
-                        more, timing = await asyncio.wait_for(self.turns.get(), 0.5)
+                        more, timing = await asyncio.wait_for(self.turns.get(), 0.3)
                     except asyncio.TimeoutError:
-                        if not (self.words or self.heard_voice) and time.monotonic() - t_wait > 1.5:
-                            break           # they stopped without saying more: answer what we have
+                        if not self.words and time.monotonic() - t_wait > MERGE_NO_WORDS_S:
+                            break           # no further word: answer what we have
+                merge_ms += int((time.monotonic() - t_wait) * 1000)
                 if more is None:
+                    self.loud_after_turn = 0
                     break
                 if not more:
                     return
                 entry["de"] = f"{entry['de']} {more}"
                 self.rec["merged_turns"] = self.rec.get("merged_turns", 0) + 1
+            t_llm = time.monotonic()
             entry["tr"] = res.get("clerk_translation", "")
             self.add("agent", res["say"], res.get("say_translation", ""))
             first_audio = await self.speak(res["say"])
@@ -529,8 +545,11 @@ class Bridge:
                 voice_end, vad_end, flushed = timing
                 ms = lambda a, b: int((b - a) * 1000)   # noqa: E731
                 self.rec["latency_ms"].append(ms(voice_end, first_audio))
-                self.rec.setdefault("timing", []).append({"vad": ms(voice_end, vad_end), "stt": ms(vad_end, flushed),
-                                                          "llm": ms(flushed, t_llm), "tts": ms(t_llm, first_audio)})
+                tm = {"vad": ms(voice_end, vad_end), "stt": ms(vad_end, flushed), "llm": res.get("llm_ms", 0),
+                      "merge": merge_ms, "tts": ms(t_llm, first_audio), "model": res.get("model", "")}
+                self.rec.setdefault("timing", []).append(tm)
+                log.info("call %s turn %d timing %s total_ms=%d", self.rec["id"], len(self.rec["timing"]),
+                         json.dumps(tm), self.rec["latency_ms"][-1])     # no text, no audio, no number
                 await self.save()
             if res.get("done"):
                 return await self.close_call("completed")
@@ -543,7 +562,28 @@ class Bridge:
         self.end_reason = reason
 
     # ---- speaking
-    async def speak(self, text: str) -> float | None:
+    async def synth(self, text: str) -> bytes | None:
+        """Whole utterance as PCM ahead of time (the fixed disclosure while the phone is answered)."""
+        try:
+            pcm = bytearray()
+            async for chunk in TTS(text):
+                pcm += chunk
+            return bytes(pcm)
+        except gradium_stream.StreamError as e:
+            log.warning("TTS pre-synthesis failed: %s", e)
+            return None
+
+    def later(self, entry: dict, work) -> None:
+        """Fill entry["tr"] when the translation arrives, without blocking the call."""
+        async def run():
+            try:
+                entry["tr"] = await work
+                await self.save()
+            except Exception:
+                pass
+        asyncio.create_task(run())
+
+    async def speak(self, text: str, pcm: bytes | None = None) -> float | None:
         """Stream TTS audio to Vonage as it is generated (Vonage buffers ~60 s). Returns when the first audio went
         out (monotonic seconds; None if nothing was sent). Playback end is signalled by a Vonage notify event."""
         if self.ended:
@@ -555,8 +595,11 @@ class Bridge:
         self.playback.clear()
         first = None
         rest = b""
+        async def ready():          # pre-synthesised audio, else streamed from Gradium TTS
+            yield pcm
+
         try:
-            async for chunk in TTS(text):
+            async for chunk in (ready() if pcm else TTS(text)):
                 if self.ended or not self.speaking:     # hung up or barge-in
                     break
                 data = rest + chunk
@@ -598,12 +641,22 @@ class Bridge:
                 return
             data = msg.get("bytes")
             if data:
-                if call_audio.rms(data) > VOICE_RMS:
-                    self.heard_voice = self.voice_after_turn = True
+                if self.is_voice(call_audio.rms(data)):
+                    self.heard_voice = True
+                    self.loud_after_turn += 1
                     self.last_voice = time.monotonic()
                 await self.stt.send(data)
             elif msg.get("text"):
                 await self.on_vonage_event(msg["text"])
+
+    def is_voice(self, r: float) -> bool:
+        """Loud enough to be speech: above VOICE_RMS AND clearly above this line's noise floor. Phone lines hiss;
+        on the first real call the hiss alone looked like 'the clerk keeps talking' and held the reply back."""
+        if self.noise_floor is None:
+            self.noise_floor = r
+        elif r < self.noise_floor * NOISE_TRACK:       # quiet packet: follow the floor (fast down, slow up)
+            self.noise_floor += (r - self.noise_floor) * (0.2 if r < self.noise_floor else 0.02)
+        return r > max(VOICE_RMS, self.noise_floor * NOISE_MARGIN)
 
     async def on_vonage_event(self, text: str) -> None:
         try:
@@ -662,7 +715,7 @@ class Bridge:
         except (asyncio.TimeoutError, Exception):
             pass
         text = " ".join(w.strip() for w in self.words if w.strip())
-        self.words, self.heard_voice, self.voice_after_turn = [], False, False
+        self.words, self.heard_voice, self.loud_after_turn = [], False, 0
         _dbg("turn end words", len(text.split()), "speaking", self.speaking)
         if text:
             # timing: (end of voice on the line, VAD end of turn, STT flushed)

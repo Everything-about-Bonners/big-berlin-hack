@@ -420,3 +420,23 @@ for freelancers, health insurance and the tax-ID letter for a newborn. Every add
 on 2026-11-29 (constants `VERIFIED`); no deadline is invented. Case types got translated clarify questions (`i18n`)
 so the demo cases ask the same questions every run, and a new `unemployment` type.
 Rejected: only adding checklist notes for Gemini (the live runs ignored them often enough to matter in a demo).
+
+## 2026-11-29 — "Call the Amt": first-turn latency fix (first real call: 13.2 s before the first reply)
+- Cause (from the real call's per-stage record: VAD 1.2 s, STT 0.3 s, "llm" 9.8 s, "tts" 2.0 s):
+  - (1) the turn's Gemini request went through the shared, per-worker Gemini client, whose semaphore (8 slots,
+    queueing up to 20 s) answers `/api/ask` too; a QA run was using production at that moment;
+  - (2) line hiss above the fixed voice threshold looked like "the clerk keeps talking", so the turn-merging logic
+    waited for more speech;
+  - (3) the old timing put the merge wait under "tts".
+- Fix:
+  - the call path has its own Gemini client and threads (`call_brain._client`, `_pool`; calls are max 5/h);
+  - every turn is a hedged request: `gemini-3.5-flash-lite`, plus `gemini-3.5-flash` in parallel if no answer after
+    1.5 s or on an error, first answer wins, hard budget 6 s;
+  - Gemini connections are warmed, the fixed disclosure is pre-synthesised and the opening request is written as
+    soon as the call connects (while the clerk says hello);
+  - translations never block the call (filled in when they arrive);
+  - a per-line noise floor (voice = > 3x the hiss and > VOICE_RMS);
+  - merging needs recognised words, or ≥ 0.5 s of voice (Gradium's VAD fires ~0.3 s before the last syllable ends),
+    and gives up after 1.2 s without a new word;
+  - timing now records `llm`, `merge`, `tts` and `model` separately and logs them per turn (no text, no audio).
+  The first turn uses exactly the same VAD/merge rules as later turns; barge-in and all safety rules are unchanged.

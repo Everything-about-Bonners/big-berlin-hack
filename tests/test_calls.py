@@ -358,7 +358,7 @@ class FakeSTT:
 
     async def send(self, pcm):
         self.audio_bytes += len(pcm)
-        if call_audio.rms(pcm) > calls.VOICE_RMS:
+        if call_audio.rms(pcm) > 3000:          # speech (tests send 8000-amplitude tones); quieter = line noise
             self.loud += 1
         elif self.loud >= 5 and self.lines:
             self.loud = 0
@@ -391,6 +391,10 @@ class FakeBrain:
     greeting = staticmethod(call_brain.greeting)
     clean_outcome = staticmethod(call_brain.clean_outcome)
     seen: list = []
+
+    @staticmethod
+    def warm():
+        pass
 
     @staticmethod
     def translate(text, lang):
@@ -562,3 +566,103 @@ def test_admin_test_call_works_with_flag_off_and_needs_the_admin_token(configure
     adm = {"Authorization": "Bearer " + "a" * 20}
     bad = client.post("/api/calls/admin-test", json={"number_index": 7}, headers=adm)
     assert bad.status_code == 403
+
+
+# ---------------------------------------------------------------- first-turn latency (first real call: 13.2 s)
+
+def test_hedged_turn_uses_the_fallback_when_the_fast_model_is_slow(monkeypatch):
+    calls_made = []
+
+    def fake_generate(payload, model_name, timeout):
+        calls_made.append(model_name)
+        if model_name == call_brain.TURN_MODEL:
+            time.sleep(3.0)                       # stuck / queued
+            return {"say": "slow"}
+        return {"say": "fast"}
+
+    monkeypatch.setattr(call_brain, "_generate", fake_generate)
+    t0 = time.monotonic()
+    out, used = call_brain.hedged({}, (call_brain.TURN_MODEL, call_brain.FALLBACK_MODEL), budget=6, hedge_after=0.3)
+    assert out == {"say": "fast"} and used == call_brain.FALLBACK_MODEL
+    assert time.monotonic() - t0 < 1.5
+
+
+def test_hedged_turn_fails_over_at_once_and_has_a_hard_budget(monkeypatch):
+    def failing_fast(payload, model_name, timeout):
+        if model_name == call_brain.TURN_MODEL:
+            raise RuntimeError("HTTP 503")
+        return {"say": "ok"}
+
+    monkeypatch.setattr(call_brain, "_generate", failing_fast)
+    t0 = time.monotonic()
+    assert call_brain.hedged({}, (call_brain.TURN_MODEL, "x"), budget=5, hedge_after=2)[1] == "x"
+    assert time.monotonic() - t0 < 0.5            # no waiting for hedge_after after a failure
+
+    monkeypatch.setattr(call_brain, "_generate", lambda p, m, t: time.sleep(2) or {})
+    t0 = time.monotonic()
+    with pytest.raises(RuntimeError):
+        call_brain.hedged({}, ("a", "b"), budget=0.6, hedge_after=0.2)
+    assert time.monotonic() - t0 < 1.0
+    # next_turn never raises: a polite filler instead
+    monkeypatch.setattr(call_brain, "TURN_BUDGET_S", 0.5)
+    r = call_brain.next_turn({"name": "A"}, [{"who": "clerk", "de": "Hallo?"}])
+    assert r["error"] and "wiederholen" in r["say"]
+
+
+def test_fast_model_answers_without_a_hedge(monkeypatch):
+    seen = []
+    monkeypatch.setattr(call_brain, "_generate", lambda p, m, t: seen.append(m) or {"say": "hi"})
+    assert call_brain.hedged({}, ("a", "b"), budget=5, hedge_after=1)[1] == "a" and seen == ["a"]
+
+
+def test_first_turn_hallo_with_line_noise_is_answered_quickly(configured, client, monkeypatch):
+    """The first real call: the clerk says "Hallo?" after our intro, the line stays noisy (loud, but no words).
+    The reply must not wait for 'more speech' (old code: until the noise stopped, ~10 s)."""
+    monkeypatch.setattr(calls, "STT_FACTORY", FakeSTT)
+    monkeypatch.setattr(calls, "TTS", fake_tts)
+    monkeypatch.setattr(calls, "BRAIN", FakeBrain)
+    monkeypatch.setattr(calls, "FIRST_WAIT_S", 0.3)
+    monkeypatch.setattr("tests.test_calls.CLERK_LINES", ["Hallo?", CLERK_LINES[1]])
+    cid, tok = make_case()
+    r = client.post("/api/calls", json=start_body(), headers={"Authorization": f"Bearer {tok}"}).json()
+    key = configured[0]["json"]["ncco"][0]["endpoint"][0]["uri"].split("k=")[1]
+    speech, noise = call_audio.tone(300, 0.02), call_audio.tone(50, 0.02, amp=1200)   # noise: loud, not speech
+    notifies, said_hallo = 0, False
+    with client.websocket_connect(f"/api/calls/ws/{r['call_id']}?k={key}") as ws:
+        ws.send_text(json.dumps({"event": "websocket:connected"}))
+        while True:
+            msg = ws.receive()
+            if msg.get("type") == "websocket.close":
+                break
+            if msg.get("text") and json.loads(msg["text"]).get("action") == "notify":
+                notifies += 1
+                ws.send_text(json.dumps({"event": "websocket:notify", "payload": json.loads(msg["text"])["payload"]}))
+                if notifies == 2 and not said_hallo:          # intro done: "Hallo?", then a noisy line
+                    said_hallo = True
+                    for _ in range(8):
+                        ws.send_bytes(speech)
+                    ws.send_bytes(bytes(640))
+                    for _ in range(150):                       # 3 s of loud line noise without words
+                        ws.send_bytes(noise)
+                if notifies == 3:
+                    ws.close()
+                    break
+        rec = wait_ended(r["call_id"])
+    assert [t["who"] for t in rec["transcript"]][:4] == ["agent", "agent", "clerk", "agent"]
+    assert rec["transcript"][2]["de"] == "Hallo?"
+    assert rec["latency_ms"][0] < 3000, rec.get("timing")
+    assert rec["timing"][0]["merge"] <= 1600
+
+
+def test_noise_floor_keeps_line_hiss_from_counting_as_voice():
+    b = calls.Bridge.__new__(calls.Bridge)
+    b.noise_floor = None
+    assert not any(b.is_voice(r) for r in [800, 760, 900, 820, 870] * 20)    # hiss above VOICE_RMS: not voice
+    assert b.is_voice(4000)                                                   # speech on that line
+    b.noise_floor = None
+    b.is_voice(5000)                                                          # starts while someone talks
+    for _ in range(30):
+        b.is_voice(300)                                                       # then quiet: the floor follows
+    assert b.noise_floor < 600 and b.is_voice(2500)
+    b.noise_floor = None
+    assert [b.is_voice(r) for r in (0, 0, 0, 700)] == [False, False, False, True]   # digital silence: VOICE_RMS

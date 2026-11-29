@@ -6,9 +6,11 @@ translates the clerk's sentence and ours into the user's UI language, so the liv
 
 import json
 import logging
+import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date, timedelta
 
-from fastapi import HTTPException
+import httpx
 
 from app import call_policy, live_config
 from app.config import env
@@ -20,6 +22,13 @@ log = logging.getLogger(__name__)
 TURN_MODEL = "gemini-3.5-flash-lite"
 FALLBACK_MODEL = "gemini-3.5-flash"
 TURN_BUDGET_S = 6.0
+HEDGE_AFTER_S = 1.5        # no answer from the fast model yet: ask the fallback model in parallel, first answer wins
+# A phone turn must never queue behind answer generation: the call path has its OWN Gemini client and threads
+# instead of the shared, semaphore-limited client in app/integrations/gemini.py (first real call: one turn waited
+# ~9.8 s there while a QA run was using production). Calls are rare (max 5/hour), so this cannot overload Gemini.
+_client = httpx.Client(timeout=httpx.Timeout(TURN_BUDGET_S, connect=3.0),
+                       limits=httpx.Limits(max_connections=8, max_keepalive_connections=4, keepalive_expiry=300))
+_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="call-llm")
 LANG_NAMES = {"en": "English", "de": "German", "uk": "Ukrainian", "ar": "Arabic", "ru": "Russian", "tr": "Turkish",
               "es": "Spanish", "fr": "French"}
 NO_RESULT = {"result": "none", "date": "", "time": "", "place": "", "reference": "", "bring": [], "summary": ""}
@@ -125,18 +134,83 @@ def turn_payload(facts: dict, transcript: list[dict], ui_lang: str) -> dict:
                                  "temperature": 0.4, "maxOutputTokens": 400}}
 
 
-def next_turn(facts: dict, transcript: list[dict], ui_lang: str = "en") -> dict:
-    """{"say", "say_translation", "clerk_translation", "done"}. On a Gemini failure: a safe filler sentence."""
+def _generate(payload: dict, model_name: str, timeout: float) -> dict:
+    """One generateContent call on the call path's own client; the parsed JSON answer. Raises RuntimeError."""
+    url = f"{gemini.API_BASE}/{model_name}:generateContent"
+    headers = {"x-goog-api-key": _key()}      # key in a header, never in the URL (it would show in errors)
     try:
-        out = gemini._call_gemini(_key(), turn_payload(facts, transcript, ui_lang), budget=TURN_BUDGET_S,
-                                  models=(model(), FALLBACK_MODEL))
-    except (HTTPException, RuntimeError) as e:
-        log.warning("call turn failed: %s", str(getattr(e, "detail", e))[:200])
+        r = _client.post(url, json=gemini._with_thinking(payload, model_name), headers=headers, timeout=timeout)
+        if r.status_code == 400 and "thinking" in r.text.lower():
+            r = _client.post(url, json=payload, headers=headers, timeout=timeout)
+    except httpx.HTTPError as e:
+        raise RuntimeError(f"Gemini {model_name}: {type(e).__name__}") from e
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini {model_name}: HTTP {r.status_code}")
+    try:
+        parts = r.json()["candidates"][0]["content"]["parts"]
+        return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+    except (KeyError, IndexError, ValueError) as e:
+        raise RuntimeError(f"Gemini {model_name}: bad answer ({type(e).__name__})") from e
+
+
+def hedged(payload: dict, models: tuple[str, ...], budget: float | None = None,
+           hedge_after: float | None = None) -> tuple[dict, str]:
+    """Ask models[0]; if it has not answered after hedge_after seconds (or failed), also ask models[1]. Returns
+    (answer, model) of the first success within budget, else raises RuntimeError. Losers finish in the background."""
+    budget = TURN_BUDGET_S if budget is None else budget
+    hedge_after = HEDGE_AFTER_S if hedge_after is None else hedge_after
+    start = time.monotonic()
+    futs = {_pool.submit(_generate, payload, models[0], budget): models[0]}
+    pending, hedged_yet, last = set(futs), len(models) < 2, None
+    while pending:
+        elapsed = time.monotonic() - start
+        if elapsed >= budget:
+            break
+        timeout = budget - elapsed if hedged_yet else max(0.0, min(budget, hedge_after) - elapsed)
+        done, pending = wait(pending, timeout=timeout, return_when=FIRST_COMPLETED)
+        for f in done:
+            try:
+                return f.result(), futs[f]
+            except Exception as e:      # this model failed: the other one may still answer
+                last = e
+        if not hedged_yet and (done or time.monotonic() - start >= hedge_after):
+            f = _pool.submit(_generate, payload, models[1], max(0.5, budget - (time.monotonic() - start)))
+            futs[f] = models[1]
+            pending.add(f)
+            hedged_yet = True
+    raise RuntimeError(f"no answer within {budget:g}s ({last or 'timeout'})")
+
+
+def warm() -> None:
+    """Open the call path's connections to Gemini (TLS) for both models before the first turn."""
+    payload = {"contents": [{"parts": [{"text": "Antworte mit {}"}]}],
+               "generationConfig": {"maxOutputTokens": 5, "responseMimeType": "application/json"}}
+    for m in (model(), FALLBACK_MODEL):
+        _pool.submit(lambda m=m: _safe(_generate, payload, m, 5.0))
+
+
+def _safe(fn, *a):
+    try:
+        return fn(*a)
+    except Exception:
+        return None
+
+
+def next_turn(facts: dict, transcript: list[dict], ui_lang: str = "en") -> dict:
+    """{"say", "say_translation", "clerk_translation", "done", "model", "llm_ms"}. On a Gemini failure: a safe
+    filler sentence."""
+    t0 = time.monotonic()
+    try:
+        out, used = hedged(turn_payload(facts, transcript, ui_lang), (model(), FALLBACK_MODEL))
+    except RuntimeError as e:
+        log.warning("call turn failed: %s", str(e)[:200])
         return {"say": "Entschuldigung, könnten Sie das bitte wiederholen?", "say_translation": "",
-                "clerk_translation": "", "done": False, "error": True}
+                "clerk_translation": "", "done": False, "error": True, "model": "",
+                "llm_ms": int((time.monotonic() - t0) * 1000)}
     say = " ".join(str(out.get("say") or "").split())[:400] or "Entschuldigung, könnten Sie das bitte wiederholen?"
     return {"say": say, "say_translation": str(out.get("say_translation") or "")[:400],
-            "clerk_translation": str(out.get("clerk_translation") or "")[:400], "done": bool(out.get("done"))}
+            "clerk_translation": str(out.get("clerk_translation") or "")[:400], "done": bool(out.get("done")),
+            "model": used, "llm_ms": int((time.monotonic() - t0) * 1000)}
 
 
 def translate(text: str, ui_lang: str) -> str:
@@ -148,8 +222,8 @@ def translate(text: str, ui_lang: str) -> str:
                                                         "Return JSON {\"t\": translation}."}]},
                "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 300}}
     try:
-        return str(gemini._call_gemini(_key(), payload, budget=5.0, models=(gemini.understand_model(),)).get("t", ""))
-    except (HTTPException, RuntimeError, AttributeError):
+        return str(hedged(payload, (model(), FALLBACK_MODEL), budget=6.0, hedge_after=2.0)[0].get("t", ""))
+    except (RuntimeError, AttributeError):
         return ""
 
 
@@ -197,9 +271,9 @@ def extract_outcome(transcript: list[dict], ui_lang: str = "en") -> dict:
                                                                              lang=lang_name(ui_lang))}]},
                "generationConfig": {"responseMimeType": "application/json", "responseSchema": _OUTCOME_SCHEMA}}
     try:
-        return clean_outcome(gemini._call_gemini(_key(), payload, budget=15.0, models=(FALLBACK_MODEL, model())))
-    except (HTTPException, RuntimeError) as e:
-        log.warning("call outcome failed: %s", str(getattr(e, "detail", e))[:200])
+        return clean_outcome(hedged(payload, (FALLBACK_MODEL, model()), budget=15.0, hedge_after=6.0)[0])
+    except RuntimeError as e:
+        log.warning("call outcome failed: %s", str(e)[:200])
         return dict(NO_RESULT, summary="Could not read the result automatically. Please fill it in.")
 
 
