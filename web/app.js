@@ -395,6 +395,9 @@ if ($("case-app")) {
     setCaseSecureStatus("Unlocked.", "success");
     show("case-content");
     $("case-lock").classList.add("hidden");
+    if ($("case-packet") && window.bcCases?.packetBox) {   // "📦 Download everything" (all of your cases)
+      $("case-packet").replaceChildren(window.bcCases.packetBox("case-packet-box", { id: state.caseId, token: savedToken }));
+    }
     loadCaseDetails().catch(e => {
       clearCaseToken(state.caseId);
       state.token = null;

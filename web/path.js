@@ -462,6 +462,7 @@ if (typeof document !== "undefined" && $("stage")) {
     P.r = r; state.caseId = r.case_id; state.formId = r.form_id;
     state.token = loadCaseToken(r.case_id);
     state.secureMasked = null;
+    state.once = null; state.onceP = null;
     renderModes(r.mode);
     // Carry what the user already told us into the form so they don't type it twice.
     const sit = r.situation || {};
@@ -904,6 +905,52 @@ if (typeof document !== "undefined" && $("stage")) {
     syncForm();
     renderFormOfficial();
     renderDirect($("form-direct"), directFor(P.steps[P.active]));
+    prefillFromProfile().then(() => { renderOnce(); onceVisibility(); }).catch(() => {});
+  }
+  // ----- tell it once: answers from the person's other cases (POST /api/profile via web/cases.js) -----
+  // Fetched once per case, when the form or review step first needs it (the case is stored by then). Fills only
+  // empty fields; the user's own values always win. No other case on this device/account = no request at all.
+  function prefillFromProfile() {
+    if (state.onceP) return state.onceP;
+    const caseId = state.caseId;
+    state.onceP = (window.bcCases?.profileFor ? window.bcCases.profileFor(caseId) : Promise.resolve(null)).then((p) => {
+      if (!p || !p.enabled || state.caseId !== caseId) return;
+      const keys = new Set(editableFields().map((f) => f.key));
+      const added = Object.entries(p.values || {}).filter(([k, v]) => v && keys.has(k) && !String(state.formValues[k] || "").trim());
+      added.forEach(([k, v]) => { state.formValues[k] = v; });
+      if (!added.length) return;
+      state.once = { added: added.length, from: p.from_cases || [], onlyMissing: true,
+        hide: new Set(editableFields().filter((f) => String(state.formValues[f.key] || "").trim()).map((f) => f.key)) };
+      $("anmeldung-form").querySelectorAll("[name]").forEach((i) => { if (keys.has(i.name)) i.value = state.formValues[i.name] || ""; });
+      syncForm(); save();
+    });
+    return state.onceP;
+  }
+  function renderOnce() {
+    const box = $("form-once"), o = state.once;
+    if (!box) return;
+    if (!o) { box.hidden = true; box.replaceChildren(); return; }
+    const need = editableFields().filter((f) => f.required && !String(state.formValues[f.key] || "").trim()).length;
+    const from = o.from.map((c) => c.goal).filter(Boolean).slice(0, 2).join(" · ");
+    const l1 = el("p", { class: "bc-once-line" });
+    l1.bcAppend(el("span", { class: "bc-once-ok", "aria-hidden": "true" }, "✓"), " ", el("b", { "data-no-i18n": "1" }, String(o.added)), " ",
+      el("span", {}, "answers filled in from your other cases"));
+    if (from) l1.bcAppend(" ", el("span", { class: "bc-faint", "data-no-i18n": "1" }, `(${from})`));
+    const l2 = el("p", { class: "bc-once-need" });
+    if (need) {
+      l2.bcAppend(el("b", { "data-no-i18n": "1" }, String(need)), " ",
+        el("span", {}, need === 1 ? "more question for your form" : "more questions for your form"), " ",
+        el("strong", { "data-no-i18n": "1" }, state.schema?.title_de || ""));
+    } else l2.bcAppend(el("span", {}, "Nothing else is needed for this form. Check it on the Review step."));
+    const toggle = el("button", { type: "button", class: "bc-link", id: "form-once-toggle" }, o.onlyMissing ? "Show all questions" : "Show only the missing questions");
+    toggle.addEventListener("click", () => { o.onlyMissing = !o.onlyMissing; renderOnce(); onceVisibility(); });
+    box.replaceChildren(l1, l2, toggle);
+    box.hidden = false;
+  }
+  function onceVisibility() {
+    const o = state.once, form = $("anmeldung-form");
+    form.querySelectorAll(".bc-field").forEach((l) => { l.hidden = Boolean(o && o.onlyMissing && o.hide.has(l.dataset.key)); });
+    form.querySelectorAll("fieldset").forEach((g) => { g.hidden = ![...g.querySelectorAll(".bc-field")].some((l) => !l.hidden); });
   }
   // Which real form we fill: official title, source site and printed version (from the form library).
   function renderFormOfficial() {
@@ -921,6 +968,7 @@ if (typeof document !== "undefined" && $("stage")) {
     const filled = fields.filter((f) => state.formValues[f.key]).length;
     $("form-progress").textContent = `${filled} of ${fields.length}`;
     $("form-progress-fill").style.width = `${fields.length ? (100 * filled) / fields.length : 0}%`;
+    if (state.once) renderOnce();
     $("anmeldung-form").querySelectorAll(".bc-field").forEach((l) => {
       const missing = l.dataset.required && !state.formValues[l.dataset.key];
       l.classList.toggle("missing", Boolean(missing));
@@ -933,6 +981,7 @@ if (typeof document !== "undefined" && $("stage")) {
     syncForm(); save();
   });
   async function saveForm() {
+    try { await prefillFromProfile(); } catch (_) { /* prefill is optional */ }
     const fields = Object.fromEntries(Object.entries(state.formValues || {}).filter(([k, v]) => v && editableFields().some((f) => f.key === k)));
     P.preview = await api(`/api/cases/${state.caseId}/form`, { method: "POST", body: JSON.stringify({ fields }) });
     return P.preview;
@@ -1188,6 +1237,8 @@ if (typeof document !== "undefined" && $("stage")) {
       $("pdf-link").href = p.pdf_url;
       renderOfficialDocs("official-docs", "official-pdf-btn", p.documents); // real government PDFs, if any
       renderNextSteps("review-next-steps", p.next_steps);
+      const rp = $("review-packet");   // "📦 Download everything": all forms of all your cases + what to bring
+      if (rp && window.bcCases?.packetBox) rp.replaceChildren(window.bcCases.packetBox("review-packet-box"));
       const apptBtn = $("review-appt-link");
       if (apptBtn) {
         apptBtn.href = p.appointment_url || "#";

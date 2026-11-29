@@ -95,9 +95,33 @@ function saveAccount(a, storage = _ls()) {
   try { if (!storage) return; if (a) storage.setItem(ACCOUNT_KEY, JSON.stringify(a)); else storage.removeItem(ACCOUNT_KEY); } catch (_) { /* ignore */ }
 }
 
+// "Tell it once": the proofs this device holds (one per case, strongest first). `current` = this tab's case and its
+// token (the SMS token from sessionStorage beats the stored owner token). At most 50, like /api/cases/lookup.
+function packetRefs(list, current = null) {
+  const refs = new Map();
+  for (const c of list) { const t = tokenFor(c); if (t) refs.set(c.id, t); }
+  if (current && current.id && current.token) refs.set(current.id, current.token);
+  return [...refs].slice(0, 50).map(([case_id, token]) => ({ case_id, token }));
+}
+
+// Profile values from the person's other cases -> this form. Never overwrites what is already filled.
+function applyPrefill(values, add) {
+  const out = { ...(values || {}) }, added = [];
+  for (const [k, v] of Object.entries(add || {})) {
+    if (v && !String(out[k] || "").trim()) { out[k] = v; added.push(k); }
+  }
+  return { values: out, added };
+}
+
+// 'attachment; filename="BureauCat-documents-2026-11-29.zip"' -> the file name (fallback when missing/odd).
+function filenameFrom(disposition, fallback) {
+  const m = /filename="([A-Za-z0-9][A-Za-z0-9._-]*)"/.exec(disposition || "");
+  return m ? m[1] : fallback;
+}
+
 if (typeof module !== "undefined") {
   module.exports = { loadCases, saveCases, sortCases, upsertCase, removeCase, tokenFor, mergeCases, progressText,
-    timeAgo, savedFromState, loadAccount, saveAccount, CASES_KEY, ACCOUNT_KEY };
+    timeAgo, savedFromState, loadAccount, saveAccount, packetRefs, applyPrefill, filenameFrom, CASES_KEY, ACCOUNT_KEY };
 }
 
 // ---------------------------------------------------------------- browser
@@ -263,8 +287,67 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     renderBadge(); if (drawer && !drawer.hidden) renderList();
   }
 
+  // ----- tell it once: profile prefill + the packet (POST /api/profile, POST /api/packet) -----
+  const onceOn = () => !window.bcFlag || (window.bcFlag("tell_it_once") && window.bcFlag("form_filling"));
+  function refs(current = null) {   // current: { id, token } of the page's case (case.html), else this tab's case
+    const id = (current && current.id) || currentId();
+    const tok = (current && current.token) || (id && ss((s) => s.getItem(`caseToken:${id}`)));
+    return packetRefs(list, tok ? { id, token: tok } : null);
+  }
+  // Do we know of any case besides this one (device list or account)? Otherwise there is nothing to prefill from.
+  const hasOthers = (caseId) => Boolean(acctToken()) || list.some((c) => c.id !== caseId && tokenFor(c));
+  async function profileFor(caseId) {
+    if (!onceOn() || !caseId || !hasOthers(caseId)) return null;
+    try {
+      return await call("/api/profile", { method: "POST", account: acctToken(), body: { cases: refs(), case_id: caseId } });
+    } catch (_) { return null; }   // prefill is a convenience: the form works without it
+  }
+  const canPacket = () => onceOn() && (Boolean(acctToken()) || refs().length > 0);
+  async function downloadPacket(format = "zip", current = null) {
+    const headers = { "Content-Type": "application/json" };
+    const acct = acctToken();
+    if (acct) headers["X-Account-Session"] = acct;
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 90000);
+    try {
+      const res = await fetch("/api/packet", { method: "POST", headers, signal: ctrl.signal,
+        body: JSON.stringify({ cases: refs(current), format }) });
+      if (!res.ok) {
+        let d = null; try { d = await res.json(); } catch (_) { /* not JSON */ }
+        const e = new Error((d && typeof d.detail === "string" && d.detail) || `Error ${res.status}`); e.status = res.status; throw e;
+      }
+      const url = URL.createObjectURL(await res.blob());
+      const a = mk("a", { href: url, download: filenameFrom(res.headers.get("content-disposition"), `BureauCat-documents.${format}`) });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      return Number(res.headers.get("x-packet-files")) || 0;
+    } finally { clearTimeout(timer); }
+  }
+  // "📦 Download everything" + "as one PDF" + status line, for the drawer, the review step and the case page.
+  function packetBox(id, current = null) {
+    const box = mk("div", { class: "bc-packet", id });
+    const btn = mk("button", { type: "button", class: "bc-pill bc-packet-btn" }, mk("span", { "aria-hidden": "true" }, "📦 "), "Download everything");
+    const pdf = mk("button", { type: "button", class: "bc-link bc-packet-pdf" }, "as one PDF");
+    const note = mk("p", { class: "bc-faint-text" }, "All filled official forms of your cases, plus what to bring, in one ZIP.");
+    const st = mk("p", { class: "bc-faint-text bc-packet-status", "aria-live": "polite" }); st.hidden = true;
+    const go = async (format) => {
+      btn.disabled = pdf.disabled = true; st.hidden = false; st.classList.remove("bc-error");
+      st.textContent = "Filling your forms…";
+      try { await downloadPacket(format, current); st.textContent = "Downloaded. Check every form, then sign by hand."; } catch (e) {
+        st.classList.add("bc-error");
+        st.textContent = e.status === 401 ? "This case is protected. Verify by SMS or log in to open it." :
+          e.status === 429 ? "Too many downloads in a short time. Please wait a minute." : "Could not build the download. Please try again.";
+      } finally { btn.disabled = pdf.disabled = false; }
+    };
+    btn.addEventListener("click", () => go("zip"));
+    pdf.addEventListener("click", () => go("pdf"));
+    box.appendChild(mk("div", { class: "bc-case-actions" }, btn, pdf));
+    box.appendChild(note); box.appendChild(st);
+    box.hidden = !onceOn() || (!(current && current.token) && !canPacket());
+    return box;
+  }
+
   // ----- UI -----
-  let drawer = null, statusEl = null, listEl = null, acctEl = null;
+  let drawer = null, statusEl = null, listEl = null, acctEl = null, packetEl = null;
   function renderBadge() {
     const b = document.getElementById("my-cases-count");
     if (b) { b.textContent = String(list.length); b.hidden = !list.length; }
@@ -290,10 +373,12 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
     statusEl = mk("p", { class: "bc-cases-status", "aria-live": "polite" }); statusEl.hidden = true;
     listEl = mk("ol", { class: "bc-cases-list", id: "cases-list" });
     acctEl = mk("div", { class: "bc-cases-acct", id: "cases-account" });
+    packetEl = packetBox("cases-packet");
     drawer.appendChild(mk("div", { class: "bc-cases-head" }, mk("div", { class: "bc-mono bc-label", id: "cases-title" }, "My cases"), closeBtn));
     drawer.appendChild(newBtn);
     drawer.appendChild(statusEl);
     drawer.appendChild(listEl);
+    drawer.appendChild(packetEl);
     drawer.appendChild(acctEl);
     document.body.appendChild(scrim);
     document.body.appendChild(drawer);
@@ -329,6 +414,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
       const li = [...listEl.children].find((x) => x.dataset.case === had[0]);
       (li?.querySelector(`button[class="${had[1]}"]`) || li?.querySelector("button"))?.focus();
     }
+    if (packetEl) packetEl.hidden = !list.length || !canPacket();
     renderAccount();
   }
 
@@ -436,7 +522,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
   }
 
   window.bcCases = { track, verified, smsTokenFor, caseToken, progressOf, open, close, refresh, openCase,
-    list: () => list.slice(), account: loadAccount };
+    list: () => list.slice(), account: loadAccount, refs, profileFor, downloadPacket, packetBox, canPacket };
 
   const init = () => {
     const btn = document.getElementById("my-cases-btn");

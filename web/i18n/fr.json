@@ -232,5 +232,18 @@
  "Saved to your account": "Enregistré dans votre compte",
  "HOW I FOUND THIS": "COMMENT J'AI TROUVÉ ÇA",
  "Create / Log in": "Créer / Se connecter",
- "German bureaucracy made easy.": "La bureaucratie allemande simplifiée."
+ "German bureaucracy made easy.": "La bureaucratie allemande simplifiée.",
+ "Download everything": "Tout télécharger",
+ "as one PDF": "en un seul PDF",
+ "All filled official forms of your cases, plus what to bring, in one ZIP.": "Tous les formulaires officiels remplis de vos dossiers, et quoi apporter, dans un seul ZIP.",
+ "Filling your forms…": "Remplissage de vos formulaires…",
+ "Downloaded. Check every form, then sign by hand.": "Téléchargé. Vérifiez chaque formulaire, puis signez à la main.",
+ "Too many downloads in a short time. Please wait a minute.": "Trop de téléchargements en peu de temps. Veuillez patienter une minute.",
+ "Could not build the download. Please try again.": "Impossible de créer le téléchargement. Veuillez réessayer.",
+ "answers filled in from your other cases": "réponses reprises de vos autres dossiers",
+ "more question for your form": "question de plus pour votre formulaire",
+ "more questions for your form": "questions de plus pour votre formulaire",
+ "Nothing else is needed for this form. Check it on the Review step.": "Rien d'autre n'est nécessaire pour ce formulaire. Vérifiez-le à l'étape Vérification.",
+ "Show all questions": "Afficher toutes les questions",
+ "Show only the missing questions": "Afficher seulement les questions manquantes"
 }

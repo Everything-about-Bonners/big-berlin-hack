@@ -232,5 +232,18 @@
  "Saved to your account": "Збережено у вашому акаунті",
  "HOW I FOUND THIS": "ЯК Я ЦЕ ЗНАЙШОВ",
  "Create / Log in": "Створити / Увійти",
- "German bureaucracy made easy.": "Німецька бюрократія — це просто."
+ "German bureaucracy made easy.": "Німецька бюрократія — це просто.",
+ "Download everything": "Завантажити все",
+ "as one PDF": "одним PDF",
+ "All filled official forms of your cases, plus what to bring, in one ZIP.": "Усі заповнені офіційні форми ваших справ і що взяти з собою — в одному ZIP.",
+ "Filling your forms…": "Заповнюємо ваші форми…",
+ "Downloaded. Check every form, then sign by hand.": "Завантажено. Перевірте кожну форму, а потім підпишіть від руки.",
+ "Too many downloads in a short time. Please wait a minute.": "Забагато завантажень за короткий час. Зачекайте хвилину.",
+ "Could not build the download. Please try again.": "Не вдалося створити завантаження. Спробуйте ще раз.",
+ "answers filled in from your other cases": "відповідей взято з інших ваших справ",
+ "more question for your form": "питання залишилось для вашої форми",
+ "more questions for your form": "питань залишилось для вашої форми",
+ "Nothing else is needed for this form. Check it on the Review step.": "Для цієї форми більше нічого не потрібно. Перевірте її на кроці «Перевірка».",
+ "Show all questions": "Показати всі питання",
+ "Show only the missing questions": "Показати лише питання, яких бракує"
 }

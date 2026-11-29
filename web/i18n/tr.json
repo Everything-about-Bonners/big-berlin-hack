@@ -232,5 +232,18 @@
  "Saved to your account": "Hesabınıza kaydedildi",
  "HOW I FOUND THIS": "BUNU NASIL BULDUM",
  "Create / Log in": "Oluştur / Giriş yap",
- "German bureaucracy made easy.": "Alman bürokrasisi kolaylaştı."
+ "German bureaucracy made easy.": "Alman bürokrasisi kolaylaştı.",
+ "Download everything": "Hepsini indir",
+ "as one PDF": "tek PDF olarak",
+ "All filled official forms of your cases, plus what to bring, in one ZIP.": "Dosyalarının tüm doldurulmuş resmi formları ve yanında getirmen gerekenler, tek bir ZIP içinde.",
+ "Filling your forms…": "Formların dolduruluyor…",
+ "Downloaded. Check every form, then sign by hand.": "İndirildi. Her formu kontrol et, sonra elle imzala.",
+ "Too many downloads in a short time. Please wait a minute.": "Kısa sürede çok fazla indirme. Lütfen bir dakika bekle.",
+ "Could not build the download. Please try again.": "İndirme oluşturulamadı. Lütfen tekrar dene.",
+ "answers filled in from your other cases": "cevap diğer dosyalarından alındı",
+ "more question for your form": "soru daha formun için",
+ "more questions for your form": "soru daha formun için",
+ "Nothing else is needed for this form. Check it on the Review step.": "Bu form için başka bir şey gerekmiyor. Kontrol adımında gözden geçir.",
+ "Show all questions": "Tüm soruları göster",
+ "Show only the missing questions": "Yalnızca eksik soruları göster"
 }
