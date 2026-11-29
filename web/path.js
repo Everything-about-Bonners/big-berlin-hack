@@ -558,7 +558,8 @@ if (typeof document !== "undefined" && $("stage")) {
       main.dataset.noI18n = "1";
       let host = "";
       try { host = new URL(a.source.url).host.replace(/^www\./, ""); } catch (_) { /* keep empty */ }
-      const src = el("a", { class: "bc-direct-src", href: a.source.url, target: "_blank", rel: "noopener" }, `found on ${host} · as of ${a.source.as_of}`);
+      const src = el("a", { class: "bc-direct-src", href: a.source.url, target: "_blank", rel: "noopener" });
+      src.append(`found on ${host} · `, el("span", {}, `as of ${a.source.as_of}`));
       row.append(main, src);
       return row;
     });

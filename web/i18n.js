@@ -7,6 +7,7 @@
                  ["es", "Español"], ["fr", "Français"]];
   const RTL = new Set(["ar"]);
   const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  const DYNAMIC_PREFIXES = new Set(["as of", "First page of"]);
   const origText = new WeakMap();   // text node -> English original
   const written = new WeakMap();    // text node -> the value we wrote (so our own writes are not taken as new source text)
   let dict = {}, uiLang = "en", applying = false;
@@ -29,8 +30,10 @@
     if (!s || uiLang === "en") return null;
     const t = s.trim();
     if (dict[t]) return s.replace(t, dict[t]);
-    for (const k in dict) {                       // prefixes like "PDF failed:" / "(Error id:"
-      if ((k.endsWith(":") || k.endsWith("(")) && t.startsWith(k)) return s.replace(k, dict[k]);
+    for (const k in dict) {                       // prefixes like "PDF failed:" / "Goal ·" / "as of "
+      if (((k.endsWith(":") || k.endsWith("(") || k.endsWith("·")) && t.startsWith(k)) || (DYNAMIC_PREFIXES.has(k) && t.startsWith(k + " "))) {
+        return s.replace(k, dict[k]);
+      }
     }
     return null;
   }

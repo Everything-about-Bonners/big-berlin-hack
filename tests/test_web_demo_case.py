@@ -130,3 +130,64 @@ def test_case_html_industrial_styling_and_button_text():
     assert 'btn.textContent = "Create / Log in";' in app_js
 
 
+def test_i18n_prefix_translation_does_not_corrupt_ui_strings():
+    """Verify that i18n prefix matching handles dynamic prefixes without corrupting English UI sentences."""
+    import shutil
+    import subprocess
+
+    i18n_code = (ROOT / "web" / "i18n.js").read_text(encoding="utf-8")
+    assert "DYNAMIC_PREFIXES" in i18n_code
+    assert 'DYNAMIC_PREFIXES.has(k) && t.startsWith(k + " ")' in i18n_code
+    assert 'k.endsWith("·")' in i18n_code
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return
+
+    script = """
+    const fs = require('fs');
+    const path = require('path');
+    const dict = JSON.parse(fs.readFileSync(path.join(process.env.ROOT_DIR, 'web/i18n/de.json'), 'utf8'));
+    const DYNAMIC_PREFIXES = new Set(['as of', 'First page of']);
+
+    function tr(s) {
+      if (!s) return null;
+      const t = s.trim();
+      if (dict[t]) return s.replace(t, dict[t]);
+      for (const k in dict) {
+        const isPunctPrefix = (k.endsWith(':') || k.endsWith('(') || k.endsWith('·')) && t.startsWith(k);
+        const isDynamicPrefix = DYNAMIC_PREFIXES.has(k) && t.startsWith(k + ' ');
+        if (isPunctPrefix || isDynamicPrefix) {
+          return s.replace(k, dict[k]);
+        }
+      }
+      return null;
+    }
+
+    const checks = [
+      ['Due · Tomorrow', 'Fällig · Tomorrow'],
+      ['Goal · Anmeldung', 'Ziel · Anmeldung'],
+      ['as of 2026-11-20', 'ab 2026-11-20'],
+      ['First page of Meldebescheinigung', 'Erste Seite von Meldebescheinigung'],
+      ['PDF failed: timeout', 'PDF fehlgeschlagen: timeout'],
+      ['Ask your landlord for the move-in confirmation', null],
+      ['Ask a question...', null],
+      ['Close chat', null],
+      ['Ask your goal first, then I can answer questions about each step.', null]
+    ];
+
+    for (const [input, expected] of checks) {
+      const res = tr(input);
+      if (res !== expected) {
+        console.error(`Mismatch for "${input}": expected "${expected}", got "${res}"`);
+        process.exit(1);
+      }
+    }
+    """
+    import os
+    env = {**os.environ, "ROOT_DIR": str(ROOT)}
+    res = subprocess.run([node_bin, "-e", script], capture_output=True, text=True, env=env)
+    assert res.returncode == 0, f"Node i18n verification failed: {res.stderr}"
+
+
+
