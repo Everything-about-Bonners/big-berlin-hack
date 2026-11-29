@@ -506,9 +506,16 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 /* Papers list in the step pane */
 #item-docs { display: flex; flex-direction: column; gap: 4px; }
 #item-docs:empty { display: none; }
-.bc-doc { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; transition: background .3s; }
-.bc-doc .bc-text { margin-top: 4px; }
-.bc-doc.hl { background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.bc-doc { border-radius: 10px; transition: background .3s; }
+.bc-doc summary { display: flex; gap: 12px; align-items: center; padding: 10px 12px; cursor: pointer; list-style: none; border-radius: 10px; }
+.bc-doc summary::-webkit-details-marker { display: none; }
+.bc-doc summary:hover { background: var(--paper-2); }
+.bc-doc summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.bc-doc strong { flex: 1; }
+.bc-doc-chev { transition: transform .2s; color: var(--faint); }
+.bc-doc[open] { background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.bc-doc[open] .bc-doc-chev { transform: rotate(90deg); }
+.bc-doc-note { margin: 0; padding: 0 12px 12px 58px; }
 
 /* ---------- My cases (web/cases.js): header badge + side drawer, phone width = full screen ---------- */
 .bc-cases-btn { display: inline-flex; align-items: center; gap: 6px; }
