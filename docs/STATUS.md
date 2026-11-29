@@ -1,4 +1,5 @@
 # Status
+- Sun 01:20 #559 #558: fix(experience): add missing UI strings to i18n files
 - Sun 01:18 #557 #556: QA Failure: munich_kindergeld birth_certificate_apply includes retroactive text
 - Sun 01:03 #555 Fix remaining Aikido XSS vulnerabilities in cases.js
 - Sun 00:56 #544 #535: Proof: Resolve or ignore Aikido findings for Input Validation, LFI, and SSRF
