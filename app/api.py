@@ -374,15 +374,16 @@ def _preview(case: dict) -> FormPreview:
     form_id = _require_supported_form(case)
     fields = fp.build_fields(form_id, case["form"], set(case["secure"]))
     as_of = forms.load_schema(form_id).as_of
-    appointment_url = _appointment(form_id)
+    documents = _documents(case, form_id)
+    service = filler.get(form_id).service if form_id in filler.library() else ""
+    needs_appointment = service in ("", "anmeldung", "wohnungsgeber", "beiblatt")
+    appointment_url = _appointment(form_id) if needs_appointment else ""
     src = (
         Source(title="Termin buchen – Service Berlin", url=APPOINTMENT_URL, as_of=as_of)
         if appointment_url == APPOINTMENT_URL
-        else Source(title="Official city portal", url=appointment_url, as_of=as_of)
+        else Source(title="Official city portal", url=appointment_url, as_of=as_of) if appointment_url else None
     )
-    documents = _documents(case, form_id)
-    service = filler.get(form_id).service if form_id in filler.library() else ""
-    steps = _service_steps(form_id, documents) if service not in ("", "anmeldung", "wohnungsgeber", "beiblatt") else [
+    steps = _service_steps(form_id, documents) if not needs_appointment else [
         NextStep(title="Review the form", detail="Check every field. We never submit anything for you."),
         NextStep(
             title="Enter passport/ID number on the secure page",
