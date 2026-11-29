@@ -316,3 +316,27 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
   "What to bring" sheet uses only already known "Do it directly" links (hand-checked set or the 24 h cache): a
   download never spends Tavily credits. DejaVu fonts (Dockerfile) so the sheets print every UI language.
 - Kill switch: live flag `tell_it_once` (admin dashboard). Off = no prefill, no packet; forms work as before.
+## 2026-11-29 — Snap a letter: image never stored, redaction on the device, deadlines computed in code
+- **Privacy (hard rule).** Before upload the user blacks out areas on a canvas; the boxes are painted into the pixels
+  and only that re-encoded JPEG (≤1600 px, q 0.8) is sent, so covered parts never leave the device. The server
+  processes the image in memory only: never written to ClickHouse, the store, disk or a log, and the reference is
+  dropped right after the Gemini call. Only the extracted, masked fields are kept (`case.letters`).
+- **PDFs** are sent to Gemini as PDF (`inline_data application/pdf`), not rendered in the browser: a client PDF
+  renderer (pdf.js) would be a new ~1 MB dependency. PDFs therefore cannot be redacted on the device; the dialog says
+  so and requires an explicit "send anyway" tick, and recommends a photo/screenshot for full privacy.
+- **Masking server-side** of everything Gemini returns (IBAN, Steuer-ID, passport/ID-card, Rentenversicherungs-Nr.,
+  any 10+ digit number; the reference number keeps its last 3 characters, wherever Gemini repeats it).
+- **Deadlines** are never taken from the model when the letter only gives a period: Gemini returns the period
+  (amount, unit, start, quote) and `compute_deadline` adds it. Bekanntgabefiktion = **4 days** after posting
+  (§ 41 Abs. 2 VwVfG, § 37 Abs. 2 SGB X, § 122 Abs. 2 AO since 1 Jan 2025, checked on gesetze-im-internet.de via
+  Tavily; the plan's "+3 days" is the pre-2025 rule), § 188 BGB month ends, then the next working day if the end is a
+  weekend or nationwide public holiday (§ 31 Abs. 3 VwVfG / § 26 Abs. 3 SGB X / § 108 Abs. 3 AO). Land holidays are
+  ignored on purpose (an earlier date is the safe side). If the letter date is unreadable we count from today.
+- **Sources**: the office's page (Tavily `search_official`) and, for computed deadlines, the law's page
+  (Tavily on `gesetze-im-internet.de`; if Tavily is late the known official URL of that paragraph is used). Nothing
+  is invented: no office page found = no office link.
+- **Map**: a letter is a branch from the goal (`kind: "letter"`, never tied to the form chain); a letter outside a case
+  creates a case of service `letter`. Progress stays index-based (known limit: a letter added to a case whose later
+  steps were already marked done shows those later steps as not done again).
+- **SMS**: only to a verified phone (`phone_verified`), confirmation max 3 per case per day, reminders −3 d / −1 d.
+- Kill switch: live flag `snap_letter` (admin dashboard), default on.

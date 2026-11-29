@@ -29,6 +29,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify; owner token (creating browser) and account session (password + SMS) for My cases |
 | My cases (several cases per person) | `app/cases.py`, `web/cases.js` | lane:core (API) + lane:experience (UI) | Account and device case lists, restore, delete; see "My cases" contracts |
 | Tell it once (profile + packet) | `app/profile.py`, `app/packet.py`, `web/cases.js`, `web/path.js` | lane:core (API) + lane:experience (UI) | One profile per person from all their cases; "Download everything" packet; see "Tell it once" contracts |
+| Snap a letter | `app/letters.py`, `web/letters.js`, `web/samples/` | lane:core (API) + lane:experience (UI) | Photo/PDF of an official letter → Gemini vision → masked fields, deadline (computed in code), branch on the path map, SMS reminders; flag `snap_letter` |
 | Frontend | `web/` (`index.html` + `path.js`/`path.css` = main page; `app.js` shared helpers + case page; `style.css` case page) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
 | Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
@@ -316,6 +317,23 @@ left out. Nothing is listed or filled without proof; a case's values never reach
   shows "✓ N answers filled in from your other cases · M more questions for your form" and hides the filled fields
   ("Show all questions"). "📦 Download everything" (+ "as one PDF") in the My cases drawer, on the review step and on
   the case page.
+### `POST /api/letters`: Snap a letter (additive, `app/letters.py`, UI `web/letters.js`)
+Request `{image: <base64, no data: prefix>, mime: "image/jpeg"|"image/png"|"image/webp"|"application/pdf",
+case_id?: str, language?: str}`; header `Authorization: Bearer <SMS token or owner token>` when `case_id` is given
+(a phone-bound case needs the SMS token). Max 6 MB decoded (body cap 8 MB), rate bucket `letter` 6/min, 40/day per IP.
+The browser sends a downscaled JPEG (≤1600 px, q 0.8) with the user's black boxes already painted into the pixels.
+Response `{case_id, new_case, owner_token|null, letter, new_item_ids, checklist, situation, answer,
+sms: {confirmation: "sent"|"not_verified"|"no_phone"|"rate_limited"|"failed", reminders: n}, mode, stub}`;
+`letter` = `{id, sender_office, letter_type, subject, letter_date, law_area, key_facts, amount_eur, reference_masked,
+deadline (ISO|null), deadline_kind ("stated"|"computed"|null), deadline_why [lines], deadline_action, deadline_quote,
+explanation, next_steps [{title, detail}], consult_advice, advice_reason, language, created_at}`.
+Without `case_id` a new case with `situation.service = "letter"` is created (joins My cases via the owner token).
+With one, `checklist` items with `kind: "letter"` (root, `depends_on: []`, due chip) and `kind: "letter_step"`
+(chained) are appended, the letter is stored in `case.letters`, and a verified phone (`phone_verified`) gets reminders
+at deadline −3 d and −1 d 09:00 Berlin plus one immediate confirmation SMS (max 3 per case per day). Errors: 401 no
+proof, 409 too many letters, 413 too large, 415 not an image/PDF, 422 not a letter, 502/503 Gemini, 503 flag off
+(`X-Planned-Unavailable`). `ChecklistItem` gained optional `kind` and `letter_id`; `Situation.service` gained
+`"letter"` (both additive).
 
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
@@ -365,6 +383,10 @@ offline), `thumbnail.py`. See README "Add a city form".
    rejected by `/form` and are never written into any official PDF (the user writes them by hand). They are accepted only by `/secure-fields` with a Verify token, and they are
    never passed to `gemini.*`.
 2. Phone numbers and sensitive values are never logged.
+2a. Snap a letter: the image is never stored (no ClickHouse, store, disk or log; processed in memory and dropped
+   after the Gemini call). Users black out ID / tax / bank numbers in the browser before upload. Every text Gemini
+   returns is masked (IBAN, Steuer-ID, passport/ID, social insurance, 10+ digit numbers, the reference number keeps its
+   last 3 characters) before it is stored or shown (`tests/test_letters.py`).
 3. Validation errors (422) never echo submitted values. `MissingKey` becomes 503 everywhere.
 4. `/form` and `/pdf` endpoints require a Verify token once a phone is bound to the case. Before a phone is bound, they only require the unguessable `case_id`.
 5. Every external call has a timeout (`HTTP_TIMEOUT_S`, default 15 s) and a clear error. The live
