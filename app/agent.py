@@ -176,6 +176,17 @@ def _overlaps_demo(item: ChecklistItem) -> bool:
     return any(w in text for w in _OVERLAP_WORDS)
 
 
+def link_steps(items: list[ChecklistItem]) -> list[ChecklistItem]:
+    """Keep depends_on pointing only at EARLIER items in the final list (no forward refs, no cycles), unique."""
+    seen: set[str] = set()
+    out = []
+    for i in items:
+        deps = list(dict.fromkeys(d for d in i.depends_on if d in seen))
+        out.append(i if deps == i.depends_on else i.model_copy(update={"depends_on": deps}))
+        seen.add(i.id)
+    return out
+
+
 def ensure_demo_items(items: list[ChecklistItem], situation: Situation,
                       pages: list[Page]) -> list[ChecklistItem]:
     """Guarantee the 4 demo items for an Anmeldung, using the hand-checked items from
@@ -289,11 +300,15 @@ def is_simple_question(message: str) -> bool:
     return any(p.search(msg) for p in SIMPLE_QUESTION_PATTERNS)
 
 
+# Bump when the answer's shape changes (e.g. new item fields), so cached answers in the old shape stop being served.
+ANSWER_FORMAT = "2"   # 2: items carry depends_on + documents
+
+
 def _cache_key(message: str) -> str:
     """Deterministic hash for normalized simple query string."""
     normalized = re.sub(r"[^\w\s]", "", message.strip().lower())
     normalized = re.sub(r"\s+", " ", normalized)
-    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{ANSWER_FORMAT}|{normalized}".encode("utf-8")).hexdigest()
 
 
 EU_COUNTRIES = {
@@ -324,8 +339,8 @@ def situation_key(situation: Situation) -> str | None:
     """Cache key for 'the same situation'. Topic is part of it for 'other' (free-form goals) and multi-part goals."""
     if situation.service == "out_of_scope":
         return None
-    parts = [situation.service, city_key(situation.to_city) if situation.to_city else "-", origin_type(situation),
-             str(situation.people or 1), (situation.language or "en").lower()[:2]]
+    parts = [ANSWER_FORMAT, situation.service, city_key(situation.to_city) if situation.to_city else "-",
+             origin_type(situation), str(situation.people or 1), (situation.language or "en").lower()[:2]]
     if situation.service == "other" or len(situation.parts) > 1:
         parts.append(re.sub(r"\W+", " ", (situation.topic or "").lower()).strip())
     if len(situation.parts) > 1:
@@ -941,7 +956,7 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
 
     summary += forms.coverage_note(city_name(city) if city else "", situation.service, form_id,
                                    local_domains(city))
-    items = dedupe_sources(items)
+    items = link_steps(dedupe_sources(items))
     if live:
         summary, items = postcheck.run(summary, items, pages, situation.language)
         items = gate_registration(items, situation, reg_needed, reg_pages)

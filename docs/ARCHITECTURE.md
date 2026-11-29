@@ -79,7 +79,8 @@ Response:
     { "id": "register", "title": "Register your new address (Anmeldung)", "detail": "...",
       "due": "2026-12-04", "due_label": "by 4 Dec",
       "sources": [ { "title": "Anmeldung einer Wohnung – Service Berlin",
-                     "url": "https://service.berlin.de/dienstleistung/120686/", "as_of": "2026-11-28" } ] }
+                     "url": "https://service.berlin.de/dienstleistung/120686/", "as_of": "2026-11-28" } ],
+      "depends_on": ["landlord"], "documents": [] }
   ],
   "form_id": "berlin-anmeldung",
   "mode": { "gemini": "live", "tavily": "live", "clickhouse": "live" } }
@@ -89,6 +90,11 @@ Rules:
   the response has `clarification: "destination_city"`, an empty checklist and no case ID. No
   research runs for that turn. Resend the original message with `destination_city` to continue.
 - An item without a source is dropped.
+- `depends_on` (additive, default `[]`): ids of EARLIER items this step needs first; `[]` = can start right
+  away. The backend drops forward, unknown and self references (`agent.link_steps`). The web map draws
+  parallel branches from it; without it the map falls back to the list order.
+- `documents` (additive, default `[]`): the papers a step is about, one short name each. The web map shows
+  a step with 2+ papers as a stack that fans out into one node per paper.
 - `due` for `register` is move-in + 14 days. Without a move-in date, it counts from today.
 - Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid;
   413 if the body is over 16 KB; 429 (with `Retry-After` and a plain-language `detail`) over the per-IP rate
