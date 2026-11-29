@@ -154,7 +154,7 @@ function buildSteps(r) {
       return;
     }
     if (n.item && (n.item.documents || []).length >= 2) {
-      n.members = n.item.documents.map((d) => ({ title: d, item: n.item }));
+      n.members = n.item.documents.map((d, j) => ({ title: d, item: n.item, note: n.item.document_notes?.[j] }));
       n.sub = `${n.members.length} papers`;
     }
     col.push(n);
@@ -833,15 +833,17 @@ if (typeof document !== "undefined" && $("stage")) {
     $("item-detail").textContent = n.merged ? "" : item.detail;
     // Papers of a stack, numbered like the fanned-out nodes; the one that was clicked is highlighted.
     const docs = n.members?.length >= 2 ? n.members : [];
+    // Each paper opens (one at a time, native <details name>) to say what it is and where to get it.
     const entries = docs.map((m, j) => {
-      const d = el("div", { class: `bc-doc${P.focusMember === j ? " hl" : ""}` });
-      const body = el("div");
-      body.bcAppend(el("strong", {}, m.title));
-      if (n.merged && m.item.detail) body.bcAppend(el("p", { class: "bc-text" }, m.item.detail));
-      d.bcAppend(el("span", { class: "bc-mshape" }, String(j + 1)), body);
+      const d = el("details", { class: "bc-doc", name: "papers" });
+      d.open = P.focusMember === j;
+      const sum = el("summary");
+      sum.bcAppend(el("span", { class: "bc-mshape" }, String(j + 1)), el("strong", {}, m.title), el("span", { class: "bc-doc-chev", "aria-hidden": "true" }, "›"));
+      const note = (n.merged ? m.item.detail : m.note) || `Needed for: ${item.title}.`;
+      d.bcAppend(sum, el("p", { class: "bc-text bc-doc-note" }, note));
       return d;
     });
-    $("item-docs").replaceChildren(...(docs.length ? [el("div", { class: "bc-mono bc-label" }, "PAPERS TO GATHER"), ...entries] : []));
+    $("item-docs").replaceChildren(...(docs.length ? [el("div", { class: "bc-mono bc-label" }, "PAPERS TO GATHER · TAP ONE FOR DETAILS"), ...entries] : []));
     const hl = entries[P.focusMember];
     P.focusMember = null;
     if (hl) requestAnimationFrame(() => hl.scrollIntoView({ block: "nearest", behavior: "smooth" }));
