@@ -2,7 +2,7 @@
 
 ## Status
 **Blocked.** MCP permissions are disabled for the `Everything-about-Bonners` workspace. We cannot retrieve the open issues from the Aikido feed using `aikido_issues_list`. 
-A `needs-human` issue (#531) has been created to request the Aikido admin to enable MCP permissions.
+A new `needs-human` issue (#545) has been created to request the Aikido admin to enable MCP permissions, as the previous issue (#531) was mistakenly closed by a human who thought it was related to API keys.
 
 ## Local Git Verification
 While we cannot access the Aikido feed to see why the issues persist, we verified that the code changes intended to fix issues #480-#493 **are present** on the `main` branch. 
