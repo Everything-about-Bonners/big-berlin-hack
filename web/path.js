@@ -730,9 +730,8 @@ if (typeof document !== "undefined" && $("stage")) {
 
   function layout(o) {
     const W = stage.offsetWidth, pf = paneFrac(), phone = isPhone();
-    const L = new Set(P.steps.map((n) => n.t)).size;
     // Phones: a vertical list that scrolls (150px per row) instead of squeezing every step on one screen.
-    const H = phone ? Math.max(stage.clientHeight, 150 + (L - 1) * 174 + 164) : stage.offsetHeight;
+    const H = phone ? Math.max(stage.clientHeight, 150 + (P.steps.length - 1) * 174 + 164) : stage.offsetHeight;
     graph.style.height = phone ? `${H}px` : "";
     const gw = W * (1 - o * pf), s = 1 - o * 0.24, mix = (a, b) => a + (b - a) * o;
     const [y0, y1] = phone ? [150 / H, 1 - 164 / H] : [0.15, 0.83];
@@ -742,15 +741,10 @@ if (typeof document !== "undefined" && $("stage")) {
     pane.style.visibility = o > 0 ? "visible" : "hidden"; // no shadow peeking in while closed
     const pos = {};
     P.steps.forEach((n, idx) => {
-      // Find the index of this node in its layer to stagger vertically on phones
-      const layerNodes = P.steps.filter(s => s.tn === n.tn);
-      const j = layerNodes.indexOf(n);
-      const k = layerNodes.length;
-      
       let nx = n.nx, ny = y0 + (y1 - y0) * n.tn;
       if (phone) {
         nx = 0.5; // center horizontally
-        if (k > 1) ny += (j - (k - 1) / 2) * 0.15; // stagger vertically
+        ny = y0 + (y1 - y0) * (idx / Math.max(1, P.steps.length - 1)); // space evenly
       }
       
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
