@@ -1,4 +1,5 @@
 # Status
+- Sun 01:34 #561 Contract: per-paper notes + translated paper names
 - Sun 01:27 #560 Proof: Resolve or ignore Aikido findings for Authentication and Access Control
 - Sun 01:20 #559 #558: fix(experience): add missing UI strings to i18n files
 - Sun 01:18 #557 #556: QA Failure: munich_kindergeld birth_certificate_apply includes retroactive text
