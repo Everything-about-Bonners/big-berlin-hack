@@ -11,6 +11,7 @@
   const origText = new WeakMap();   // text node -> English original
   const written = new WeakMap();    // text node -> the value we wrote (so our own writes are not taken as new source text)
   let dict = {}, uiLang = "en", applying = false;
+  let followed = null;   // "Auto": the language the person writes in, once an answer has told us (bcFollowLang)
 
   // Languages the team enabled in the admin dashboard (web/config.js); English always works.
   const enabled = (c) => c === "auto" || c === "en" || !window.bcConfig || (window.bcConfig.languages || []).includes(c);
@@ -25,7 +26,20 @@
   };
   // What the backend should answer in: null = follow the question's language.
   window.bcLang = () => (stored() === "auto" ? null : stored());
+  // "Auto" means the language the person writes in: when an answer comes back in Russian, the whole interface
+  // (headings, labels, buttons) switches to Russian too. A language picked by hand always wins.
+  window.bcFollowLang = (code) => {
+    const c = String(code || "").slice(0, 2).toLowerCase();
+    if (stored() !== "auto" || !LANGS.some(([x]) => x === c) || !enabled(c) || c === uiLang) return;
+    followed = c;
+    try { sessionStorage.setItem("bc-lang-followed", c); } catch (_) { /* private mode */ }
+    useLang(c);
+  };
+  try { followed = sessionStorage.getItem("bc-lang-followed") || null; } catch (_) { /* private mode */ }
 
+  // A fixed interface phrase translated by code before it is drawn (map labels are wrapped into SVG lines, so the
+  // page-wide text matching cannot see the whole phrase). Unknown text (the person's own steps) comes back unchanged.
+  window.bcT = (s) => { const t = dict[String(s || "").trim()]; return uiLang !== "en" && t ? t : s; };
   function tr(s) {
     if (!s || uiLang === "en") return null;
     const t = s.trim();
@@ -65,14 +79,20 @@
 
   async function setLang(code) {
     try { localStorage.setItem("bc-lang", code); } catch (_) { /* private mode */ }
-    uiLang = code === "auto" ? browserLang() : code;
+    if (code !== "auto") followed = null;
+    await useLang(code === "auto" ? (followed || browserLang()) : code);
+  }
+  async function useLang(code) {
+    uiLang = code;
     dict = {};
+    document.documentElement.lang = uiLang;     // set first: pages format dates with it (Intl) while the file loads
+    document.documentElement.dir = RTL.has(uiLang) ? "rtl" : "ltr";
     if (uiLang !== "en") {
       try { dict = await (await fetch(`i18n/${uiLang}.json`)).json(); } catch (_) { dict = {}; }
     }
-    document.documentElement.lang = uiLang;
-    document.documentElement.dir = RTL.has(uiLang) ? "rtl" : "ltr";
+    if (uiLang !== code) return;                // a newer switch won the race
     apply(document.body);
+    document.dispatchEvent(new CustomEvent("bc-langchange", { detail: uiLang }));   // re-render date texts
   }
 
   function picker() {
@@ -91,7 +111,7 @@
     setLang(stored());
     (window.bcConfigReady || Promise.resolve()).then(() => {   // picker + languages follow the admin settings
       picker();
-      const want = stored() === "auto" ? browserLang() : stored();
+      const want = stored() === "auto" ? (followed || browserLang()) : stored();
       if (want !== uiLang) setLang(stored());
     });
     new MutationObserver((muts) => {

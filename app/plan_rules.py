@@ -166,15 +166,35 @@ def order_job_loss(items: list[ChecklistItem]) -> list[ChecklistItem]:
 
 
 # ---------------------------------------------------------------- moving from abroad
-_BEFORE_LABEL = re.compile(r"before (departure|you (arrive|enter|travel)|entry|entering|arrival)|"
-                           r"vor der (einreise|abreise|ankunft)|до (въезда|отъезда|приезда)|перед (въездом|отъездом)|"
-                           r"до в'їзду|перед в'їздом", re.I)
+_BEFORE_LABEL = re.compile(r"before (the |your )?(departure|travel\w*|entry|entering|arrival|visa\w*|"
+                           r"you (arrive|enter|travel|leave))|"
+                           r"vor (der |dem )?(einreise|abreise|ankunft|visum\w*)|до (въезда|отъезда|приезда|подачи)|"
+                           r"перед (въездом|отъездом|поездкой)|до в'їзду|перед в'їздом", re.I)
+_AFTER_LABEL = re.compile(r"after (your |the )?(arrival|arriving|entry|entering|moving)|"
+                          r"nach (der |dem )?(einreise|ankunft|einzug)|после (въезда|приезда|заселения)|"
+                          r"після (в'їзду|приїзду)|within 14 days", re.I)
+# Offices and steps that only exist once you live in Germany
+_IN_GERMANY = re.compile(r"ausl(ä|ae)nderbeh(ö|oe)rde|immigration office|residence permit|aufenthalts(erlaubnis|titel)|"
+                         r"anmeld|register\w* (your )?(address|residence)|b(ü|ue)rgeramt|meldebeh|housing|flat|wohnung|"
+                         r"вид на жительство|ВНЖ|регистрац|посвідк|реєстрац", re.I)
+_FIRST_FROM_ABROAD = re.compile(r"admission|zulassung|university|hochschul|universit|"
+                                r"language (proof|proficiency|level|certificate)|sprach(nachweis|zertifikat|niveau)|"
+                                r"proof of funds|blocked account|sperrkonto|finanzierungsnachweis|"
+                                r"зачислен|университет|языков|блокир|зарахуван|мовн", re.I)
 _HOUSING = re.compile(r"\b(flat|apartment|accommodation|housing|wohnung\s+(finden|suchen)|unterkunft|"
                       r"жиль|квартир|житл)", re.I)
 
 
 def is_before_entry(i: ChecklistItem) -> bool:
-    return timeline.kind(i.model_dump()) == "before" or bool(_BEFORE_LABEL.search(i.due_label or ""))
+    """Done before entering Germany? Decided by the title and the date label only (a detail often mentions the visa
+    of an after-arrival step): an explicit "after arrival" label or an office in Germany wins, then "before travel /
+    visa" labels, then visa / entry steps and what comes first from abroad (admission, language proof, funds)."""
+    label = i.due_label or ""
+    if _AFTER_LABEL.search(label) or _IN_GERMANY.search(i.title):
+        return False
+    if _BEFORE_LABEL.search(label):
+        return True
+    return timeline.kind({"id": i.id, "title": i.title}) == "before" or bool(_FIRST_FROM_ABROAD.search(i.title))
 
 
 def from_abroad(items: list[ChecklistItem], situation: Situation, is_register) -> list[ChecklistItem]:

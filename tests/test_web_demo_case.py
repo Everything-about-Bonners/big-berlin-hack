@@ -172,7 +172,7 @@ def test_i18n_prefix_translation_does_not_corrupt_ui_strings():
       ['PDF failed: timeout', 'PDF fehlgeschlagen: timeout'],
       ['Ask your landlord for the move-in confirmation', null],
       ['Ask a question...', null],
-      ['Close chat', null],
+      ['Close chat', 'Chat schließen'],
       ['Ask your goal first, then I can answer questions about each step.', null]
     ];
 

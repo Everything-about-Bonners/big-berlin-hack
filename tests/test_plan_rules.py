@@ -182,3 +182,22 @@ def test_coming_from_abroad_asks_for_the_city_and_dont_know_gives_a_nationwide_p
     assert r["clarification"] is None
     assert r["situation"]["to_city"] is None and r["situation"]["city_assumed"] is False
     assert "Berlin" not in r["answer"]
+
+
+def test_live_student_answer_gets_the_right_phases():
+    """The live run of 29 Nov 2026 after P0: the permit step's detail mentions the visa, admission came last."""
+    live = [
+        item("blocked-account", "Set up proof of funds (Blocked Account)", "", "before visa application"),
+        item("insurance", "Arrange health insurance coverage", "", "before visa application"),
+        item("visa", "Apply for a student visa at the German diplomatic mission", "", "before travel"),
+        item("residence-permit", "Apply for a residence permit for study purposes at the Ausländerbehörde",
+             "Bring your passport with the national visa you entered with.", "after arrival"),
+        item("admission", "Secure university admission and language proficiency proof", "", "now"),
+        item("register", "Register your address at the local registration office", "", "within 14 days"),
+    ]
+    sit = Situation(service="other", from_country="Chile", language="en")
+    out = agent.link_steps(plan_rules.apply(live, sit, "I want to go to Germany", True, agent.is_register_item))
+    phases = {i.id: i.phase for i in out}
+    assert phases["admission"] == phases["visa"] == phases["insurance"] == "before_entry"
+    assert phases["residence-permit"] == phases["register"] == phases["housing"] == "after_entry"
+    assert [i.phase for i in out] == sorted((i.phase for i in out), key=lambda p: p != "before_entry")

@@ -14,8 +14,11 @@ function cpDaysUntil(iso, today = new Date()) {
   return Math.round((d - t) / CP_DAY);
 }
 
-function cpWhen(days) {
+function cpWhen(days, locale = "en") {
   if (days === null || days === undefined) return "";
+  if (!/^en/i.test(locale) && typeof Intl !== "undefined" && Intl.RelativeTimeFormat) {   // "in 14 Tagen", "вчера"
+    try { return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(days, "day"); } catch (_) { /* en */ }
+  }
   if (days < 0) return `${-days} day${days === -1 ? "" : "s"} overdue`;
   if (days === 0) return "today";
   if (days === 1) return "tomorrow";
@@ -168,8 +171,10 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     n.bcAppend(...kids.filter((k) => k !== null && k !== undefined && k !== false));
     return n;
   };
+  const loc = () => document.documentElement.lang || "en-GB";   // the interface language (web/i18n.js)
+  const tt = (x) => (window.bcT ? window.bcT(x) : x);           // fixed phrases ("Fill the form") in that language
   const fmt = (iso, opts = { day: "numeric", month: "short" }) =>
-    new Date(`${String(iso).slice(0, 10)}T12:00:00`).toLocaleDateString("en-GB", opts);
+    new Date(`${String(iso).slice(0, 10)}T12:00:00`).toLocaleDateString(loc(), opts);
   const STATUS_TEXT = { done: "Done", cur: "Now", up: "Next" };
   let last = null;   // { c, steps, cur } for re-layout on resize
 
@@ -301,15 +306,15 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
         stack, count: stack ? n.members.length : 0 }));
       const chars = charsFor(n);
       const label = S("text", { class: "cp-label", "text-anchor": "middle", y: p.r + 26 });
-      cpWrap(n.title, chars, 3).forEach((line, j) => label.bcAppend(Object.assign(S("tspan", { x: 0, dy: j ? "1.2em" : 0 }), { textContent: line })));
+      cpWrap(tt(n.title), chars, 3).forEach((line, j) => label.bcAppend(Object.assign(S("tspan", { x: 0, dy: j ? "1.2em" : 0 }), { textContent: line })));
       g.bcAppend(label);
       if (n.sub) {
         const item = cpItemsOf(n)[0];
         const days = item ? cpDaysUntil(item.due) : null;
         const urgent = st !== "done" && days !== null && days <= 3;
-        const lines = Math.min(3, cpWrap(n.title, chars, 3).length);
+        const lines = Math.min(3, cpWrap(tt(n.title), chars, 3).length);
         const sub = S("text", { class: `cp-sub${urgent ? " is-urgent" : ""}`, "text-anchor": "middle", y: p.r + 26 + lines * 17 + 2 });
-        sub.textContent = cpWrap(n.sub, chars + 4, 1)[0] || "";
+        sub.textContent = cpWrap(tt(n.sub), chars + 4, 1)[0] || "";
         g.bcAppend(sub);
       }
       nodes.bcAppend(g);
@@ -342,8 +347,8 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
       H("div", { class: "bc-label" }, m.finished ? "ALL DONE" : "DO THIS NOW"),
       m.finished ? H("div", { class: "cp-tile-title" }, "Every step is done.")
         : H("div", { class: "cp-tile-row" }, icon(cur.n.type, "cur", 40),
-          H("div", { class: "cp-tile-text" }, H("div", { class: "cp-tile-title", "data-no-i18n": "1" }, cur.n.title),
-            cur.n.sub ? H("div", { class: "bc-faint-text bc-mono", "data-no-i18n": "1" }, cur.n.sub) : null)),
+          H("div", { class: "cp-tile-text" }, H("div", { class: "cp-tile-title", "data-no-i18n": "1" }, tt(cur.n.title)),
+            cur.n.sub ? H("div", { class: "bc-faint-text bc-mono", "data-no-i18n": "1" }, tt(cur.n.sub)) : null)),
       H("a", { class: "cp-tile-link", href: `/?case=${encodeURIComponent(caseId)}` }, m.finished ? "Open the map" : "Work on it", " →")));
     // 3. next deadline
     const nx = m.next, od = m.overdue[0];
@@ -356,7 +361,7 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
           H("span", { class: "cp-cal-m", "data-no-i18n": "1" }, fmt(dl.due, { month: "short" })),
           H("span", { class: "cp-cal-d", "data-no-i18n": "1" }, fmt(dl.due, { day: "numeric" }))),
         H("div", { class: "cp-tile-text" },
-          H("div", { class: "cp-tile-title", "data-no-i18n": "1" }, cpWhen(dl.days)),
+          H("div", { class: "cp-tile-title", "data-no-i18n": "1" }, cpWhen(dl.days, loc())),
           H("div", { class: "bc-faint-text", "data-no-i18n": "1" }, dl.item.title)))
         : H("div", { class: "cp-tile-title" }, "No fixed date yet")));
     // 4. form + papers
@@ -426,7 +431,7 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
       t1.textContent = `${fmt(grp.due)}${late ? " · late" : ""}`;
       const t2 = S("text", { y: ly + (flip ? 14 : -14), "text-anchor": anchor, class: "cp-tl-title" });
       t2.textContent = grp.items.length > 1 ? `${grp.items.length} steps due` : cpWrap(lead.item.title, 20, 1)[0];
-      g.bcAppend(t1, t2, S("title", {}, grp.items.map((d) => `${d.item.title}: ${fmt(d.due)} (${cpWhen(d.days)})`).join("\n")));
+      g.bcAppend(t1, t2, S("title", {}, grp.items.map((d) => `${d.item.title}: ${fmt(d.due)} (${cpWhen(d.days, loc())})`).join("\n")));
       svg.bcAppend(g);
     });
     box.replaceChildren(svg);
@@ -453,11 +458,11 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
         }
       });
       if (details.length) {
-        titleCell.bcAppend(H("details", {}, H("summary", { "data-no-i18n": "1" }, s.n.title), ...details));
-      } else titleCell.bcAppend(H("span", { class: "cp-step-title", "data-no-i18n": "1" }, s.n.title));
+        titleCell.bcAppend(H("details", {}, H("summary", { "data-no-i18n": "1" }, tt(s.n.title)), ...details));
+      } else titleCell.bcAppend(H("span", { class: "cp-step-title", "data-no-i18n": "1" }, tt(s.n.title)));
       const when = it && it.due ? H("span", {}, H("span", { class: "bc-mono", "data-no-i18n": "1" }, fmt(it.due)),
-        s.st !== "done" ? H("span", { class: `cp-when${urgent ? " is-urgent" : ""}`, "data-no-i18n": "1" }, cpWhen(days)) : null)
-        : H("span", { class: "bc-mono bc-faint", "data-no-i18n": "1" }, s.n.sub || "—");
+        s.st !== "done" ? H("span", { class: `cp-when${urgent ? " is-urgent" : ""}`, "data-no-i18n": "1" }, cpWhen(days, loc())) : null)
+        : H("span", { class: "bc-mono bc-faint", "data-no-i18n": "1" }, tt(s.n.sub) || "—");
       return H("tr", { class: `s-${s.st}` },
         H("td", { class: "cp-shape-cell" }, icon(s.n.type, s.st, 30)),
         titleCell, H("td", { class: "cp-when-cell" }, when),
@@ -490,8 +495,8 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
       return H("li", { class: `cp-rem s-${r.status}` },
         H("span", { class: "cp-rem-dot", "aria-hidden": "true" }),
         H("div", {}, H("div", { class: "bc-mono cp-rem-when", "data-no-i18n": "1" },
-          d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), " · ",
-          d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })),
+          d.toLocaleDateString(loc(), { day: "numeric", month: "short" }), " · ",
+          d.toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })),
         H("div", { class: "cp-rem-text", "data-no-i18n": "1" }, r.text)),
         H("span", { class: `cp-chip s-${r.status === "sent" ? "done" : r.status === "failed" ? "late" : "up"}` }, r.status));
     }));
@@ -536,8 +541,13 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
   }
 
   // ---------- where you stand: calendar of the days left + progress by area ----------
-  const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // weekday and month names in the interface language (Intl), recomputed on every render
+  let WEEKDAYS = [], MONTHS = [];
+  const names = () => {
+    const wd = new Intl.DateTimeFormat(loc(), { weekday: "short" }), mo = new Intl.DateTimeFormat(loc(), { month: "short" });
+    WEEKDAYS = Array.from({ length: 7 }, (_, k) => wd.format(new Date(2026, 0, 5 + k)));   // 5 Jan 2026 is a Monday
+    MONTHS = Array.from({ length: 12 }, (_, k) => mo.format(new Date(2026, k, 15)));
+  };
 
   function calendarBlock(m, c) {
     const dl = m.overdue[0] || m.next;
@@ -597,7 +607,8 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
       H("div", { class: "cp-count-big", "data-no-i18n": "1" }, String(dl.days)),
       H("div", {},
         H("div", { class: "cp-count-unit" }, "days left"),
-        H("div", { class: "bc-faint-text" }, calm ? H("span", {}, "Plenty of time. Start early with what takes weeks, like a visa.") : null,
+        H("div", { class: "bc-faint-text" }, calm ? H("span", {}, sit.move_in_date && !sit.birth_date
+          ? "Plenty of time. Start early with what takes weeks, like a visa." : "Plenty of time.") : null,
           H("span", { "data-no-i18n": "1" }, `${calm ? " · " : ""}${dl.item.title} · ${fmt(dl.due)}`)))));
     const grid = H("div", { class: "cp-months", role: "img", "aria-label": marks.filter((x) => x.kind !== "sms")
       .map((x) => `${x.title}: ${fmt(x.iso, { day: "numeric", month: "short", year: "numeric" })}`).join("; ") || "No dates yet" });
@@ -617,21 +628,32 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     return box;
   }
 
-  // "When do you arrive?": the person's own time frame -> PATCH /api/cases/{id}/timeline -> dates + reminders.
+  // The person's own time frame -> PATCH /api/cases/{id}/timeline -> dates + SMS reminders. A newborn case asks for
+  // the child's birthday (Standesamt, Elterngeld, Kindergeld deadlines), every other case for the arrival day.
   function timeframeBlock(c) {
     const sit = c.situation || {};
-    const cur = sit.move_in_date || "";
+    const text = `${sit.service} ${sit.case_type || ""} ${(c.checklist || []).map((i) => i.title).join(" ")}`;
+    const newborn = Boolean(sit.birth_date) || /kindergeld|elterngeld/i.test(text);
+    const key = newborn ? "birth_date" : "move_in_date";
+    const cur = sit[key] || "";
     const days = cur ? cpDaysUntil(cur) : null;
     const now = new Date();
+    const long = (iso) => fmt(iso, { day: "numeric", month: "long", year: "numeric" });
     const status = H("p", { class: "cp-tf-status", "aria-live": "polite" });
-    const said = cur && days > 0 ? `You arrive on ${fmt(cur, { day: "numeric", month: "long", year: "numeric" })} (${cpWhen(days)}).`
-      : cur ? `You moved in on ${fmt(cur, { day: "numeric", month: "long", year: "numeric" })}.` : "You are already here, or you have not told us yet.";
-    const save = async (value, btn) => {
+    // words in their own spans (translated), the date and countdown in the interface language (Intl)
+    const D = (t) => H("span", { "data-no-i18n": "1" }, t);
+    const dot = (t) => (/[.!?]$/.test(t) ? "" : ".");      // "29 ноября 2026 г." already ends with a dot
+    const said = newborn
+      ? (cur ? [H("span", {}, "Born on"), " ", D(long(cur)), dot(long(cur))] : [H("span", {}, "Tell us the birthday to see your deadlines.")])
+      : cur && days > 0 ? [H("span", {}, "You arrive on"), " ", D(long(cur)), " ", D(`(${cpWhen(days, loc())})`), "."]
+        : cur ? [H("span", {}, "You moved in on"), " ", D(long(cur)), dot(long(cur))]
+          : [H("span", {}, "You are already here, or you have not told us yet.")];
+    const save = async (value) => {
       status.textContent = "Saving…"; status.classList.remove("bc-error");
       box.querySelectorAll("button, input").forEach((x) => { x.disabled = true; });
       try {
         const page = await api(`/api/cases/${encodeURIComponent(c.case_id)}/timeline`, { method: "PATCH",
-          body: JSON.stringify({ move_in_date: value || null }) });
+          body: JSON.stringify({ [key]: value || null }) });
         render(page, last ? last.cur : 1);
         $("cp-stand").querySelector(".cp-tf-status").textContent = "Saved. Dates and SMS reminders now follow your time frame.";
       } catch (e) {
@@ -642,18 +664,24 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     const chip = (label, value) => {
       const on = (value || "") === cur;
       const b = H("button", { type: "button", class: `cp-tf-chip${on ? " is-on" : ""}`, "aria-pressed": String(on) }, label);
-      b.addEventListener("click", () => save(value, b));
+      b.addEventListener("click", () => save(value));
       return b;
     };
-    const date = H("input", { type: "date", class: "cp-tf-date", "aria-label": "Arrival or move-in date", value: cur,
-      min: cpAddMonths(now, -12), max: cpAddMonths(now, 36) });
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const ago = (n) => iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
+    const date = H("input", { type: "date", class: "cp-tf-date", value: cur,
+      "aria-label": newborn ? "Your child's birthday" : "Arrival or move-in date",
+      min: cpAddMonths(now, -12), max: newborn ? cpAddMonths(now, 9) : cpAddMonths(now, 36) });
     date.addEventListener("change", () => { if (date.value) save(date.value); });
+    const chips = newborn
+      ? [chip("Today", ago(0)), chip("1 week ago", ago(7)), chip("1 month ago", cpAddMonths(now, -1))]
+      : [chip("Already here", ""), chip("In 1 month", cpAddMonths(now, 1)), chip("In 3 months", cpAddMonths(now, 3)),
+        chip("In 6 months", cpAddMonths(now, 6)), chip("In 1 year", cpAddMonths(now, 12))];
     const box = H("div", { class: "cp-tf" },
       H("div", { class: "cp-tf-head" }, H("div", { class: "bc-label" }, "YOUR TIME FRAME"),
-        H("div", { class: "cp-tf-q" }, "When do you arrive or move in?"), H("p", { class: "bc-faint-text", "data-no-i18n": "1" }, said)),
-      H("div", { class: "cp-tf-chips" }, chip("Already here", ""), chip("In 1 month", cpAddMonths(now, 1)),
-        chip("In 3 months", cpAddMonths(now, 3)), chip("In 6 months", cpAddMonths(now, 6)), chip("In 1 year", cpAddMonths(now, 12)),
-        H("label", { class: "cp-tf-pick" }, H("span", {}, "or pick a date"), date)),
+        H("div", { class: "cp-tf-q" }, newborn ? "When was your child born?" : "When do you arrive or move in?"),
+        H("p", { class: "bc-faint-text" }, ...said)),
+      H("div", { class: "cp-tf-chips" }, ...chips, H("label", { class: "cp-tf-pick" }, H("span", {}, "or pick a date"), date)),
       status);
     return box;
   }
@@ -676,7 +704,9 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
 
   // ---------- entry ----------
   function render(c, cur) {
+    names();
     const sit = c.situation || {};
+    window.bcFollowLang?.(sit.language);
     const r = { situation: sit, checklist: c.checklist || [], form_id: c.form_id || c.preview?.form_id || null };
     const steps = buildSteps(r);
     const formNode = steps.find((n) => n.id === "form");
@@ -685,11 +715,11 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     const m = cpModel(c, steps, cur);
     last = { c, steps, cur, m };
 
-    const svc = service(sit);
-    $("cp-title").textContent = svc.title;
+    const svc = service(sit, c.checklist);
+    $("cp-title").textContent = tt(svc.title);
     const route = sit.from_city && sit.to_city ? `${sit.from_city} → ${sit.to_city}` : (sit.to_city || sit.current_city || "");
     $("case-situation").replaceChildren(...[
-      H("span", { "data-no-i18n": "1" }, svc.procedure),
+      H("span", { "data-no-i18n": "1" }, tt(svc.procedure)),
       route ? H("span", { "data-no-i18n": "1" }, route) : null,
       sit.move_in_date ? H("span", {}, H("span", {}, "moving"), " ", H("span", { "data-no-i18n": "1" }, fmt(sit.move_in_date, { day: "numeric", month: "short", year: "numeric" }))) : null,
       sit.people ? H("span", {}, H("span", { "data-no-i18n": "1" }, String(sit.people)), " ", H("span", {}, sit.people === 1 ? "person" : "people")) : null,
@@ -708,6 +738,7 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
     standPanel(m, c);
   }
 
+  document.addEventListener("bc-langchange", () => { if (last) render(last.c, last.cur); });   // dates follow the language
   let rt = 0;
   addEventListener("resize", () => {
     clearTimeout(rt);

@@ -64,9 +64,13 @@ async function api(path, opts = {}) {
       throw new Error(`The app is updating, please try again in a few seconds${errorIdText}`);
     }
     const text = await res.text();
-    const cleanText = text.slice(0, 200).trim();
-    const errorDetail = cleanText || `Request failed`;
-    throw new Error(`Error ${res.status}: ${errorDetail}${errorIdText}`);
+    // The server's own sentence ({"detail": "..."}) instead of raw JSON; the status stays on the error object.
+    let detail = "";
+    try { const j = JSON.parse(text); if (typeof j.detail === "string") detail = j.detail.trim(); } catch (_) { /* not JSON */ }
+    const plain = detail ? `${detail.charAt(0).toUpperCase()}${detail.slice(1)}${/[.!?]$/.test(detail) ? "" : "."}` : "";
+    const e = new Error(plain ? `${plain}${errorIdText}` : `Error ${res.status}: ${text.slice(0, 200).trim() || "Request failed"}${errorIdText}`);
+    e.status = res.status;
+    throw e;
   }
   return res.json();
 }

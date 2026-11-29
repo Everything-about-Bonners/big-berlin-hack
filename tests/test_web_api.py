@@ -22,10 +22,11 @@ def test_api_retry_logic():
     # Check that network error mapping to friendly updating message exists
     assert 'throw new Error("The app is updating, please try again in a few seconds");' in app_js
 
-    # Check that bare status code rule is respected
-    assert "const cleanText = text.slice(0, 200).trim();" in app_js
-    assert "const errorDetail = cleanText || `Request failed`;" in app_js
-    assert "throw new Error(`Error ${res.status}: ${errorDetail}${errorIdText}`);" in app_js
+    # The server's own sentence ({"detail": ...}) instead of raw JSON; otherwise "Error <status>: <text>";
+    # the status stays on the error object for the callers (path.js caseError)
+    assert 'if (typeof j.detail === "string") detail = j.detail.trim();' in app_js
+    assert "`Error ${res.status}: ${text.slice(0, 200).trim() || \"Request failed\"}${errorIdText}`" in app_js
+    assert "e.status = res.status;" in app_js
 
 
 def test_pdf_graceful_degradation(monkeypatch):

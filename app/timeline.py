@@ -29,6 +29,10 @@ _BEFORE = re.compile(r"\b(visa\w*|visum\w*|einreise\w*|entry\s+permit|before\s+(
 _ON_THE_DAY = re.compile(r"^\s*(bring|take|have)\b", re.I)   # "Bring passport/ID, the form and the landlord ..."
 
 
+_IN_GERMANY = re.compile(r"ausl(ä|ae)nderbeh(ö|oe)rde|immigration office|residence permit|aufenthalts(erlaubnis|titel)",
+                         re.I)
+
+
 def kind(item: dict) -> str | None:
     """"register", "landlord", "before" (by arrival) or None (keeps its own date)."""
     text = f"{item.get('id', '')} {item.get('title', '')}"
@@ -38,7 +42,8 @@ def kind(item: dict) -> str | None:
         return "register"
     if item.get("id") == "landlord" or _LANDLORD.search(text):
         return "landlord"
-    if _BEFORE.search(text) or _BEFORE.search(item.get("detail") or ""):
+    # the title only: an after-arrival step's detail often mentions the visa it was entered with
+    if _BEFORE.search(text) and not _IN_GERMANY.search(item.get("title") or ""):
         return "before"
     return None
 
@@ -65,6 +70,56 @@ def retime(checklist: list[dict], arrival: date | None, today: date, lang: str =
             it["due"], it["due_label"] = due.isoformat(), i18n.by_date(due, lang)
         elif k == "before" and arrival and arrival > today:
             it["due"], it["due_label"] = arrival.isoformat(), i18n.by_date(arrival, lang)
+        out.append(it)
+    return out
+
+
+# ---------------------------------------------------------------- newborn: dates from the birthday
+_KINDERGELD_APPLY = re.compile(r"kindergeld", re.I)
+_ELTERNGELD_APPLY = re.compile(r"elterngeld", re.I)
+_APPLY = re.compile(r"apply|application|antrag|beantrag|einreich|submit|заявлен|подач|подать|заяв|подан", re.I)
+_BIRTH_REG = re.compile(r"standesamt|birth certificate|geburtsurkunde|geburt\w* anzeig|register the birth|"
+                        r"свидетельств\w* о рождении|свідоцтв\w* про народження", re.I)
+
+
+def _add_months(d: date, n: int) -> date:
+    y, m = divmod(d.month - 1 + n, 12)
+    y, m = d.year + y, m + 1
+    last = (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)).day
+    return date(y, m, min(d.day, last))
+
+
+def birth_deadlines(birth: date) -> dict[str, date]:
+    """Verified on 2026-11-29: birth registration at the Standesamt within one week (familienportal.de);
+    Elterngeld is paid back only for the last 3 months of life before the month of life the application arrives in
+    (§ 7 (1) BEEG) -> apply before the 4th month of life ends; Kindergeld is paid back up to 6 months
+    (familienportal.de) -> apply by the end of the 6th month after the birth month."""
+    end_of = lambda d: _add_months(d.replace(day=1), 1) - timedelta(days=1)   # noqa: E731
+    return {"birth_registration": birth + timedelta(days=7),
+            "elterngeld": _add_months(birth, 4) - timedelta(days=1),
+            "kindergeld": end_of(_add_months(birth.replace(day=1), 6))}
+
+
+def birth_kind(item: dict) -> str | None:
+    text = f"{item.get('id', '')} {item.get('title', '')}"
+    if _BIRTH_REG.search(text) and not _APPLY.search(item.get("title") or "") or "standesamt" in text.lower():
+        return "birth_registration"
+    if _ELTERNGELD_APPLY.search(text) and _APPLY.search(text):
+        return "elterngeld"
+    if _KINDERGELD_APPLY.search(text) and _APPLY.search(text):
+        return "kindergeld"
+    return None
+
+
+def retime_birth(checklist: list[dict], birth: date, lang: str = "en") -> list[dict]:
+    """New checklist dicts with the dates that follow from the child's birthday; other steps unchanged."""
+    dates = birth_deadlines(birth)
+    out = []
+    for item in checklist:
+        it = dict(item)
+        k = birth_kind(it)
+        if k:
+            it["due"], it["due_label"] = dates[k].isoformat(), i18n.by_date(dates[k], lang)
         out.append(it)
     return out
 
