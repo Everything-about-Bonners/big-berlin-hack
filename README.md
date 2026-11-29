@@ -72,7 +72,10 @@ Hamburg, Bonn, Köln). To add one (needs `pip install -r requirements-dev.txt`):
 health and metrics, feature flags (follow-up questions, voice, languages, PDF form filling, SMS verify), rate
 limits, Gemini models, answer cache, maintenance mode and an announcement banner, official sources, API keys
 (status only, never values), deploy / rollback / restart / e2e check, redacted logs, the official form library and
-an audit log. Log in with the admin token (`ADMIN_TOKEN` on the server). Code: `admin/` (standalone stdlib service,
+an audit log. **Case types** (Anmeldung, Kindergeld, residence permit, Bürgergeld, tax ID / ELSTER, Gewerbe, …) are
+defined there too: switch a type on/off, edit its name, example questions, German search queries, preferred official
+domains, forms, follow-up questions, must-include steps, notes and intro pill, add/duplicate/delete types, and "Test"
+an example question to see which type is chosen. Log in with the admin token (`ADMIN_TOKEN` on the server). Code: `admin/` (standalone stdlib service,
 systemd unit `admin/bbh-admin.service`); details in docs/ARCHITECTURE.md "Admin dashboard".
 
 ## 🚀 Run Locally

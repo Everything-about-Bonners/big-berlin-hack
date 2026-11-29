@@ -50,7 +50,7 @@ DEFAULTS: list[dict] = [
                      "uk": "Реєстрація адреси (Anmeldung)", "ar": "تسجيل العنوان (Anmeldung)",
                      "ru": "Регистрация адреса (Anmeldung)", "tr": "Adres kaydı (Anmeldung)",
                      "es": "Empadronamiento (Anmeldung)", "fr": "Déclaration de domicile (Anmeldung)"},
-       "Register an address after moving into a flat in Germany or moving within Germany.",
+       "Register an address (the user asks how to register after moving into a flat).",
        ["I moved from Bonn to Berlin. How do I register?", "How do I do the Anmeldung for my new flat?",
         "Where do I register my address in Munich?"],
        queries=[ANMELDUNG_QUERY], registration=True,

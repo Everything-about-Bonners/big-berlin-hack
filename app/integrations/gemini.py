@@ -283,8 +283,10 @@ def service_rules(types: list[dict]) -> str:
         ex = "; ".join(f"“{e}”" for e in t["examples"][:3])
         return f"'{t['id']}' = {t['description'].rstrip('.')}" + (f" (e.g. {ex})" if ex else "")
     return ("service is the case type of what the user wants to get done: " + ", ".join(one(t) for t in types)
-            + (", " if types else "") + "'other' = anything else (also a goal with several procedures when no "
-            "listed type fits its main procedure). Never force a question into a type that does not fit"
+            + (", " if types else "") + "'other' = anything else. A goal that needs several procedures (e.g. "
+            "starting a job, arriving in Germany, a refugee's first steps, starting as a freelancer) is 'other' with "
+            "every procedure in parts, unless the user asks about exactly one of them. Never force a question into "
+            "a type that does not fit"
             + (", never into 'anmeldung'" if any(t["id"] == "anmeldung" for t in types) else "") + ". ")
 
 

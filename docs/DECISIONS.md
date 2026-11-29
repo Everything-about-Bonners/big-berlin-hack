@@ -340,3 +340,20 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
   steps were already marked done shows those later steps as not done again).
 - **SMS**: only to a verified phone (`phone_verified`), confirmation max 3 per case per day, reminders −3 d / −1 d.
 - Kill switch: live flag `snap_letter` (admin dashboard), default on.
+## 2026-11-29 — Case types are configuration (admin dashboard), legacy ids keep their exact behaviour
+- The request types live in the live settings file (`case_types`), edited in the admin dashboard; defaults in code
+  (`app/case_types.py`), so a missing or broken config is always the built-in behaviour. One stdlib module is shared by
+  the admin service (strict validation) and the app (lenient reading), so both apply the same rules.
+- `Situation.service` stays the old enum (API contract, web UI, forms, deadlines, cache keys); a configured type is
+  `Situation.case_type`, answered as service `other` plus the type's settings. This keeps every quality guard
+  (registration, nationwide topics, leaving Germany, postcheck) in force and the Bonn→Berlin demo byte-for-byte on the
+  old path. Legacy cache keys are unchanged while the types are the defaults.
+- `needs_registration` / `needs_city` are tri-state (`auto` = Gemini + regex guards, as today); explicit values only
+  replace Gemini's guess, they never override the guards (e.g. no registration step for health insurance).
+- understand's prompt says a multi-procedure goal (job start, arrival, refugee) is `other` with all parts: with 13
+  types listed, the lite model otherwise filed "I start a job in Hamburg" as `anmeldung` and lost tax ID/health
+  insurance (quality probe eu_worker).
+- A type's curated search query is added after understand's own query (not instead of it): the per-question query
+  finds the city's own page (probe `elterngeld` needs stuttgart.de).
+- Configured follow-up questions are English only; for other languages the generic Gemini clarify (localised) runs.
+

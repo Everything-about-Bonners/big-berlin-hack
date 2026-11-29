@@ -903,8 +903,8 @@ def plan_queries(situation: Situation, city: str | None, topic: str, leaving: bo
         if situation.service in SERVICE_QUERIES:
             goal = [base] + (others[:2] if multi else [])
         elif t and t["search_queries"] and not multi:
-            # a configured type: its curated query first, then understand's own queries for this question
-            goal = [case_types.format_query(t["search_queries"][0], cn)] + others[:2]
+            # a configured type: understand's own query for this question, then the type's curated query
+            goal = others[:1] + [case_types.format_query(t["search_queries"][0], cn)] + others[1:2]
         else:
             goal = others[:3] or [base]
     seen: set[str] = set()

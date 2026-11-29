@@ -55,7 +55,9 @@ is ISO `YYYY-MM-DD`. Do not use `/health` or `/brain*` at the app level: Caddy o
 
 ### `GET /api/config`: public UI settings (admin dashboard)
 Response `{"flags": {"clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions": bool}, "languages": [str],
-"max_message_chars": int, "maintenance": bool, "maintenance_message": str, "announcement": str}`. Never contains
+"max_message_chars": int, "maintenance": bool, "maintenance_message": str, "announcement": str,
+"quick_start": [{"id", "label": {lang: str}, "prompt": {lang: str}}]}` (additive: intro pills from the case types with
+quick start on; `web/path.js` keeps the static pills when the list is empty). Never contains
 secrets or the domain list. Read by `web/config.js` (hides the mic, disabled languages, the form/secure steps,
 skips `/api/clarify`, shows the banner). Values come from the live settings file (see "Admin dashboard" below).
 Flag off / maintenance: `/api/ask` and `/api/ask/stream` → 503 with the maintenance message; `/api/clarify` →
@@ -438,7 +440,7 @@ restarts itself when a deploy changes `admin/server.py` (only while no admin act
 - **Changes** are `POST` with a JSON body only (415 otherwise: no cross-site form posts), validated, written
   atomically, and appended to the audit log `/srv/bbh/admin_audit.jsonl` (time, login name, action, old→new; never
   secret values). Strict CSP (`script-src 'self'`, no inline handlers), `frame-ancestors 'none'`, `no-store`.
-- **Sections / endpoints** (`GET` read, `POST` change):
+- **Sections / endpoints** (`GET` read, `POST` change; `case-types`: see "Case types" above):
   `overview` (health, integration modes, deployed sha vs origin/main, containers, Redis, metrics, funnel),
   `config` (the **live settings file** `/srv/bbh/appconfig/settings.json`, mounted read-only into both app
   containers at `/srv/app/config/settings.json` and read by `app/live_config.py` at most every 10 s; keys:
@@ -451,6 +453,39 @@ restarts itself when a deploy changes `admin/server.py` (only while no admin act
   log lines, redacted), `content` (official form library, cached answer count), `audit`.
 - **Deploy lock**: deploy / rollback / restart hold the flock `/srv/bbh/deploy.lock`; anything else that deploys on
   the VM takes the same lock, so two deploys never overlap. A deploy writes `/srv/bbh/deployed_sha`.
+
+## Case types (`app/case_types.py`, lane:head; admin section "Case types")
+The request types BureauCat recognises are configuration, not code. Stored in the live settings file under
+`case_types` (a list); no key / not a list / empty / only broken entries = the built-in `DEFAULTS` (today's behaviour
+plus the common types: anmeldung, abmeldung, residence_permit, kindergeld, elterngeld, wohngeld, buergergeld,
+tax_id_elster, gewerbe, health_insurance, bank_account, rundfunkbeitrag, driving_licence). The module is stdlib only:
+the admin service imports it for strict validation (`validate_all`, readable messages), the app reads it leniently
+through `live_config.case_types()` (cached with the settings file; a broken entry is dropped, unknown form ids and
+domains off the allowlist are ignored, a deleted built-in comes back from the defaults).
+- **Fields**: `id` (slug; not other/out_of_scope), `enabled`, `names` {en required, de/uk/ar/ru/tr/es/fr optional},
+  `description` + 2–5 `examples` (recognition), `form_ids` (null = automatic, else library ids; `[]` = no form),
+  `search_queries` (German, `{city}`), `preferred_domains` (must be on the official allowlist), `must_include`
+  (keywords, `a|b` alternatives), `clarify_questions` (0–3 {id, question, 2–5 options}), `checklist_notes`,
+  `needs_registration` / `needs_city` (true/false/"auto" = Gemini + the existing guards), `quick_start`
+  {enabled, label, prompt per language}.
+- **Engine**: understand's `service` enum = enabled ids + other + out_of_scope, descriptions/examples in the prompt.
+  `Situation.case_type` (additive field) carries the id. The four legacy ids stay `Situation.service`; every other
+  type is answered as service `other`, so all guards (NATIONWIDE/LOCAL, NO_REGISTRATION, leaving Germany,
+  postcheck) still apply on top of the type. The type adds: its first search query after understand's own one
+  (single-part goals; multi-part goals keep understand's queries), its preferred domains, its form list
+  (`agent.determine_form_id`: the automatic choice if it is in the list, so city Anmeldung forms still win, else the
+  first listed form valid in the city), its needs_registration/needs_city, notes + must-include lines for the writer
+  and one rewrite when a must-include keyword is missing. `/api/clarify`: when some enabled type has questions,
+  understand runs in parallel with the generic Gemini clarify; a recognised type with questions wins (English only,
+  other languages get the localised generic questions). A switched-off type = "other" (also in the keyword fallback).
+- **Cache keys**: unchanged while the types are the defaults; an edited configuration adds a fingerprint to the
+  exact-message key, and a non-legacy or edited type adds `ct=<id>:<hash>` to the situation key.
+- **Admin**: `GET /admin/api/case-types` (types, defaults, form library, allowlist), `POST /admin/api/case-types
+  {case_types[, dry_run]}` (validate; save = atomic write of only that key + audit `case_types: +kita; residence_permit:
+  search_queries`), `POST /admin/api/case-types/test {message[, case_types]}` → app
+  `POST /api/admin/case-types/test` (header `Authorization: Bearer <ADMIN_TOKEN>`, 401 otherwise): understand +
+  clarify, returns the chosen type, service, city, language and the follow-up questions; no case is created.
+  Saving App config keeps `case_types` (and vice versa).
 
 ## Environment variables
 See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in each tool's secret store.
