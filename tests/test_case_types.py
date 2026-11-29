@@ -137,7 +137,7 @@ def test_custom_type_end_to_end(settings, monkeypatch, client):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("TAVILY_API_KEY", "test-key")
     settings({"case_types": case_types.defaults() + [custom(form_ids=["kg1"])]})
-    monkeypatch.setattr(gemini, "understand", lambda msg, timeout=None: Situation(
+    monkeypatch.setattr(gemini, "understand", lambda msg, today=None, timeout=None: Situation(
         service="other", case_type="kita", topic="daycare place", to_city="Berlin", language="en"))
     queries, writes = [], []
 
@@ -168,7 +168,7 @@ def test_custom_type_end_to_end(settings, monkeypatch, client):
     assert any("Kita-Gutschein" in i["title"] for i in r["checklist"])           # the rewrite was kept
     assert r["form_id"] == "kg1"                                                 # federal form from form_ids
 
-    monkeypatch.setattr(gemini, "understand", lambda msg, timeout=None: Situation(
+    monkeypatch.setattr(gemini, "understand", lambda msg, today=None, timeout=None: Situation(
         service="other", case_type="kita", language="en"))
     q = client.post("/api/clarify", json={"message": "How do I get a Kita place?"}).json()["questions"]
     assert q == [{"id": "age", "question": "How old is your child?", "options": ["Under 1", "1-3", "Over 3"]}]

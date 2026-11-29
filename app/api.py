@@ -13,7 +13,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
@@ -757,7 +757,7 @@ def case_type_test(req: CaseTypeTest, authorization: str = Header("")) -> dict:
         token = live_config.case_types_override.set(types)
     try:
         t0 = time.monotonic()
-        situation = gemini.understand(req.message.strip(), timeout=10.0)
+        situation = gemini.understand(req.message.strip(), today=date.today(), timeout=10.0)
         qs, _, _ = agent.clarify_questions(req.message.strip())
         t = live_config.case_type(situation.case_type)
         own = bool(t and t["clarify_questions"] and (situation.language or "en")[:2] == "en")

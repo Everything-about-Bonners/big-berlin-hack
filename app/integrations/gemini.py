@@ -8,6 +8,7 @@ import os
 import re
 import time
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -148,7 +149,7 @@ def _call_model(key: str, payload: dict, model: str, timeout: float) -> dict:
         raise HTTPException(status_code=503, detail=f"Gemini API returned unexpected structure: {e}") from e
 
 
-def understand(message: str, timeout: float = 25.0) -> Situation:
+def understand(message: str, today: date | None = None, timeout: float = 25.0) -> Situation:
     """Turn free text (any language) into a Situation."""
     key = require("GEMINI_API_KEY", "Gemini", IMPLEMENTED)
     types = live_config.enabled_case_types()
@@ -207,6 +208,12 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
             },
             "required": ["service", "people", "language"]
         }
+        
+        date_context = ""
+        if today:
+            date_context = (f"Today is {today.isoformat()} (Europe/Berlin). If a move-in date has no year, "
+                            "assume the most recent past occurrence, or the next one if it is within about 30 days. ")
+        
         payload = {
             "contents": [{"parts": [{"text": message}]}],
             "generationConfig": {
@@ -227,7 +234,7 @@ def understand(message: str, timeout: float = 25.0) -> Situation:
                                    "from_city (where they come from, may be a country), to_city (German city they "
                                    "move to), current_city (German city they live in now). Never invent a city. "
                                    "A goal with several procedures lists each in parts. "
-                                   "Extract the move_in_date if present. Determine the user's language. "
+                                   f"Extract the move_in_date if present. {date_context}Determine the user's language. "
                                    "If people is not specified, default to 1."}]
             }
         }
