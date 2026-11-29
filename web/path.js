@@ -168,8 +168,20 @@ function buildSteps(r) {
     anc[n.id] = new Set(n.deps.flatMap((d) => [d, ...(anc[d] || [])]));
   });
 
+  // Order each column by the average height of its prerequisites (barycenter), so parallel paths run side by
+  // side instead of criss-crossing. A stable sort keeps the list order on ties.
+  const h = {};
+  layers.forEach((layer, li) => {
+    const bary = (n) => (n.deps.length ? n.deps.reduce((sum, d) => sum + (h[d] ?? 0), 0) / n.deps.length : 0);
+    if (li) layer.sort((a, b) => bary(a) - bary(b));
+    layer.forEach((n, j) => { h[n.id] = layer.length > 1 ? j / (layer.length - 1) - 0.5 : 0; });
+  });
+
   const L = layers.length;
   const steps = [];
+  // Narrow layouts (strip, phone): the gap below a row of parallel steps is 1.6x, so their labels have room.
+  const cum = [0];
+  for (let li = 1; li < L; li++) cum.push(cum[li - 1] + (layers[li - 1].length > 1 ? 1.6 : 1));
   // Narrow strip: a single step criss-crosses left/right; right after a parallel row it is centred instead, so it
   // never lands in the same column (and on the label) of a branch above it.
   let side = 0;
@@ -181,7 +193,7 @@ function buildSteps(r) {
   layers.forEach((layer, li) => { const sx = layer.length === 1 ? single(li) : 0; layer.forEach((n, j) => {
     const k = layer.length, off = j - (k - 1) / 2;
     const zig = k === 1 && li > 0 && li < L - 1 ? (li % 2 ? -0.12 : 0.12) : 0; // gentle zig-zag: near-straight edges clear the labels
-    steps.push({ ...n, r: RADIUS[n.type], t: li / (L - 1), wy: 0.5 + zig + off * Math.min(0.4, 0.8 / k),
+    steps.push({ ...n, k, r: RADIUS[n.type], t: li / (L - 1), tn: cum[li] / cum[L - 1], wy: 0.5 + zig + off * Math.min(0.4, 0.8 / k),
       nx: k === 1 ? sx : 0.5 + off * Math.min(0.46, 0.9 / k) });
   }); });
   return steps;
@@ -480,7 +492,7 @@ if (typeof document !== "undefined" && $("stage")) {
     $("nodes").replaceChildren(...P.steps.map((n, i) => {
       // A stack (2+ papers) is a group: its shape button opens the step, its member buttons fan out on hover/focus/tap.
       const stack = (n.members || []).length >= 2;
-      const b = el(stack ? "div" : "button", { class: `bc-node t-${n.type}${stack ? " is-stack" : ""}`, "data-id": n.id, title: n.title });
+      const b = el(stack ? "div" : "button", { class: `bc-node t-${n.type}${stack ? " is-stack" : ""}${n.k > 1 ? " in-row" : ""}`, "data-id": n.id, title: n.title });
       if (!stack) b.type = "button";
       const inner = el("span", { class: "bc-node-in" });
       const wrap = el(stack ? "button" : "span", { class: "bc-shape-wrap" });
@@ -630,7 +642,7 @@ if (typeof document !== "undefined" && $("stage")) {
     pane.style.visibility = o > 0 ? "visible" : "hidden"; // no shadow peeking in while closed
     const pos = {};
     P.steps.forEach((n) => {
-      const nx = n.nx, ny = y0 + (y1 - y0) * n.t;
+      const nx = n.nx, ny = y0 + (y1 - y0) * n.tn;
       const wx = phone ? nx : 0.08 + 0.84 * n.t, wy = phone ? ny : n.wy; // phones only use the vertical layout
       const inset = Math.min(gw / 2, phone ? 78 : 82);
       pos[n.id] = { x: Math.min(gw - inset, Math.max(inset, mix(wx, nx) * gw)), y: mix(wy, ny) * H, r: n.r * s };

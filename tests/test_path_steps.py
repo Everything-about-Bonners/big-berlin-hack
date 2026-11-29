@@ -221,3 +221,21 @@ def test_parallel_action_steps_with_papers_stay_separate_branches():
     assert len(by_id["c-register"]["members"]) == 3                          # its own papers fan-out
     assert "members" not in by_id["c-report_birth"]                          # 1 paper: no stack
     assert sorted(by_id["form"]["deps"]) == ["c-register", "c-report_birth"]  # branches join at the form
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_parallel_paths_do_not_criss_cross():
+    # Live shape (29 Nov): birth -> tax id and landlord -> register run side by side; the list order alone
+    # would put "register" above "tax id" and cross the two paths.
+    steps = build({"situation": {"service": "kindergeld", "to_city": "Berlin"}, "form_id": "kg1", "checklist": [
+        linked("register_birth", "Register the birth with the Standesamt"),
+        linked("landlord", "Obtain the landlord confirmation"),
+        linked("register", "Register your household address at the Bürgeramt", ["landlord"]),
+        linked("tax_id", "Wait for the child's tax identification number", ["register_birth"]),
+        linked("apply", "Apply for Kindergeld", ["register", "tax_id"])]})
+    y = {s["id"]: s["wy"] for s in steps}
+    x = {s["id"]: s["nx"] for s in steps}
+    assert (y["c-register_birth"] < y["c-landlord"]) == (y["c-tax_id"] < y["c-register"])   # same order: no cross
+    assert (x["c-register_birth"] < x["c-landlord"]) == (x["c-tax_id"] < x["c-register"])
+    tn = {s["id"]: s["tn"] for s in steps}
+    assert tn["c-tax_id"] - tn["c-register_birth"] > tn["review"] - tn["secure"]   # more room below parallel rows
