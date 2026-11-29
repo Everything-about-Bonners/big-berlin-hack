@@ -30,6 +30,9 @@ class ChecklistItem(BaseModel):
     kind: str | None = Field(None, description='"letter" (a snapped letter) or "letter_step"; None = normal step '
                                                '(additive, Snap a letter)')
     letter_id: str | None = Field(None, description="the case letter this step belongs to (additive)")
+    phase: Literal["before_entry", "after_entry"] | None = Field(
+        None, description="moving from abroad: done before entering Germany or after arrival (additive; None = "
+                          "not a move from abroad). The map draws a divider between the two")
 
 
 class Situation(BaseModel):
@@ -59,6 +62,7 @@ class AskRequest(BaseModel):
     language: str | None = Field(None, max_length=5, description="UI-picked answer language; None = detect")
     clarify: bool = False
     destination_city: str | None = Field(None, min_length=1, max_length=100)
+    city_unknown: bool = Field(False, description="answer to the city question: not decided yet -> nationwide plan")
 
 
 class CaseTypeTest(BaseModel):

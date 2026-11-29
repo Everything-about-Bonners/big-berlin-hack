@@ -11,7 +11,8 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 from app import i18n
-from app.agent import REGISTRATION_DAYS
+
+REGISTRATION_DAYS = 14          # BMG § 17 (1): register within two weeks after moving in
 
 MAX_AHEAD_DAYS = 3 * 365          # a plan further out than 3 years is a typo
 MAX_BEHIND_DAYS = 365             # moved in up to a year ago
