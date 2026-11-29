@@ -14,6 +14,7 @@ SMS-grade case token (the account login already passed the SMS second factor), s
 (form, pdf, secure fields, history, case page) works unchanged with it."""
 
 import logging
+import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -96,6 +97,11 @@ def account_from(authorization: str | None, x_account: str | None) -> str | None
 
 def _get(case_id: str) -> dict:
     case = clickhouse.get_case(case_id)
+    for _ in range(24 if case is None and clickhouse.mode() == "live" else 0):
+        time.sleep(0.5)
+        case = clickhouse.get_case(case_id)
+        if case is not None:
+            break
     if case is None or case.get("deleted"):
         raise HTTPException(404, "case not found")
     return case
