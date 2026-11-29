@@ -119,6 +119,10 @@ def test_masking_iban_tax_id_passport_social_insurance():
                                           key_facts=["Tax ID 12345678901"]))
     assert "0532013000" not in x.explanation and "12345678901" not in x.key_facts[0]
     assert x.reference_number == "•••877"
+    steps = [{"title": "Send", "detail": "Quote Aktenzeichen LEA-IV-2026-48213"},
+             {"title": "Ref", "detail": "lea iv 2026 48213 again"}]
+    x = letters.mask_extract(fake_extract(reference_number="LEA-IV-2026-48213", next_steps=steps))
+    assert all("48213" not in s.detail for s in x.next_steps) and "•••213" in x.next_steps[0].detail
 
 
 # ---------------------------------------------------------------- endpoint
@@ -134,7 +138,7 @@ def test_new_case_from_letter_never_stores_the_image(client, gem):
     root = f"letter-{body['letter']['id']}"
     assert ids[0] == root and body["checklist"][0]["kind"] == "letter"
     assert body["checklist"][1]["depends_on"] == [root]            # next steps branch off the letter node
-    assert body["checklist"][0]["due_label"] == "reply by 12 Dec"
+    assert body["checklist"][0]["due_label"] == "send by 12 Dec"
     case = clickhouse.get_case(body["case_id"])
     dump = json.dumps(case)
     assert B64[:40] not in dump and "SECRET-PIXELS" not in dump and "image" not in case

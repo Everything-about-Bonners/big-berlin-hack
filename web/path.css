@@ -581,3 +581,53 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 .bc-packet[hidden] { display: none; }
 .bc-packet p { margin: 0; }
 .bc-packet-status.bc-error { color: var(--warn, #b3261e); }
+
+/* Snap a letter (web/letters.js): letter node, capture dialog, redaction canvas, result card */
+.t-letter .bc-shape { width: 62px; height: 46px; border-radius: 6px; border-color: var(--signal); }
+.t-letter .bc-sub { color: var(--warn-text); font-weight: 600; background: oklch(0.95 0.03 40); padding: 1px 6px; border-radius: 999px; }
+.bc-node.done.t-letter .bc-shape { border-color: var(--done); }
+.lg-letter { width: 13px; height: 9px; border-radius: 2px; border-color: var(--signal) !important; }
+.bc-node.is-new .bc-shape { animation: bcNew 1.4s ease-out 3; }
+@keyframes bcNew { 0% { box-shadow: 0 0 0 0 rgba(255, 80, 0, .55); } 100% { box-shadow: 0 0 0 18px rgba(255, 80, 0, 0); } }
+.bc-pre { white-space: pre-line; }
+.bc-letter-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.bc-letter-navbtn { white-space: nowrap; }
+.bc-letter { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(15, 14, 18, .25); overflow-y: auto; }
+.bc-letter::backdrop { background: rgba(15, 14, 18, .4); }
+.bc-letter section { display: flex; flex-direction: column; gap: 14px; }
+.bc-letter section[hidden] { display: none; }
+.bc-letter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.bc-letter-head h2 { margin: 0; font: 500 22px var(--sans); letter-spacing: -.01em; }
+.bc-letter-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px; border: 1.5px dashed var(--rule-3); border-radius: 14px; background: var(--paper); }
+.bc-letter-drop.over { border-color: var(--signal); background: oklch(0.97 0.02 40); }
+.bc-letter-drop label { cursor: pointer; }
+.bc-letter-drop label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bc-letter-samples { display: flex; flex-wrap: wrap; gap: 12px; }
+.bc-letter-sample { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid var(--rule-3); border-radius: 12px; background: var(--surface); cursor: pointer; text-align: left; font-size: 13px; max-width: 280px; }
+.bc-letter-sample:hover { border-color: var(--ink); }
+.bc-letter-sample img { width: 54px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid var(--rule); }
+.bc-letter-privacy { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: oklch(0.96 0.03 40); border: 1px solid oklch(0.85 0.07 40); font-size: 14px; }
+.bc-letter-canvaswrap { max-height: 52dvh; overflow: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); }
+#letter-canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+.bc-letter-tools { gap: 10px; flex-wrap: wrap; align-items: center; }
+.bc-letter .bc-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.bc-letter .bc-bar { height: 4px; background: var(--rule-2); border-radius: 4px; overflow: hidden; }
+.bc-letter .bc-bar div { height: 100%; width: 0; background: var(--signal); }
+.bc-letter-card { display: flex; flex-direction: column; gap: 10px; }
+.bc-letter-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.bc-letter-top strong { font: 600 16px var(--sans); }
+.bc-letter-deadline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.bc-letter-deadline .bc-mono { font-size: 11px; letter-spacing: .08em; opacity: .7; }
+.bc-letter-deadline strong { font: 600 22px var(--sans); }
+.bc-letter-deadline .bc-faint-text { color: var(--paper); opacity: .7; }
+.bc-letter-why summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.bc-letter-facts, .bc-letter-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.bc-letter-advice { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--paper-2); font-size: 14px; }
+.bc-letter-sms { margin: 0; font-size: 13px; color: var(--muted); }
+.bc-letter-sms.ok { color: var(--done-text); font-weight: 600; }
+@media (max-width: 760px) {
+  .bc-letter-navtext { display: none; }
+  .bc-letter { padding: 16px; border-radius: 14px; }
+  .bc-letter-deadline strong { font-size: 19px; }
+}
+.t-letter .bc-nlabel { max-width: 180px; overflow-wrap: break-word; }

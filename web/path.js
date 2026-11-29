@@ -46,8 +46,8 @@ function resetAgreed(storage = (typeof localStorage !== "undefined" ? localStora
   setAgreedToTerms(false, storage);
 }
 
-const TYPE_LABEL = { step: "STEP", document: "DOCUMENT", form: "FORM", secure: "SECURE", appointment: "APPOINTMENT", goal: "GOAL" };
-const RADIUS = { step: 32, document: 30, form: 34, secure: 30, appointment: 38, goal: 46 };
+const TYPE_LABEL = { step: "STEP", document: "DOCUMENT", form: "FORM", secure: "SECURE", appointment: "APPOINTMENT", goal: "GOAL", letter: "LETTER" };
+const RADIUS = { step: 32, document: 30, form: 34, secure: 30, appointment: 38, goal: 46, letter: 36 };
 
 const SERVICES = {
   anmeldung: (s) => ({
@@ -63,6 +63,10 @@ const SERVICES = {
     goal: "Wohngeld", title: "Your path to Wohngeld", procedure: "Wohngeld — housing benefit",
     end: ["Wohngeld", "Application sent"], outcome: "Send the signed application to your Wohngeld office yourself. They reply by post.",
   }),
+  letter: (s) => ({  // a case started from a snapped letter (web/letters.js, app/letters.py)
+    goal: s.topic || "Your letter", title: "Your plan for this letter", procedure: s.topic || "Letter from an office",
+    end: ["Letter handled", "Done in time"], outcome: "You've handled the letter. Keep it with your papers.",
+  }),
 };
 const service = (s) => (SERVICES[s.service] || (() => ({
   goal: s.topic || "Your goal", title: "Your path", procedure: s.topic || s.service,
@@ -77,6 +81,7 @@ function buildSteps(r) {
   const flag = (n) => typeof window === "undefined" || !window.bcFlag || window.bcFlag(n); // admin feature flags (web/config.js)
   const hasForm = Boolean(r.form_id && r.form_id !== "not-supported") && flag("form_filling");
   const typeOf = (i) => {
+    if (i.kind === "letter") return "letter"; // a snapped letter: its own node with the deadline chip
     const t = `${i.id} ${i.title}`;
     if (/appoint|termin|book/i.test(t)) return "appointment";
     if (/landlord|wohnungsgeber|passport|\bid\b|document|bring|unterlagen|certificate|bescheinigung/i.test(t)) return "document";
@@ -112,9 +117,15 @@ function buildSteps(r) {
     // (booking can run in parallel); without it, before the appointment as before.
     const usesForm = hasDeps ? /apply|submit|antrag|einreich|application|bring|hand in/i.test(`${item.id} ${item.title}`)
       || /on the day/i.test(item.due_label || "") : type === "appointment";
-    if (hasForm && !chainEnd && usesForm) placeOwn();
+    const letter = Boolean(item.kind); // a snapped letter's branch: from the goal, never tied to the form chain
+    if (hasForm && !chainEnd && usesForm && !letter) placeOwn();
     const node = { id: uid(`c-${item.id}`), type, title: item.title, sub: item.due_label, item };
-    if (hasDeps) {
+    if (letter) {
+      node.deps = [...new Set((item.depends_on || []).map((d) => byItem.get(d)).filter(Boolean))];
+      if (!node.deps.length) node.deps = ["goal"];
+      byItem.set(item.id, node.id); nodes.push(node);
+      continue;
+    } else if (hasDeps) {
       node.deps = [...new Set((item.depends_on || []).map((d) => byItem.get(d)).filter(Boolean))];
       if (chainEnd && !node.deps.some((d) => post.has(d))) node.deps.push(chainEnd); // after the form chain
       if (!node.deps.length) node.deps = ["goal"];
@@ -468,6 +479,39 @@ if (typeof document !== "undefined" && $("stage")) {
     }
     throw new Error("The connection closed before the answer arrived. Please try again.");
   }
+
+  // ---------- Snap a letter (web/letters.js) ----------
+  // The case the letter joins: the open case (SMS token first, else the creating browser's owner token), or none.
+  window.bcCaseRef = () => (P.r?.case_id && P.phase !== "intro" && P.phase !== "loading"
+    ? { caseId: P.r.case_id, token: state.token || loadCaseToken(P.r.case_id) || P.r.owner_token } : null);
+  // A letter was read: outside a case it starts a new one; inside, its branch grows on the map. Progress keeps the
+  // nodes that were done (index-based: the first not-done node stays the current step).
+  window.bcLetterAdded = async (res) => {
+    P.newIds = new Set((res.new_item_ids || []).map((id) => `c-${id}`));
+    if (res.new_case || !P.r || P.r.case_id !== res.case_id) {
+      const r = { case_id: res.case_id, situation: res.situation, answer: res.answer, checklist: res.checklist,
+        form_id: null, mode: res.mode, owner_token: res.owner_token };
+      P.goal = res.situation?.topic || "Your letter";
+      await loadCase(r, {});
+      $("intro").classList.add("hidden"); $("step-loading").classList.add("hidden");
+      save(); P.pendingShow = true;
+      return;
+    }
+    const done = new Set(P.steps.slice(0, P.cur).map((n) => n.id));
+    P.r.checklist = res.checklist;
+    P.steps = buildSteps(P.r);
+    const first = P.steps.findIndex((n, i) => i > 0 && !done.has(n.id));
+    P.cur = first < 0 ? P.steps.length : Math.max(1, first);
+    save(); P.pendingShow = true;
+  };
+  window.bcLetterShow = () => {
+    if (!P.pendingShow) return;
+    P.pendingShow = false;
+    if (P.open) closePane();
+    if (!hasAgreedToTerms() && $("step-agree")) { P.phase = "agree"; $("step-agree").classList.remove("hidden"); return; }
+    showGraph(true);
+    requestAnimationFrame(() => P.steps.forEach((n) => { if (P.newIds?.has(n.id)) n.el?.classList.add("is-new"); }));
+  };
 
   async function loadCase(r, saved = {}) {
     P.r = r; state.caseId = r.case_id; state.formId = r.form_id;
@@ -847,6 +891,7 @@ if (typeof document !== "undefined" && $("stage")) {
     $("item-due").textContent = item.due_label ? `Due · ${item.due_label}` : "";
     $("item-due").hidden = !item.due_label;
     $("item-detail").textContent = n.merged ? "" : item.detail;
+    $("item-detail").classList.toggle("bc-pre", Boolean(item.kind)); // letter texts keep their paragraphs
     // Papers of a stack, numbered like the fanned-out nodes; the one that was clicked is highlighted.
     const docs = n.members?.length >= 2 ? n.members : [];
     // Each paper opens (one at a time, native <details name>) to say what it is and where to get it.

@@ -171,15 +171,30 @@ def mask_reference(ref: str | None) -> str | None:
     return _keep_tail(ref.strip())
 
 
+def _ref_pattern(ref: str | None) -> re.Pattern | None:
+    """The reference number as printed, tolerant of spaces / dashes / slashes between its characters."""
+    chars = re.sub(r"[\s/.-]", "", ref or "")
+    if len(chars) < 4:
+        return None
+    return re.compile(r"[\s/.-]?".join(re.escape(c) for c in chars), re.IGNORECASE)
+
+
 def mask_extract(x: LetterExtract) -> LetterExtract:
     d = x.model_dump()
+    ref = _ref_pattern(d.get("reference_number"))
+    masked_ref = mask_reference(d.get("reference_number")) or "•••"
+
+    def m(text: str) -> str:
+        if ref is not None:   # Gemini sometimes repeats the file number in a step ("quote Aktenzeichen ...")
+            text = ref.sub(masked_ref, text)
+        return mask_text(text)
     for k in ("sender_office", "subject", "deadline_action_text", "explanation", "advice_reason"):
         if d.get(k):
-            d[k] = mask_text(d[k])
-    d["key_facts"] = [mask_text(f) for f in d["key_facts"]]
-    d["next_steps"] = [{"title": mask_text(s["title"]), "detail": mask_text(s["detail"])} for s in d["next_steps"]]
+            d[k] = m(d[k])
+    d["key_facts"] = [m(f) for f in d["key_facts"]]
+    d["next_steps"] = [{"title": m(s["title"]), "detail": m(s["detail"])} for s in d["next_steps"]]
     if d.get("deadline_relative"):
-        d["deadline_relative"]["quote"] = mask_text(d["deadline_relative"]["quote"])
+        d["deadline_relative"]["quote"] = m(d["deadline_relative"]["quote"])
     d["reference_number"] = mask_reference(d.get("reference_number"))
     return LetterExtract(**d)
 
@@ -261,7 +276,7 @@ def compute_deadline(rel: RelativePeriod, letter_date: date | None, law_area: st
 
 
 def due_label(d: date, action: str) -> str:
-    verb = {"pay": "pay", "appear": "on", "widerspruch": "object"}.get(action, "reply")
+    verb = {"pay": "pay", "appear": "on", "widerspruch": "object", "send_documents": "send"}.get(action, "reply")
     when = f"{d.day} {d.strftime('%b')}"
     return f"{verb} {when}" if verb == "on" else f"{verb} by {when}"
 
@@ -286,7 +301,8 @@ Rules:
   Ausländerbehörde, Beitragsservice / Rundfunkbeitrag, Ordnungsamt, ...).
 - PRIVACY: never copy an IBAN, tax ID (Steuer-ID), social insurance number, passport or ID card number, or the
   person's name or address into any field. reference_number: the office's file / customer number (Aktenzeichen,
-  Beitragsnummer, Kundennummer) as printed; it is masked before anyone sees it.
+  Beitragsnummer, Kundennummer) as printed; it is masked before anyone sees it. Do NOT repeat it in any other
+  field: write "your reference number (Aktenzeichen)" instead.
 - explanation: 2-4 short sentences in {lang}, plain language a newcomer understands: who wrote, what they want,
   what happens if the person does nothing. Name German terms once in brackets.
 - next_steps: 2-5 concrete steps in {lang}, most urgent first, each with a short title (max 8 words) and a detail.
@@ -467,7 +483,7 @@ def letter_items(letter: dict, office: list[Source], law: Source | None) -> list
     detail = letter["explanation"]
     if letter["deadline_why"]:
         detail += "\n\nDeadline: " + " ".join(letter["deadline_why"])
-    root = ChecklistItem(id=f"letter-{lid}", title=f"{name}: {who}"[:90], detail=detail, due=letter["deadline"],
+    root = ChecklistItem(id=f"letter-{lid}", title=f"{name}: {who}"[:60], detail=detail, due=letter["deadline"],
                          due_label=label, sources=srcs, depends_on=[], documents=[], kind="letter", letter_id=lid)
     items = [root]
     prev = root.id
