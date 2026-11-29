@@ -1,4 +1,5 @@
 # Status
+- Sun 05:45 #604 QA fix: Fix long word wrapping on graph node subtitle
 - Sun 05:40 #603 #602: Bug: smoke.sh is missing username and password for account creation step
 - Sun 05:25 #601 QA fix: Fix GET /api/cases/{case_id} returning 401 for cases without phone bound using owner_token
 - Sun 05:02 #599 #596: Proof: Update Aikido security report to mark #491, #492, #493 as ignored
