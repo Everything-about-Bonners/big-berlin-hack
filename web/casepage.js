@@ -475,15 +475,20 @@ if (typeof document !== "undefined" && document.getElementById("case-content")) 
 
   function formBlock(m, c) {
     const meta = $("cp-form-meta"), bar = $("cp-formbar"), table = $("case-preview"), det = $("cp-form-details");
+    const sum = $("case-status-summary");
     const f = m.form;
     if (!f) {
       meta.textContent = "";
       bar.replaceChildren(H("p", { class: "bc-faint-text" }, c.form_id ? "Not started yet. Open the map and fill the form step: we pre-fill what you told us."
         : "This case has no form we can fill for you."));
       det.hidden = true;
+      if (sum) sum.textContent = "";
       return;
     }
     det.hidden = false;
+    if (sum) {
+      sum.textContent = `${f.filled} filled · ${f.secure} wait for secure link · ${f.signature} need your signature`;
+    }
     meta.replaceChildren(H("span", { class: "bc-mono", "data-no-i18n": "1" }, `${Math.round((100 * f.filled) / f.total)}%`));
     const seg = (n, cls, label) => (n ? H("span", { class: `cp-seg ${cls}`, style: `flex:${n}`, title: `${n} ${label}` }) : null);
     bar.replaceChildren(

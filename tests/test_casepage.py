@@ -97,11 +97,28 @@ def test_case_html_keeps_app_js_ids_and_script_order():
     for i in ("case-lock", "case-content", "case-situation", "case-reminders", "case-preview", "case-pdf-link",
               "case-appt-link", "case-official-pdf-btn", "case-official-docs", "case-next-steps", "case-secure-form",
               "case-save-status", "case-qa-form", "case-qa-history", "case-print-checklist-btn",
+              "case-status-summary",
               "cp-map", "cp-glance", "cp-stand", "cp-timeline", "cp-steps", "cp-papers"):
         assert f'id="{i}"' in html, i
     order = [html.index(f'src="{s}"') for s in ("cases.js", "app.js", "path.js", "casepage.js")]
     assert order == sorted(order)
     assert html.index('href="style.css"') < html.index('href="case.css"')   # case.css undoes style.css globals
+
+
+def test_case_form_status_summary():
+    html = (ROOT / "web" / "case.html").read_text(encoding="utf-8")
+    assert 'id="case-status-summary"' in html
+    assert html.index('id="case-status-summary"') < html.index('id="case-preview"')
+
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert "case-status-summary" in app_js
+    assert "wait for secure link" in app_js
+    assert "need your signature" in app_js
+
+    casepage_js = (ROOT / "web" / "casepage.js").read_text(encoding="utf-8")
+    assert "case-status-summary" in casepage_js
+    assert "wait for secure link" in casepage_js
+    assert "need your signature" in casepage_js
 
 
 @node
