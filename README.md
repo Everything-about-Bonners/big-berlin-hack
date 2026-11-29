@@ -67,6 +67,13 @@ Hamburg, Bonn, Köln). To add one (needs `pip install -r requirements-dev.txt`):
 6. **Test**: add the form's expected values to `tests/test_forms_library.py`, run `./scripts/check.sh`, and eyeball
    the fill with `render_review.py <form dir> /tmp/out --filled filled.pdf`.
 
+**Land forms and online applications.** A form that differs per Bundesland goes to
+`app/forms/library/land-<code>/<service>/` with `"scope": "land", "land": "Sachsen", "land_key": "sn"` in meta.json
+(Wohngeld: all 16 Länder; Elterngeld: all 16). Federal forms (Bürgergeld, BAföG, KiZ, Rundfunkbeitrag) live in
+`bund/` with `"scope": "federal"`. If there is no fillable official PDF, add only a `meta.json` with
+`"kind": "link"` and the official online application as `source_url`: the app shows the link and the user's
+answers as copyable text. Round-3 forms are tested by `tests/test_forms_land.py` (no per-form edits needed).
+
 ## 🛠 Admin dashboard
 `https://35-234-86-120.sslip.io/admin`: one page (phone or laptop) to run the live product without a redeploy:
 health and metrics, feature flags (follow-up questions, voice, languages, PDF form filling, SMS verify), rate

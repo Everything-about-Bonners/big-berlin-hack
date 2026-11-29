@@ -91,12 +91,12 @@ SERVICE_WORDS = (
     ("buergergeld", r"b(ü|ue|u)rgergeld|grundsicherung|jobcenter|unemployment benefit ii|\balg ?(2|ii)\b|"
                     r"hartz|citizen'?s (income|allowance|benefit)|basic income support"),
     ("bafoeg", r"baf(ö|oe|o)g|student (loan|grant|finance|aid)|ausbildungsf(ö|oe)rderung"),
+    ("steuer_erfassung", r"steuerliche[nr]? erfassung|fragebogen zur steuer|tax registration questionnaire|"
+                         r"steuernummer.*(beantrag|bekomm)|(get|apply for) a tax number"),
     ("gewerbe", r"gewerbe ?(an|ab|um)?meld|gewerbeschein|register (a|my) (business|trade)|start (a|my) business|"
                 r"trade licen[cs]e|gewa ?1|self-employ|freelanc|selbstst(ä|ae)ndig|kleinunternehm"),
     ("rundfunk", r"rundfunk|gez\b|broadcast(ing)? (fee|contribution)|tv licen[cs]e|radio licen[cs]e|"
                  r"beitragsservice"),
-    ("steuer_erfassung", r"steuerliche[nr]? erfassung|fragebogen zur steuer|tax registration questionnaire|"
-                         r"steuernummer.*(beantrag|bekomm)|(get|apply for) a tax number"),
     ("fuehrerschein", r"f(ü|ue)hrerschein|fahrerlaubnis|driving licen[cs]e|driver'?s licen[cs]e"),
 )
 DIRECT_SERVICES = {"kindergeld", "wohngeld"}      # Situation.service values that are form services themselves

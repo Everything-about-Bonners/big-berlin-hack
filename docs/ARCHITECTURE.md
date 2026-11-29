@@ -380,6 +380,24 @@ landlord confirmation ("for your landlord") and, when a previous flat is kept, t
 Build tools (`scripts/forms/`, not shipped): `scan.py`, `render_review.py`, `propose_mapping.py` (Gemini, once,
 offline), `thumbnail.py`. See README "Add a city form".
 
+**Land forms and online applications (forms round 3).** Services that differ per Bundesland live in
+`library/land-<code>/<service>/` (`scope: "land"`, `land`, `land_key` = ISO 3166-2 code without "DE-"): Wohngeld
+(all 16 Länder, filled PDFs) and Elterngeld (12 filled PDFs, 4 official online applications). `app/forms/laender.py`
+maps ~600 cities and the Land names to a Land (`land_of("Leipzig") == "sn"`). Selection order in
+`forms.determine_form_id`: the city's own form → the Land's form → the federal one (`bund/`). For goals the
+understand step reports as `other`, `forms.detect_service` recognises elterngeld, kinderzuschlag, wohngeld,
+buergergeld, bafoeg, steuer_erfassung, gewerbe, rundfunk and fuehrerschein from the words of the goal.
+`kind: "link"` = an official online application with no fillable PDF (meta.json only, `source_url` = the
+application): `GET /api/forms/<id>` adds `kind`, `apply_url`, `source_domain` (additive; sensitive fields are left
+out, they are typed into the official site), `FormPreview.documents[]` gets `kind: "link"`, `apply_url` and
+`summary` (the answers as copyable text, never sensitive values; `pdf_url` empty), `/pdf` answers 404. The UI shows
+"Official application: <title> ↗ (online, on <domain>)" with a Copy button and skips the secure step.
+Rule language additions: `household.N.*` (other household members: partner, then children), `eg_months.N` /
+`p2_eg_months.N` (Elterngeld months), `children.N.surname`, `when: {key: {"not": [...]}}`, transforms
+`street_only`, `house_no`, `income_de`, `eur`, `dmy`, `marital_num`, `sex_num`. meta `fill: "widgets"` fills widget
+by widget (forms whose widgets are missing from the /Fields tree); meta `also: [...]` adds a second document
+(Rundfunkbeitrag Anmeldung + Befreiung).
+
 ## Privacy rules (enforced in code and tests)
 1. Form fields with `sensitive: true` (`id_number`, `religion`, and later tax ID and IBAN) are
    rejected by `/form` and are never written into any official PDF (the user writes them by hand). They are accepted only by `/secure-fields` with a Verify token, and they are

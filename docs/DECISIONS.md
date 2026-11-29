@@ -357,3 +357,18 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
   finds the city's own page (probe `elterngeld` needs stuttgart.de).
 - Configured follow-up questions are English only; for other languages the generic Gemini clarify (localised) runs.
 
+
+## 2026-11-29 — Land forms, official online applications, no demo forms (forms3)
+- Services that differ per Bundesland (Wohngeld, Elterngeld) pick the form of the city's Land via a hand-written
+  city → Land table (`app/forms/laender.py`); unknown cities get the federal official page (`wohngeld-bund`,
+  `elterngeld-bund`), never another Land's form. City forms win over Land forms, Land forms over federal ones.
+- Where no official fillable PDF exists, or the only PDF is flat/outdated (Elterngeld Hessen, Baden-Württemberg,
+  Sachsen; Saarland online only), the library holds a `kind: link` entry to the official online application and the
+  user gets the answers as copyable text. We never generate a look-alike form; the old Wohngeld demo copy is gone.
+- Originals come from the responsible authority's page. Where a Land site blocks automated downloads, the copy of
+  the Land capital / a city of that Land is used (noted in `source_note`); form servers that generate the PDF per
+  request (Niedersachsen, Thüringen) are stored with the sha256 of our download.
+- Mappings for forms without readable field names were proposed by Gemini (`propose_mapping.py`) and every rule was
+  reviewed against field positions and a filled render; checkbox labels sit right of the box in the Bund layouts.
+- Tests fill one form per identical-mapping family (big PDFs cost ~2 s to clone); the other members are checked
+  field by field without filling.

@@ -1296,8 +1296,9 @@ if (typeof document !== "undefined" && $("stage")) {
       const missing = p.fields.filter((f) => p.missing.includes(f.key)); // required only; optional blanks are fine
       rows.replaceChildren(
         row("Filled", el("span", { class: "bc-mono bc-ok" }, String(count("filled")))),
-        row("Secure fields", el("span", { class: "bc-mono bc-faint" }, String(count("secure_link")))),
-        row("Signature", el("span", { class: "bc-faint" }, "By hand")),
+        ...(state.schema?.apply_url ? [row("Where", el("span", { class: "bc-faint" }, `online, on ${state.schema.source_domain}`))] : [
+          row("Secure fields", el("span", { class: "bc-mono bc-faint" }, String(count("secure_link")))),
+          row("Signature", el("span", { class: "bc-faint" }, "By hand"))]),
         ...missing.map((f) => {
           const fix = el("button", { type: "button", class: "bc-link bc-warn" }, "Fix");
           fix.addEventListener("click", () => openStep(idx("form")));
