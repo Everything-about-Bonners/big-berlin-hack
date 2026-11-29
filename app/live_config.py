@@ -18,7 +18,7 @@ LANGUAGES = ("en", "de", "uk", "ar", "ru", "tr", "es", "fr")
 # Models the admin dropdown offers (and the only ones accepted from the file).
 KNOWN_MODELS = ("gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite",
                 "gemini-2.5-flash")
-FLAGS = ("clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions")
+FLAGS = ("clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions", "snap_letter")
 DEFAULT_MAINTENANCE_MESSAGE = "BureauCat is down for a short maintenance. Please try again in a few minutes."
 
 _cache: dict = {"t": 0.0, "data": {}}
@@ -98,7 +98,7 @@ def answer_cache_ttl_s(default: float) -> float:
 
 
 def model(kind: str, default: str) -> str:
-    """kind = 'answer' or 'understand'. Only known model names are accepted."""
+    """kind = 'answer', 'understand' or 'letter'. Only known model names are accepted."""
     v = _section("models").get(kind)
     return v if isinstance(v, str) and v in KNOWN_MODELS else default
 

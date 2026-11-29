@@ -24,10 +24,14 @@ class ChecklistItem(BaseModel):
                                   description="ids of EARLIER items this step needs first; [] = can start right away")
     documents: list[str] = Field(default_factory=list,
                                  description="papers to gather or bring for this step, one per entry; [] = none")
+    kind: str | None = Field(None, description='"letter" (a snapped letter) or "letter_step"; None = normal step '
+                                               '(additive, Snap a letter)')
+    letter_id: str | None = Field(None, description="the case letter this step belongs to (additive)")
 
 
 class Situation(BaseModel):
-    service: Literal["anmeldung", "bank_account", "kindergeld", "wohngeld", "other", "out_of_scope"] = "anmeldung"
+    service: Literal["anmeldung", "bank_account", "kindergeld", "wohngeld", "other", "out_of_scope",
+                     "letter"] = "anmeldung"   # letter: a case started from a snapped letter (app/letters.py)
     topic: str | None = None  # the user's actual goal in a few English words
     from_city: str | None = None
     from_country: str | None = None

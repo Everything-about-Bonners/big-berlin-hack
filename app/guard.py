@@ -31,6 +31,7 @@ GUARDED_PATHS = ("/api/ask", "/api/ask/stream")
 MAX_BODY = int(os.environ.get("ASK_MAX_BODY_BYTES", str(16 * 1024)))
 API_MAX_BODY = int(os.environ.get("API_MAX_BODY_BYTES", str(128 * 1024)))
 STT_MAX_BODY = 10 * 1024 * 1024 + 64 * 1024   # app/api.py voice_stt allows 10 MB of audio
+LETTER_MAX_BODY = 8 * 1024 * 1024 + 64 * 1024  # app/letters.py: 6 MB file, base64 in JSON (x 4/3)
 
 # (path pattern, bucket, default per minute, default per day) for POST requests, per client IP.
 EXTRA_LIMITS = (
@@ -42,6 +43,7 @@ EXTRA_LIMITS = (
     (re.compile(r"^/api/cases/[^/]+/followup$"), "followup", 20, 300),   # Gemini + Tavily per call
     (re.compile(r"^/api/clarify$"), "clarify", 30, 300),            # Gemini per call
     (re.compile(r"^/api/voice/(stt|tts)$"), "voice", 20, 300),      # Gradium per call
+    (re.compile(r"^/api/letters$"), "letter", 6, 40),               # Gemini vision + Tavily (+ SMS) per call
     (re.compile(r"^/api/cases/[^/]+/form$"), "form", 30, 300),      # ClickHouse write, PDF CPU
     (re.compile(r"^/api/cases/[^/]+/secure-fields$"), "secure_fields", 30, 300),
 )
@@ -66,6 +68,8 @@ def _max_body(path: str) -> int:
         return MAX_BODY
     if path == "/api/voice/stt":
         return STT_MAX_BODY
+    if path == "/api/letters":
+        return LETTER_MAX_BODY
     return API_MAX_BODY
 
 

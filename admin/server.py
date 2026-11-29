@@ -63,7 +63,8 @@ KNOWN_MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite",
 FLAGS = {"clarify": "Follow-up questions before answering", "voice": "Voice input + read aloud (Gradium)",
          "language_picker": "Language picker", "form_filling": "Official PDF form filling",
          "sms_verify": "SMS verification (Vonage)",
-         "direct_actions": "Do it directly: booking links, phone, address per city (Tavily + Gemini)"}
+         "direct_actions": "Do it directly: booking links, phone, address per city (Tavily + Gemini)",
+         "snap_letter": "Snap a letter: photo of an official letter -> deadline + steps (Gemini vision)"}
 LIMITS = {"rate_per_min": (30, 1, 10000, "Questions per minute per IP", "RATE_LIMIT_PER_MIN"),
           "rate_per_day": (300, 1, 1000000, "Questions per day per IP", "RATE_LIMIT_PER_DAY"),
           "max_message_chars": (1000, 50, 2000, "Max message length (characters)", "ASK_MAX_CHARS"),
