@@ -58,7 +58,10 @@ def service_schema(service: str) -> dict:
     """Service schema with full field definitions merged in from the shared vocabulary."""
     raw = json.loads((SCHEMA_DIR / f"{service}.json").read_text("utf-8"))
     defs = {f["key"]: f for f in vocabulary()["fields"]}
-    fields = [{**defs[f["key"]], "required": f.get("required", False)} for f in raw["fields"]]
+    # a service may re-group or re-label a shared key (e.g. Kindergeld: person 2 = "partner / other parent")
+    over = ("section", "label", "label_de")
+    fields = [{**defs[f["key"]], **{k: f[k] for k in over if k in f}, "required": f.get("required", False)}
+              for f in raw["fields"]]
     return {"service": service, "note": raw.get("note", ""), "fields": fields}
 
 

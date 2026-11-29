@@ -4,35 +4,43 @@
  "fields": [
   {
    "key": "family_name",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "first_names",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "doctoral_degree",
-   "required": false
+   "required": false,
+   "section": "applicant"
   },
   {
    "key": "birth_name",
-   "required": false
+   "required": false,
+   "section": "applicant"
   },
   {
    "key": "birth_date",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "birth_place",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "sex",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "citizenship",
-   "required": true
+   "required": true,
+   "section": "applicant"
   },
   {
    "key": "street",
@@ -48,11 +56,15 @@
   },
   {
    "key": "marital_status",
-   "required": false
+   "required": false,
+   "section": "applicant"
   },
   {
    "key": "marriage_date",
-   "required": false
+   "required": false,
+   "section": "applicant",
+   "label": "Married / partnership / divorced since",
+   "label_de": "Familienstand seit"
   },
   {
    "key": "tax_id",
@@ -60,31 +72,45 @@
   },
   {
    "key": "p2_family_name",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: family name"
   },
   {
    "key": "p2_first_names",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: first names"
   },
   {
    "key": "p2_birth_name",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: name at birth"
   },
   {
    "key": "p2_birth_date",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: date of birth"
   },
   {
    "key": "p2_sex",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: sex"
   },
   {
    "key": "p2_citizenship",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: citizenship"
   },
   {
    "key": "p2_tax_id",
-   "required": false
+   "required": false,
+   "section": "partner",
+   "label": "Partner / other parent: tax ID (11 digits)"
   },
   {
    "key": "iban",
