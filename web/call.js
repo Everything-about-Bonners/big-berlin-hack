@@ -246,6 +246,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined") (function 
         if (!r.ok) throw new Error(d.detail || `Error ${r.status}`);
         note.textContent = `${T("saved")}${d.sms === "sent" ? ` ${T("sms")}` : ""}`;
         if (d.appointment && window.bcAppointment) window.bcAppointment(d.appointment);
+        setTimeout(close, 900);   // let the user see "Saved" for a moment, then show the updated map
       } catch (e) { note.textContent = e.message; btn.disabled = false; }
     });
     box.append(btn, note);
