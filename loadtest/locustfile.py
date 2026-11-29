@@ -24,9 +24,8 @@ import threading
 import time
 
 from locust import HttpUser, between, events, task
-from requests.adapters import HTTPAdapter
-
 from questions import CITIES, ORIGINS, POOL
+from requests.adapters import HTTPAdapter
 
 FORM_FIELDS = {"family_name": "Muster", "first_names": "Erika", "birth_date": "1990-01-01",
                "new_street": "Musterstraße 1", "new_postcode": "10115"}

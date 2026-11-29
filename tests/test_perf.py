@@ -3,7 +3,6 @@ trimming, thinking config, speculative search, situation cache, deferred case wr
 readiness/drain, versioned static assets."""
 
 import json
-import time
 from datetime import date
 from unittest.mock import patch
 
@@ -327,7 +326,8 @@ def test_rate_limit_per_client_ip(client, monkeypatch):
 def test_rate_limit_daily_cap(monkeypatch):
     monkeypatch.setenv("RATE_LIMIT_PER_MIN", "1000")
     monkeypatch.setenv("RATE_LIMIT_PER_DAY", "3")
-    now = time.time()
+    # Use a fixed timestamp (noon) to avoid "fails at midnight" issues
+    now = 1700000000.0 + 43200 
     assert [guard.check_rate("192.0.2.1", now + i) for i in range(3)] == [None, None, None]
     assert guard.check_rate("192.0.2.1", now + 3) > 60
 
