@@ -22,3 +22,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: ./scripts/check.sh
+      - name: Run Aikido Scan
+        # Skips (exit 0) while the AIKIDO_API_KEY secret is not set; fails the build on untriaged Sev 50+ findings.
+        timeout-minutes: 5
+        run: node scripts/run_aikido_scan.mjs
+        env:
+          AIKIDO_API_KEY: ${{ secrets.AIKIDO_API_KEY }}

@@ -69,7 +69,8 @@ const allFiles = getTrackedFiles(ROOT);
 const scanExtensions = ['.py', '.js', '.html', '.css', '.json', '.yml', '.yaml', '.toml', '.sh', 'Dockerfile'];
 const filesToScan = allFiles.filter(f => scanExtensions.some(ext => f.endsWith(ext) || f.endsWith('Dockerfile')));
 
-const child = spawn('npx', ['-y', '@aikidosec/mcp@latest'], {
+// Pinned: CI runs this with the AIKIDO_API_KEY secret, so never pull an unreviewed @latest. Bump on purpose.
+const child = spawn('npx', ['-y', '@aikidosec/mcp@1.0.36'], {
   env: {
     ...process.env,
     AIKIDO_API_KEY: token,
