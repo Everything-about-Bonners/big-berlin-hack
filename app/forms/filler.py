@@ -36,7 +36,10 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)   # official PDFs trigger har
 FORMS_DIR = Path(__file__).parent
 LIBRARY_DIR = FORMS_DIR / "library"
 SCHEMA_DIR = FORMS_DIR / "schemas"
-SERVICES = ("anmeldung", "wohnungsgeber", "beiblatt", "abmeldung", "kindergeld", "kindergeld_kind")
+SERVICES = ("anmeldung", "wohnungsgeber", "beiblatt", "abmeldung", "kindergeld", "kindergeld_kind", "wohngeld",
+            "elterngeld", "buergergeld", "bafoeg", "kinderzuschlag", "gewerbe", "rundfunk", "steuer_erfassung",
+            "fuehrerschein")
+KINDS = ("acroform", "flat", "link")   # link = official online application, no PDF to fill (meta.json only)
 
 
 class FormIntegrityError(RuntimeError):
@@ -77,6 +80,8 @@ def canonical_data(values: dict[str, str], secure: dict[str, str] | None = None,
         if c["first_name"] or c["birth_date"]:
             children.append(c)
     extra = {"children": children, "children_count": str(len(children)) if children else ""}
+    extra["household"] = _household(flat, children)
+    extra["household_count"] = str(len(extra["household"]) + 1)
     if child is not None and child < len(children):
         extra.update(child=children[child], child_no=str(child + 1))
     persons = []
@@ -86,6 +91,29 @@ def canonical_data(values: dict[str, str], secure: dict[str, str] | None = None,
             continue        # optional persons only count when they have a name
         persons.append(p)
     return {**flat, **extra, "persons": persons}
+
+
+def _household(flat: dict, children: list[dict]) -> list[dict]:
+    """The OTHER members of the applicant's household in form order: person 2 (partner), then the children.
+    Benefit forms (Wohngeld, Bürgergeld, KiZ) list them in numbered rows."""
+    out = []
+    if flat.get("p2_family_name") or flat.get("p2_first_names"):
+        married = flat.get("marital_status") in ("married", "civil partnership")
+        out.append({k: flat.get("p2_" + k, "") for k in ("family_name", "first_names", "birth_name", "birth_date",
+                                                         "birth_place", "citizenship", "sex")}
+                   | {"marital_status": flat.get("p2_marital_status") or (flat["marital_status"] if married else "")}
+                   | {"relation_de": "Ehepartner/in" if married else "Partner/in",
+                      "income_monthly": flat.get("p2_income_monthly", "")})
+    for c in children:
+        out.append({"family_name": c["family_name"] or flat.get("family_name", ""), "first_names": c["first_name"],
+                    "birth_name": "", "birth_date": c["birth_date"], "birth_place": c["birth_place"],
+                    "citizenship": c["citizenship"], "sex": c["sex"], "marital_status": "single",
+                    "relation_de": _RELATION_DE.get(c["relation"], "Kind"), "income_monthly": ""})
+    return out
+
+
+_RELATION_DE = {"own child of both parents": "Kind", "own child (applicant only)": "Kind", "adopted child":
+                "Adoptivkind", "foster child": "Pflegekind", "stepchild": "Stiefkind", "grandchild": "Enkelkind"}
 
 
 # ---------------------------------------------------------------- transforms
@@ -112,6 +140,20 @@ _MARITAL_DE = {"single": "ledig", "married": "verheiratet", "civil partnership":
                "divorced": "geschieden", "widowed": "verwitwet"}
 _MARITAL_CODE = {"single": "LD", "married": "VH", "civil partnership": "LP", "divorced": "GS", "widowed": "VW"}
 _DOC_CODE = {"Personalausweis": "PA", "Reisepass": "RP", "other passport": "RP"}
+_EMPLOYMENT_DE = {"employed": "Arbeitnehmer/in", "self-employed": "Selbständige/r", "civil servant": "Beamter/Beamtin",
+                  "pensioner": "Rentner/in", "student": "Student/in", "trainee": "Auszubildende/r",
+                  "unemployed": "arbeitslos", "parental leave": "Elternzeit", "other": "sonstige"}
+_INCOME_DE = {"employed": "Arbeitslohn", "civil servant": "Dienstbezüge", "self-employed": "Gewinn aus selbständiger "
+              "Tätigkeit", "pensioner": "Rente", "trainee": "Ausbildungsvergütung", "unemployed": "Arbeitslosengeld",
+              "parental leave": "Elterngeld"}
+
+
+def _split_street(v: str) -> tuple[str, str]:
+    """'Hauptstraße 12a' -> ('Hauptstraße', '12a'); forms with a separate house-number box."""
+    m = re.match(r"^(.*?\D)\s*(\d+\s*[a-zA-Z]?(?:\s*[-/]\s*\d+\s*[a-zA-Z]?)?)\s*$", v.strip())
+    return (m.group(1).strip(" ,"), m.group(2).replace(" ", "")) if m else (v.strip(), "")
+
+
 _DWELLING_DE = {"sole residence": "alleinige Wohnung", "main residence": "Hauptwohnung",
                 "secondary residence": "Nebenwohnung"}
 
@@ -130,6 +172,11 @@ TRANSFORMS = {
     "geb": lambda v: f"geb. {v}",          # birth name in a combined name field
     "digits": lambda v: re.sub(r"\D", "", v),
     "nospace": lambda v: re.sub(r"\s", "", v).upper(),
+    "street_only": lambda v: _split_street(v)[0],
+    "house_no": lambda v: _split_street(v)[1],
+    "employment_de": lambda v: _EMPLOYMENT_DE.get(v, v),
+    "income_de": lambda v: _INCOME_DE.get(v, ""),
+    "eur": lambda v: re.sub(r"\s*(€|eur(o)?)\s*$", "", v, flags=re.IGNORECASE).strip(),
 }
 _PLACEHOLDER = re.compile(r"\{([a-z0-9_.]+)((?:\|[a-z_]+(?::\d+)*)*)\}")
 
@@ -208,12 +255,19 @@ class LibraryForm:
     def kind(self) -> str:
         return self.meta["kind"]
 
+    @property
+    def is_link(self) -> bool:
+        return self.meta["kind"] == "link"
+
 
 @cache
 def library() -> dict[str, LibraryForm]:
     forms = {}
     for meta_path in sorted(LIBRARY_DIR.glob("*/*/meta.json")):
         meta = json.loads(meta_path.read_text("utf-8"))
+        if meta["kind"] == "link":       # official online application: nothing to fill
+            forms[meta["form_id"]] = LibraryForm(meta["form_id"], meta_path.parent, meta, [])
+            continue
         rules_file = "mapping.json" if meta["kind"] == "acroform" else "overlay.json"
         spec = json.loads((meta_path.parent / rules_file).read_text("utf-8"))
         forms[meta["form_id"]] = LibraryForm(meta["form_id"], meta_path.parent, meta,
@@ -228,6 +282,8 @@ def get(form_id: str) -> LibraryForm:
 @cache
 def original_bytes(form_id: str) -> bytes:
     lf = get(form_id)
+    if lf.is_link:
+        raise KeyError(f"{form_id} is an online application, there is no PDF")
     data = (lf.path / "form.pdf").read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if digest != lf.meta["sha256"]:
@@ -314,6 +370,34 @@ def _rename_fields(writer: PdfWriter, suffix: str) -> None:
             f[NameObject("/T")] = TextStringObject(f"{f['/T']}{suffix}")
 
 
+def _fill_widgets(writer: PdfWriter, values: dict[str, str]) -> None:
+    """Set values widget by widget, by each widget's own full name. For official PDFs whose widgets are not all in
+    the /Fields tree (Bund model Wohngeld form: kids of "MZ1" missing from its /Kids), where pypdf resolves every
+    box of a group to the first box's name. Text appearances are dropped so viewers rebuild them (NeedAppearances).
+    """
+    for page in writer.pages:
+        for annot in page.get("/Annots") or []:
+            w = annot.get_object()
+            if w.get("/Subtype") != "/Widget":
+                continue
+            name = _full_name(w)
+            if name not in values:
+                continue
+            value = values[name]
+            target = w if "/T" in w else w["/Parent"].get_object()
+            ft = target.get("/FT") or (target["/Parent"].get_object().get("/FT") if "/Parent" in target else None)
+            if ft == "/Btn":
+                states = w.get("/AP", {}).get("/N", {})
+                state = NameObject(value if value in states else "/Off")
+                w[NameObject("/AS")] = state
+                if state != "/Off" or "/V" not in target:
+                    target[NameObject("/V")] = state
+            else:
+                target[NameObject("/V")] = TextStringObject(value)
+                if "/AP" in w:
+                    del w[NameObject("/AP")]
+
+
 def _drop_xfa(writer: PdfWriter) -> None:
     """Hybrid XFA forms (Familienkasse): Adobe Reader would show the empty XFA layer instead of our AcroForm values."""
     acro = writer._root_object.get("/AcroForm")
@@ -336,7 +420,9 @@ def fill_acroform(form_id: str, values: dict[str, str], secure: dict[str, str] |
             value = states[0]            # checkbox whose "on" state is e.g. /Ja or /AW
         resolved[name] = value
     _apply_layout(writer, {r["pdf"]: r for r in get(form_id).rules if "font_size" in r or r.get("multiline")})
-    if resolved:
+    if resolved and get(form_id).meta.get("fill") == "widgets":
+        _fill_widgets(writer, resolved)
+    elif resolved:
         for page in writer.pages:
             if page.get("/Annots"):
                 writer.update_page_form_field_values(page, resolved, auto_regenerate=False)
@@ -403,6 +489,8 @@ def fill(form_id: str, values: dict[str, str], secure: dict[str, str] | None = N
     rules marked "secure". A form with a `bundle` in meta.json (KG 1) gets its per-child parts appended: one filled
     Anlage Kind per child, each with uniquely named fields, all in one PDF."""
     lf = get(form_id)
+    if lf.is_link:
+        raise KeyError(f"{form_id} is an online application, there is no PDF")
     if lf.kind != "acroform":
         return fill_overlay(form_id, values, secure)
     main = fill_acroform(form_id, values, secure)
@@ -434,7 +522,7 @@ def mapped_keys(form_id: str) -> set[str]:
                 keys.add((prefixes[idx] if idx < len(prefixes) else f"p{idx + 1}_") + parts[2])
             elif parts[0] == "child" and len(parts) == 2:
                 keys.add(f"child_1_{parts[1]}")       # per-child document: same rule for every child
-            elif parts[0] in ("children_count", "child_no"):
+            elif parts[0] in ("children_count", "child_no", "household", "household_count"):
                 continue                              # computed in canonical_data
             else:
                 keys.add(ref)

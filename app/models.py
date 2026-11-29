@@ -101,6 +101,10 @@ class FormSchema(BaseModel):
     as_of: str
     note: str = ""
     fields: list[FormField]
+    kind: Literal["acroform", "flat", "link"] | None = Field(
+        None, description="library forms: filled PDF (acroform/flat) or official online application (link); additive")
+    apply_url: str | None = Field(None, description="kind link: the official online application to open (additive)")
+    source_domain: str | None = Field(None, description="library forms: domain of source_url (additive)")
 
 
 FieldValues = Annotated[dict[Annotated[str, Field(max_length=80)], Annotated[str, Field(max_length=500)]],
@@ -141,6 +145,9 @@ class OfficialDocument(BaseModel):
     stand: str | None = Field(None, description="version date printed on the form, if any")
     label: str = Field(description='e.g. "Official form from berlin.de, version 2016-11-02"')
     thumbnail_url: str
+    kind: Literal["pdf", "link"] = Field("pdf", description="link = official online application, no PDF (additive)")
+    apply_url: str | None = Field(None, description="kind link: official application URL (additive)")
+    summary: str | None = Field(None, description="kind link: the answers to copy into the online form (additive)")
 
 
 class FormPreview(BaseModel):

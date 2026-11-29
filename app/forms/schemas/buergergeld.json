@@ -1,0 +1,222 @@
+{
+ "service": "buergergeld",
+ "note": "Bürgergeld main application (Hauptantrag) for the Jobcenter. Person 2 = spouse/partner in your household. Tax ID, pension insurance number and IBAN only on the secure page.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": false
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": false
+  },
+  {
+   "key": "marital_status",
+   "required": true
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "phone",
+   "required": false
+  },
+  {
+   "key": "email",
+   "required": false
+  },
+  {
+   "key": "health_insurance",
+   "required": false
+  },
+  {
+   "key": "household_size",
+   "required": false
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "p2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_sex",
+   "required": false
+  },
+  {
+   "key": "p2_citizenship",
+   "required": false
+  },
+  {
+   "key": "child_1_first_name",
+   "required": false
+  },
+  {
+   "key": "child_1_family_name",
+   "required": false
+  },
+  {
+   "key": "child_1_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_1_sex",
+   "required": false
+  },
+  {
+   "key": "child_2_first_name",
+   "required": false
+  },
+  {
+   "key": "child_2_family_name",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_2_sex",
+   "required": false
+  },
+  {
+   "key": "child_3_first_name",
+   "required": false
+  },
+  {
+   "key": "child_3_family_name",
+   "required": false
+  },
+  {
+   "key": "child_3_birth_date",
+   "required": false
+  },
+  {
+   "key": "child_3_sex",
+   "required": false
+  },
+  {
+   "key": "tenancy_start",
+   "required": false
+  },
+  {
+   "key": "living_space",
+   "required": false
+  },
+  {
+   "key": "rooms",
+   "required": false
+  },
+  {
+   "key": "rent_cold",
+   "required": false
+  },
+  {
+   "key": "rent_service_charges",
+   "required": false
+  },
+  {
+   "key": "heating_costs",
+   "required": false
+  },
+  {
+   "key": "rent_total",
+   "required": false
+  },
+  {
+   "key": "landlord_name",
+   "required": false
+  },
+  {
+   "key": "landlord_street",
+   "required": false
+  },
+  {
+   "key": "landlord_postcode",
+   "required": false
+  },
+  {
+   "key": "landlord_city",
+   "required": false
+  },
+  {
+   "key": "employment_status",
+   "required": false
+  },
+  {
+   "key": "occupation",
+   "required": false
+  },
+  {
+   "key": "employer_name",
+   "required": false
+  },
+  {
+   "key": "income_monthly",
+   "required": false
+  },
+  {
+   "key": "p2_income_monthly",
+   "required": false
+  },
+  {
+   "key": "social_security_number",
+   "required": false
+  },
+  {
+   "key": "tax_id",
+   "required": false
+  },
+  {
+   "key": "iban",
+   "required": false
+  },
+  {
+   "key": "account_holder",
+   "required": false
+  },
+  {
+   "key": "account_holder_name",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

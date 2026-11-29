@@ -687,6 +687,270 @@
    "secure_hint": "11 digits, in the letter from the Bundeszentralamt für Steuern after birth"
   },
   {
+   "key": "household_size",
+   "label": "People in your household (incl. you)",
+   "label_de": "Anzahl der Haushaltsmitglieder",
+   "section": "household"
+  },
+  {
+   "key": "employment_status",
+   "label": "Your occupation / status",
+   "label_de": "Beruf / Erwerbsstatus",
+   "section": "income",
+   "type": "select",
+   "options": [
+    "employed",
+    "self-employed",
+    "civil servant",
+    "pensioner",
+    "student",
+    "trainee",
+    "unemployed",
+    "parental leave",
+    "other"
+   ]
+  },
+  {
+   "key": "occupation",
+   "label": "Your job (what you do)",
+   "label_de": "Ausgeübter Beruf",
+   "section": "income"
+  },
+  {
+   "key": "employer_name",
+   "label": "Employer (name and town)",
+   "label_de": "Arbeitgeber",
+   "section": "income"
+  },
+  {
+   "key": "income_monthly",
+   "label": "Your gross monthly income (EUR)",
+   "label_de": "Monatliches Bruttoeinkommen (EUR)",
+   "section": "income"
+  },
+  {
+   "key": "p2_income_monthly",
+   "label": "Person 2: gross monthly income (EUR)",
+   "label_de": "Person 2: monatliches Bruttoeinkommen (EUR)",
+   "section": "income"
+  },
+  {
+   "key": "health_insurance",
+   "label": "Your health insurance (Krankenkasse)",
+   "label_de": "Krankenkasse / Krankenversicherung",
+   "section": "applicant"
+  },
+  {
+   "key": "phone",
+   "label": "Phone (optional, for questions from the office)",
+   "label_de": "Telefon (freiwillig)",
+   "section": "applicant"
+  },
+  {
+   "key": "email",
+   "label": "E-mail (optional)",
+   "label_de": "E-Mail (freiwillig)",
+   "section": "applicant"
+  },
+  {
+   "key": "rent_cold",
+   "label": "Basic rent per month, without heating (EUR)",
+   "label_de": "Grundmiete / Kaltmiete monatlich (EUR)",
+   "section": "housing"
+  },
+  {
+   "key": "rent_service_charges",
+   "label": "Service charges per month, without heating (EUR)",
+   "label_de": "Kalte Nebenkosten monatlich (EUR)",
+   "section": "housing"
+  },
+  {
+   "key": "heating_costs",
+   "label": "Heating costs per month (EUR)",
+   "label_de": "Heizkosten monatlich (EUR)",
+   "section": "housing"
+  },
+  {
+   "key": "rent_total",
+   "label": "Total rent per month (EUR)",
+   "label_de": "Gesamtmiete monatlich (EUR)",
+   "section": "housing"
+  },
+  {
+   "key": "living_space",
+   "label": "Living space (m²)",
+   "label_de": "Wohnfläche (m²)",
+   "section": "housing"
+  },
+  {
+   "key": "rooms",
+   "label": "Number of rooms",
+   "label_de": "Anzahl der Räume",
+   "section": "housing"
+  },
+  {
+   "key": "tenancy_start",
+   "label": "Living in this flat since",
+   "label_de": "Bewohnt seit / Mietbeginn",
+   "section": "housing",
+   "type": "date"
+  },
+  {
+   "key": "elterngeld_variant",
+   "label": "Which Elterngeld",
+   "label_de": "Art des Elterngeldes",
+   "section": "elterngeld",
+   "type": "select",
+   "options": [
+    "Basiselterngeld",
+    "ElterngeldPlus",
+    "both"
+   ]
+  },
+  {
+   "key": "elterngeld_months",
+   "label": "Months of the child's life you apply for (e.g. 1-12)",
+   "label_de": "Beantragte Lebensmonate",
+   "section": "elterngeld"
+  },
+  {
+   "key": "p2_elterngeld_months",
+   "label": "Other parent: months applied for (e.g. 13-14)",
+   "label_de": "Lebensmonate des anderen Elternteils",
+   "section": "elterngeld"
+  },
+  {
+   "key": "school_name",
+   "label": "School / university (name and town)",
+   "label_de": "Ausbildungsstätte (Name, Ort)",
+   "section": "education"
+  },
+  {
+   "key": "course",
+   "label": "Class / subject of study",
+   "label_de": "Klasse / Fachrichtung",
+   "section": "education"
+  },
+  {
+   "key": "study_start",
+   "label": "Training / studies start (or started)",
+   "label_de": "Beginn der Ausbildung",
+   "section": "education",
+   "type": "date"
+  },
+  {
+   "key": "business_name",
+   "label": "Business name (if any)",
+   "label_de": "Name des Betriebes",
+   "section": "business"
+  },
+  {
+   "key": "business_activity",
+   "label": "What the business does (activity)",
+   "label_de": "Angemeldete Tätigkeit",
+   "section": "business"
+  },
+  {
+   "key": "business_street",
+   "label": "Business address: street and number",
+   "label_de": "Betriebsstätte: Straße, Hausnummer",
+   "section": "business"
+  },
+  {
+   "key": "business_postcode",
+   "label": "Business address: postcode",
+   "label_de": "Betriebsstätte: PLZ",
+   "section": "business",
+   "type": "postcode"
+  },
+  {
+   "key": "business_city",
+   "label": "Business address: town",
+   "label_de": "Betriebsstätte: Ort",
+   "section": "business"
+  },
+  {
+   "key": "business_start",
+   "label": "Business starts on",
+   "label_de": "Beginn der Tätigkeit",
+   "section": "business",
+   "type": "date"
+  },
+  {
+   "key": "legal_form",
+   "label": "Legal form",
+   "label_de": "Rechtsform",
+   "section": "business",
+   "type": "select",
+   "options": [
+    "Einzelunternehmen",
+    "GbR",
+    "UG (haftungsbeschränkt)",
+    "GmbH",
+    "other"
+   ]
+  },
+  {
+   "key": "business_parttime",
+   "label": "Run as a side business (Nebenerwerb)?",
+   "label_de": "Nebenerwerb",
+   "section": "business",
+   "type": "select",
+   "options": [
+    "yes",
+    "no"
+   ]
+  },
+  {
+   "key": "employees",
+   "label": "Number of employees (0 if none)",
+   "label_de": "Zahl der Beschäftigten",
+   "section": "business"
+  },
+  {
+   "key": "licence_country",
+   "label": "Country that issued your driving licence",
+   "label_de": "Ausstellungsstaat der Fahrerlaubnis",
+   "section": "licence"
+  },
+  {
+   "key": "licence_issued",
+   "label": "Licence issued on",
+   "label_de": "Ausgestellt am",
+   "section": "licence",
+   "type": "date"
+  },
+  {
+   "key": "licence_classes",
+   "label": "Licence classes (e.g. B)",
+   "label_de": "Fahrerlaubnisklassen",
+   "section": "licence"
+  },
+  {
+   "key": "licence_number",
+   "label": "Driving licence number",
+   "label_de": "Führerscheinnummer",
+   "section": "licence",
+   "sensitive": true,
+   "secure_hint": "as printed on your licence"
+  },
+  {
+   "key": "social_security_number",
+   "label": "Pension insurance number (Rentenversicherungsnummer)",
+   "label_de": "Rentenversicherungsnummer",
+   "section": "applicant",
+   "sensitive": true,
+   "secure_hint": "12 characters, on your social security card"
+  },
+  {
+   "key": "kindergeld_number",
+   "label": "Kindergeld number (if you already get Kindergeld)",
+   "label_de": "Kindergeldnummer",
+   "section": "applicant",
+   "sensitive": true,
+   "secure_hint": "e.g. 123FK456789, on letters from the Familienkasse"
+  },
+  {
    "key": "signature",
    "label": "Signature",
    "label_de": "Unterschrift",

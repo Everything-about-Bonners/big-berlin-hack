@@ -1,0 +1,166 @@
+{
+ "service": "elterngeld",
+ "note": "Elterngeld application of your Bundesland (child born; parent(s) applying). Child = child 1. Tax ID and IBAN only on the secure page.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": false
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": false
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "phone",
+   "required": false
+  },
+  {
+   "key": "email",
+   "required": false
+  },
+  {
+   "key": "health_insurance",
+   "required": false
+  },
+  {
+   "key": "child_1_first_name",
+   "required": true
+  },
+  {
+   "key": "child_1_family_name",
+   "required": false
+  },
+  {
+   "key": "child_1_birth_date",
+   "required": true
+  },
+  {
+   "key": "child_1_birth_place",
+   "required": false
+  },
+  {
+   "key": "child_1_sex",
+   "required": false
+  },
+  {
+   "key": "child_2_first_name",
+   "required": false
+  },
+  {
+   "key": "child_2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_family_name",
+   "required": false
+  },
+  {
+   "key": "p2_first_names",
+   "required": false
+  },
+  {
+   "key": "p2_birth_date",
+   "required": false
+  },
+  {
+   "key": "p2_sex",
+   "required": false
+  },
+  {
+   "key": "p2_citizenship",
+   "required": false
+  },
+  {
+   "key": "elterngeld_variant",
+   "required": false
+  },
+  {
+   "key": "elterngeld_months",
+   "required": true
+  },
+  {
+   "key": "p2_elterngeld_months",
+   "required": false
+  },
+  {
+   "key": "employment_status",
+   "required": false
+  },
+  {
+   "key": "occupation",
+   "required": false
+  },
+  {
+   "key": "employer_name",
+   "required": false
+  },
+  {
+   "key": "income_monthly",
+   "required": false
+  },
+  {
+   "key": "p2_income_monthly",
+   "required": false
+  },
+  {
+   "key": "tax_id",
+   "required": false
+  },
+  {
+   "key": "p2_tax_id",
+   "required": false
+  },
+  {
+   "key": "iban",
+   "required": false
+  },
+  {
+   "key": "account_holder",
+   "required": false
+  },
+  {
+   "key": "account_holder_name",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

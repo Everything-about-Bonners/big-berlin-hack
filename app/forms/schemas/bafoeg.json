@@ -1,0 +1,90 @@
+{
+ "service": "bafoeg",
+ "note": "BAföG Formblatt 1 (application for training assistance, federal). Tax ID and IBAN only on the secure page.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": false
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": false
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "phone",
+   "required": false
+  },
+  {
+   "key": "email",
+   "required": false
+  },
+  {
+   "key": "school_name",
+   "required": true
+  },
+  {
+   "key": "course",
+   "required": false
+  },
+  {
+   "key": "study_start",
+   "required": true
+  },
+  {
+   "key": "tax_id",
+   "required": false
+  },
+  {
+   "key": "iban",
+   "required": false
+  },
+  {
+   "key": "account_holder",
+   "required": false
+  },
+  {
+   "key": "account_holder_name",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

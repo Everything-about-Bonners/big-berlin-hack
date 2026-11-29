@@ -505,7 +505,7 @@ def test_kindergeld_and_wohngeld_fixtures(client):
     assert r_wohngeld.status_code == 200
     wohngeld_body = r_wohngeld.json()
     assert wohngeld_body["situation"]["service"] == "wohngeld"
-    assert wohngeld_body["form_id"] == "wohngeld"
+    assert wohngeld_body["form_id"] == "wohngeld-be"   # the city is assumed to be Berlin
     
     # Wohngeld fixture message doesn't say they moved, so registration shouldn't have a due date
     register_item = next(i for i in wohngeld_body["checklist"] if i["id"] == "register")

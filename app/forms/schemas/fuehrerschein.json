@@ -1,0 +1,74 @@
+{
+ "service": "fuehrerschein",
+ "note": "Exchange of a foreign driving licence (Umschreibung) at the driving licence office of your city.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": true
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": false
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "phone",
+   "required": false
+  },
+  {
+   "key": "licence_country",
+   "required": true
+  },
+  {
+   "key": "licence_issued",
+   "required": false
+  },
+  {
+   "key": "licence_classes",
+   "required": true
+  },
+  {
+   "key": "licence_number",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

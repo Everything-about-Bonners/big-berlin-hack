@@ -307,27 +307,60 @@ def _require_supported_form(case: dict) -> str:
 def _documents(case: dict, form_id: str) -> list[OfficialDocument]:
     out = []
     for fid in forms.documents_for(form_id, case["form"]):
-        meta = filler.get(fid).meta
+        lf = filler.get(fid)
+        meta = lf.meta
         url = f"/api/cases/{case['case_id']}/pdf" + ("" if fid == form_id else f"?doc={fid}")
+        thumb = lf.path / "thumb.png"
         out.append(
             OfficialDocument(
                 form_id=fid,
-                title=f"{meta['title_en']} ({meta['city']})",
+                title=f"{meta['title_en']} ({forms.where(fid)})",
                 title_de=meta["title_de"],
                 audience="landlord" if meta["service"] == "wohnungsgeber" else "you",
-                pdf_url=url,
+                pdf_url="" if lf.is_link else url,
                 source_url=meta["source_url"],
                 source_domain=forms.source_domain(fid),
                 stand=meta.get("stand"),
                 label=forms.official_label(fid),
-                thumbnail_url=f"/api/forms/{fid}/thumbnail.png",
+                thumbnail_url=f"/api/forms/{fid}/thumbnail.png" if thumb.exists() else "",
+                kind="link" if lf.is_link else "pdf",
+                apply_url=meta["source_url"] if lf.is_link else None,
+                summary=forms.summary_text(fid, case["form"]) if lf.is_link else None,
             )
         )
     return out
 
 
+def _service_steps(form_id: str, documents: list[OfficialDocument]) -> list[NextStep]:
+    """Next steps for forms other than the registration (Wohngeld, Elterngeld, ...): no Bürgeramt visit."""
+    meta = filler.get(form_id).meta
+    src = Source(title=meta["title_de"], url=meta["source_url"], as_of=meta["retrieved"])
+    if filler.get(form_id).is_link:
+        return [
+            NextStep(title="Open the official online application",
+                     detail=f"{meta['title_de']} on {forms.source_domain(form_id)}. We never submit anything for you.",
+                     url=meta["source_url"], source=src),
+            NextStep(title="Copy your answers into it",
+                     detail="Use the summary below. Bank details and ID or tax numbers you type only on the "
+                            "official site."),
+            NextStep(title="Upload or send the proofs it asks for",
+                     detail="Keep copies of everything you send."),
+        ]
+    steps = [NextStep(title="Review the form", detail="Check every field. We never submit anything for you.")]
+    if forms.sensitive_keys(form_id):
+        steps.append(NextStep(title="Enter tax ID, IBAN and ID numbers on the secure page",
+                              detail="Unlocked by an SMS code; these numbers never go to the AI."))
+    steps.append(NextStep(title="Sign by hand and send it to the office named on the form",
+                          detail="Add the proofs the form asks for (copies). Keep a copy for yourself.",
+                          url=meta.get("source_page") or meta["source_url"], source=src))
+    return steps
+
+
 def _appointment(form_id: str) -> str:
     """Berlin has a central booking page; other cities get their official portal (no invented deep links)."""
+    if form_id in filler.library() and filler.get(form_id).meta.get("scope") in ("land", "federal"):
+        meta = filler.get(form_id).meta
+        return meta.get("source_page") or meta["source_url"]
     if form_id not in filler.library() or filler.get(form_id).meta["city_key"] == "berlin":
         return APPOINTMENT_URL
     domains = agent.CITY_DOMAINS.get(agent.city_key(filler.get(form_id).meta["city"]), [])
@@ -345,7 +378,8 @@ def _preview(case: dict) -> FormPreview:
         else Source(title="Official city portal", url=appointment_url, as_of=as_of)
     )
     documents = _documents(case, form_id)
-    steps = [
+    service = filler.get(form_id).service if form_id in filler.library() else ""
+    steps = _service_steps(form_id, documents) if service not in ("", "anmeldung", "wohnungsgeber", "beiblatt") else [
         NextStep(title="Review the form", detail="Check every field. We never submit anything for you."),
         NextStep(
             title="Enter passport/ID number on the secure page",
@@ -357,7 +391,7 @@ def _preview(case: dict) -> FormPreview:
             detail="Sign the form by hand. ID numbers and religion stay blank in the PDF: write them in by hand.",
         ),
     ]
-    if any(d.audience == "landlord" for d in documents):
+    if any(d.audience == "landlord" for d in documents) and service in ("anmeldung", "wohnungsgeber", "beiblatt"):
         steps.insert(
             1,
             NextStep(
@@ -370,7 +404,7 @@ def _preview(case: dict) -> FormPreview:
         form_id=form_id,
         fields=fields,
         missing=fp.missing_required(form_id, fields),
-        pdf_url=f"/api/cases/{case['case_id']}/pdf",
+        pdf_url="" if forms.is_link(form_id) else f"/api/cases/{case['case_id']}/pdf",
         appointment_url=appointment_url,
         next_steps=steps,
         documents=documents,
@@ -440,6 +474,8 @@ def pdf(request: Request, case_id: str, doc: str | None = None, authorization: s
         if doc not in forms.documents_for(form_id, case["form"]):
             raise HTTPException(404, "no such document for this case")
         form_id = doc
+    if forms.is_link(form_id):
+        raise HTTPException(404, "this application is filed online on the official site: no PDF")
     # Secure-page values go into the PDF server-side, only for the verified owner (token), and are never cached.
     secure = case.get("secure") if (case.get("secure") and auth.valid(case_id, _token(authorization))) else None
     try:

@@ -66,13 +66,17 @@ def _read(data: bytes) -> PdfReader:
 
 
 FEDERAL = {"kg1", "kg1-anlage-kind"}
+# forms round 3 (Land forms, federal benefit forms, online-application links): tests/test_forms_land.py
+ROUND3 = {f for f, lf in filler.library().items()
+          if lf.meta.get("scope") == "land" or lf.is_link or lf.service in filler.SERVICES[6:]
+          or (lf.service == "abmeldung" and f != "karlsruhe-abmeldung")}
 
 
 def test_library_has_all_forms():
-    assert set(filler.library()) == set(EXPECTED) | set(OVERLAY) | FEDERAL
+    assert set(filler.library()) == set(EXPECTED) | set(OVERLAY) | FEDERAL | ROUND3
 
 
-@pytest.mark.parametrize("form_id", sorted(filler.library()))
+@pytest.mark.parametrize("form_id", sorted(f for f in filler.library() if not filler.get(f).is_link))
 def test_original_is_byte_identical_and_meta_is_complete(form_id):
     lf = filler.get(form_id)
     raw = (lf.path / "form.pdf").read_bytes()
@@ -92,7 +96,8 @@ def test_original_is_byte_identical_and_meta_is_complete(form_id):
 @pytest.mark.parametrize("form_id", [f for f in sorted(filler.library()) if filler.get(f).kind == "acroform"])
 def test_every_mapped_pdf_field_exists(form_id):
     reader = filler._reader(form_id)
-    names = set(reader.get_fields())
+    names = set(reader.get_fields()) | {filler._full_name(a.get_object()) for p in reader.pages
+                                        for a in p.get("/Annots") or [] if a.get_object().get("/Subtype") == "/Widget"}
     missing = {r["pdf"] for r in filler.get(form_id).rules} - names
     assert not missing, missing
     exports = filler._export_values(reader)

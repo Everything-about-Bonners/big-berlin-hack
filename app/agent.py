@@ -221,19 +221,9 @@ def determine_form_id(city: str, service: str, topic: str | None = None, message
     if official:
         return official
 
-    if service_lower in FORM_FILES:
+    if service_lower in FORM_FILES and service_lower != "not-supported":
         return service_lower
 
-    if service_lower == "kindergeld":
-        return "kg1"
-
-    if service_lower == "other":
-        text = f"{topic or ''} {message}".lower()
-        if "kindergeld" in text or "kg1" in text:
-            return "kg1"
-        if "wohngeld" in text:
-            return "wohngeld"
-        
     return "not-supported"
 
 

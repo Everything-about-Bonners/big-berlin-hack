@@ -1,0 +1,98 @@
+{
+ "service": "gewerbe",
+ "note": "Gewerbeanmeldung (GewA 1, the nationwide standard form of the Gewerbeanzeigeverordnung).",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_name",
+   "required": false
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "birth_place",
+   "required": true
+  },
+  {
+   "key": "sex",
+   "required": false
+  },
+  {
+   "key": "citizenship",
+   "required": true
+  },
+  {
+   "key": "marital_status",
+   "required": false
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "phone",
+   "required": false
+  },
+  {
+   "key": "email",
+   "required": false
+  },
+  {
+   "key": "business_name",
+   "required": false
+  },
+  {
+   "key": "business_activity",
+   "required": true
+  },
+  {
+   "key": "business_street",
+   "required": false
+  },
+  {
+   "key": "business_postcode",
+   "required": false
+  },
+  {
+   "key": "business_city",
+   "required": false
+  },
+  {
+   "key": "business_start",
+   "required": true
+  },
+  {
+   "key": "legal_form",
+   "required": false
+  },
+  {
+   "key": "business_parttime",
+   "required": false
+  },
+  {
+   "key": "employees",
+   "required": false
+  },
+  {
+   "key": "signature",
+   "required": true
+  }
+ ]
+}

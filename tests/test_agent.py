@@ -164,7 +164,8 @@ def test_determine_form_id():
     assert determine_form_id("Munich", "kg1") == "kg1"
     assert determine_form_id("Munich", "anmeldung") == "not-supported"
     assert determine_form_id("Berlin", "other", topic="kindergeld") == "kg1"
-    assert determine_form_id("Munich", "other", message="I need wohngeld") == "wohngeld"
+    assert determine_form_id("Berlin", "other", message="I need wohngeld") == "wohngeld-be"
+    assert determine_form_id("Köln", "wohngeld") == "wohngeld-nw"
 
 
 @patch("app.agent.tavily")

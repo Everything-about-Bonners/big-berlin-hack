@@ -1,0 +1,38 @@
+{
+ "service": "rundfunk",
+ "note": "Rundfunkbeitrag: register your flat (one contribution per flat) or apply for exemption.",
+ "fields": [
+  {
+   "key": "family_name",
+   "required": true
+  },
+  {
+   "key": "first_names",
+   "required": true
+  },
+  {
+   "key": "birth_date",
+   "required": true
+  },
+  {
+   "key": "street",
+   "required": true
+  },
+  {
+   "key": "postcode",
+   "required": true
+  },
+  {
+   "key": "city",
+   "required": true
+  },
+  {
+   "key": "move_in_date",
+   "required": true
+  },
+  {
+   "key": "email",
+   "required": false
+  }
+ ]
+}
