@@ -65,6 +65,8 @@ class AskResponse(BaseModel):
     mode: dict[str, str] = Field(description='per integration: "live" or "stub (...)"')
     search_transparency: list[SearchTransparency] | None = None
     clarification: Literal["destination_city"] | None = None
+    owner_token: str | None = Field(None, description="proof for the creating browser's case list (My cases); "
+                                    "not an SMS token")
 
 
 class FollowUpRequest(BaseModel):
@@ -181,6 +183,8 @@ class VerifyCheck(BaseModel):
 class VerifyCheckResponse(BaseModel):
     verified: bool
     token: str | None = None
+    account_token: str | None = None   # account session when this check created or logged in to an account
+    username: str | None = None
 
 
 class SecureFields(BaseModel):

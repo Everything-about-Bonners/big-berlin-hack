@@ -36,6 +36,9 @@ STT_MAX_BODY = 10 * 1024 * 1024 + 64 * 1024   # app/api.py voice_stt allows 10 M
 EXTRA_LIMITS = (
     (re.compile(r"^/api/verify/start$"), "sms", 5, 30),             # every call sends an SMS (cost, SMS pumping)
     (re.compile(r"^/api/verify/check$"), "code", 15, 150),          # code guessing
+    (re.compile(r"^/api/account/login$"), "sms", 5, 30),            # password check + an SMS per call
+    (re.compile(r"^/api/account/verify$"), "code", 15, 150),        # code guessing
+    (re.compile(r"^/api/cases/lookup$"), "lookup", 30, 600),        # token checks (no listing without tokens)
     (re.compile(r"^/api/cases/[^/]+/followup$"), "followup", 20, 300),   # Gemini + Tavily per call
     (re.compile(r"^/api/clarify$"), "clarify", 30, 300),            # Gemini per call
     (re.compile(r"^/api/voice/(stt|tts)$"), "voice", 20, 300),      # Gradium per call

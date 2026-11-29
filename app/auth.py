@@ -69,3 +69,45 @@ def verify_password(password: str, stored_hash: str) -> bool:
         return hmac.compare_digest(key, bytes.fromhex(key_hex))
     except Exception:
         return False
+
+
+# ---------------------------------------------------------------- several cases per person ("My cases")
+# Owner token: handed to the browser that created a case (POST /api/ask), kept in its localStorage case list.
+# It proves "this browser started the case" (list it, restore its map, rename/progress, delete it), but it is NOT
+# an SMS token: secure fields and the case page still need the SMS check or the owning account's session.
+# Domain-separated signature ("owner:"), so an owner token never passes valid() and vice versa.
+OWNER_TTL_S = int(os.environ.get("CASE_OWNER_TTL_S", str(180 * 86400)))
+ACCOUNT_TTL_S = int(os.environ.get("ACCOUNT_SESSION_TTL_S", str(30 * 86400)))
+
+
+def issue_owner(case_id: str, now: float | None = None) -> str:
+    exp = int((now or time.time()) + OWNER_TTL_S)
+    return f"{case_id}.{exp}.{_sig(f'owner:{case_id}.{exp}')}"
+
+
+def valid_owner(case_id: str, token: str | None, now: float | None = None) -> bool:
+    if not token:
+        return False
+    head, _, sig = token.rpartition(".")
+    tok_case, _, exp = head.rpartition(".")
+    return bool(tok_case and exp.isdigit() and hmac.compare_digest(tok_case, case_id)
+                and int(exp) > (now or time.time()) and hmac.compare_digest(_sig(f"owner:{case_id}.{exp}"), sig))
+
+
+def issue_account(username: str, now: float | None = None) -> str:
+    """Account session "acct.<expires>.<hmac>.<username>" after password + SMS code (the account's 2FA)."""
+    exp = int((now or time.time()) + ACCOUNT_TTL_S)
+    return f"acct.{exp}.{_sig(f'account:{username}.{exp}')}.{username}"
+
+
+def account_of(token: str | None, now: float | None = None) -> str | None:
+    """The username an account session belongs to, or None (missing, malformed, expired, forged)."""
+    if not token or not token.startswith("acct."):
+        return None
+    parts = token.split(".", 3)
+    if len(parts) != 4 or not parts[1].isdigit() or not parts[3]:
+        return None
+    _, exp, sig, username = parts
+    if int(exp) <= (now or time.time()) or not hmac.compare_digest(_sig(f"account:{username}.{exp}"), sig):
+        return None
+    return username

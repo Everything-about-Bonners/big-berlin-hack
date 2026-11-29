@@ -214,6 +214,7 @@ def create_case(data: dict[str, Any], client: httpx.Client | None = None, case_i
         "case_id": case_id,
         "updated_at": _now(),
     }
+    case.setdefault("created_at", case["updated_at"])
     if _live():
         _write_case(case, client, wait=False)
         return case_id
@@ -279,6 +280,36 @@ def find_by_verify_request(request_id: str, client: httpx.Client | None = None) 
         return rows[0]["case_id"] if rows else None
     with _lock:
         return next((cid for cid, c in _cases.items() if c.get("verify_request") == request_id), None)
+
+
+ACCOUNT_CASES_MAX = 100
+
+
+def list_account_cases(username: str, client: httpx.Client | None = None) -> list[dict[str, Any]]:
+    """All (not deleted) cases attached to an account (case["account"] == username), newest first."""
+    if _live():
+        rows = _select_rows(
+            "SELECT data FROM cases FINAL WHERE JSONExtractString(data, 'account') = {un:String} "
+            "ORDER BY updated_at DESC LIMIT {lim:UInt32}",
+            {"param_un": username, "param_lim": str(ACCOUNT_CASES_MAX)}, client)
+        cases = [json.loads(r["data"]) for r in rows]
+    else:
+        with _lock:
+            cases = [{**c} for c in _cases.values() if c.get("account") == username]
+    cases = [c for c in cases if not c.get("deleted")]
+    return sorted(cases, key=lambda c: c.get("created_at") or c.get("updated_at") or "", reverse=True)[
+        :ACCOUNT_CASES_MAX]
+
+
+def delete_case(case_id: str, client: httpx.Client | None = None) -> None:
+    """Explicit delete by the owner: replace the case by a tombstone (no situation, form, secure fields, history,
+    phone or reminders), so every read sees it as gone and the reminder worker skips it (no phone)."""
+    tomb = {"case_id": case_id, "deleted": True, "phone": None, "reminders": [], "updated_at": _now()}
+    if _live():
+        _write_case(tomb, client)
+        return
+    with _lock:
+        _cases[case_id] = tomb
 
 
 def _parse_ts(value: str) -> datetime | None:

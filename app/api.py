@@ -67,7 +67,7 @@ def _case(case_id: str) -> dict:
         case = clickhouse.get_case(case_id)
         if case is not None:
             break
-    if case is None:
+    if case is None or case.get("deleted"):   # deleted by its owner (My cases): a tombstone
         raise HTTPException(404, "case not found")
     return case
 
@@ -141,7 +141,14 @@ def ask(req: AskRequest, background: BackgroundTasks) -> AskResponse:
     # MissingKey -> 503 via the handler in app/main.py. The case is written to ClickHouse after the response.
     _check_maintenance()
     _check_length(req)
-    return agent.ask(req, defer=background.add_task)
+    return _with_owner(agent.ask(req, defer=background.add_task))
+
+
+def _with_owner(res: AskResponse) -> AskResponse:
+    """Hand the creating browser an owner token for its "My cases" list (app/cases.py)."""
+    if res.case_id and res.checklist:
+        res.owner_token = auth.issue_owner(res.case_id)
+    return res
 
 
 LANG_NAMES = {"en": "English", "de": "German", "uk": "Ukrainian", "ar": "Arabic", "ru": "Russian", "tr": "Turkish",
@@ -179,12 +186,12 @@ async def ask_stream(req: AskRequest):
     def run():
         global _ask_active
         try:
-            res = agent.ask(
+            res = _with_owner(agent.ask(
                 req,
                 progress=lambda kind, text: put({"type": "step", "kind": kind, "text": text}),
                 on_item=lambda item: put({"type": "item", "data": item.model_dump()}),
                 defer=deferred.append,
-            )
+            ))
             put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
             put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
@@ -474,6 +481,8 @@ def verify_start(body: VerifyStart) -> VerifyStartResponse:
         update_kwargs["pending_account"] = pending_account
     else:
         update_kwargs["pending_account"] = None
+    # Existing account (password checked above): the case joins it after the code check (My cases).
+    update_kwargs["login_account"] = body.username if (body.username and pending_account is None) else None
     clickhouse.update_case(body.case_id, **update_kwargs)
     mode = "stub (fallback)" if request_id.startswith("stub-") else vonage.mode()
     return VerifyStartResponse(request_id=request_id, mode=mode)
@@ -490,6 +499,7 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
 
     case = _case(case_id)
     pending_account = case.get("pending_account")
+    username = None
     if pending_account:
         existing = clickhouse.get_account(pending_account["username"])
         if not existing:
@@ -498,6 +508,12 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
                 pending_account["password_hash"],
                 pending_account["phone"],
             )
+            username = pending_account["username"]
+    elif case.get("login_account"):
+        username = case["login_account"]
+    account_kw = {}
+    if username and case.get("account") in (None, username):   # never move a case away from another account
+        account_kw["account"] = username
 
     reminders = list(case.get("reminders", []))
     if not reminders:
@@ -515,8 +531,11 @@ def verify_check(body: VerifyCheck) -> VerifyCheckResponse:
                     break
                 except ValueError:
                     pass
-    clickhouse.update_case(case_id, phone_verified=True, pending_account=None, reminders=reminders)
-    return VerifyCheckResponse(verified=True, token=auth.issue(case_id))
+    clickhouse.update_case(case_id, phone_verified=True, pending_account=None, login_account=None,
+                           reminders=reminders, **account_kw)
+    return VerifyCheckResponse(verified=True, token=auth.issue(case_id),
+                               account_token=auth.issue_account(username) if account_kw else None,
+                               username=username if account_kw else None)
 
 
 @router.post("/cases/{case_id}/secure-fields")
