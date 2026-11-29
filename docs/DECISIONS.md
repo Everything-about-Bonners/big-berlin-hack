@@ -303,3 +303,16 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
 - Responses show saved secure values only masked (`•••• •••• 901`): `secure-fields` returns `masked` + `message`,
   the case page returns `secure_masked`. Empty value = remove.
 - No federal Abmeldung form exists (deregistration forms are municipal), so "moving abroad" keeps using the city forms.
+
+## 2026-11-29 — "Tell it once": the profile is derived from the person's cases, not a second store (once)
+- One profile per person = the merge of the form values of every case the caller proves is theirs (account session
+  or this browser's case tokens). No new table and no copy: filling any form updates its case and so the profile;
+  deleting a case removes its answers; access rules are exactly those of My cases. Precedence: the case's own value >
+  newest form save (`form_at`, set by `POST /form`) > older cases > derived values (new address of a move becomes
+  the current address of later applications). A case's own answer is never overwritten.
+- Sensitive values (tax IDs, IBAN, ID numbers, religion) are never profile values. In the packet they are merged
+  server-side from cases opened with full access (SMS token or owning account) only, like `/pdf`.
+- The packet ("Download everything") is built in memory per request (no disk, no shared cache, `no-store`). Its
+  "What to bring" sheet uses only already known "Do it directly" links (hand-checked set or the 24 h cache): a
+  download never spends Tavily credits. DejaVu fonts (Dockerfile) so the sheets print every UI language.
+- Kill switch: live flag `tell_it_once` (admin dashboard). Off = no prefill, no packet; forms work as before.

@@ -28,6 +28,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | Form library | `app/forms/` (`library/`, `schemas/`, `filler.py`, `preview.py`) | lane:core | real official city PDFs, filled from one canonical schema per service (see "Form library") |
 | Auth tokens | `app/auth.py`, `app/config.py` | lane:core | HMAC case token issued after Verify; owner token (creating browser) and account session (password + SMS) for My cases |
 | My cases (several cases per person) | `app/cases.py`, `web/cases.js` | lane:core (API) + lane:experience (UI) | Account and device case lists, restore, delete; see "My cases" contracts |
+| Tell it once (profile + packet) | `app/profile.py`, `app/packet.py`, `web/cases.js`, `web/path.js` | lane:core (API) + lane:experience (UI) | One profile per person from all their cases; "Download everything" packet; see "Tell it once" contracts |
 | Frontend | `web/` (`index.html` + `path.js`/`path.css` = main page; `app.js` shared helpers + case page; `style.css` case page) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
 | Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
@@ -292,6 +293,29 @@ Account sessions go in `X-Account-Session` (or `Authorization` on `/api/me/*`).
   the account session in `localStorage["bureaucat:account"]`. Opening a case writes its state into the tab's saved
   case (`sessionStorage["bureaucat:case"]`) and reloads; unsent form edits of the case you leave stay in this tab.
   `/?case=<id>` opens a case, `/?cases=1` opens the drawer; `case.html?id=` works for any of your cases.
+
+### Tell it once: profile + packet (additive, `app/profile.py`, `app/packet.py`; flag `tell_it_once`)
+Proof = the same as My cases: `X-Account-Session` (all the account's cases, full access) and/or `cases:
+[{case_id, token}]` (owner or SMS token per case, max 50). A phone-bound case shown with only its owner token is
+left out. Nothing is listed or filled without proof; a case's values never reach a caller without its token.
+- `POST /api/profile {cases, case_id?}` -> `{enabled, form_id, values, missing, from_cases:[{case_id, goal, service}]}`.
+  `values` = answers for the fields of `case_id`'s form that the case has not filled itself, from the person's other
+  cases (precedence: own value > newest form save (`form_at`) > older cases > derived: new address of a move =
+  current `street/postcode/city`, move-in date = `tenancy_start`). Never sensitive keys, never signatures. `missing` =
+  required questions still empty ("2 more questions for your form"). 401 without proof, 403 if `case_id` is not
+  proven. Flag off: `{enabled: false, values: {}, ...}`.
+- `POST /api/packet {cases, format: "zip"|"pdf"}` -> `application/zip` (default) or one merged `application/pdf`,
+  `Content-Disposition: attachment`, `Cache-Control: no-store`, `X-Packet-Files`. ZIP: `00-index.pdf` (cover: form
+  title, office, source URL, Stand, case), `01-what-to-bring.pdf` (per case: office, in person vs by post, booking /
+  online links from "Do it directly" (cache only, never a new lookup), originals vs copies, deadlines, steps), then
+  every official document of every case (`NN-<title>-<where>.pdf`; online applications: a `.txt` with the answers to
+  copy). Values = the case's own + profile gaps; secure values merged server-side only for cases with full access
+  (SMS token or owning account). Built in memory per request. Merged PDF: fields renamed per document (`-p<n>`).
+  401 without proof, 503 when `tell_it_once` or `form_filling` is off. Rate limit bucket `packet` (6/min, 60/day).
+- UI: the form step fills empty fields from `/api/profile` (only when another case exists on the device/account),
+  shows "✓ N answers filled in from your other cases · M more questions for your form" and hides the filled fields
+  ("Show all questions"). "📦 Download everything" (+ "as one PDF") in the My cases drawer, on the review step and on
+  the case page.
 
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
