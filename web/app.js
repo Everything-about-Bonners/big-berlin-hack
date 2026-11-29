@@ -629,11 +629,23 @@ if ($("case-app")) {
 
     state.formId = c.preview?.form_id || c.form_id || null;
     if (c.preview) {
+      let filled = 0, secure = 0, sign = 0;
+      c.preview.fields.forEach(f => {
+        if (f.status === "filled") filled++;
+        if (f.status === "secure_link") secure++;
+        if (f.status === "signature") sign++;
+      });
+      const summaryDiv = $("case-status-summary");
+      if (summaryDiv) {
+        summaryDiv.textContent = `${filled} filled · ${secure} wait for secure link · ${sign} need your signature`;
+      }
       $("case-pdf-link").href = c.preview.pdf_url;
       renderOfficialDocs("case-official-docs", "case-official-pdf-btn", c.preview.documents);
       renderNextSteps("case-next-steps", c.preview.next_steps);
       $("case-appt-link").href = c.preview.appointment_url || "#";
       $("case-appt-link").style.display = c.preview.appointment_url ? "" : "none";
+    } else {
+      if ($("case-status-summary")) $("case-status-summary").textContent = "";
     }
     // No preview yet (form never saved): no PDF to open, but the secure fields can already be stored.
     $("case-pdf-link").style.display = c.preview ? "" : "none";
