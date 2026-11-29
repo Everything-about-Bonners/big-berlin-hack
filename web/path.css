@@ -135,7 +135,7 @@ a { color: var(--ink); }
 .lg-secure { width: 11px; height: 11px; border-radius: 4px; border-style: dashed !important; }
 .lg-appointment { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
 .lg-goal { width: 10px; height: 10px; border-radius: 50%; outline: 1.5px solid var(--faint); outline-offset: 2px; }
-.bc-continue { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); max-width: 46%; }
+.bc-continue { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); max-width: 46%; z-index: 10; }
 .bc-continue .bc-cta { max-width: 100%; }
 #continue-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bc-cta { display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 24px; background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: transform .2s; }
@@ -279,11 +279,10 @@ a { color: var(--ink); }
   .bc-graph-hint, .bc-legend { display: none; }
   .bc-stage { overflow-y: auto; overflow-x: hidden; }
   .bc-stage.is-open { overflow: hidden; }
-  .bc-continue { position: fixed; bottom: 20px; max-width: calc(100% - 32px); }
+  .bc-continue { position: fixed; bottom: 20px; max-width: calc(100% - 32px); z-index: 10; }
   .bc-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .bc-cta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .bc-nlabel { max-width: 144px; overflow-wrap: anywhere; }
-  .bc-continue { max-width: calc(100% - 32px); }
   .bc-pane-head, .bc-pane-body { padding-left: 16px; padding-right: 16px; }
   .bc-pane-foot { padding-left: 16px; padding-right: 16px; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .bc-pane-foot .bc-pill { text-align: center; white-space: normal; line-height: 1.2; padding: 10px 14px; width: 100%; }
