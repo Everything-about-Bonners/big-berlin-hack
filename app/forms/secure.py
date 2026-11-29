@@ -44,5 +44,4 @@ def mask(value: str) -> str:
     if len(v) <= 4:
         return "•" * len(v)
     hidden = "•" * (len(v) - 3)
-    shown = hidden + v[-3:]
-    return " ".join(shown[i:i + 4] for i in range(0, len(shown), 4))
+    return " ".join([*(hidden[i:i + 4] for i in range(0, len(hidden), 4)), v[-3:]])
