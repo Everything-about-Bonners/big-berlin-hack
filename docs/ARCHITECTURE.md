@@ -95,7 +95,10 @@ Rules:
   away. The backend drops forward, unknown and self references (`agent.link_steps`). The web map draws
   parallel branches from it; without it the map falls back to the list order.
 - `documents` (additive, default `[]`): the papers a step is about, one short name each. The web map shows
-  a step with 2+ papers as a stack that fans out into one node per paper.
+  a step with 2+ papers as a stack that fans out into one node per paper. Names are in the answer language,
+  with the official German name in brackets.
+- `document_notes` (additive, default `[]`): one note per entry of `documents`, same order: what the paper is
+  and where to get it. May be shorter than `documents` (never longer); the web pane shows it when a paper is opened.
 - `due` for `register` is move-in + 14 days. Without a move-in date, it counts from today.
 - Response codes: 503 if a key is missing and stubs are off; 422 if the body is invalid;
   413 if the body is over 16 KB; 429 (with `Retry-After` and a plain-language `detail`) over the per-IP rate

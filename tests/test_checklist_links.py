@@ -37,3 +37,11 @@ def test_demo_items_have_parallel_steps_and_the_bring_papers():
     assert checked["landlord"].depends_on == [] and checked["appointment"].depends_on == []   # parallel
     assert checked["bring"].depends_on == ["landlord", "appointment"]
     assert "Passport or ID card" in checked["bring"].documents
+
+
+def test_document_notes_parse_and_never_outnumber_documents():
+    raw = {"id": "b", "title": "B", "source_urls": [SRC.url], "documents": ["Passport", "Geburtsurkunde"],
+           "document_notes": ["From the Bürgeramt.", "From the Standesamt.", "extra", "y" * 300]}
+    it = gemini._to_item(raw, {SRC.url: SRC})
+    assert it.document_notes == ["From the Bürgeramt.", "From the Standesamt."]
+    assert len(gemini.demo_checklist([])[-1].document_notes) == 3

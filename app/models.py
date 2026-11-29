@@ -24,6 +24,9 @@ class ChecklistItem(BaseModel):
                                   description="ids of EARLIER items this step needs first; [] = can start right away")
     documents: list[str] = Field(default_factory=list,
                                  description="papers to gather or bring for this step, one per entry; [] = none")
+    document_notes: list[str] = Field(default_factory=list,
+                                      description="one note per entry of documents, same order: what the paper is "
+                                                  "and where to get it; may be shorter than documents")
     kind: str | None = Field(None, description='"letter" (a snapped letter) or "letter_step"; None = normal step '
                                                '(additive, Snap a letter)')
     letter_id: str | None = Field(None, description="the case letter this step belongs to (additive)")

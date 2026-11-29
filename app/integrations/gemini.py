@@ -320,7 +320,10 @@ def demo_checklist(pages: list[Page]) -> list[ChecklistItem]:
         ChecklistItem(id="bring", title="Bring passport/ID, the form and the landlord confirmation",
                       detail="Every person moving in must be registered.", due_label="on the day",
                       sources=[s for s in (reg,) if s], depends_on=["landlord", "appointment"],
-                      documents=["Passport or ID card", "Signed registration form", "Landlord confirmation"]),
+                      documents=["Passport or ID card", "Signed registration form", "Landlord confirmation"],
+                      document_notes=["Your valid passport or national ID card; everyone being registered needs one.",
+                                      "The registration form (Anmeldung), filled in and signed. BureauCat prepares it.",
+                                      "The Wohnungsgeberbestätigung, filled in and signed by your landlord."]),
     ]
     return items
 
@@ -445,7 +448,8 @@ def _to_item(item_data: dict, by_url: dict[str, Source]) -> ChecklistItem | None
     return ChecklistItem(id=str(item_data["id"]), title=str(item_data["title"]),
                          detail=str(item_data.get("detail") or ""), due_label=str(item_data.get("due_label") or ""),
                          sources=sources, depends_on=_str_list(item_data.get("depends_on"), 6, 40),
-                         documents=_str_list(item_data.get("documents"), 8, 80))
+                         documents=(docs := _str_list(item_data.get("documents"), 8, 80)),
+                         document_notes=_str_list(item_data.get("document_notes"), 8, 240)[:len(docs)])
 
 
 def _str_list(value, max_items: int, max_len: int) -> list[str]:
@@ -479,7 +483,10 @@ _CHECKLIST_RULES = (
     "can start right away. Steps the user can do at the same time must NOT depend on each other (e.g. getting the "
     "landlord confirmation and booking the appointment can run in parallel). "
     "DOCUMENTS: when a step is about getting, preparing or bringing papers, list each paper in 'documents' as a "
-    "short name (e.g. 'Passport or ID card', 'Landlord confirmation', 'Birth certificate'); otherwise []. "
+    "short name in the answer language; when the paper has an official German name, add it in brackets "
+    "(e.g. 'Landlord confirmation (Wohnungsgeberbestätigung)', 'Birth certificate (Geburtsurkunde)'); otherwise []. "
+    "For each paper add one entry to 'document_notes', same order: one short sentence in the answer language on "
+    "what the paper is and where or from whom the user gets it, only as far as the pages say. "
     "LANGUAGE: write the summary and every title, detail and due_label in the answer language given in the "
     "user situation, never in English unless that is the answer language. Official German terms (Anmeldung, "
     "Ausländerbehörde, Jobcenter) may stay in German, ideally with a short explanation. "
@@ -508,7 +515,7 @@ _NDJSON_FORMAT = (
     "OUTPUT FORMAT (strict): NDJSON. One compact JSON object per line, no markdown, no code fences, no array. "
     "First one line per checklist item, in order: "
     '{"id": "...", "title": "...", "detail": "...", "due_label": "...", "source_urls": ["<exact page URL>"], '
-    '"depends_on": ["<earlier id>"], "documents": ["<paper>"]}. '
+    '"depends_on": ["<earlier id>"], "documents": ["<paper>"], "document_notes": ["<what it is, where to get it>"]}. '
     'Then as the LAST line: {"summary": "<short plain-language summary shown above the checklist>"}.\n\n'
 )
 
@@ -542,6 +549,10 @@ _CHECKLIST_SCHEMA = {
                     "documents": {
                         "type": "ARRAY",
                         "items": {"type": "STRING", "description": "one paper to get or bring, short name"}
+                    },
+                    "document_notes": {
+                        "type": "ARRAY",
+                        "items": {"type": "STRING", "description": "per paper, same order: what it is, where to get it"}
                     }
                 },
                 "required": ["id", "title", "detail", "due_label", "source_urls"]

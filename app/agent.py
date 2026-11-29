@@ -293,7 +293,7 @@ def is_simple_question(message: str) -> bool:
 
 
 # Bump when the answer's shape changes (e.g. new item fields), so cached answers in the old shape stop being served.
-ANSWER_FORMAT = "2"   # 2: items carry depends_on + documents
+ANSWER_FORMAT = "3"   # 2: items carry depends_on + documents; 3: + document_notes, translated paper names
 
 
 def _cache_key(message: str) -> str:
