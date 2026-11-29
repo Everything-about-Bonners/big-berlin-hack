@@ -112,6 +112,20 @@ def test_followup_is_rate_limited(client, monkeypatch):
     assert client.post(url, json={"message": "What do I bring?"}).status_code == 429
 
 
+# --- #483: Resource Consumption via forms and PDF generation is rate limited per client IP --------------------
+def test_form_and_pdf_are_rate_limited(client, monkeypatch):
+    monkeypatch.setenv("RATE_LIMIT_FORM_PER_MIN", "2")
+    monkeypatch.setenv("RATE_LIMIT_PDF_PER_MIN", "2")
+    case_id = _case(client)
+    codes = [client.post(f"/api/cases/{case_id}/form", json={"fields": {"family_name": f"Name{i}"}}).status_code
+             for i in range(3)]
+    assert codes == [200, 200, 429]
+
+    codes = [client.get(f"/api/cases/{case_id}/pdf").status_code
+             for i in range(3)]
+    assert codes == [200, 200, 429]
+
+
 # --- #487: internal error text never reaches the client ---------------------------------------------------------
 def test_stream_error_is_generic(client, monkeypatch):
     from app import agent

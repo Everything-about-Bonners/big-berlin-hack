@@ -39,10 +39,13 @@ EXTRA_LIMITS = (
     (re.compile(r"^/api/cases/[^/]+/followup$"), "followup", 20, 300),   # Gemini + Tavily per call
     (re.compile(r"^/api/clarify$"), "clarify", 30, 300),            # Gemini per call
     (re.compile(r"^/api/voice/(stt|tts)$"), "voice", 20, 300),      # Gradium per call
+    (re.compile(r"^/api/cases/[^/]+/form$"), "form", 30, 300),      # ClickHouse write, PDF CPU
+    (re.compile(r"^/api/cases/[^/]+/secure-fields$"), "secure_fields", 30, 300),
 )
 # Same for GET requests: a new city in /api/actions costs Tavily credits (city site discovery + lookup).
 EXTRA_GET_LIMITS = (
     (re.compile(r"^/api/actions$"), "actions", 20, 120),
+    (re.compile(r"^/api/cases/[^/]+/pdf$"), "pdf", 30, 300),        # PDF generation CPU
 )
 
 
