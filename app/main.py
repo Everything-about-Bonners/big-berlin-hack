@@ -27,6 +27,8 @@ from app.integrations import gradium
 from app.integrations.vonage import VonageError
 from app.letters import router as letters_router
 from app.log import RequestContext, log_structured, set_request_context
+from app.packet import router as packet_router
+from app.profile import router as profile_router
 from app.reminders import reminder_worker_loop
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -86,6 +88,8 @@ app = FastAPI(title="BureauCat", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(cases_router)
 app.include_router(letters_router)
+app.include_router(profile_router)
+app.include_router(packet_router)
 
 
 def _set_error_state(request: Request, detail: str, level: str | None = None):

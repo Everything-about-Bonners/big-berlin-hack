@@ -64,7 +64,8 @@ FLAGS = {"clarify": "Follow-up questions before answering", "voice": "Voice inpu
          "language_picker": "Language picker", "form_filling": "Official PDF form filling",
          "sms_verify": "SMS verification (Vonage)",
          "direct_actions": "Do it directly: booking links, phone, address per city (Tavily + Gemini)",
-         "snap_letter": "Snap a letter: photo of an official letter -> deadline + steps (Gemini vision)"}
+         "snap_letter": "Snap a letter: photo of an official letter -> deadline + steps (Gemini vision)",
+         "tell_it_once": "Tell it once: prefill from your other cases + Download everything (packet)"}
 LIMITS = {"rate_per_min": (30, 1, 10000, "Questions per minute per IP", "RATE_LIMIT_PER_MIN"),
           "rate_per_day": (300, 1, 1000000, "Questions per day per IP", "RATE_LIMIT_PER_DAY"),
           "max_message_chars": (1000, 50, 2000, "Max message length (characters)", "ASK_MAX_CHARS"),

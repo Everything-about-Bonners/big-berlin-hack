@@ -6,6 +6,8 @@ WORKDIR /srv/app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp TMPDIR=/tmp WEB_CONCURRENCY=5
 COPY requirements.txt .
 RUN pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
+# DejaVu: the generated packet sheets (index, what to bring) print every UI language (app/packet.py).
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 # Fixed UID so volumes/scanners see a stable non-root user. App files stay root-owned (read-only for app).
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 COPY app ./app

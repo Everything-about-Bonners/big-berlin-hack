@@ -175,6 +175,21 @@ def _lookup(city: str, service: str, domains: list[str]) -> list[CityAction]:
     return verify(candidates, pages, titles)
 
 
+def known(city: str, service: str) -> list[CityAction]:
+    """What is already known for a city + service (hand-checked set or the 24 h cache), without any lookup:
+    for documents built on the server (the arrival packet), which must never spend credits or wait on Tavily."""
+    ck = agent.city_key((city or "").strip())
+    base = checked(ck, service)
+    if base or service not in SERVICE_TERMS:
+        return base
+    slug = re.sub(r"[^a-z0-9äöüß-]", "", ck.replace(" ", "-"))
+    cached = store.get(f"actions:{slug}:{service}") if slug else None
+    try:
+        return [CityAction(**a) for a in cached["actions"]] if isinstance(cached, dict) else []
+    except Exception:
+        return []
+
+
 def discover(city: str, service: str) -> CityActions:
     """Never raises: any failure is an empty list with the reason in mode."""
     city = (city or "").strip()

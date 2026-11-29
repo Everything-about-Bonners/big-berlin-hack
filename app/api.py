@@ -424,7 +424,8 @@ def submit_form(case_id: str, body: FormSubmit, authorization: str | None = Head
     known = {f.key for f in forms.load_schema(form_id).fields}
     merged = {**case["form"], **{k: v for k, v in body.fields.items() if k in known}}
     missing = fp.missing_required(form_id, fp.build_fields(form_id, merged, set(case["secure"])))
-    case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v}, missing_documents=missing)
+    case = clickhouse.update_case(case_id, form={k: v for k, v in merged.items() if v}, missing_documents=missing,
+                                  form_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))   # profile order
     return _preview(case)
 
 

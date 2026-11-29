@@ -46,6 +46,8 @@ EXTRA_LIMITS = (
     (re.compile(r"^/api/letters$"), "letter", 6, 40),               # Gemini vision + Tavily (+ SMS) per call
     (re.compile(r"^/api/cases/[^/]+/form$"), "form", 30, 300),      # ClickHouse write, PDF CPU
     (re.compile(r"^/api/cases/[^/]+/secure-fields$"), "secure_fields", 30, 300),
+    (re.compile(r"^/api/profile$"), "lookup", 30, 600),              # token checks, like /cases/lookup
+    (re.compile(r"^/api/packet$"), "packet", 6, 60),                 # fills every form of every case (CPU)
 )
 # Same for GET requests: a new city in /api/actions costs Tavily credits (city site discovery + lookup).
 EXTRA_GET_LIMITS = (
