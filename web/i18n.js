@@ -80,11 +80,11 @@
     sel.id = "lang-picker"; sel.className = "bc-lang"; sel.setAttribute("aria-label", "Language");
     sel.dataset.noI18n = "1";
     if (window.bcFlag && !window.bcFlag("language_picker")) return;
-    for (const [c, label] of LANGS.filter(([c]) => enabled(c))) { const o = document.createElement("option"); o.value = c; o.textContent = label; sel.append(o); }
+    for (const [c, label] of LANGS.filter(([c]) => enabled(c))) { const o = document.createElement("option"); o.value = c; o.textContent = label; sel.appendChild(o); }
     sel.value = stored();
     sel.addEventListener("change", () => setLang(sel.value));
     const nav = document.querySelector(".bc-nav") || document.querySelector("header") || document.body;
-    nav.prepend(sel);
+    nav.insertBefore(sel, nav.firstChild);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

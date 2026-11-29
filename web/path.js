@@ -319,7 +319,7 @@ if (typeof document !== "undefined" && $("stage")) {
     const head = document.createElement("div"); head.className = "bc-clarify-head";
     const img = document.createElement("img"); img.src = "logo.svg"; img.alt = ""; img.width = 28; img.height = 28;
     const t = document.createElement("span"); t.textContent = "A few quick questions so your answer fits you";
-    head.append(img, t); card.append(head);
+    head.bcAppend(img, t); card.bcAppend(head);
     const answers = qs.map((q) => {
       const box = document.createElement("div"); box.className = "bc-clarify-q";
       const label = document.createElement("div"); label.className = "bc-clarify-label"; label.textContent = q.question;
@@ -336,19 +336,19 @@ if (typeof document !== "undefined" && $("stage")) {
           chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
           b.setAttribute("aria-pressed", String(on)); a.value = on ? opt : ""; if (on) other.value = "";
         });
-        chips.append(b);
+        chips.bcAppend(b);
       }
       other.addEventListener("input", () => {
         a.value = other.value.trim();
         chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
       });
-      box.append(label, chips, other); card.append(box);
+      box.bcAppend(label, chips, other); card.bcAppend(box);
       return a;
     });
     const row = document.createElement("div"); row.className = "bc-chat-row";
     const skip = document.createElement("button"); skip.type = "button"; skip.className = "bc-link"; skip.textContent = "Skip";
     const go = document.createElement("button"); go.type = "button"; go.className = "bc-pill"; go.textContent = "Get my answer";
-    row.append(skip, go); card.append(row);
+    row.bcAppend(skip, go); card.bcAppend(row);
     const done = (extra) => { card.remove(); ask(goal, { extra }); };
     skip.addEventListener("click", () => done(""));
     go.addEventListener("click", () => done(answers.filter((a) => a.value).map((a) => `- ${a.q} ${a.value}`).join("\n")));
@@ -498,15 +498,15 @@ if (typeof document !== "undefined" && $("stage")) {
       const inner = el("span", { class: "bc-node-in" });
       const wrap = el(stack ? "button" : "span", { class: "bc-shape-wrap" });
       const shape = el("span", { class: "bc-shape" });
-      shape.append(el("span", { class: "bc-glyph" }));
-      wrap.append(shape);
-      if (stack) wrap.append(el("span", { class: "bc-count", "aria-hidden": "true" }, `×${n.members.length}`));
+      shape.bcAppend(el("span", { class: "bc-glyph" }));
+      wrap.bcAppend(shape);
+      if (stack) wrap.bcAppend(el("span", { class: "bc-count", "aria-hidden": "true" }, `×${n.members.length}`));
       const label = el("span", { class: "bc-nlabel" });
       label.style.top = `${n.r + 12}px`;
-      label.append(el("span", { class: "bc-title" }, n.title), el("span", { class: "bc-sub" }, n.sub || ""));
-      inner.append(wrap, label);
-      if (stack) inner.append(fanOut(n, i, b));
-      b.append(inner);
+      label.bcAppend(el("span", { class: "bc-title" }, n.title), el("span", { class: "bc-sub" }, n.sub || ""));
+      inner.bcAppend(wrap, label);
+      if (stack) inner.bcAppend(fanOut(n, i, b));
+      b.bcAppend(inner);
       b.addEventListener("click", (e) => { // whole node: touch targeting may resolve a tap to an inner element
         // Touch has no hover: the first tap fans the stack out, the second opens it.
         if (stack && noHover && !b.classList.contains("fanned")) { e.stopPropagation(); fanned(b); return; }
@@ -519,7 +519,7 @@ if (typeof document !== "undefined" && $("stage")) {
     P.steps.forEach((n) => n.deps.forEach((a) => {
       const p = document.createElementNS(NS, "path");
       p.dataset.a = a; p.dataset.b = n.id;
-      svg.append(p);
+      svg.bcAppend(p);
     }));
     graph.classList.remove("hidden");
     paint(); layout(P.o);
@@ -565,21 +565,21 @@ if (typeof document !== "undefined" && $("stage")) {
         main = el("a", { class: "bc-ghost bc-ink bc-direct-btn", href: a.value, target: "_blank", rel: "noopener noreferrer" }, `${a.label} ↗`);
       } else if (a.kind === "phone") {
         main = el("span", { class: "bc-direct-text" });
-        main.append(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("a", { class: "bc-link", href: telHref(a.value) }, a.value));
+        main.bcAppend(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("a", { class: "bc-link", href: telHref(a.value) }, a.value));
       } else {
         main = el("span", { class: "bc-direct-text" });
-        main.append(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("span", {}, a.value));
+        main.bcAppend(el("span", { class: "bc-direct-k" }, `${a.label}: `), el("span", {}, a.value));
       }
       main.dataset.noI18n = "1";
       let host = "";
       try { host = new URL(a.source.url).host.replace(/^www\./, ""); } catch (_) { /* keep empty */ }
       const src = el("a", { class: "bc-direct-src", href: a.source.url, target: "_blank", rel: "noopener" });
-      src.append(`found on ${host} · `, el("span", {}, `as of ${a.source.as_of}`));
-      row.append(main, src);
+      src.bcAppend(`found on ${host} · `, el("span", {}, `as of ${a.source.as_of}`));
+      row.bcAppend(main, src);
       return row;
     });
     const list_ = el("ul", { class: "bc-direct-list" });
-    list_.append(...rows);
+    list_.bcAppend(...rows);
     box.replaceChildren(el("div", { class: "bc-mono bc-label" }, "DO IT DIRECTLY"), list_,
       el("p", { class: "bc-faint-text" }, "Links, numbers and addresses copied from the official pages. We never book or submit anything for you."));
   }
@@ -594,16 +594,16 @@ if (typeof document !== "undefined" && $("stage")) {
     const fan = el("span", { class: "bc-fan" });
     const hit = el("span", { class: "bc-fan-hit" });       // keeps hover alive between the spread-out nodes
     hit.style.height = `${m * gap + 28}px`;
-    fan.append(hit);
+    fan.bcAppend(hit);
     n.members.forEach((mem, j) => {
       const mb = el("button", { type: "button", class: "bc-member", title: mem.title });
       mb.style.setProperty("--sx", `${j * 4}px`); mb.style.setProperty("--sy", `${-j * 4}px`);
       mb.style.setProperty("--fy", `${(j - (m - 1) / 2) * gap}px`);
       mb.style.setProperty("--d", `${j * 45}ms`);
-      mb.append(el("span", { class: "bc-mshape" }, String(j + 1)), el("span", { class: "bc-mlabel" }, mem.title));
+      mb.bcAppend(el("span", { class: "bc-mshape" }, String(j + 1)), el("span", { class: "bc-mlabel" }, mem.title));
       mb.addEventListener("click", (e) => { e.stopPropagation(); P.focusMember = j; mb.blur(); fanned(null); openStep(i); });
       mb.addEventListener("focus", () => fanned(b));
-      fan.append(mb);
+      fan.bcAppend(mb);
     });
     return fan;
   }
@@ -736,7 +736,7 @@ if (typeof document !== "undefined" && $("stage")) {
       showError(text, body);
       const b = el("button", { type: "button", class: "bc-link" }, label);
       b.addEventListener("click", fn);
-      body.querySelector(".error-box").append(" ", b);
+      body.querySelector(".error-box").bcAppend(" ", b);
     };
     if (/^Error 401/.test(e.message) && idx("secure") >= 0) fix("Unlock this case with the SMS code first.", "Go to Secure fields", () => openStep(idx("secure")));
     else if (/^Error 404/.test(e.message)) fix("This case has expired.", "Start over", () => restart(P.goal));
@@ -807,8 +807,8 @@ if (typeof document !== "undefined" && $("stage")) {
       }
       $("transparency-sources").replaceChildren(...sources.map(s => {
         const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-        a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-        if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
+        a.bcAppend(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) a.bcAppend(el("span", { class: "source-date" }, "· not an official site"));
         return a;
       }));
     } else if (trans) {
@@ -816,8 +816,8 @@ if (typeof document !== "undefined" && $("stage")) {
       $("transparency-queries").replaceChildren(...(trans.queries || []).map(q => el("li", {}, q)));
       $("transparency-sources").replaceChildren(...(trans.sources || []).map(s => {
         const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-        a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-        if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
+        a.bcAppend(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+        if (s.official === false) a.bcAppend(el("span", { class: "source-date" }, "· not an official site"));
         return a;
       }));
     } else {
@@ -836,9 +836,9 @@ if (typeof document !== "undefined" && $("stage")) {
     const entries = docs.map((m, j) => {
       const d = el("div", { class: `bc-doc${P.focusMember === j ? " hl" : ""}` });
       const body = el("div");
-      body.append(el("strong", {}, m.title));
-      if (n.merged && m.item.detail) body.append(el("p", { class: "bc-text" }, m.item.detail));
-      d.append(el("span", { class: "bc-mshape" }, String(j + 1)), body);
+      body.bcAppend(el("strong", {}, m.title));
+      if (n.merged && m.item.detail) body.bcAppend(el("p", { class: "bc-text" }, m.item.detail));
+      d.bcAppend(el("span", { class: "bc-mshape" }, String(j + 1)), body);
       return d;
     });
     $("item-docs").replaceChildren(...(docs.length ? [el("div", { class: "bc-mono bc-label" }, "PAPERS TO GATHER"), ...entries] : []));
@@ -860,8 +860,8 @@ if (typeof document !== "undefined" && $("stage")) {
     const srcs = [...new Map((n.merged ? docs.flatMap((m) => m.item.sources || []) : item.sources || []).map((x) => [x.url, x])).values()];
     $("item-sources").replaceChildren(...srcs.map((s) => {
       const a = el("a", { class: "source-chip", href: s.url, target: "_blank", rel: "noopener" });
-      a.append(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
-      if (s.official === false) a.append(el("span", { class: "source-date" }, "· not an official site"));
+      a.bcAppend(el("span", { class: "source-title" }, s.title), el("span", { class: "source-date" }, `as of ${s.as_of}`));
+      if (s.official === false) a.bcAppend(el("span", { class: "source-date" }, "· not an official site"));
       return a;
     }));
   }
@@ -877,7 +877,7 @@ if (typeof document !== "undefined" && $("stage")) {
       form.replaceChildren(...Object.entries(groups).map(([sec, fields]) => {
         const g = el("fieldset", { class: "bc-group" });
         const name = sec.replace(/_/g, " ");
-        g.append(el("legend", {}, name.charAt(0).toUpperCase() + name.slice(1)));
+        g.bcAppend(el("legend", {}, name.charAt(0).toUpperCase() + name.slice(1)));
         const grid = el("div", { class: "bc-grid" });
         fields.forEach((f) => {
           const label = el("label", { class: "bc-field", "data-key": f.key, "data-required": f.required ? "1" : "" });
@@ -885,13 +885,13 @@ if (typeof document !== "undefined" && $("stage")) {
           let input;
           if (f.type === "select") {
             input = el("select", { name: f.key });
-            input.append(el("option", { value: "" }, "Select…"), ...(f.options || []).map((o) => el("option", { value: o }, o)));
+            input.bcAppend(el("option", { value: "" }, "Select…"), ...(f.options || []).map((o) => el("option", { value: o }, o)));
           } else input = el("input", { name: f.key, type: f.type === "date" ? "date" : "text", autocomplete: "off" });
           input.value = state.formValues[f.key] || "";
-          label.append(cap, input);
-          grid.append(label);
+          label.bcAppend(cap, input);
+          grid.bcAppend(label);
         });
-        g.append(grid);
+        g.bcAppend(grid);
         return g;
       }));
     }
@@ -1104,10 +1104,10 @@ if (typeof document !== "undefined" && $("stage")) {
     const masked = state.secureMasked?.[f.key];
     const row = el("div", { class: `bc-secure-row${masked ? " is-saved" : ""}`, "data-key": f.key });
     const head = el("div", { class: "bc-secure-head" });
-    head.append(el("label", { class: "bc-secure-label", for: `sec-${f.key}` }, f.label),
+    head.bcAppend(el("label", { class: "bc-secure-label", for: `sec-${f.key}` }, f.label),
       el("span", { class: "bc-secure-de" }, f.label_de));
-    row.append(head);
-    if (f.target) row.append(el("div", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
+    row.bcAppend(head);
+    if (f.target) row.bcAppend(el("div", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
     if (masked) {
       const saved = el("div", { class: "bc-secure-saved" });
       const edit = el("button", { type: "button", class: "bc-link" }, "Edit");
@@ -1116,14 +1116,14 @@ if (typeof document !== "undefined" && $("stage")) {
         await showSecureForm();
         document.getElementById(`sec-${f.key}`)?.focus();
       });
-      saved.append(el("span", { class: "bc-secure-mask bc-mono" }, masked), el("span", { class: "bc-secure-ok" }, "✓ saved"), edit);
-      row.append(saved);
+      saved.bcAppend(el("span", { class: "bc-secure-mask bc-mono" }, masked), el("span", { class: "bc-secure-ok" }, "✓ saved"), edit);
+      row.bcAppend(saved);
     } else {
       const input = el("input", { id: `sec-${f.key}`, name: f.key, class: "bc-secure-input", autocomplete: "off", spellcheck: "false",
         inputmode: /tax_id/.test(f.key) ? "numeric" : "text",
         placeholder: /tax_id/.test(f.key) ? "11 digits" : "" });
-      row.append(input);
-      if (f.hint) row.append(el("div", { class: "bc-faint-text" }, f.hint));
+      row.bcAppend(input);
+      if (f.hint) row.bcAppend(el("div", { class: "bc-faint-text" }, f.hint));
     }
     return row;
   }
@@ -1132,16 +1132,16 @@ if (typeof document !== "undefined" && $("stage")) {
     await loadSecureMasked();
     const fields = secureFields();
     const intro = el("div", { class: "bc-secure-intro" });
-    intro.append(el("strong", {}, `For your official form: ${state.schema?.title_de || "the form"}`),
+    intro.bcAppend(el("strong", {}, `For your official form: ${state.schema?.title_de || "the form"}`),
       el("p", { class: "bc-text" }, "These numbers never go to the AI. They are stored only for your case, unlocked by your SMS code, and written into the official PDF on our server when you download it."));
     const list = el("div", { class: "bc-secure-list" });
-    list.append(...fields.map(secureRow));
+    list.bcAppend(...fields.map(secureRow));
     const actions = el("div", { class: "bc-row" });
     const pending = fields.some((f) => !state.secureMasked?.[f.key]);
-    if (pending) actions.append(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
+    if (pending) actions.bcAppend(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
     const next = el("button", { type: "button", class: pending ? "bc-ghost" : "bc-pill" }, "Next: review & download PDF →");
     next.addEventListener("click", () => openStep(idx("review")));
-    actions.append(next);
+    actions.bcAppend(next);
     form.replaceChildren(intro, list, actions);
     form.classList.remove("hidden");
   }
@@ -1167,7 +1167,7 @@ if (typeof document !== "undefined" && $("stage")) {
     try {
       const p = await saveForm();
       const count = (s) => p.fields.filter((f) => f.status === s).length;
-      const row = (k, v, cls = "") => { const d = el("div", { class: `bc-status-row ${cls}` }); d.append(el("span", {}, k), v); return d; };
+      const row = (k, v, cls = "") => { const d = el("div", { class: `bc-status-row ${cls}` }); d.bcAppend(el("span", {}, k), v); return d; };
       const missing = p.fields.filter((f) => p.missing.includes(f.key)); // required only; optional blanks are fine
       rows.replaceChildren(
         row("Filled", el("span", { class: "bc-mono bc-ok" }, String(count("filled")))),
