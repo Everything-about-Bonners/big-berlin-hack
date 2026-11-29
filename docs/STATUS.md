@@ -1,4 +1,5 @@
 # Status
+- Sun 09:01 #635 QA fix: Make GET /api/cases/{id}/state wait for case creation
 - Sun 08:56 #634 Clarify: do not ask the fixed questions the goal already answers (#16)
 - Sun 08:41 #632 QA fix: Add z-index to bc-continue to prevent click interception
 - Sun 08:34 #633 P1 live-test fixes: interface follows the user's language, birthday deadlines, honest end state, retry
