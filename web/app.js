@@ -84,7 +84,8 @@ async function checkPdfRes(res) {
 const el = (tag, attrs = {}, text = "") => {
   const e = document.createElement(tag);
   Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-  if (text) e.textContent = text;
+  if (text instanceof Node) e.appendChild(text);
+  else if (text) e.textContent = text;
   return e;
 };
 const show = (id) => $(id).classList.remove("hidden");
@@ -656,6 +657,7 @@ if ($("case-app")) {
       form.replaceChildren(grid, actions);
     } else {
       $("case-preview").replaceChildren(el("tr", {}, el("td", {colspan: 2}, "Form not started yet.")));
+      $("case-secure-form").replaceChildren(el("p", { class: "bc-faint-text" }, "Form not started yet."));
     }
   }
 }
