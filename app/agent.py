@@ -100,11 +100,7 @@ OUT_OF_SCOPE = ("I can help with many different things related to German bureauc
 def normalise_url(url: str) -> str:
     if "service.berlin.de" in url:
         url = url.replace('/de_plain', '').rstrip('/')
-        while True:
-            new_url = re.sub(r'/(standort/\d+|en|uk|tr|ru)$', '', url)
-            if new_url == url:
-                break
-            url = new_url
+        url = re.sub(r'(?:/(?:standort/\d+|en|uk|tr|ru))+$', '', url)
     return url
 
 

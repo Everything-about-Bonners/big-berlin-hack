@@ -18,6 +18,7 @@ from app.agent import (
     ensure_demo_items,
     guess_city,
     is_simple_question,
+    normalise_url,
     search_plan,
 )
 from app.config import MissingKey
@@ -50,6 +51,11 @@ def test_dedupe_sources_normalises_and_deduplicates():
                     as_of="2026-11-28"
                 ),
                 Source(
+                    title="Berlin Anmeldung 4",
+                    url="https://service.berlin.de/dienstleistung/120686/standort/122274/uk",
+                    as_of="2026-11-28"
+                ),
+                Source(
                     title="Other source",
                     url="https://gesetze-im-internet.de/bmg/__17.html",
                     as_of="2026-11-28"
@@ -65,6 +71,21 @@ def test_dedupe_sources_normalises_and_deduplicates():
     assert deduped[0].sources[0].url == "https://service.berlin.de/dienstleistung/120686"
     assert deduped[0].sources[0].title == "Berlin Anmeldung"
     assert deduped[0].sources[1].url == "https://gesetze-im-internet.de/bmg/__17.html"
+
+
+def test_normalise_url():
+    base = "https://service.berlin.de/dienstleistung/120686"
+    assert normalise_url(base) == base
+    assert normalise_url(f"{base}/") == base
+    assert normalise_url(f"{base}/de_plain") == base
+    assert normalise_url(f"{base}/standort/122274") == base
+    assert normalise_url(f"{base}/standort/122274/") == base
+    assert normalise_url(f"{base}/uk") == base
+    assert normalise_url(f"{base}/standort/122304/uk") == base
+    assert normalise_url(f"{base}/standort/122304/uk/") == base
+    assert normalise_url(f"{base}/uk/standort/122304") == base
+    other = "https://gesetze-im-internet.de/bmg/__17.html"
+    assert normalise_url(other) == other
 
 
 def test_apply_deadlines_keeps_logical_order():
