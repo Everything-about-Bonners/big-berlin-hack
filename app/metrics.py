@@ -132,9 +132,20 @@ def snapshot() -> tuple[dict[str, float], str]:
 
 def reset() -> None:
     """Tests."""
+    global _open_streams
     with _mu:
         _pending.clear()
         _total.clear()
+        _open_streams = 0
+    try:
+        if Path(STREAMS_DIR).exists():
+            for f in Path(STREAMS_DIR).iterdir():
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------- open streams (per container, for deploy drain)
