@@ -268,7 +268,9 @@ a { color: var(--ink); }
   .bc-goalbar, #modes { display: none !important; }
   .bc-nav { gap: 8px; }
   .bc-brand { font-size: 0; }
-  .bc-brand img { margin-right: 0; }
+  .bc-brand img { margin-right: 0; width: 44px; height: 44px; }
+  .bc-lang { max-width: 80px; font-size: 11px; padding: 4px 18px 4px 6px; }
+  .bc-nav a, .bc-nav .bc-link { font-size: 11px; white-space: nowrap; }
   .bc-graph-title { left: 16px; top: 16px; right: 16px; }
   .bc-graph-title h2 { font-size: 22px; overflow-wrap: break-word; word-break: break-word; }
   .bc-graph-hint, .bc-legend { display: none; }
@@ -279,7 +281,10 @@ a { color: var(--ink); }
   .bc-cta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .bc-nlabel { max-width: 144px; overflow-wrap: anywhere; }
   .bc-continue { max-width: calc(100% - 32px); }
-  .bc-pane-head, .bc-pane-body, .bc-pane-foot { padding-left: 16px; padding-right: 16px; }
+  .bc-pane-head, .bc-pane-body { padding-left: 16px; padding-right: 16px; }
+  .bc-pane-foot { padding-left: 16px; padding-right: 16px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .bc-pane-foot .bc-pill { text-align: center; white-space: normal; line-height: 1.2; padding: 10px 14px; width: 100%; }
+  .bc-pane-foot .bc-link { width: 100%; text-align: center; }
   .bc-pane-title { font-size: 26px; overflow-wrap: break-word; word-break: break-word; }
   .bc-grid, .bc-review { grid-template-columns: 1fr; }
   .bc-col-span-2 { grid-column: span 1; }
