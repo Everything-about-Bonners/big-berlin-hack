@@ -1,4 +1,5 @@
 # Status
+- Sun 08:03 #629 QA fix: Add trailing slash to service.berlin.de URLs to prevent 301 redirects
 - Sun 07:53 #617 #614: Fix form status summary counts
 - Sun 07:50 #624 #621: Proof: Verify commit SHA for anthropics/claude-code-action v1
 - Sun 07:37 #570 Case page: main-map look with deadlines calendar and progress charts
