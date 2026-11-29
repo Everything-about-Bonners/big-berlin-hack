@@ -10,8 +10,8 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
   - Static Application Security Testing (SAST), IaC, and Secrets across repository files (`.py`, `.js`, `.html`, `.css`, `.yml`, `.sh`, `Dockerfile`)
 - **Posture**:
   - **Total Findings Detected**: 1 finding across 1 active category.
-  - **Fixed / Triaged**: 1 finding triaged (3rd party Actions SHA pinning triaged in `docs/DECISIONS.md`). All other historical findings (14+ findings including SCA dependencies, LFI, SSRF, XSS, and hardcoded secrets) have been fully resolved.
-  - **Tracked in Issues**: 0 active categories tracked in open GitHub issues.
+  - **Fixed / Triaged**: 1 finding triaged (3rd party Actions SHA pinning triaged in `docs/DECISIONS.md`). All other historical findings (14+ findings including SCA dependencies, LFI, SSRF, XSS, and hardcoded secrets) have been fully resolved. Code mitigations in `admin/server.py` for AI Code Analysis findings (#491, #492, #493) have been validated; suppression in the Aikido platform is pending administrative action via #553 / #545.
+  - **Tracked in Issues**: 1 tracking issue for Aikido workspace MCP permissions / manual ignore (#553, #545).
 
 ---
 
@@ -41,6 +41,36 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Status**: **Fixed on main** (`e6d4211`). Platform suppression in Aikido feed blocked on MCP permissions (#545).
 
 *All other historical SAST, Secrets, and IaC findings (including LFI, SSRF, DOM XSS, exposed credentials, and privileged CI triggers) have been successfully resolved and no longer appear in the scan.*
+
+### B. AI Code Analysis (lane:proof)
+The following AI Code Analysis findings in `admin/server.py` were reviewed and confirmed safe in code; their suppression in the Aikido platform is pending administrative ignore in the Aikido UI or enabling workspace MCP permissions (tracked in #553 / #545).
+
+4. **External Control of File Name or Path (LFI)**
+   - **Rule ID**: `AI Code Analysis`
+   - **Aikido Issue ID**: `64458897`
+   - **Severity**: Low
+   - **Affected Files**: `admin/server.py`
+   - **Risk**: User-controllable file names or paths determine which resources are read or written.
+   - **Remediation & Code Audit**: File operations in `atomic_write` and `read_json` strictly validate canonical paths (`os.path.realpath`) against `WORKDIR`, `/tmp`, and allowlisted config paths (`CFG.values()`). Any traversal attempt raises `ValueError("Path traversal detected")`.
+   - **Status**: **Code verified safe; pending platform ignore** (#492, #535, #553)
+
+5. **Server-Side Request Forgery (SSRF)**
+   - **Rule ID**: `AI Code Analysis`
+   - **Aikido Issue ID**: `64459276`
+   - **Severity**: Low
+   - **Affected Files**: `admin/server.py`
+   - **Risk**: User-controlled URLs requested by the server.
+   - **Remediation & Code Audit**: Outbound requests via `http()` are restricted to exact matches or subpaths of `CFG["public"]` and `CFG["app"]` using explicit URL prefix checks and `http.client` connection to only those hostnames. Any other URL returns `SSRF attempt detected`.
+   - **Status**: **Code verified safe; pending platform ignore** (#491, #535, #553)
+
+6. **Improper Input Validation**
+   - **Rule ID**: `AI Code Analysis`
+   - **Aikido Issue ID**: `64458881`
+   - **Severity**: Low
+   - **Affected Files**: `admin/server.py`
+   - **Risk**: User input is not validated for type, length, format, or range.
+   - **Remediation & Code Audit**: Input size is bounded (max 512KB via `Content-Length`), content-type is enforced to `application/json`, JSON payload is validated to be a dictionary, and endpoints validate parameter length/type before handling.
+   - **Status**: **Code verified safe; pending platform ignore** (#493, #535, #553)
 
 ---
 

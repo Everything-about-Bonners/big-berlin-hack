@@ -25,6 +25,11 @@ The AI Code Analysis finding for Insecure CI/CD Pipeline (#481) flagged that unt
 - **Action SHA pinning:** Pinning 3rd-party actions to SHA is accepted and triaged in `docs/DECISIONS.md` (#40) and filtered in `scripts/run_aikido_scan.mjs`. Pushing workflow files directly via the agent is blocked by PAT scope design (#47 / `docs/DECISIONS.md` #40); if desired, a human with `workflow` scope can manually push the SHA pins listed in `docs/DECISIONS.md`.
 - **Platform feed status:** As documented in #533, closing GitHub issues does not automatically resolve Aikido AI Code Analysis findings in the platform dashboard. Permanent dismissal requires the Aikido MCP ignore tool (currently blocked on #545 awaiting MCP permission enablement) or manual dismissal in the Aikido UI (sidebarIssue=64458870).
 
+### Input Validation, LFI, and SSRF in admin/server.py (#491, #492, #493 / #535)
+The AI Code Analysis findings flagged LFI, SSRF, and input validation risks in `admin/server.py`.
+- **Code verification:** Canonical path enforcement (`os.path.realpath`) against `WORKDIR`, `/tmp`, and allowlisted config paths (`CFG.values()`) prevents directory traversal in file reads and writes. Outbound HTTP requests are restricted to allowlisted base URLs (`CFG["public"]` and `CFG["app"]`) with `http.client` connection isolation. Request body sizes are capped (512KB) and strictly validated as JSON dictionary structures.
+- **Platform feed status:** AI Code Analysis findings are cloud queue/agentic review findings that cannot be suppressed via in-code comments. Permanent dismissal requires administrative ignore in the Aikido UI (issues `64459276`, `64458897`, `64458881`) or enabling workspace MCP permissions (tracked in #553 / #545).
+
 ## Potential Root Causes
 Since the code is secure, the reason the vulnerabilities are "still appearing in the scan" in the Aikido UI could be:
 1. **Branch mismatch:** The Aikido platform might be scanning a different branch or an older commit.
