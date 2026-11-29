@@ -7,7 +7,7 @@
                  ["es", "Español"], ["fr", "Français"]];
   const RTL = new Set(["ar"]);
   const ATTRS = ["placeholder", "aria-label", "title", "alt"];
-  const DYNAMIC_PREFIXES = new Set(["as of", "First page of"]);
+  const DYNAMIC_PREFIXES = new Set(["as of", "First page of", "Your path to registering in", "Register in"]);
   const origText = new WeakMap();   // text node -> English original
   const written = new WeakMap();    // text node -> the value we wrote (so our own writes are not taken as new source text)
   let dict = {}, uiLang = "en", applying = false;

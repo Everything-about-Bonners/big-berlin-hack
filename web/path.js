@@ -269,7 +269,14 @@ if (typeof document !== "undefined" && $("stage")) {
   const P = { phase: "intro", goal: "", r: null, steps: [], cur: 1, active: 0, open: false, o: 0, raf: 0, preview: null };
   const isPhone = () => innerWidth < 760;
   const paneFrac = () => (isPhone() ? 1 : 0.64);
-  const fmtDate = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  // dates in the interface language ("13 груд."); the language is set before the map is drawn (bcFollowLang)
+  const fmtDate = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(document.documentElement.lang || "en-GB",
+    { day: "numeric", month: "short" });
+  // a line of words and values: each word its own text node, so the page translation (web/i18n.js) finds it
+  const words = (...parts) => parts.filter((x) => x !== null && x !== undefined && x !== false).map((x) => {
+    if (typeof x !== "object") return document.createTextNode(String(x));
+    const s = document.createElement("span"); s.textContent = x.t; if (x.raw) s.dataset.noI18n = "1"; return s;
+  });
 
   const save = () => {
     try {
@@ -608,9 +615,10 @@ if (typeof document !== "undefined" && $("stage")) {
     const sit = P.r.situation || {}, svc = service(sit, P.r.checklist);
     const due = (P.r.checklist || []).map((i) => i.due).filter(Boolean).sort()[0];
     $("map-title").textContent = svc.title;
-    $("map-meta").textContent = [`${P.steps.length} steps`, due && `first deadline ${fmtDate(due)}`].filter(Boolean).join(" · ");
-    $("goal-pill").textContent = `Goal · ${svc.goal}`;
-    P.dueText = due ? ` · due ${fmtDate(due)}` : "";
+    $("map-meta").replaceChildren(...words({ t: String(P.steps.length), raw: 1 }, " ", { t: "steps" },
+      ...(due ? [" · ", { t: "first deadline" }, " ", { t: fmtDate(due), raw: 1 }] : [])));
+    $("goal-pill").replaceChildren(...words({ t: "Goal ·" }, " ", { t: svc.goal }));
+    P.due = due || null;
     $("goalbar").classList.remove("hidden");
     const link = `case.html?id=${encodeURIComponent(state.caseId)}`;
     $("case-page-link").href = link;
@@ -618,7 +626,7 @@ if (typeof document !== "undefined" && $("stage")) {
     $("nodes").replaceChildren(...P.steps.map((n, i) => {
       // A stack (2+ papers) is a group: its shape button opens the step, its member buttons fan out on hover/focus/tap.
       const stack = (n.members || []).length >= 2;
-      const b = el(stack ? "div" : "button", { class: `bc-node t-${n.type}${stack ? " is-stack" : ""}${n.k > 1 ? " in-row" : ""}`, "data-id": n.id, title: n.title });
+      const b = el(stack ? "div" : "button", { class: `bc-node t-${n.type}${stack ? " is-stack" : ""}${n.k > 1 ? " in-row" : ""}${n.k > 2 ? " in-row3" : ""}`, "data-id": n.id, title: n.title });
       if (!stack) b.type = "button";
       const inner = el("span", { class: "bc-node-in" });
       const wrap = el(stack ? "button" : "span", { class: "bc-shape-wrap" });
@@ -760,7 +768,8 @@ if (typeof document !== "undefined" && $("stage")) {
       p.setAttribute("marker-end", `url(#bc-${done ? "ink" : "mut"})`);
     });
     const n = Math.min(P.cur, P.steps.length);
-    $("progress-text").textContent = `${n} of ${P.steps.length} done${P.dueText || ""}`;
+    $("progress-text").replaceChildren(...words({ t: String(n), raw: 1 }, " ", { t: "of" }, " ",
+      { t: String(P.steps.length), raw: 1 }, " ", { t: "done" }, ...(P.due ? [" · ", { t: "due" }, " ", { t: fmtDate(P.due), raw: 1 }] : [])));
     $("continue-label").textContent = P.cur < P.steps.length ? (isPhone() ? "Continue" : `Continue · ${P.steps[P.cur].title}`) : (isPhone() ? "Review" : "Review your case");
   }
 

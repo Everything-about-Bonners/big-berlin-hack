@@ -676,3 +676,7 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 #entry-divider { pointer-events: none; transition: opacity .3s; }
 #entry-divider line { stroke: var(--signal); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
 #entry-divider text { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--warn-text); }
+
+/* 3+ steps stacked in one column: titles up to 2 lines so the labels never run into the next shape (full title in
+   the step pane and the tooltip) */
+.bc-stage:not(.is-open) .in-row3 .bc-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
