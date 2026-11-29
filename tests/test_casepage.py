@@ -193,3 +193,29 @@ def test_months_view_has_one_mark_per_day():
     r = run("""return C.cpMonths(TODAY, [{iso: '2027-06-12', kind: 'deadline', title: 'A'},
                                        {iso: '2027-06-12', kind: 'deadline', title: 'B'}]).flatMap((m) => m.marks);""")
     assert len(r) == 1 and r[0]["title"] == "A; B"
+
+
+def test_case_page_words_are_translated_in_every_language():
+    """The interface follows the person's language ("Auto"): every visible case-page word has a translation."""
+    import re as _re
+    words = ["Where you stand", "days left", "Papers to bring", "Steps & deadlines", "When do you arrive or move in?",
+             "When was your child born?", "You enter Germany", "Application ready to submit",
+             "Your path to Kindergeld and Elterngeld", "I don't know yet", "Try again", "Weekend, offices closed"]
+    import html as _html
+    web = ROOT / "web"
+    src = "".join((web / f).read_text(encoding="utf-8") for f in ("casepage.js", "path.js"))
+    pages = _html.unescape("".join((web / f).read_text(encoding="utf-8") for f in ("case.html", "index.html")))
+    for w in words:
+        assert w in src or w in pages, w
+    for f in sorted((ROOT / "web" / "i18n").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        missing = [w for w in words if not d.get(w)]
+        assert not missing, (f.name, missing)
+        assert "Application sent" not in d, f.name                 # the app never sends anything
+    assert not _re.search(r'"Application sent"', src)
+
+
+@node
+def test_relative_days_in_the_interface_language():
+    r = run("return [C.cpWhen(14), C.cpWhen(14, 'de'), C.cpWhen(1, 'ru'), C.cpWhen(-2, 'en')];")
+    assert r[0] == "in 14 days" and r[1] == "in 14 Tagen" and r[2] == "завтра" and r[3] == "2 days overdue"

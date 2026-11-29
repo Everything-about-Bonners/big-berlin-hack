@@ -110,3 +110,41 @@ def test_timeline_rejects_bad_dates(client):
     case_id, h = _verified_case(client)
     for bad in ("2099-01-01", "29.11.2026"):
         assert client.patch(f"/api/cases/{case_id}/timeline", headers=h, json={"move_in_date": bad}).status_code == 422
+
+
+# ---------------------------------------------------------------- newborn: dates from the birthday (#11)
+NEWBORN = [{"id": i, "title": t, "due": None, "due_label": "now"} for i, t in (
+    ("birth_certificate", "Получение свидетельства о рождении (Geburtsurkunde)"),
+    ("kindergeld_prep", "Подготовка документов для Kindergeld"),
+    ("kindergeld_apply", "Подача заявления на Kindergeld в Familienkasse"),
+    ("elterngeld_apply", "Apply for Elterngeld at the Elterngeldstelle"))]
+
+
+def test_birth_deadlines_follow_the_verified_rules():
+    d = timeline.birth_deadlines(date(2026, 11, 15))
+    assert d["birth_registration"] == date(2026, 11, 22)    # Standesamt within one week
+    assert d["elterngeld"] == date(2027, 3, 14)             # before the 4th month of life ends (§ 7 BEEG)
+    assert d["kindergeld"] == date(2027, 5, 31)             # end of the 6th month after the birth month
+    assert timeline.birth_deadlines(date(2026, 8, 31))["kindergeld"] == date(2027, 2, 28)
+
+
+def test_retime_birth_dates_only_the_application_steps():
+    by = {i["id"]: i for i in timeline.retime_birth(NEWBORN, date(2026, 11, 15), "ru")}
+    assert by["birth_certificate"]["due"] == "2026-11-22"
+    assert by["kindergeld_prep"]["due"] is None                 # preparing is not the deadline
+    assert by["kindergeld_apply"]["due"] == "2027-05-31"
+    assert by["elterngeld_apply"]["due"] == "2027-03-14"
+
+
+def test_timeline_accepts_a_birthday(client):
+    ask = {"message": "I just had a baby and want to apply for child benefit."}
+    case_id = client.post("/api/ask", json=ask).json()["case_id"]
+    start = {"case_id": case_id, "username": "baby_tester", "password": "long-password-1", "phone": "+4915100000077"}
+    rid = client.post("/api/verify/start", json=start).json()["request_id"]
+    token = client.post("/api/verify/check", json={"request_id": rid, "code": vonage.STUB_CODE}).json()["token"]
+    h = {"Authorization": f"Bearer {token}"}
+    born = date.today().isoformat()
+    page = client.patch(f"/api/cases/{case_id}/timeline", headers=h, json={"birth_date": born}).json()
+    assert page["situation"]["birth_date"] == born
+    old = client.patch(f"/api/cases/{case_id}/timeline", headers=h, json={"birth_date": "2020-01-01"})
+    assert old.status_code == 422

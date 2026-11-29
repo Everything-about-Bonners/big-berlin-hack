@@ -57,18 +57,29 @@ const SERVICES = {
   }),
   kindergeld: () => ({
     goal: "Kindergeld", title: "Your path to Kindergeld", procedure: "Kindergeld — child benefit",
-    end: ["Kindergeld", "Application sent"], outcome: "Send the signed application to the Familienkasse yourself. They reply by post.",
+    end: ["Kindergeld", "Application ready to submit"], outcome: "Send the signed application to the Familienkasse yourself. They reply by post.",
   }),
   wohngeld: () => ({
     goal: "Wohngeld", title: "Your path to Wohngeld", procedure: "Wohngeld — housing benefit",
-    end: ["Wohngeld", "Application sent"], outcome: "Send the signed application to your Wohngeld office yourself. They reply by post.",
+    end: ["Wohngeld", "Application ready to submit"], outcome: "Send the signed application to your Wohngeld office yourself. They reply by post.",
   }),
   letter: (s) => ({  // a case started from a snapped letter (web/letters.js, app/letters.py)
     goal: s.topic || "Your letter", title: "Your plan for this letter", procedure: s.topic || "Letter from an office",
     end: ["Letter handled", "Done in time"], outcome: "You've handled the letter. Keep it with your papers.",
   }),
 };
-const service = (s) => (SERVICES[s.service] || (() => ({
+// A newborn path usually covers Kindergeld AND Elterngeld: then the title names both (not just the first one).
+const BOTH_BENEFITS = {
+  goal: "Kindergeld + Elterngeld", title: "Your path to Kindergeld and Elterngeld",
+  procedure: "Kindergeld and Elterngeld after the birth", end: ["Kindergeld + Elterngeld", "Applications ready to submit"],
+  outcome: "Send each signed application yourself. The offices reply by post.",
+};
+const service = (s, items = null) => {
+  const text = (items || []).map((i) => `${i.title} ${i.detail || ""}`).join(" ");
+  if (/kindergeld/i.test(`${s.service} ${s.case_type || ""} ${text}`) && /elterngeld/i.test(text)) return BOTH_BENEFITS;
+  return baseService(s);
+};
+const baseService = (s) => (SERVICES[s.service] || (() => ({
   goal: s.topic || "Your goal", title: "Your path", procedure: s.topic || s.service,
   end: ["Goal reached", "All steps done"], outcome: "You've worked through every step.",
 })))(s);
@@ -77,7 +88,7 @@ const service = (s) => (SERVICES[s.service] || (() => ({
 // Layers = columns of the map; nodes in one layer can be done in parallel.
 function buildSteps(r) {
   const s = r.situation || {};
-  const svc = service(s);
+  const svc = service(s, r.checklist);
   const flag = (n) => typeof window === "undefined" || !window.bcFlag || window.bcFlag(n); // admin feature flags (web/config.js)
   const hasForm = Boolean(r.form_id && r.form_id !== "not-supported") && flag("form_filling");
   const online = Boolean(r._online); // official online application: nothing to sign, nothing secure to merge
@@ -341,9 +352,14 @@ if (typeof document !== "undefined" && $("stage")) {
     }
   }
 
-  const showNote = (text, isError) => {
+  const showNote = (text, isError, retry = null) => {
     const n = $("ask-note");
     n.hidden = !text; n.textContent = text || ""; n.classList.toggle("bc-error", Boolean(isError));
+    if (text && retry) {   // a failed question: one click sends it again (the goal and the answers are kept)
+      const b = el("button", { type: "button", class: "bc-ghost bc-retry", id: "ask-retry" }, "Try again");
+      b.addEventListener("click", () => { showNote(""); retry(); });
+      n.bcAppend(" ", b);
+    }
   };
 
   // ---------- Follow-up questions before answering (nationality, length of stay…) ----------
@@ -461,7 +477,9 @@ if (typeof document !== "undefined" && $("stage")) {
         showGraph(true);
       }
     } catch (e) {
-      think.classList.add("hidden"); backToIntro(goal); showNote(e.message, true);
+      think.classList.add("hidden"); backToIntro(goal);
+      const again = clarified || destinationCity ? () => ask(goal, clarified, destinationCity) : () => ask(goal, { extra: P.clarifiedExtra || "" });
+      showNote(e.message, true, e.status === 429 || e.status === 413 ? null : again);
     }
   }
   function backToIntro(goal) {
@@ -480,7 +498,10 @@ if (typeof document !== "undefined" && $("stage")) {
       res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal });
     } catch (_) { res = null; }
     try { return await readStream(res, body); } catch (e) {
-      throw ctrl.signal.aborted ? new Error("The answer took too long. Please try again.") : e;
+      if (ctrl.signal.aborted) throw new Error("The answer took too long. Please try again.");
+      // the connection dropped while the answer was streaming: the browser says "network error"; say it plainly
+      if (e instanceof TypeError) throw new Error("Could not reach BureauCat. Check your connection and try again.");
+      throw e;
     } finally { clearTimeout(timer); }
   }
   async function readStream(res, body) {
@@ -557,6 +578,7 @@ if (typeof document !== "undefined" && $("stage")) {
 
   async function loadCase(r, saved = {}) {
     P.r = r; state.caseId = r.case_id; state.formId = r.form_id;
+    window.bcFollowLang?.(r.situation?.language);   // "Auto": the whole interface speaks the person's language
     state.token = loadCaseToken(r.case_id);
     state.secureMasked = null;
     state.once = null; state.onceP = null;
@@ -583,7 +605,7 @@ if (typeof document !== "undefined" && $("stage")) {
 
   function showGraph(animateIn) {
     P.phase = "graph";
-    const sit = P.r.situation || {}, svc = service(sit);
+    const sit = P.r.situation || {}, svc = service(sit, P.r.checklist);
     const due = (P.r.checklist || []).map((i) => i.due).filter(Boolean).sort()[0];
     $("map-title").textContent = svc.title;
     $("map-meta").textContent = [`${P.steps.length} steps`, due && `first deadline ${fmtDate(due)}`].filter(Boolean).join(" · ");
@@ -874,14 +896,16 @@ if (typeof document !== "undefined" && $("stage")) {
       b.addEventListener("click", fn);
       body.querySelector(".error-box").bcAppend(" ", b);
     };
-    if (/^Error 401/.test(e.message) && idx("secure") >= 0) fix("Unlock this case with the SMS code first.", "Go to Secure fields", () => openStep(idx("secure")));
-    else if (/^Error 404/.test(e.message)) fix("This case has expired.", "Start over", () => restart(P.goal));
+    const code = e.status || Number((/^Error (\d+)/.exec(e.message) || [])[1]);
+    if (code === 401 && idx("secure") >= 0) fix("Unlock this case with the SMS code first.", "Go to Secure fields", () => openStep(idx("secure")));
+    else if (code === 404) fix("This case has expired.", "Start over", () => restart(P.goal));
     else showError(e.message, body);
   }
 
   function renderPane() {
     const i = P.active, n = P.steps[i], st = status(i), last = P.steps.length - 1;
-    $("pane-tag").textContent = `STEP ${String(i).padStart(2, "0")} · ${TYPE_LABEL[n.type]}`;
+    const kind = n.type === "step" ? "" : TYPE_LABEL[n.type] || "";   // "STEP 03" (not "STEP 03 · STEP")
+    $("pane-tag").textContent = `STEP ${String(i).padStart(2, "0")}${kind ? ` · ${kind}` : ""}`;
     const chip = $("pane-status");
     chip.className = `bc-chip s-${st}`;
     chip.textContent = st === "done" ? "Done" : st === "cur" ? "Current step" : "Upcoming";
@@ -915,7 +939,7 @@ if (typeof document !== "undefined" && $("stage")) {
   });
 
   function fillGoal() {
-    const sit = P.r.situation || {}, svc = service(sit);
+    const sit = P.r.situation || {}, svc = service(sit, P.r.checklist);
     $("goal-quote").textContent = `“${P.goal}”`;
     $("answer").textContent = P.r.answer || "";
     const due = (P.r.checklist || []).find((c) => c.due);
@@ -1407,7 +1431,7 @@ if (typeof document !== "undefined" && $("stage")) {
   protectPdfLink("pdf-link");
   protectDownloadBtn("official-pdf-btn");
 
-  function fillEnd() { $("end-outcome").textContent = service(P.r.situation || {}).outcome; }
+  function fillEnd() { $("end-outcome").textContent = service(P.r.situation || {}, P.r.checklist).outcome; }
 
   // ---------- boot: restore a saved case, or prefill a draft ----------
   (async () => {

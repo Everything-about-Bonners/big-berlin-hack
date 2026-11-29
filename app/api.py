@@ -637,12 +637,23 @@ def case_timeline(case_id: str, body: TimelineIn, authorization: str | None = He
         raise HTTPException(401, "verify by SMS code first")
     case = _case(case_id)
     today = datetime.now(timezone.utc).date()
-    try:
-        arrival = timeline.parse_arrival(body.move_in_date, today)
-    except ValueError as e:
-        raise HTTPException(422, "pick a date between a year ago and three years from now") from e
-    situation = {**case["situation"], "move_in_date": arrival.isoformat() if arrival else None}
-    checklist = timeline.retime(case["checklist"], arrival, today, situation.get("language") or "en")
+    lang = case["situation"].get("language") or "en"
+    if body.birth_date:            # newborn: the dates follow from the child's birthday
+        try:
+            birth = date.fromisoformat(body.birth_date)
+        except ValueError as e:
+            raise HTTPException(422, "pick the child's birthday") from e
+        if not today - timedelta(days=366) <= birth <= today + timedelta(days=300):
+            raise HTTPException(422, "pick a birthday within the last year (or the expected one)")
+        situation = {**case["situation"], "birth_date": birth.isoformat()}
+        checklist = timeline.retime_birth(case["checklist"], birth, lang)
+    else:
+        try:
+            arrival = timeline.parse_arrival(body.move_in_date, today)
+        except ValueError as e:
+            raise HTTPException(422, "pick a date between a year ago and three years from now") from e
+        situation = {**case["situation"], "move_in_date": arrival.isoformat() if arrival else None}
+        checklist = timeline.retime(case["checklist"], arrival, today, lang)
     reminders = timeline.plan_reminders(checklist, case.get("reminders", []), datetime.now(timezone.utc))
     clickhouse.update_case(case_id, situation=situation, checklist=checklist, reminders=reminders)
     return case_page(case_id, authorization)

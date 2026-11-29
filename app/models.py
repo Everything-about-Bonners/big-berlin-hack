@@ -51,6 +51,7 @@ class Situation(BaseModel):
     needs_registration: bool | None = None  # goal needs a registered address (move, arrival, bank, benefits)
     needs_city: bool = True  # False for nationwide topics (citizenship, health insurance, tax ID, Rundfunkbeitrag)
     parts: list[str] = []  # the parts of a multi-part goal, a few English words each
+    birth_date: str | None = None  # newborn cases: the child's birthday (case page time frame), ISO date
     # Case type id (app/case_types.py, configured in the admin dashboard): the legacy service ids above, or a
     # configured type answered as service "other" (e.g. residence_permit). None = no type matched.
     case_type: str | None = None
@@ -241,6 +242,8 @@ class HistoryResponse(BaseModel):
 class TimelineIn(BaseModel):
     """PATCH /api/cases/{id}/timeline: the person's arrival / move-in day. null = already here."""
     move_in_date: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    birth_date: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$",
+                                   description="newborn cases: the child's birthday (sent instead of move_in_date)")
 
 
 class CasePage(BaseModel):
