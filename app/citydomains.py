@@ -103,7 +103,7 @@ def discover(city: str) -> list[str]:
                 return []
             try:
                 res = _search(f"Stadt {city} Bürgerservice Rathaus offizielle Seite", candidates(city))
-            except Exception:  # noqa: BLE001 - discovery is best effort, retried on the next request
+            except Exception:
                 return []
             cached = verify(city, res)
             store.put(f"citydom:{key}", cached, TTL_S if cached else NONE_TTL_S)

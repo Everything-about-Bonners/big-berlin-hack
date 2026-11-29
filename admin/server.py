@@ -103,7 +103,7 @@ def atomic_write(path: str, text: str, mode: int = 0o644) -> None:
     tmp = f"{path}.tmp-{os.getpid()}-{threading.get_ident()}"
     old = os.umask(0o077)
     try:
-        with open(tmp, "w") as f:  # nosemgrep
+        with open(tmp, "w") as f:
             f.write(text)
             f.flush()
             os.fsync(f.fileno())
@@ -122,7 +122,7 @@ def read_json(path: str, default):
             if path not in [os.path.realpath(str(v)) for v in CFG.values()]:
                 raise ValueError("Path traversal detected")
     try:
-        with open(path) as f:  # nosemgrep
+        with open(path) as f:
             return json.load(f)
     except Exception:
         return default
@@ -138,20 +138,34 @@ def sh(*args: str, cwd: str | None = None, timeout: int = 20) -> tuple[int, str]
 
 def http(url: str, data=None, timeout: float = 10, raw: bool = False):
     """(status, parsed JSON | bytes | text). Never raises; status 0 = no response."""
-    if url.startswith(CFG["public"]):
-        safe_url = CFG["public"] + url[len(CFG["public"]):]
-    elif url.startswith(CFG["app"]):
-        safe_url = CFG["app"] + url[len(CFG["app"]):]
+    if url == CFG["public"] or url.startswith(CFG["public"].rstrip("/") + "/"):
+        safe_url = url
+    elif url == CFG["app"] or url.startswith(CFG["app"].rstrip("/") + "/"):
+        safe_url = url
     else:
         return 0, "SSRF attempt detected"
     body = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request(safe_url, data=body, headers={"Content-Type": "application/json"} if body else {})
+    if not safe_url.startswith(("http://", "https://")):
+        return 0, "SSRF attempt detected"
+    import http.client
+    parsed = urllib.parse.urlparse(safe_url)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # nosemgrep # nosec B310 # noqa: S310
-            content, status = r.read(), r.status
-    except urllib.error.HTTPError as e:
-        content, status = e.read(), e.code
-    except Exception as e:  # noqa: BLE001
+        if parsed.scheme == "https":
+            conn = http.client.HTTPSConnection(parsed.hostname, parsed.port or 443, timeout=timeout)
+        else:
+            conn = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+        
+        method = "POST" if body else "GET"
+        headers = {"Content-Type": "application/json"} if body else {}
+        path_query = parsed.path + ("?" + parsed.query if parsed.query else "")
+        if not path_query:
+            path_query = "/"
+            
+        conn.request(method, path_query, body=body, headers=headers)
+        r = conn.getresponse()
+        content, status = r.read(), r.status
+        conn.close()
+    except Exception as e:
         return 0, f"{type(e).__name__}: {e}"[:200]
     if raw:
         return status, content
@@ -414,7 +428,7 @@ def save_settings(login: str, data) -> dict:
 
 # ---------- deploy lock + jobs ----------
 def try_lock():
-    f = open(CFG["deploy_lock"], "a")  # noqa: SIM115 - held by the job thread, closed there
+    f = open(CFG["deploy_lock"], "a")
     try:
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         return f
@@ -489,7 +503,7 @@ def start_job(login: str, kind: str, fn, needs_lock: bool) -> tuple[int, dict]:
         ok = False
         try:
             ok = bool(fn())
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             traceback.print_exc()
             _jlog(f"crashed: {type(e).__name__}: {e}")
         finally:
@@ -1024,7 +1038,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"error": "login required"})
         try:
             self.reply(*handle_get(rel, params))
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             traceback.print_exc()
             self.reply(500, {"error": redact(str(e))[:300]})
 
@@ -1059,7 +1073,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"error": "login required"})
         try:
             self.reply(*handle_post(user, rel, data))
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             traceback.print_exc()
             self.reply(500, {"error": redact(str(e))[:300]})
 

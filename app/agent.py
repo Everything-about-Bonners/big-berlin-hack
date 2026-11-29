@@ -628,7 +628,7 @@ def _prefill_form(message: str, form_id: str) -> dict[str, Any]:
             # otherwise every repeat of a question without personal details costs a Gemini call.
             store.put(key, fields, MAP_FIELDS_TTL_S if fields else 600)
         return fields
-    except Exception as e:  # noqa: BLE001 - prefill is best effort
+    except Exception as e:
         log.warning("map_fields failed: %s", type(e).__name__)
         return {}
     finally:
@@ -661,7 +661,7 @@ def _create_case(situation: Situation, items: list[ChecklistItem], form_id: str,
     def write() -> None:
         try:
             clickhouse.create_case(with_form(), case_id=case_id)
-        except Exception as e:  # noqa: BLE001 - the answer is already out; log for the error watcher
+        except Exception as e:
             log.error("background case write failed for %s: %s: %s", case_id, type(e).__name__, str(e)[:200])
 
     defer(write)
@@ -1036,7 +1036,7 @@ def _broader_pages(situation: Situation, city: str | None, goal_text: str,
     for q, f in zip(qs, futs, strict=False):
         try:
             res = f.result()
-        except Exception as e:  # noqa: BLE001 - the retry is best effort
+        except Exception as e:
             log.warning("broader search failed: %s", type(e).__name__)
             res = []
         st.append(SearchTransparency(query=q, pages=[Source(title=p.title, url=p.url, as_of=p.as_of,

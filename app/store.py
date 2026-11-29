@@ -53,7 +53,7 @@ def _redis():
                     _redis_client = redis.Redis.from_url(url, socket_timeout=0.5, socket_connect_timeout=0.5,
                                                          health_check_interval=30, decode_responses=True)
                     _redis_url_used = url
-                except Exception as e:  # noqa: BLE001 - missing package or bad URL: fall back
+                except Exception as e:
                     _redis_failed(e)
                     return None
     return _redis_client
@@ -77,7 +77,7 @@ def redis_ok() -> bool:
         return False
     try:
         return bool(r.ping())
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         _redis_failed(e)
         return False
 
@@ -89,7 +89,7 @@ def _try_redis(fn):
         return _MISS
     try:
         return fn(r)
-    except Exception as e:  # noqa: BLE001 - any Redis error: fall back to SQLite
+    except Exception as e:
         _redis_failed(e)
         return _MISS
 

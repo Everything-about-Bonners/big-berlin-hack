@@ -195,7 +195,7 @@ async def ask_stream(req: AskRequest):
             put({"type": "result", "data": res.model_dump()})
         except HTTPException as e:
             put({"type": "error", "status": e.status_code, "detail": str(e.detail)})
-        except Exception:  # noqa: BLE001 - logged here; the UI gets a generic message (no internals)
+        except Exception:
             log.exception("ask stream failed")
             put({"type": "error", "status": 500, "detail": "Something went wrong while answering. Please try again."})
         finally:
@@ -259,7 +259,7 @@ def city_actions(city: str = Query(min_length=1, max_length=80),
         return fut.result(timeout=ACTIONS_BUDGET_S)
     except FutureTimeout:   # the lookup keeps running and fills the cache for the next request
         return CityActions(city=city, service=service, actions=[], mode="failed (timeout)")
-    except Exception as e:  # noqa: BLE001 - never a 5xx for the UI
+    except Exception as e:
         log.warning("direct actions failed: %s", type(e).__name__)
         return CityActions(city=city, service=service, actions=[], mode=f"failed ({type(e).__name__})")
 
