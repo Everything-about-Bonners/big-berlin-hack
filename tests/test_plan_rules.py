@@ -157,7 +157,7 @@ def test_case_type_questions_are_stable_and_translated(monkeypatch):
     _understood(monkeypatch, service="other", case_type="unemployment", language="ru")
     monkeypatch.setattr(gemini, "clarify", lambda *a, **k: (("improvised", "Random?", ("a", "b")),))
     for _ in range(2):    # the same questions every time, not Gemini's improvised ones
-        qs, t, _sit = agent.clarify_questions("Я потерял работу в Кёльне", "ru")
+        qs, t, _sit = agent.clarify_questions("Что делать при потере работы в Кёльне?", "ru")
         assert t["id"] == "unemployment"
         assert [q[0] for q in qs] == ["insured_12", "job_end"]
         assert qs[0][1].startswith("Работали ли вы") and qs[1][2][0] == "Уже закончилась"
@@ -201,3 +201,41 @@ def test_live_student_answer_gets_the_right_phases():
     assert phases["admission"] == phases["visa"] == phases["insurance"] == "before_entry"
     assert phases["residence-permit"] == phases["register"] == phases["housing"] == "after_entry"
     assert [i.phase for i in out] == sorted((i.phase for i in out), key=lambda p: p != "before_entry")
+
+
+# ---------------------------------------------------------------- #16: do not ask what the goal already says
+def _qids(monkeypatch, goal, lang="en", **sit):
+    from app.integrations import gemini
+    _understood(monkeypatch, service="other", language=lang, **sit)
+    monkeypatch.setattr(gemini, "clarify", lambda *a, **k: ())
+    return [q[0] for q in agent.clarify_questions(goal, lang)[0]]
+
+
+def test_goal_with_all_facts_gets_no_questions(monkeypatch):     # the live reproduction of 29 Nov 2026
+    goal = "I am a Chilean citizen and want to study in Munich for two years."
+    assert _qids(monkeypatch, goal, case_type="residence_permit", from_country="Chile") == []
+    goal = "I lost my job in Cologne last week after 3 years at the company."
+    assert _qids(monkeypatch, goal, case_type="unemployment") == []
+
+
+def test_only_the_missing_questions_are_asked(monkeypatch):
+    study = _qids(monkeypatch, "I want to study in Germany", case_type="residence_permit")
+    assert study == ["citizenship", "duration"]
+    assert _qids(monkeypatch, "I lost my job in Cologne", case_type="unemployment") == ["insured_12"]
+    later = _qids(monkeypatch, "My job ends next month, what now?", case_type="unemployment")
+    assert later == ["insured_12", "job_end"]
+    assert _qids(monkeypatch, "У меня родился ребёнок, я работаю по найму, страховка gesetzlich", "ru",
+                 case_type="kindergeld") == ["status"]
+
+
+def test_unsure_freelancer_is_still_asked(monkeypatch):
+    sure = "Ich bin Freiberufler (Übersetzer) in Hamburg und will mich anmelden."
+    unsure = "Ich bin Webdesigner, Freiberuf oder Gewerbe? Unsicher."
+    assert _qids(monkeypatch, sure, "de", case_type="gewerbe") == []
+    assert _qids(monkeypatch, unsure, "de", case_type="gewerbe") == ["kind"]
+
+
+def test_answers_in_about_me_do_not_hide_questions_twice(monkeypatch):
+    # only the goal counts; the UI never asks again once answers were given (gemini.CLARIFY_MARKER)
+    goal = "I want to study\n\nAbout me:\nHow long? 2 years".split("\n\n")[0]
+    assert agent.answered_by_goal("duration", goal, None) is False

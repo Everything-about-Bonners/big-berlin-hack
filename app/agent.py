@@ -1119,6 +1119,45 @@ def _answer(req: AskRequest, today: date, step, on_item, defer, rem, cacheable_m
 _clarify_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="clarify")
 
 
+# A case type's fixed questions that the goal already answers are not asked again (#16 of the live test).
+# Keyed by question id (app/case_types.py); en/de/ru/uk wording. A match means "the goal says it", never a guess.
+_UNSURE = re.compile(r"unsicher|nicht sicher|not sure|unsure|don'?t know|mischform|weiß (ich )?nicht|не уверен|не знаю|"
+                     r"не впевнен|не знаю", re.I)
+_SAYS = {
+    "citizenship": r"citizen|nationalit|passport|staatsangeh|staatsb(ü|ue)rger|eu-b(ü|ue)rger|гражданин|гражданств|"
+                   r"паспорт|громадян",
+    "purpose": r"\bstud(y|ying|ies|ent)|universit|hochschul|studier|studium|\bwork(ing)?\b|\bjob\b|arbeit|famil|"
+               r"asyl|refugee|flucht|учёб|учеб|учить|работ|семь|убежищ|навчан|робот|сім'|притулок",
+    "duration": r"\b\d+\s*(years?|months?|weeks?|days?|jahre?n?|monate?n?|wochen|tage?n?|лет|года?|месяц\w*|"
+                r"недел\w*|рок(и|ів)|місяц\w*)\b|\b(one|two|three|four|five|a|an|ein\w*|zwei|drei|vier|fünf)\s+"
+                r"(years?|months?|jahre?n?|monate?n?)\b|for good|permanent|dauerhaft|навсегда|назавжди",
+    "insured_12": r"\b([1-9]\d?|one|two|three|four|five|ein\w*|zwei|drei)\s*(years?|jahre?n?|лет|года?|рок(и|ів))\b|"
+                  r"\b(1[2-9]|[2-9]\d)\s*(months?|monate?n?|месяц\w*|місяц\w*)\b",
+    "job_end": r"lost (my|the) job|was (fired|laid off|let go|dismissed)|got fired|gekündigt worden|wurde gekündigt|"
+               r"wurde entlassen|bin arbeitslos|потерял работу|уволили|меня уволили|втратив роботу|мене звільнили",
+    "kind": r"freiberuf|freelance profession|\bgewerbe\b|gewerbetreibend|kleingewerbe|\btrade\b",
+    "insurance": r"gesetzlich|privat\w* versich|statutory|private(ly)? insur|krankenkasse|\baok\b|\btk\b|barmer|"
+                 r"страхов|страхуван",
+    "status": r"citizen|staatsangeh|staatsb(ü|ue)rger|aufenthalts|residence permit|blue card|blaue karte|"
+              r"гражданин|гражданств|внж|вид на жительство|громадян|посвідк",
+    "work": r"\bemployed\b|angestellt|self-employed|selbstst(ä|ae)ndig|freelanc|unemployed|arbeitslos|"
+            r"работаю|не работаю|самозанят|працюю|не працюю",
+}
+_SAYS = {k: re.compile(v, re.I) for k, v in _SAYS.items()}
+
+
+def answered_by_goal(qid: str, goal: str, situation: Situation | None) -> bool:
+    """True when the goal (or what understand read from it) already answers this fixed question."""
+    if qid == "job_end" and re.search(r"\b(will|going to|next|soon|ends?|endet|zum)\b", goal, re.I):
+        return False      # the job ends later: keep asking when
+    if qid == "kind" and _UNSURE.search(goal):
+        return False      # "not sure" is exactly what the question is for
+    if qid == "citizenship" and situation and (situation.from_country or "").strip():
+        return True
+    pattern = _SAYS.get(qid)
+    return bool(pattern and pattern.search(goal))
+
+
 def clarify_questions(message: str, language: str | None = None) -> tuple[tuple, dict | None, Situation | None]:
     """Follow-up questions before answering: (questions as (id, question, options), case type, situation).
     When some enabled case type has its own clarify questions, understand recognises the type while the generic
@@ -1143,6 +1182,8 @@ def clarify_questions(message: str, language: str | None = None) -> tuple[tuple,
     lang = (language or (situation.language if situation else "en") or "en").lower()[:2]
     qs = t["clarify_questions"] if t else []
     if qs and (lang == "en" or all(lang in q.get("i18n", {}) for q in qs)):
+        goal = message.split("\n\n" + ABOUT_ME)[0]
+        qs = [q for q in qs if not answered_by_goal(q["id"], goal, situation)]
         # The type's own questions: the same every time (stable demo cases), translated where configured.
         def loc(q):
             tr = q.get("i18n", {}).get(lang) if lang != "en" else None
