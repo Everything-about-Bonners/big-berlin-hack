@@ -182,12 +182,12 @@ function buildSteps(r) {
   // Narrow layouts (strip, phone): the gap below a row of parallel steps is 1.6x, so their labels have room.
   const cum = [0];
   for (let li = 1; li < L; li++) cum.push(cum[li - 1] + (layers[li - 1].length > 1 ? 1.6 : 1));
-  // Narrow strip: a single step criss-crosses left/right; right after a parallel row it is centred instead, so it
-  // never lands in the same column (and on the label) of a branch above it.
+  // Narrow strip: a single step criss-crosses left/right; right before or after a parallel row it is centred
+  // instead, so it never lands in the same column as a branch (its label would sit on the node below or above).
   let side = 0;
   const single = (li) => {
     if (li === 0 || li === L - 1) return 0.5;
-    side = layers[li - 1].length > 1 ? 0 : side === 0.28 ? 0.72 : 0.28;
+    side = layers[li - 1].length > 1 || layers[li + 1].length > 1 ? 0 : side === 0.28 ? 0.72 : 0.28;
     return side || 0.5;
   };
   layers.forEach((layer, li) => { const sx = layer.length === 1 ? single(li) : 0; layer.forEach((n, j) => {

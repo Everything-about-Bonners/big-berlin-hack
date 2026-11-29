@@ -239,3 +239,14 @@ def test_parallel_paths_do_not_criss_cross():
     assert (x["c-register_birth"] < x["c-landlord"]) == (x["c-tax_id"] < x["c-register"])
     tn = {s["id"]: s["tn"] for s in steps}
     assert tn["c-tax_id"] - tn["c-register_birth"] > tn["review"] - tn["secure"]   # more room below parallel rows
+
+
+def test_single_step_above_a_parallel_row_is_centred_in_the_strip():
+    # Live shape (29 Nov): one step, then two parallel ones; at 0.28 its label sat on the left branch below.
+    steps = build({"situation": {"service": "kindergeld", "to_city": "Berlin"}, "form_id": "kg1", "checklist": [
+        linked("gather", "Gather documents"),
+        linked("report", "Report the birth", ["gather"]),
+        linked("register", "Register your address", ["gather"]),
+        linked("apply", "Apply for Kindergeld", ["report", "register"])]})
+    x = {s["id"]: s["nx"] for s in steps}
+    assert x["c-gather"] == 0.5 and x["c-report"] != 0.5 and x["c-register"] != 0.5
