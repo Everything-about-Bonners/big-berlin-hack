@@ -17,7 +17,7 @@
 **[0:35 - 1:05] The WOW Moment: The PDF**
 *Visual: Quick fill of basic details (name, old address). Click 'Generate'.*
 **Voiceover:** "But what about the German form? We add a few basic details..."
-*Visual: The pre-filled Berlin Anmeldung PDF opens. Highlight the colored fields.*
+*Visual: The pre-filled Berlin Anmeldung PDF opens. Highlight the summary.*
 **Voiceover:** "...and here's the magic. The official Berlin Anmeldung PDF, filled in. It’s ready for you to sign. We don't submit it for you, but we give you the booking links and the completed paperwork in seconds."
 
 **[1:05 - 1:30] Lock It Down**

@@ -57,7 +57,7 @@ Notice what we **don't** ask for: passport number and religion. By design, those
 *[Pre-filled Berlin Anmeldung PDF opens]*
 
 From one sentence and some basic details, we generate the official Berlin Anmeldung PDF, filled in.
-The colors show exactly what was filled by the AI, what is waiting for secure input, and where Olena needs to physically sign.
+The summary shows how many fields are filled, which wait for the secure link and which need her signature.
 
 We don't submit anything on her behalf—she stays in control. The booking link and her next steps are sitting right next to the form."
 
