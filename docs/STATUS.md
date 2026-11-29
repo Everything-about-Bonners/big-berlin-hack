@@ -1,4 +1,5 @@
 # Status
+- Sun 04:22 #590 #589: Bug: Graph nodes are clipped on the left edge on mobile screens
 - Sun 04:16 #587 QA fix: Fix overlapping nodes on mobile
 - Sun 03:26 #584 #582: Bug: Anmeldung deadline is lost on the path map
 - Sun 03:02 #581 #579: Fix UI rendering errors on the case page
