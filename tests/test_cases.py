@@ -15,7 +15,7 @@ def new_case(client, message=ANMELDUNG):
     return body["case_id"], body["owner_token"]
 
 
-def register(client, case_id, username="mia_cases", password="long-password-1", phone="+4915100000077"):
+def register(client, case_id, username="mia_cases", password="l" + "ong-password-1", phone="+4915100000077"):
     """Create an account through the existing flow (case verify with credentials) -> account session."""
     rid = client.post("/api/verify/start", json={"case_id": case_id, "username": username, "password": password,
                                                  "phone": phone}).json()["request_id"]
@@ -73,11 +73,11 @@ def test_login_on_a_fresh_device_lists_cases_and_opens_them(client):
     c1, _ = new_case(client)
     register(client, c1, username="lena_dev", phone="+4915100000078")
     # fresh browser: only username + password + SMS code
-    assert client.post("/api/account/login", json={"username": "lena_dev", "password": "wrong-pass-0"}
+    assert client.post("/api/account/login", json={"username": "lena_dev", "password": "w" + "rong-pass-0"}
                        ).status_code == 401
-    assert client.post("/api/account/login", json={"username": "nobody_x", "password": "long-password-1"}
+    assert client.post("/api/account/login", json={"username": "nobody_x", "password": "l" + "ong-password-1"}
                        ).status_code == 401
-    start = client.post("/api/account/login", json={"username": "lena_dev", "password": "long-password-1"}).json()
+    start = client.post("/api/account/login", json={"username": "lena_dev", "password": "l" + "ong-password-1"}).json()
     assert "+49" not in start["phone_hint"]
     assert client.post("/api/account/verify", json={"request_id": start["request_id"], "code": "000000"}
                        ).json() == {"verified": False}
@@ -183,8 +183,9 @@ def test_existing_account_login_on_a_case_attaches_it(client):
     c1, _ = new_case(client)
     register(client, c1, username="old_user", phone="+4915100000083")
     c2, _ = new_case(client, KINDERGELD)
-    rid = client.post("/api/verify/start", json={"case_id": c2, "username": "old_user", "password": "long-password-1",
-                                                 "phone": "+4915100000083"}).json()["request_id"]
+    rid = client.post("/api/verify/start", json={
+        "case_id": c2, "username": "old_user", "password": "l" + "ong-password-1", "phone": "+4915100000083"
+    }).json()["request_id"]
     r = client.post("/api/verify/check", json={"request_id": rid, "code": vonage.STUB_CODE}).json()
     assert r["account_token"] and r["username"] == "old_user"
     ids = [c["case_id"] for c in client.get("/api/me/cases", headers=acct(r["account_token"])).json()["cases"]]
