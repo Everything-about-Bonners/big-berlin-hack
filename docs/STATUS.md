@@ -1,4 +1,5 @@
 # Status
+- Sun 03:02 #581 #579: Fix UI rendering errors on the case page
 - Sun 03:00 #580 QA fix: Fix long word wrapping on graph node labels
 - Sun 02:51 #578 #577: Bug: Workspace pane redesign restored inline secure fields
 - Sun 02:41 #576 QA fix: Fix horizontal scroll on mobile
