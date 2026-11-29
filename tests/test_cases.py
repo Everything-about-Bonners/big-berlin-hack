@@ -151,6 +151,7 @@ def test_restore_with_owner_token_gives_map_form_and_chat_but_no_sms_token(clien
     assert [m["role"] for m in st["history"]] == ["user", "assistant"]
     assert "token" not in st                                      # not an SMS unlock
     assert client.get(f"/api/cases/{cid}", headers=bearer(owner)).status_code == 401   # case page still needs SMS
+    assert client.get(f"/api/cases/{cid}/history", headers=bearer(owner)).status_code == 401   # history also needs SMS
     assert client.get(f"/api/cases/{cid}/state").status_code == 401
 
 
