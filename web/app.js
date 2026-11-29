@@ -312,7 +312,9 @@ function renderNextSteps(containerId, steps) {
     
     if (step.url) {
       const link = el("a", { href: step.url, target: "_blank", rel: "noopener", class: "bc-link" }, "Open link ↗");
-      content.appendChild(el("div", { style: "margin-top: 0.5rem;" }, link));
+      const linkRow = el("div", { style: "margin-top: 0.5rem;" });   // el() takes text only, not a child node
+      linkRow.appendChild(link);
+      content.appendChild(linkRow);
     }
     
     if (step.source) {
@@ -589,10 +591,10 @@ if ($("case-app")) {
       input.dispatchEvent(new Event("input"));
       hist.scrollTop = hist.scrollHeight;
 
-      const items = r.new_checklist_items || [];
-      const list = $("case-checklist");
-      list.classList.add("journey-graph");
-      renderJourneyNodes(items, list.children.length).forEach(node => list.appendChild(node));
+      if ((r.new_checklist_items || []).length) {   // the answer added steps: redraw map, deadlines and tables
+        const c = await api(`/api/cases/${state.caseId}`);
+        window.bcCasePage?.render(c, caseCur(c));
+      }
     } catch (e) {
       // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
       aEl.classList.remove("qa-loading");
@@ -602,70 +604,43 @@ if ($("case-app")) {
     }
   }));
 
-  async function loadCaseDetails() {
-    const c = await api(`/api/cases/${state.caseId}`);
-    const sit = c.situation;
-    $("case-situation").textContent = `Service: ${sit.service}. Moving ${sit.from_city ? 'from ' + sit.from_city : ''} to ${sit.to_city || ''} ${sit.move_in_date ? 'on ' + sit.move_in_date : ''}. People: ${sit.people}`;
-    // Step progress from the path map: this tab's saved case, else My cases (stored with the case on the server).
+  // Map position: this tab's saved case (freshest), else My cases on this device, else the server's copy.
+  function caseCur(c) {
     try {
       const saved = JSON.parse(sessionStorage.getItem("bureaucat:case") || "null");
-      const mine = window.bcCases?.progressOf(state.caseId);
-      const p = saved?.r?.case_id === state.caseId && saved.total ? saved : mine?.total ? mine : null;
-      if (p) $("case-situation").textContent += ` · Path: ${Math.min(p.cur, p.total)} of ${p.total} steps done.`;
-    } catch (_) { /* no saved progress */ }
-    
-    $("case-checklist").classList.add("journey-graph");
-    $("case-checklist").replaceChildren(...renderJourneyNodes(c.checklist));
+      if (saved?.r?.case_id === state.caseId && saved.cur) return saved.cur;
+    } catch (_) { /* private mode */ }
+    const mine = window.bcCases?.progressOf(state.caseId);
+    return mine?.cur || c.progress?.done || 1;
+  }
+
+  async function loadCaseDetails() {
+    const c = await api(`/api/cases/${state.caseId}`);
+    window.bcCasePage?.render(c, caseCur(c));
 
     const hist = $("case-qa-history");
     const widget = $("case-qa-widget");
     if (hist) {
       const msgs = c.history || [];
-      hist.replaceChildren(...msgs.map(msg => {
-        if (msg.role === 'user') {
-          return el("div", { class: "bc-chat-msg user" }, msg.text);
-        } else {
-          return el("div", { class: "bc-chat-msg ai" }, msg.text);
-        }
-      }));
-      if (msgs.length > 0 && widget) {
-        widget.classList.add("expanded");
-      }
+      hist.replaceChildren(...msgs.map((msg) => el("div", { class: `bc-chat-msg ${msg.role === "user" ? "user" : "ai"}` }, msg.text)));
+      if (msgs.length > 0 && widget) widget.classList.add("expanded");
       hist.scrollTop = hist.scrollHeight;
     }
 
-    $("case-reminders").className = "reminder-list";
-    $("case-reminders").replaceChildren(...c.reminders.map((r) => {
-      const dateStr = new Date(r.send_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-      
-      const icon = el("span", { class: "reminder-sms-icon" }, "SMS");
-      const dateEl = el("span", { class: "reminder-date" });
-      dateEl.appendChild(icon); dateEl.appendChild(document.createTextNode(" " + dateStr));
-      
-      const statusBadge = el("span", { class: `badge status-${r.status.toLowerCase()}` }, r.status);
-      const header = el("div", { class: "reminder-header" });
-      header.appendChild(dateEl); header.appendChild(statusBadge);
-      
-      const body = el("div", { class: "reminder-body" }, `"${r.text}"`);
-      
-      const li = el("li", { class: "reminder-card" });
-      li.appendChild(header); li.appendChild(body);
-      return li;
-    }));
-
+    state.formId = c.preview?.form_id || c.form_id || null;
     if (c.preview) {
-      state.formId = c.preview.form_id;
-      $("case-preview").replaceChildren(...c.preview.fields.map((f) => {
-        const tr = el("tr");
-        tr.appendChild(el("td", {}, f.label_de)); tr.appendChild(el("td", { class: f.status }, f.value || "missing"));
-        return tr;
-      }));
       $("case-pdf-link").href = c.preview.pdf_url;
       renderOfficialDocs("case-official-docs", "case-official-pdf-btn", c.preview.documents);
       renderNextSteps("case-next-steps", c.preview.next_steps);
       $("case-appt-link").href = c.preview.appointment_url || "#";
       $("case-appt-link").style.display = c.preview.appointment_url ? "" : "none";
-      
+    }
+    // No preview yet (form never saved): no PDF to open, but the secure fields can already be stored.
+    $("case-pdf-link").style.display = c.preview ? "" : "none";
+    $("case-official-pdf-btn").parentElement.classList.toggle("hidden", !c.preview || (c.preview.documents || []).length > 0);
+    if (!c.preview) $("case-appt-link").style.display = "none";
+
+    if (state.formId) {
       if (!state.schema) {
         state.schema = await api(`/api/forms/${state.formId}`);
       }
@@ -686,8 +661,7 @@ if ($("case-app")) {
       actions.bcAppend(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
       form.replaceChildren(grid, actions);
     } else {
-      $("case-preview").replaceChildren(el("tr", {}, el("td", {colspan: 2}, "Form not started yet.")));
-      $("case-secure-form").replaceChildren(el("p", { class: "bc-faint-text" }, "Form not started yet."));
+      $("case-secure-form").replaceChildren(el("p", { class: "bc-faint-text" }, "This case has no form with secure fields."));
     }
   }
 }

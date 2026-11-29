@@ -155,7 +155,7 @@ a { color: var(--ink); }
 .bc-close { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule-3); background: none; display: grid; place-items: center; cursor: pointer; font-size: 16px; color: var(--text-2); }
 .bc-close:hover { background: var(--paper); }
 .bc-pane-title { margin: 6px 0 0; font: 400 34px/1.15 var(--sans); letter-spacing: -.015em; }
-.bc-pane-body { flex: 1; overflow: auto; padding: 30px 48px 40px; }
+.bc-pane-body { --pane-pad-b: 40px; flex: 1; overflow: auto; padding: 30px 48px var(--pane-pad-b); }
 .bc-p { display: flex; flex-direction: column; gap: 26px; max-width: 640px; }
 .bc-text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
 .bc-text:empty { display: none; }
@@ -655,3 +655,20 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 .bc-call-tr { font-size: 14px; color: var(--text-2); font-style: italic; }
 .bc-call-tr:empty { display: none; }
 .bc-call-outcome { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; border-top: 1px solid var(--rule); }
+
+/* Step pane: the SMS-code buttons ("Create / Log in", "Unlock") must never scroll out of sight. On a laptop
+   (650-800 px tall) the pane head, chat and foot leave ~240 px for the body and the buttons sat below it. */
+.bc-pane-body #verify-start > .bc-row, .bc-pane-body #verify-check > .bc-row {
+  /* sticky insets count from inside the scroller's padding: pull back by it to sit on the visible edge */
+  position: sticky; bottom: calc(-1 * var(--pane-pad-b, 40px)); z-index: 2; margin: 0 -24px -24px; padding: 14px 24px 18px;
+  background: var(--surface); border-top: 1px solid var(--rule-2); border-radius: 0 0 12px 12px;
+}
+@media (max-height: 820px) and (min-width: 761px) {
+  .bc-pane-head { padding: 14px 48px 12px; }
+  .bc-pane-title { font-size: 26px; }
+  .bc-pane-body { padding-top: 18px; }
+  #pane-chat-widget { padding-top: 8px; padding-bottom: 8px; }
+  #pane-chat-widget .bc-chat-logo { width: 32px; height: 32px; }
+  #pane-chat-widget .bc-chat-header { margin-bottom: 6px; }
+  .bc-pane-foot { padding: 10px 48px; }
+}

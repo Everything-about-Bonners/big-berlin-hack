@@ -234,6 +234,11 @@ class HistoryResponse(BaseModel):
     history: list[HistoryMessage]
 
 
+class TimelineIn(BaseModel):
+    """PATCH /api/cases/{id}/timeline: the person's arrival / move-in day. null = already here."""
+    move_in_date: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+
 class CasePage(BaseModel):
     case_id: str
     situation: Situation
@@ -245,6 +250,10 @@ class CasePage(BaseModel):
     reminders: list[Reminder]
     history: list[HistoryMessage] = Field(default_factory=list)
     updated_at: str
+    # Additive (case page map): the fillable form even before it was first saved, and the map progress
+    # ({"done", "total", "label"}, same as GET /api/me/cases) so the page shows where the person is.
+    form_id: str | None = None
+    progress: dict[str, int | str] | None = None
 
 
 class HealthResponse(BaseModel):
