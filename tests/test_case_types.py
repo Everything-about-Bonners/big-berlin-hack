@@ -289,3 +289,17 @@ def test_admin_case_type_endpoints(admin):
     assert '"case_types"' in audit and "+kita" in audit
     s, out, _ = call(admin, "POST", "/admin/api/case-types/test", {"message": "Kita?"}, headers=h)
     assert s == 400 and "not reachable" in out["error"]                # the app is not running in tests
+
+
+def test_admin_dry_run_and_ui_script(admin):
+    from tests.test_admin import call, login
+    _, _, cookie, _ = login(admin)
+    h = {"Cookie": cookie}
+    s, page, _ = call(admin, "GET", "/admin/casetypes.js")
+    assert s == 200 and "ctSave" in page
+    s, out, _ = call(admin, "POST", "/admin/api/case-types", {"case_types": case_types.defaults(), "dry_run": True},
+                     headers=h)
+    assert s == 200 and out["ok"] and not admin["settings"].exists()            # validated, nothing written
+    s, out, _ = call(admin, "POST", "/admin/api/case-types",
+                     {"case_types": case_types.defaults() + [custom(examples=["one"])], "dry_run": True}, headers=h)
+    assert s == 400 and "kita: example questions" in out["error"]

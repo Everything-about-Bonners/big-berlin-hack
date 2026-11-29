@@ -249,6 +249,7 @@ function start(user) {
   if (started) return;
   started = true;
   loadOverview(); loadConfig(); loadKeys(); pollJob(); loadLogs(); loadContent(); loadAudit();
+  if (typeof loadCaseTypes === "function") loadCaseTypes();   // admin/casetypes.js
   setInterval(() => { if (!document.hidden) loadOverview(); }, 15000);
 }
 (async () => {

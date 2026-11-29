@@ -440,7 +440,10 @@ def library_forms() -> list[dict]:
     out = []
     base = Path(CFG["deploy_dir"], "app", "forms", "library")
     for meta in sorted(base.glob("*/*/meta.json")) if base.is_dir() else []:
-        m = read_json(str(meta), None)
+        try:                       # paths come from the deploy checkout, never from a request
+            m = json.loads(meta.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
         if isinstance(m, dict) and m.get("form_id"):
             out.append({"form_id": m["form_id"], "service": m.get("service"), "title": m.get("title_en")
                         or m.get("title_de") or m["form_id"], "scope": m.get("scope") or "city",
@@ -478,10 +481,15 @@ def _type_changes(old: list[dict], new: list[dict]) -> list[str]:
     return out
 
 
-def save_case_types(login: str, items) -> dict:
+def check_case_types(items) -> list[dict]:
+    """Strict validation (the dashboard's "Apply" and "Save"): raises ValueError with a readable message."""
     forms = library_forms()
-    new = ct.validate_all(items, {f["form_id"] for f in forms} if forms else None,
-                          set(effective_settings()["official_domains"]))
+    return ct.validate_all(items, {f["form_id"] for f in forms} if forms else None,
+                           set(effective_settings()["official_domains"]))
+
+
+def save_case_types(login: str, items) -> dict:
+    new = check_case_types(items)
     with _mu:
         cur = read_json(CFG["settings"], {})
         cur = cur if isinstance(cur, dict) else {}
@@ -499,9 +507,7 @@ def test_case_type(items, message) -> dict:
         raise ValueError("example question: 1–1000 characters")
     body = {"message": message.strip()}
     if items is not None:
-        forms = library_forms()
-        body["case_types"] = ct.validate_all(items, {f["form_id"] for f in forms} if forms else None,
-                                             set(effective_settings()["official_domains"]))
+        body["case_types"] = check_case_types(items)
     req = urllib.request.Request(f"{CFG['app']}/api/admin/case-types/test", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json",
                                           "Authorization": f"Bearer {admin_token()}"}, method="POST")
@@ -1042,6 +1048,8 @@ def handle_post(login: str, rel: str, data: dict) -> tuple[int, dict]:
         if rel == "/api/config":
             return 200, save_settings(login, data.get("settings"))
         if rel == "/api/case-types":
+            if data.get("dry_run") is True:
+                return 200, {"ok": True, "case_types": check_case_types(data.get("case_types"))}
             return 200, save_case_types(login, data.get("case_types"))
         if rel == "/api/case-types/test":
             return 200, test_case_type(data.get("case_types"), data.get("message"))
@@ -1062,7 +1070,8 @@ def handle_post(login: str, rel: str, data: dict) -> tuple[int, dict]:
     return 404, {"error": "not found"}
 
 
-STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/admin.js": ("admin.js", "application/javascript")}
+STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/admin.js": ("admin.js", "application/javascript"),
+          "/casetypes.js": ("casetypes.js", "application/javascript")}
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                                "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; "

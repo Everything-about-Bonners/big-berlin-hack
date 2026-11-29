@@ -69,7 +69,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div id="app" hidden>
 <header><div><h1>🛠 Admin</h1><div class="mut" id="who">BureauCat control room</div></div>
   <div class="row"><a class="mut" href="/" target="_blank" rel="noopener">App ↗</a><button class="ghost small" data-click="logout">Log out</button></div></header>
-<nav><a href="#overview">Overview</a><a href="#config">App config</a><a href="#keys">Keys</a><a href="#ops">Ops</a><a href="#logs">Logs</a><a href="#content">Content</a><a href="#audit">Audit</a></nav>
+<nav><a href="#overview">Overview</a><a href="#config">App config</a><a href="#casetypes">Case types</a><a href="#keys">Keys</a><a href="#ops">Ops</a><a href="#logs">Logs</a><a href="#content">Content</a><a href="#audit">Audit</a></nav>
 <main class="grid">
   <section class="card" id="overview"><div class="shead"><h2>📊 Overview</h2><span class="mut" id="ov-time"></span></div><div id="ov">Loading…</div></section>
   <section class="card" id="ops"><div class="shead"><h2>🚀 Ops actions</h2></div>
@@ -82,6 +82,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     </div>
     <div id="job" class="mut" style="margin-top:10px">No action running.</div></section>
   <section class="card" id="config"><div class="shead"><h2>⚙️ App config <span class="pill">live, no redeploy</span></h2><span class="mut" id="cfg-upd"></span></div><div id="cfg">Loading…</div></section>
+  <section class="card" id="casetypes"><div class="shead"><h2>🗂 Case types <span class="pill">live, no redeploy</span></h2><button class="ghost small" data-click="ctReload">Refresh</button></div><div id="cts">Loading…</div></section>
   <section class="card" id="keys"><div class="shead"><h2>🔑 Keys</h2><span class="mut">values are never shown</span></div><div id="ks">Loading…</div>
     <div class="row" style="margin-top:10px"><input id="k-name" placeholder="KEY_NAME" style="width:170px;text-transform:uppercase" autocomplete="off">
       <input id="k-val" type="password" placeholder="value (hidden)" style="flex:1;min-width:140px" autocomplete="new-password">
@@ -97,4 +98,5 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div id="toast"></div>
 <dialog id="dlg"><p id="dlg-t" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="dlg-no">Cancel</button><button id="dlg-yes">Yes, do it</button></div></dialog>
 <script src="/admin/admin.js"></script>
+<script src="/admin/casetypes.js"></script>
 </body></html>
