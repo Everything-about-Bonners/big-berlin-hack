@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.forms.preview import build_fields
-from app.forms import load_schema
+
 
 def calculate_metric(persona_path: str, form_id: str = "berlin-anmeldung"):
     target_path = Path(persona_path).resolve()
