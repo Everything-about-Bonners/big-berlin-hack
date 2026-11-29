@@ -725,7 +725,7 @@ if (typeof document !== "undefined" && $("stage")) {
     });
     const n = Math.min(P.cur, P.steps.length);
     $("progress-text").textContent = `${n} of ${P.steps.length} done${P.dueText || ""}`;
-    $("continue-label").textContent = P.cur < P.steps.length ? `Continue · ${P.steps[P.cur].title}` : "Review your case";
+    $("continue-label").textContent = P.cur < P.steps.length ? (isPhone() ? "Continue" : `Continue · ${P.steps[P.cur].title}`) : (isPhone() ? "Review" : "Review your case");
   }
 
   function layout(o) {
