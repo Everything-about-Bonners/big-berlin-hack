@@ -32,6 +32,14 @@ Scan executed via Aikido MCP (`@aikidosec/mcp`) local scanner engine on reposito
    - **Remediation**: Pinned commit SHAs documented in `docs/DECISIONS.md`. This finding is explicitly triaged and accepted by the CI scanner.
    - **Status**: **Triaged & Documented** (#90, #95)
 
+3. **Insecure CI/CD Pipeline (@claude workflow execution on untrusted events)**
+   - **Rule ID**: `AI Code Analysis: Insecure CI/CD Pipeline` (#481 / #539)
+   - **Severity**: High
+   - **Affected File**: `.github/workflows/claude.yml`
+   - **Risk**: Untrusted PR or issue comments triggering the `@claude` workflow with access to the `CLAUDE_CODE_OAUTH_TOKEN` secret.
+   - **Remediation**: Restrict `@claude` workflow trigger condition to `OWNER`, `MEMBER`, and `COLLABORATOR` associations.
+   - **Status**: **Fixed on main** (`e6d4211`). Platform suppression in Aikido feed blocked on MCP permissions (#545).
+
 *All other historical SAST, Secrets, and IaC findings (including LFI, SSRF, DOM XSS, exposed credentials, and privileged CI triggers) have been successfully resolved and no longer appear in the scan.*
 
 ---
