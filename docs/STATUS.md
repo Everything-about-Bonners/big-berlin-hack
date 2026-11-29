@@ -1,4 +1,5 @@
 # Status
+- Sun 02:05 #571 Path strip: no label overlapping the branch below
 - Sun 02:00 #569 #568: Bug: Aikido report and pitch scripts are out of sync with new ops/ vulnerabilities
 - Sun 01:42 #565 Fix blocked verified PDF preview
 - Sun 01:35 #562 Path pane: papers open to say what each is and where to get it
