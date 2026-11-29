@@ -1,4 +1,5 @@
 # Status
+- Sun 06:22 #607 #606: Bug: 'Book appointment' button incorrectly appears and links to PDF for Kindergeld and Wohngeld forms
 - Sun 05:45 #604 QA fix: Fix long word wrapping on graph node subtitle
 - Sun 05:40 #603 #602: Bug: smoke.sh is missing username and password for account creation step
 - Sun 05:25 #601 QA fix: Fix GET /api/cases/{case_id} returning 401 for cases without phone bound using owner_token
