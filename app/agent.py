@@ -114,6 +114,8 @@ def normalise_url(url: str) -> str:
     if "service.berlin.de" in url:
         url = url.replace('/de_plain', '').rstrip('/')
         url = re.sub(r'(?:/(?:standort/\d+|en|uk|tr|ru))+$', '', url)
+        if not url.endswith('/'):
+            url += '/'
     return url
 
 
