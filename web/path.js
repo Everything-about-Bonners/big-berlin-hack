@@ -79,7 +79,6 @@ function buildSteps(r) {
   const typeOf = (i) => {
     const t = `${i.id} ${i.title}`;
     if (/appoint|termin|book/i.test(t)) return "appointment";
-    if ((i.documents || []).length) return "document";
     if (/landlord|wohnungsgeber|passport|\bid\b|document|bring|unterlagen|certificate|bescheinigung/i.test(t)) return "document";
     return "step";
   };
@@ -142,7 +141,10 @@ function buildSteps(r) {
     if (n.deps.some((d) => merged.has(d))) n.deps = [...new Set(n.deps.map((d) => merged.get(d) || d))];
     const col = (cols[depth[n.id]] = cols[depth[n.id]] || []);
     const key = n.deps.join("|");
-    const twin = n.item && n.type === "document" && col.find((m) => m.type === "document" && m.item && m.deps.join("|") === key);
+    // Only plain paper steps merge; a step that lists its own papers (e.g. "Register", "Apply") is an action and
+    // keeps its own node (and its own fan-out), so parallel actions stay separate branches.
+    const plain = (x) => x.item && x.type === "document" && (x.item.documents || []).length < 2;
+    const twin = plain(n) && col.find((m) => plain(m) && m.deps.join("|") === key);
     if (twin) {
       if (!twin.merged) { twin.merged = true; twin.members = [{ title: twin.item.title, item: twin.item }]; } // one member per step
       twin.members.push({ title: n.item.title, item: n.item });
