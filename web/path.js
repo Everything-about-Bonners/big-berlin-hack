@@ -84,8 +84,9 @@ function buildSteps(r) {
   };
   const route = s.from_city && s.to_city ? `${s.from_city} → ${s.to_city}` : (s.to_city || svc.goal);
   const layers = [[{ id: "goal", type: "step", title: "Your goal", sub: route }]];
+  const regItem = (r.checklist || []).find((i) => s.service === "anmeldung" && i.id === "register");
   const own = hasForm ? [
-    { id: "form", type: "form", title: "Fill the form", sub: "we pre-fill what you told us" },
+    { id: "form", type: "form", title: "Fill the form", sub: "we pre-fill what you told us" + (regItem?.due_label ? ` · ${regItem.due_label}` : ""), due_label: regItem?.due_label },
     { id: "secure", type: "secure", title: "Secure fields", sub: "SMS code" },
     { id: "review", type: "step", title: "Review & sign", sub: "Print, sign by hand" },
   ].filter((n) => n.id !== "secure" || flag("sms_verify")) : [];
@@ -470,7 +471,10 @@ if (typeof document !== "undefined" && $("stage")) {
     state.schema = r.form_id && r.form_id !== "not-supported" ? await api(`/api/forms/${r.form_id}`) : null;
     P.steps = buildSteps(r);
     const form = P.steps.find((n) => n.id === "form");
-    if (form && state.schema) form.sub = `${editableFields().length} fields · we pre-fill`;
+    if (form && state.schema) {
+      form.sub = `${editableFields().length} fields · we pre-fill`;
+      if (form.due_label) form.sub += ` · ${form.due_label}`;
+    }
     P.cur = Math.min(saved.cur ?? 1, P.steps.length);
   }
 

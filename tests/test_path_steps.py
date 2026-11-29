@@ -43,7 +43,10 @@ def test_anmeldung_without_depends_on_keeps_list_order_and_stacks_parallel_docum
     assert stack["title"] == "Gather documents" and stack["sub"] == "2 papers"
     assert [m["title"] for m in stack["members"]] == ["Ask your landlord for the move-in confirmation",
                                                        "Check your passport or ID"]
+    assert by_id["c-landlord"]["title"] == "Gather documents"
     assert by_id["form"]["deps"] == ["c-landlord"]
+    assert by_id["form"]["due_label"] == "now"
+    assert by_id["form"]["sub"] == "we pre-fill what you told us · now"
     assert by_id["goal"]["sub"] == "Bonn → Berlin"
     assert by_id["end"]["title"] == "Meldebescheinigung"
     assert steps[0]["t"] == 0 and steps[-1]["t"] == 1
