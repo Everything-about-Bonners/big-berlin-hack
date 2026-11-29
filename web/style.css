@@ -21,15 +21,12 @@ h1 { margin: 0; color: var(--teal); }
 .badge.live { background: #ccfbf1; color: #0f766e; }
 .badge.stub { background: #fef08a; color: #854d0e; }
 .stub-list { font-size: .75rem; color: #854d0e; margin-left: .5rem; }
-.card { background: #fff; border-radius: .75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px #0002; }
 .hidden { display: none; }
 .loading-text { font-style: italic; color: #475569; animation: pulse 1.5s infinite; }
 @keyframes pulse { 0% { opacity: .5; } 50% { opacity: 1; } 100% { opacity: .5; } }
 textarea, input, select { width: 100%; padding: .5rem; margin: .25rem 0 .75rem; font: inherit; }
 button { background: var(--teal); color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: .5rem; font: inherit; cursor: pointer; }
 .btn-row { display: flex; gap: 10px; margin-top: 1rem; }
-.secondary-btn { background: #e2e8f0; color: #0f172a; padding: .4rem .8rem; }
-.secondary-btn.recording { background: #ef4444; color: #fff; animation: pulse 1.5s infinite; }
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 .due { font-weight: 600; color: var(--teal); margin-right: .5rem; }
 #checklist li { margin-bottom: 1.25rem; }
@@ -40,7 +37,6 @@ button { background: var(--teal); color: #fff; border: 0; padding: .6rem 1.2rem;
 .source-chip:hover { background: #e2e8f0; }
 .source-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .source-date { color: #64748b; }
-.hint { font-size: .85rem; color: #475569; }
 table { width: 100%; border-collapse: collapse; }
 td { padding: .3rem; border-bottom: 1px solid #e2e8f0; }
 td.filled { color: var(--teal); } td.secure_link { color: var(--purple); } td.signature { color: var(--brown); } td.missing { color: #b91c1c; }
@@ -104,7 +100,7 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-text, .secondary-btn.recording { animation: none; }
+  .loading-text { animation: none; }
 }
 
 @keyframes journey-reveal {
@@ -123,14 +119,6 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
 }
 .demo-actions {
     margin-bottom: 1rem;
-}
-.btn-secondary {
-    background: #e2e8f0;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
-}
-.btn-secondary:hover {
-    background: #cbd5e1;
 }
 
 /* Preset Pills */
@@ -234,12 +222,6 @@ footer { font-size: .85rem; color: #475569; border-top: 1px solid #e2e8f0; text-
   }
   body {
     background: transparent !important;
-  }
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
   }
 
   /* index.html */

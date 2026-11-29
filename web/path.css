@@ -235,9 +235,9 @@ a { color: var(--ink); }
 .official-doc img { width: 72px; height: auto; border: 1px solid var(--rule); flex: none; }
 .official-doc-info { display: flex; flex-direction: column; gap: 4px; font-size: 13px; min-width: 0; }
 .official-doc-info strong { font: 500 15px var(--sans); }
-.official-doc-info .hint { color: var(--muted); }
+.official-doc-info .bc-faint-text { color: var(--muted); }
 .official-source { font: 400 11px var(--mono); color: var(--done-text); }
-.official-doc-info .btn-secondary { align-self: flex-start; margin-top: 6px; padding: 7px 14px; border: 1px solid var(--rule-3); border-radius: 999px; background: none; font-size: 13px; cursor: pointer; }
+.official-doc-info .bc-ghost { align-self: flex-start; margin-top: 6px; padding: 7px 14px; border: 1px solid var(--rule-3); border-radius: 999px; background: none; font-size: 13px; cursor: pointer; }
 
 .bc-header { border-bottom-color: var(--ink); }
 .bc-brand { font-family: var(--display); letter-spacing: 0; }
@@ -247,7 +247,7 @@ a { color: var(--ink); }
 .bc-chat:focus-within { border-color: var(--ink); }
 .bc-chat textarea { font-size: clamp(17px, 3vw, 21px); }
 .bc-pill, .bc-ghost, .bc-goalpill, .bc-mic, .bc-cta,
-.bc-cta-arrow, .bc-close, .source-chip, .official-doc-info .btn-secondary { border-radius: 4px; }
+.bc-cta-arrow, .bc-close, .source-chip, .official-doc-info .bc-ghost { border-radius: 4px; }
 .bc-pill, .bc-cta { transition: background-color .18s ease, color .18s ease, transform .18s ease; }
 .bc-pill:hover:not(:disabled), .bc-cta:hover { background: var(--signal); color: var(--ink); }
 .bc-pill:active:not(:disabled), .bc-cta:active { transform: translateY(0); }

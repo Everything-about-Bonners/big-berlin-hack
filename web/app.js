@@ -205,7 +205,7 @@ function protectDownloadBtn(id) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(objUrl);
-    } catch (e) { showError(e.message, btn.closest('.card, .bc-p')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
+    } catch (e) { showError(e.message, btn.closest('.bc-p, .bc-lock-box')); } finally { clearTimeout(timer); btn.textContent = originalText; btn.disabled = false; }
   });
 }
 
@@ -223,7 +223,7 @@ async function downloadPdf(url, filename, btn) {
     const a = el("a", { href: objUrl, download: filename });
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(objUrl);
-  } catch (e) { showError(e.message, btn.closest(".card, .bc-p")); } finally {
+  } catch (e) { showError(e.message, btn.closest(".bc-p, .bc-lock-box")); } finally {
     clearTimeout(timer); btn.textContent = original; btn.disabled = false;
   }
 }
@@ -237,11 +237,11 @@ function renderOfficialDocs(containerId, legacyBtnId, docs) {
     const img = el("img", { src: d.thumbnail_url, alt: `First page of ${d.title_de}`, loading: "lazy", width: "90" });
     const info = el("div", { class: "official-doc-info" });
     info.appendChild(el("strong", {}, d.title_de));
-    info.appendChild(el("div", { class: "hint" }, d.audience === "landlord" ? `${d.title} · for your landlord to check and sign` : d.title));
+    info.appendChild(el("div", { class: "bc-faint-text" }, d.audience === "landlord" ? `${d.title} · for your landlord to check and sign` : d.title));
     info.appendChild(el("div", { class: "official-source" }, d.label));
     const src = el("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "original");
     info.appendChild(src);
-    const btn = el("button", { type: "button", class: "btn-secondary" }, "Download filled PDF");
+    const btn = el("button", { type: "button", class: "bc-ghost" }, "Download filled PDF");
     btn.addEventListener("click", () => downloadPdf(d.pdf_url, `${d.form_id}-${state.caseId}.pdf`, btn));
     info.appendChild(btn);
     card.appendChild(img); card.appendChild(info);
@@ -309,7 +309,7 @@ function protectPdfLink(id) {
       const res = await fetch(link.href, { headers: { Authorization: `Bearer ${state.token}` }, signal: ctrl.signal });
       await checkPdfRes(res);
       win.location = URL.createObjectURL(await res.blob());
-    } catch (e) { win?.close(); showError(e.message, link.closest('.card, .bc-p')); } finally { clearTimeout(timer); }
+    } catch (e) { win?.close(); showError(e.message, link.closest('.bc-p, .bc-lock-box')); } finally { clearTimeout(timer); }
   });
 }
 
@@ -549,7 +549,7 @@ if ($("case-app")) {
       renderJourneyNodes(items, list.children.length).forEach(node => list.appendChild(node));
     } catch (e) {
       // guarded() writes to #case-secure-status, which is hidden once unlocked; show the error inline.
-      aEl.classList.remove("hint", "qa-loading");
+      aEl.classList.remove("qa-loading");
       aEl.textContent = `Error: ${e.message}`;
     } finally {
       btn.disabled = false;
