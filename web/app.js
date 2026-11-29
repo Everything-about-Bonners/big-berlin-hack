@@ -1,5 +1,14 @@
 // BureauCat shared frontend helpers + case page (lane:experience). Main page flow: path.js.
 // Talks only to the /api contract in docs/ARCHITECTURE.md.
+
+const bcAppendNodes = function(...args) {
+  for (const a of args) {
+    this.appendChild(a instanceof Node ? a : document.createTextNode(String(a)));
+  }
+};
+if (typeof Element !== "undefined") Element.prototype.bcAppend = bcAppendNodes;
+if (typeof DocumentFragment !== "undefined") DocumentFragment.prototype.bcAppend = bcAppendNodes;
+
 const $ = (id) => document.getElementById(id);
 const state = { caseId: null, formId: null, schema: null, requestId: null, token: null };
 
@@ -632,18 +641,18 @@ if ($("case-app")) {
       
       const form = $("case-secure-form");
       const grid = el("div", { class: "bc-grid" });
-      grid.append(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
+      grid.bcAppend(...state.schema.fields.filter((f) => f.sensitive).map((f) => {
         const label = el("label", { class: "bc-field" });
         const input = el("input", { name: f.key, autocomplete: "off", class: "bc-secure-input" });
         const masked = (c.secure_masked || {})[f.key];
         input.placeholder = masked ? `saved: ${masked} (type to replace)` : (f.hint || "");
-        label.append(el("span", { class: "bc-secure-label" }, `${f.label} · ${f.label_de}`));
-        if (f.target) label.append(el("span", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
-        label.append(input);
+        label.bcAppend(el("span", { class: "bc-secure-label" }, `${f.label} · ${f.label_de}`));
+        if (f.target) label.bcAppend(el("span", { class: "bc-secure-target" }, `Goes into: ${f.target}`));
+        label.bcAppend(input);
         return label;
       }));
       const actions = el("div");
-      actions.append(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
+      actions.bcAppend(el("button", { type: "submit", class: "bc-pill" }, "Save securely"));
       form.replaceChildren(grid, actions);
     } else {
       $("case-preview").replaceChildren(el("tr", {}, el("td", {colspan: 2}, "Form not started yet.")));
@@ -684,7 +693,7 @@ $("case-print-checklist-btn")?.addEventListener("click", () => {
     const hist = document.getElementById("pane-chat-history");
     const add = (cls, text) => {
       const d = document.createElement("div"); d.className = `bc-chat-msg ${cls}`; d.textContent = text;
-      hist.append(d); d.scrollIntoView({ block: "nearest" }); return d;
+      hist.bcAppend(d); d.scrollIntoView({ block: "nearest" }); return d;
     };
     // Keep the conversation across refreshes (per tab and case, like the saved case itself).
     const KEY = "bc-pane-chat";

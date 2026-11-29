@@ -190,4 +190,72 @@ def test_i18n_prefix_translation_does_not_corrupt_ui_strings():
     assert res.returncode == 0, f"Node i18n verification failed: {res.stderr}"
 
 
+def test_bc_append_handles_primitives_and_nodes():
+    """Verify that Element.prototype.bcAppend safely appends nodes and coerces primitives without TypeError."""
+    import os
+    import shutil
+    import subprocess
+
+    app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    assert "Element.prototype.bcAppend" in app_js
+    assert "a instanceof Node ? a : document.createTextNode(String(a))" in app_js
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return
+
+    script = """
+    class Node {
+      constructor(type, text = '') {
+        this.nodeType = type;
+        this.textContent = text;
+        this.childNodes = [];
+      }
+      appendChild(child) {
+        if (!(child instanceof Node)) {
+          throw new TypeError("Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.");
+        }
+        this.childNodes.push(child);
+        return child;
+      }
+    }
+    class Element extends Node {
+      constructor(tag) { super(1); this.tagName = tag; }
+    }
+    class Text extends Node {
+      constructor(text) { super(3, text); }
+    }
+    global.Node = Node;
+    global.Element = Element;
+    global.document = {
+      createTextNode: (text) => new Text(text)
+    };
+
+    const fs = require('fs');
+    const path = require('path');
+    const code = fs.readFileSync(path.join(process.env.ROOT_DIR, 'web/app.js'), 'utf8');
+    const helperCode = code.slice(0, code.indexOf('const $'));
+    eval(helperCode);
+
+    const el = new Element('div');
+    const childEl = new Element('span');
+    el.bcAppend('hello ', childEl, ' count: ', 42, ' active: ', true);
+
+    if (el.childNodes.length !== 6) {
+      console.error('Expected 6 children, got ' + el.childNodes.length);
+      process.exit(1);
+    }
+    if (el.childNodes[0].textContent !== 'hello ') process.exit(2);
+    if (el.childNodes[1] !== childEl) process.exit(3);
+    if (el.childNodes[2].textContent !== ' count: ') process.exit(4);
+    if (el.childNodes[3].textContent !== '42') process.exit(5);
+    if (el.childNodes[4].textContent !== ' active: ') process.exit(6);
+    if (el.childNodes[5].textContent !== 'true') process.exit(7);
+    """
+    env = {**os.environ, "ROOT_DIR": str(ROOT)}
+    res = subprocess.run([node_bin, "-e", script], capture_output=True, text=True, env=env)
+    assert res.returncode == 0, f"bcAppend verification failed: {res.stderr}"
+
+
+
 
