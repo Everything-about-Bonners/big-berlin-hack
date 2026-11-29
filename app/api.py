@@ -23,7 +23,7 @@ from app.domains import official_domains
 from app.forms import filler
 from app.forms import preview as fp
 from app.forms import secure as secure_values
-from app.integrations import clickhouse, gemini, gradium, vonage
+from app.integrations import clickhouse, gemini, gradium, vonage, vonage_voice
 from app.models import (
     AskRequest,
     AskResponse,
@@ -85,7 +85,7 @@ def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         integrations={**agent.integration_modes(), "vonage": vonage.mode(), "gradium": gradium.mode()},
-        config=config.readiness(),
+        config={**config.readiness(), "calls": vonage_voice.mode()},   # "Call the Amt" (off = not set up)
         gemini_model=gemini.answer_model(),
     )
 

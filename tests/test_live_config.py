@@ -22,7 +22,8 @@ def settings(tmp_path, monkeypatch):
 
 def test_defaults_without_file(client):
     c = client.get("/api/config").json()
-    assert all(c["flags"].values()) and set(c["flags"]) == set(live_config.FLAGS)
+    assert set(c["flags"]) == set(live_config.FLAGS)
+    assert all(v is (k not in live_config.DEFAULT_OFF) for k, v in c["flags"].items())   # call_amt: off
     assert c["languages"] == list(live_config.LANGUAGES)
     assert c["maintenance"] is False and c["announcement"] == ""
     assert c["max_message_chars"] == safety.MAX_MESSAGE_CHARS
@@ -30,7 +31,7 @@ def test_defaults_without_file(client):
 
 def test_invalid_file_means_defaults(settings, client):
     settings("{not json")
-    assert all(client.get("/api/config").json()["flags"].values())
+    assert all(v is (k not in live_config.DEFAULT_OFF) for k, v in client.get("/api/config").json()["flags"].items())
     settings({"flags": {"voice": "no"}, "limits": {"rate_per_min": -5}, "models": {"answer": "evil-model"}})
     assert live_config.flag("voice") is True
     assert live_config.rate_per_min() == 30

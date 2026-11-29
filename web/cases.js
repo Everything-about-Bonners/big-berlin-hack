@@ -81,7 +81,7 @@ function timeAgo(iso, lang = "en", now = Date.now()) {
 // /api/cases/{id}/state -> the main page's saved case (path.js SAVE_KEY format) + the chat in pane format.
 function savedFromState(st, snap = null) {
   const r = { case_id: st.case_id, situation: st.situation || {}, checklist: st.checklist || [], form_id: st.form_id,
-    answer: st.answer || "", mode: st.mode || {} };
+    answer: st.answer || "", mode: st.mode || {}, appointment: st.appointment || null };
   const formValues = { ...(st.form || {}), ...((snap && snap.formValues) || {}) };
   const chat = (st.history || []).map((m) => [m.role === "user" ? "user" : "ai", m.text]).slice(-40);
   return { saved: { goal: st.goal || (st.summary && st.summary.goal) || "", r, cur: Number(st.cur) || 1, formValues,

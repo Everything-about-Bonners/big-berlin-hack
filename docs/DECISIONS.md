@@ -372,3 +372,41 @@ server-side before expiry (log out = forget it on the device); listing scans `ca
   reviewed against field positions and a filled render; checkbox labels sit right of the box in the Bund layouts.
 - Tests fill one form per identical-mapping family (big PDFs cost ~2 s to clone); the other members are checked
   field by field without filling.
+
+
+## 2026-11-29 — "Call the Amt for me": AI phone calls (reverses BRIEF's "no Vonage Voice")
+Decided by the head. The agent phones an office in German while the user follows a translated live transcript.
+**Hard safety rules (enforced in code and tests, `app/call_policy.py`, `tests/test_calls.py`):**
+- Calls go ONLY to numbers on the allowlist `CALL_ALLOWED_NUMBERS` (env, comma-separated E.164; a key in /admin →
+  Keys). Never a real office or hotline. Empty allowlist = calling disabled. The browser never sends a number: it
+  picks an index into the allowlist, shown masked; `vonage_voice.create_call` checks the allowlist again.
+- At the start of every call the agent says in German that it is an AI assistant calling on behalf of the user. This
+  is a fixed sentence in code (`call_brain.greeting`), not left to the model. The browser shows that a call is live,
+  with a timer and a hang-up button.
+- Sensitive values (tax ID, passport/ID numbers, IBAN, religion) are NEVER spoken or sent to the AI: only
+  whitelisted, non-sensitive case facts (name, goal, city, preferred dates, what is needed, a free note) are used;
+  sensitive keys are dropped and sensitive patterns redacted from free text before any prompt (`safe_facts`,
+  `redact`). The model is told to answer such questions with "the person brings it themselves".
+- Max 4 minutes per call (Vonage `length_timer` + NCCO `limit` 240 s, and our own goodbye at 215 s), max 5 calls per
+  hour overall, 3 per hour per IP, one call at a time. No audio is stored; the transcript is stored with the case
+  (`case.calls`) like the chat.
+- Ship behind the live-config flag `call_amt`, which defaults to OFF (the only default-off flag) and stays off until a
+  real end-to-end call has worked.
+**Technical choices:**
+- Vonage Voice API with an inline NCCO `connect` → our WebSocket (`audio/l16;rate=16000`, 20 ms frames); JWT (RS256)
+  from a Vonage Application; the private key is kept base64-encoded in one env line (`VONAGE_PRIVATE_KEY_B64`) so the
+  admin's one-line key editor and docker's env_file can hold it. Caller id = a voice number the account already owns
+  (`VONAGE_VOICE_FROM`). No spending: no number is rented by the code or by agents.
+- Gradium streaming STT and TTS over WebSocket, both `pcm_16000`, so the phone audio is bridged without resampling
+  (`call_audio.resample` exists for other formats). End of the clerk's turn = Gradium's VAD inactivity probability
+  (2 s horizon) > 0.6 on 2 consecutive 80 ms steps, then an STT `flush` for the last words. If the clerk keeps talking
+  while we think (a pause mid-sentence), the reply is dropped and the whole sentence is answered (turn merging).
+  Barge-in: 2 recognised words while we speak → Vonage `{"action":"clear"}`.
+- Gemini `gemini-3.5-flash-lite` (thinking minimal; fallback 3.5-flash) writes the next sentence AND translates the
+  clerk's sentence and ours into the UI language in one JSON call (~0.7 s); the prompt carries a 14-day calendar so
+  "nächsten Dienstag" resolves to the right date. Outcome extraction after the call uses 3.5-flash.
+- Shared state in the store (Redis): the bridge, the live view (polled every 0.7 s; no SSE, so no Caddy buffering
+  issue) and the Vonage webhook can run in different workers/containers. An open call counts as an open stream, so a
+  blue/green deploy waits for it (up to 60 s).
+- Measured on the VM in a live loopback (real Gradium + Gemini, synthetic clerk voice): first agent audio 1.9–2.6 s
+  after the clerk stops speaking (VAD ~0.8–1.1 s, STT flush ~0.3 s, Gemini ~0.6–0.9 s, TTS ~0.2 s).

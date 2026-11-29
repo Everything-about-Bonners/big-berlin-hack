@@ -20,6 +20,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import metrics, store
 from app.api import router
+from app.calls import router as calls_router
 from app.cases import router as cases_router
 from app.config import IntegrationError, MissingKey
 from app.guard import AskGuard
@@ -87,6 +88,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="BureauCat", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(cases_router)
+app.include_router(calls_router)
 app.include_router(letters_router)
 app.include_router(profile_router)
 app.include_router(packet_router)

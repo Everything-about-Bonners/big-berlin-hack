@@ -86,4 +86,5 @@ registration form out, live in under a minute.
 - Any service work (Kindergeld, Wohngeld, other cities, per #106) that outranks a `demo-path` issue or changes the Anmeldung answer to the step 2 demo sentence. Berlin stays the demo city. See DECISIONS.md "#123".
 - Calculating benefit amounts or giving legal advice ("you probably need to…" plus a link to the authority).
 - Sending sensitive numbers (passport/ID number, tax ID, IBAN, religion) to any LLM.
-- Native mobile apps and phone-call voice agent (Vonage Voice). Other cities are allowed only as #106 work under the rule above.
+- Native mobile apps. (The phone-call voice agent is no longer out of scope: "Call the Amt for me", 29 Nov 2026, under
+  the hard safety rules in DECISIONS.md "Call the Amt".) Other cities are allowed only as #106 work under the rule above.

@@ -141,6 +141,20 @@ function buildSteps(r) {
     nodes.push(node); last = node;
   }
   if (hasForm && !chainEnd) placeOwn();
+  // An appointment agreed on a "Call the Amt" call (web/call.js): the appointment node shows it; without one, a new
+  // appointment node joins the path before the goal.
+  if (r.appointment && r.appointment.date) {
+    const a = r.appointment, when = `📅 ${a.date}${a.time ? ` ${a.time}` : ""}`;
+    const appt = nodes.find((n) => n.type === "appointment");
+    if (appt) { appt.sub = when; appt.booked = a; }
+    else {
+      const deps = sinks(nodes);
+      nodes.push({ id: "booked", type: "appointment", title: "Appointment booked", sub: when, booked: a,
+        item: { id: "booked", title: "Appointment booked", detail: [a.place, a.reference && `Ref. ${a.reference}`,
+          (a.bring || []).length && `Bring: ${a.bring.join(", ")}`].filter(Boolean).join(" · "), sources: [] },
+        deps: deps.length ? deps : ["goal"] });
+    }
+  }
   const endDeps = sinks(nodes);
   nodes.push({ id: "end", type: "goal", title: svc.end[0], sub: svc.end[1], deps: endDeps.length ? endDeps : ["goal"] });
 
@@ -510,6 +524,23 @@ if (typeof document !== "undefined" && $("stage")) {
     const first = P.steps.findIndex((n, i) => i > 0 && !done.has(n.id));
     P.cur = first < 0 ? P.steps.length : Math.max(1, first);
     save(); P.pendingShow = true;
+  };
+  // "Call the Amt": the user confirmed an appointment agreed on the phone. It lands on the map (progress kept).
+  window.bcAppointment = (appt) => {
+    if (!P.r || !appt) return;
+    const done = new Set(P.steps.slice(0, P.cur).map((n) => n.id));
+    P.r.appointment = appt;
+    P.steps = buildSteps(P.r);
+    const first = P.steps.findIndex((n, i) => i > 0 && !done.has(n.id));
+    P.cur = first < 0 ? P.steps.length : Math.max(1, first);
+    save();
+    if (P.phase === "graph") {
+      const id = P.steps[P.active]?.id;
+      showGraph(false);
+      const i = P.steps.findIndex((n) => n.booked);
+      if (i >= 0) { P.steps[i].el?.classList.add("is-new"); if (P.open) openStep(i); }
+      else if (P.open && id) openStep(Math.max(0, P.steps.findIndex((n) => n.id === id)));
+    }
   };
   window.bcLetterShow = () => {
     if (!P.pendingShow) return;
@@ -935,6 +966,16 @@ if (typeof document !== "undefined" && $("stage")) {
         actions.push(el("a", { class: "bc-ghost bc-ink", href: url, target: "_blank", rel: "noopener" }, `Book on ${new URL(url).host} ↗`),
           el("span", { class: "bc-faint-text" }, "We never book for you."));
       }
+    }
+    if (n.booked) {
+      const a = n.booked;
+      actions.unshift(el("span", { class: "bc-call-booked" }, `📅 Booked by phone: ${a.date}${a.time ? ` ${a.time}` : ""}`
+        + `${a.place ? ` · ${a.place}` : ""}${a.reference ? ` · Ref. ${a.reference}` : ""}`));
+    } else if (n.type === "appointment" && window.bcCall) {   // "Call the Amt for me" (flag call_amt + allowlist)
+      const fv = state.formValues || {};
+      const btn = window.bcCall.button({ stepTitle: n.title, goal: P.goal, city: (P.r.situation || {}).to_city,
+        name: [fv.first_names, fv.family_name].filter(Boolean).join(" ") });
+      if (btn) actions.push(btn);
     }
     $("item-actions").replaceChildren(...actions);
     renderDirect($("item-direct"), directFor(n));

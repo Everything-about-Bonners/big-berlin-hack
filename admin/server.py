@@ -67,7 +67,10 @@ FLAGS = {"clarify": "Follow-up questions before answering", "voice": "Voice inpu
          "sms_verify": "SMS verification (Vonage)",
          "direct_actions": "Do it directly: booking links, phone, address per city (Tavily + Gemini)",
          "snap_letter": "Snap a letter: photo of an official letter -> deadline + steps (Gemini vision)",
-         "tell_it_once": "Tell it once: prefill from your other cases + Download everything (packet)"}
+         "tell_it_once": "Tell it once: prefill from your other cases + Download everything (packet)",
+         "call_amt": "Call the Amt for me: AI phone call in German (Vonage Voice + Gradium). Off until a real "
+                     "test call worked; calls only CALL_ALLOWED_NUMBERS"}
+FLAGS_OFF = {"call_amt"}      # default off (same as app/live_config.py DEFAULT_OFF)
 LIMITS = {"rate_per_min": (30, 1, 10000, "Questions per minute per IP", "RATE_LIMIT_PER_MIN"),
           "rate_per_day": (300, 1, 1000000, "Questions per day per IP", "RATE_LIMIT_PER_DAY"),
           "max_message_chars": (1000, 50, 2000, "Max message length (characters)", "ASK_MAX_CHARS"),
@@ -84,6 +87,10 @@ EXPECTED_KEYS = {
     "VONAGE_API_KEY": "vonage", "VONAGE_API_SECRET": "vonage", "GRADIUM_API_KEY": "gradium",
     "APP_SECRET": "config:app_secret", "PUBLIC_BASE_URL": "config:public_base_url",
     "ADMIN_TOKEN": "admin", "LOADTEST_TOKEN": "",
+    # "Call the Amt for me" (app/calls.py): Vonage Voice Application + owned number, and the call allowlist
+    # (comma-separated E.164 numbers; empty = calling disabled; never a real office or hotline).
+    "VONAGE_APPLICATION_ID": "config:calls", "VONAGE_PRIVATE_KEY_B64": "config:calls",
+    "VONAGE_VOICE_FROM": "config:calls", "CALL_ALLOWED_NUMBERS": "config:calls",
 }
 
 _mu = threading.Lock()
@@ -320,7 +327,7 @@ def effective_settings() -> dict:
         "custom_domains": bool(cur.get("official_domains")),
         "web_fallback": cur.get("web_fallback", True) is not False,
         "min_official": cur.get("min_official") if isinstance(cur.get("min_official"), int) else 3,
-        "flags": {k: fl.get(k, True) is not False for k in FLAGS},
+        "flags": {k: (fl.get(k) is True) if k in FLAGS_OFF else (fl.get(k, True) is not False) for k in FLAGS},
         "languages": [x for x in LANGUAGES if x in langs] or ["en"],
         "limits": {k: int(lim[k]) if _num_ok(lim.get(k), d[1], d[2]) else env_default(k) for k, d in LIMITS.items()},
         "models": {k: mod.get(k) if mod.get(k) in KNOWN_MODELS else v for k, v in DEFAULT_MODELS.items()},
@@ -391,7 +398,7 @@ def validate_settings(d) -> dict:
         "official_domains": doms,
         "web_fallback": d["web_fallback"],
         "min_official": _int(d.get("min_official"), 0, 10, "min official sources"),
-        "flags": {k: bool(flags.get(k, True)) for k in FLAGS},
+        "flags": {k: bool(flags.get(k, k not in FLAGS_OFF)) for k in FLAGS},
         "languages": [x for x in LANGUAGES if x in langs],
         "limits": {k: _int(lim.get(k), lo, hi, label) for k, (_, lo, hi, label, _env) in LIMITS.items()},
         "models": {k: models[k] for k in DEFAULT_MODELS},

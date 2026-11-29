@@ -30,6 +30,7 @@ browser (web/) ──/api──▶ app/api.py ──▶ app/agent.py ──▶ i
 | My cases (several cases per person) | `app/cases.py`, `web/cases.js` | lane:core (API) + lane:experience (UI) | Account and device case lists, restore, delete; see "My cases" contracts |
 | Tell it once (profile + packet) | `app/profile.py`, `app/packet.py`, `web/cases.js`, `web/path.js` | lane:core (API) + lane:experience (UI) | One profile per person from all their cases; "Download everything" packet; see "Tell it once" contracts |
 | Snap a letter | `app/letters.py`, `web/letters.js`, `web/samples/` | lane:core (API) + lane:experience (UI) | Photo/PDF of an official letter → Gemini vision → masked fields, deadline (computed in code), branch on the path map, SMS reminders; flag `snap_letter` |
+| Call the Amt for me | `app/calls.py`, `app/call_policy.py`, `app/call_brain.py`, `app/call_audio.py`, `app/integrations/vonage_voice.py`, `app/integrations/gradium_stream.py`, `web/call.js` | lane:core (API + bridge) + lane:experience (UI) | AI phone call in German (Vonage Voice + Gradium streaming STT/TTS + Gemini), live translated transcript, appointment on the map; flag `call_amt` (default OFF); see "Call the Amt" |
 | Frontend | `web/` (`index.html` + `path.js`/`path.css` = main page; `app.js` shared helpers + case page; `style.css` case page) | lane:experience | Calls only the contracts below |
 | Case page (SMS link) | `web/case.html` (new) | lane:experience | Opened from the SMS link `/case.html?id=<case_id>` |
 | Voice (stretch) | `web/voice.js`, `app/integrations/gradium.py` | lane:experience | Experience owns the UI. The backend file needs a ping to core |
@@ -337,6 +338,45 @@ proof, 409 too many letters, 413 too large, 415 not an image/PDF, 422 not a lett
 (`X-Planned-Unavailable`). `ChecklistItem` gained optional `kind` and `letter_id`; `Situation.service` gained
 `"letter"` (both additive).
 
+### Call the Amt for me (additive, `app/calls.py`, UI `web/call.js`; flag `call_amt`, default OFF)
+Call flow:
+```
+browser (web/call.js)                 app (any worker; state in Redis)                    partners
+ "📞 Call for me" on an appointment step
+ confirm name/goal/dates/consent ──POST /api/calls──► allowlist + limits + safe facts ──► Vonage Voice POST /v1/calls
+                                                       (JWT, from = VONAGE_VOICE_FROM,       NCCO connect → wss://…/api/calls/ws/{id}?k=…
+                                                        length_timer 240 s)                   audio/l16;rate=16000
+ poll GET /api/calls/{id} (0.7 s) ◄── transcript ◄── Bridge (WS /api/calls/ws/{id}) ◄──── 20 ms PCM frames (clerk)
+   German + translation, timer                         clerk audio ──► Gradium STT stream (de, pcm_16000) ── text + VAD
+   hang-up ──POST …/hangup──► callhup:{id}             end of turn (VAD 2 steps) → flush → Gemini 3.5-flash-lite
+                                                       (next German sentence + both translations, JSON) → Gradium
+                                                       TTS stream (Jule, pcm_16000) → 640-byte frames ─────► Vonage
+                                                       → {"action":"notify"} = playback done; barge-in → {"action":"clear"}
+ outcome card ◄── Gemini extracts {result,date,time,place,reference,bring,summary} after the call
+ "Add to my plan" ──POST …/confirm──► case.appointment (+ case.calls transcript) → path map node + Vonage SMS
+```
+- `GET /api/calls/config` → `{available, flag, configured, numbers: [{index, label: "+49 ••• ••• 678"}], max_s}`;
+  `available` only when the flag is on AND `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_B64`, `VONAGE_VOICE_FROM`,
+  `CALL_ALLOWED_NUMBERS`, `GRADIUM_API_KEY`, `PUBLIC_BASE_URL` are set. Numbers are never sent in full.
+- `POST /api/calls` (header `Authorization: Bearer <SMS token or owner token>`; a phone-bound case needs the SMS
+  token) `{case_id, number_index, name, goal, preferred_dates?, notes?, needs?, language?, consent: true}` →
+  `{call_id, view_token, to, max_s}`. Errors: 400 no consent, 401 not your case, 403 index not on the allowlist,
+  404 case, 429 limits (5 calls/hour overall, 3/hour per IP, one call at a time), 502 Vonage refused, 503 flag off /
+  not configured (`X-Planned-Unavailable`).
+- `GET /api/calls/{id}` (header `X-Call-Token: <view_token>`) → `{call_id, status: dialing|ringing|connecting|live|
+  ending|ended, to, elapsed_s, max_s, transcript: [{who: agent|clerk, de, tr, t, interrupted?}], end_reason,
+  outcome|null, outcome_confirmed, latency_ms: [...], language}`.
+- `POST /api/calls/{id}/hangup` (X-Call-Token) → `{ok}`. `POST /api/calls/{id}/confirm` (X-Call-Token)
+  `{result: appointment|info|none, date: YYYY-MM-DD, time: HH:MM, place, reference, bring: [..], summary}` →
+  `{ok, outcome, appointment|null, sms: sent|failed|no_phone}`; 409 while the call runs. An appointment is stored as
+  `case.appointment` `{date, time, place, reference, bring, source: "call", call_id, confirmed_at}`; the last 5 calls
+  (transcript, outcome, confirmed) as `case.calls`. `GET /api/cases/{id}/state` returns both (additive).
+- `POST /api/calls/vonage/events` (Vonage status webhook; only known call uuids are used) and
+  `GET|POST /api/calls/vonage/answer` (fallback NCCO for calls without our inline NCCO).
+- WS `/api/calls/ws/{id}?k=<per-call secret>`: Vonage only; first text message `websocket:connected`, then binary
+  20 ms L16 frames both ways; JSON `notify`/`clear` actions from us, `websocket:notify|cleared|dtmf` events from Vonage.
+- Health: `config.calls` = `live` or `off (<missing keys>)`. No audio is stored anywhere.
+
 ### Internal Python interfaces (core-internal; tests rely on them)
 - `tavily.search_official(query, max_results=5) -> list[Page{title,url,content,as_of}]`
 - `gemini.understand(message) -> Situation`
@@ -515,6 +555,9 @@ See `.env.example`. Real values live only in `/etc/bbh/app.env` on the VM and in
 | `VONAGE_API_KEY`, `VONAGE_API_SECRET` | vonage.py | Verify + SMS |
 | `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH` | vonage.py | only if we use JWT auth (Messages/Voice) |
 | `VONAGE_SMS_FROM` | vonage.py | sender name for SMS (default `BureauCat`) |
+| `VONAGE_PRIVATE_KEY_B64`, `VONAGE_VOICE_FROM` | vonage_voice.py | "Call the Amt": Application private key (base64 PEM) and the owned voice number (caller id) |
+| `CALL_ALLOWED_NUMBERS` | call_policy.py | comma-separated E.164 numbers that may be called (editable in /admin → Keys); empty = no calls |
+| `CALL_DEBUG` | calls.py | `1` = timing trace of the phone bridge on stdout (no text, no numbers) |
 | `CLICKHOUSE_HOST`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` | clickhouse.py | persistent cases + reminders |
 | `APP_SECRET` | auth.py | signing case tokens. If unset, a random value is used and tokens die on restart |
 | `PUBLIC_BASE_URL` | SMS links | `https://35-234-86-120.sslip.io` |

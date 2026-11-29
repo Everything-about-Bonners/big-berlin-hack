@@ -234,6 +234,9 @@ def case_state(case_id: str, authorization: str | None = Header(None),
         "history": (case.get("history") or [])[-HISTORY_KEEP:],
         "summary": summary(case).model_dump(),
         "cur": (case.get("progress") or {}).get("cur") or 1,
+        "appointment": case.get("appointment"),     # agreed on a "Call the Amt" call (app/calls.py)
+        "calls": [{k: c.get(k) for k in ("id", "at", "duration_s", "end_reason", "outcome", "confirmed", "transcript")}
+                  for c in (case.get("calls") or [])][-5:],
         "mode": {"clickhouse": clickhouse.mode()},
     }
     if level == "full":   # SMS token or the owning account: hand out an SMS-grade token for the other endpoints

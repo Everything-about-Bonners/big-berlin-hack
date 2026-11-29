@@ -20,7 +20,9 @@ LANGUAGES = ("en", "de", "uk", "ar", "ru", "tr", "es", "fr")
 KNOWN_MODELS = ("gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite",
                 "gemini-2.5-flash")
 FLAGS = ("clarify", "voice", "language_picker", "form_filling", "sms_verify", "direct_actions", "snap_letter",
-         "tell_it_once")
+         "tell_it_once", "call_amt")
+# Flags that stay OFF unless the file turns them on ("Call the Amt": only after a real end-to-end call worked).
+DEFAULT_OFF = ("call_amt",)
 DEFAULT_MAINTENANCE_MESSAGE = "BureauCat is down for a short maintenance. Please try again in a few minutes."
 
 _cache: dict = {"t": 0.0, "data": {}}
@@ -61,9 +63,10 @@ def _section(name: str) -> dict:
 
 
 def flag(name: str) -> bool:
-    """Feature flag: every flag defaults to on."""
-    v = _section("flags").get(name, True)
-    return v if isinstance(v, bool) else True
+    """Feature flag: every flag defaults to on, except DEFAULT_OFF ones."""
+    default = name not in DEFAULT_OFF
+    v = _section("flags").get(name, default)
+    return v if isinstance(v, bool) else default
 
 
 def _int(section: str, key: str, env: str, default: int, lo: int, hi: int) -> int:

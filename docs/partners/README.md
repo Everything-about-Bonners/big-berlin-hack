@@ -20,6 +20,11 @@ partners (Distil Labs, Qontext, Reonic, F13) count; plan 4 from the list below t
 - Languages: EN, FR, ES, PT, DE.
 - Free: 45k credits/month (TTS 1 credit/char, STT 3 credits/sec). Claim 100k on Gradium Discord.
 - Env: `GRADIUM_API_KEY`.
+- Streaming (used by "Call the Amt", `app/integrations/gradium_stream.py`): `wss://api.gradium.ai/api/speech/asr` and
+  `/speech/tts`, header `x-api-key`, first message `{"type":"setup",...}`, audio as base64 JSON. `pcm_16000` works both
+  ways (STT reports sample_rate 24000 in `ready` but accepts 16 kHz input). STT words arrive ~1 s after they are spoken;
+  `step` messages every 80 ms carry `vad[i].inactivity_prob` (use `vad[2]`); send `{"type":"flush","flush_id":n}` at
+  the end of a turn and wait for `flushed`. German voices: Jule `MxhgvuHuUER7qjmL`, Arne `SKaMrKh4pNVD5dLg`.
 
 ## Vonage — comms APIs (side prize: Lock It Down with 2FA)
 - Docs: https://developer.vonage.com
@@ -29,7 +34,13 @@ partners (Distil Labs, Qontext, Reonic, F13) count; plan 4 from the list below t
 - 2FA challenge needs: trigger → OTP via Vonage → code check → access granted/denied.
 - Network APIs (SIM swap, location) need operator approval: skip.
 - Verify v2 / Messages want `to` in E.164 **without** `+`/`00` (`vonage._e164` normalises). Verify v2 answers 409 while an earlier request to the same number is still open; we cancel it (`DELETE /v2/verify/{id}`) and retry once.
-- Env: `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH`.
+- Voice calls (`app/integrations/vonage_voice.py`): JWT RS256 with claims application_id/iat/exp/jti signed by the
+  Application's private key; `POST /v1/calls` with inline `ncco`; `from` must be a Vonage number the account owns
+  (otherwise the call does not connect). The WebSocket gets binary 16-bit LE PCM in ~20 ms packets (640 bytes at
+  16 kHz); Vonage buffers what we send (~60 s), `{"action":"notify"}` tells us when playback is done,
+  `{"action":"clear"}` drops queued audio (barge-in). Closing the socket with 1000 ends the connect leg.
+- Env: `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY_PATH`,
+  `VONAGE_PRIVATE_KEY_B64`, `VONAGE_VOICE_FROM`, `CALL_ALLOWED_NUMBERS`.
 
 ## Tavily — web search for agents (side prize: Best use of Tavily)
 - Docs: https://docs.tavily.com

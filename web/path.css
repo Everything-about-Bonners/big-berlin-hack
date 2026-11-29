@@ -634,3 +634,24 @@ button.bc-shape-wrap { padding: 0; border: 0; background: none; font: inherit; c
 .copy-block { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; width: 100%; }
 .copy-text { white-space: pre-wrap; font: 12px/1.5 var(--mono, monospace); background: var(--surface-2, #f6f6f4); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; max-height: 220px; overflow: auto; margin: 0; }
 .bc-form-official .copy-block { flex-basis: 100%; }
+
+/* "Call the Amt for me" (web/call.js) */
+.bc-call-btn { white-space: nowrap; }
+.bc-call-booked { display: inline-block; padding: 8px 12px; border-radius: 10px; background: oklch(0.95 0.05 150); border: 1px solid oklch(0.82 0.08 150); font-size: 14px; }
+.bc-call .bc-field textarea, .bc-call .bc-field select { width: 100%; border: 1px solid var(--rule-3); border-radius: 8px; padding: 8px; font: 400 15px var(--sans); background: var(--surface); color: var(--ink); }
+.bc-call .bc-error-box { padding: 10px 12px; border-radius: 10px; background: oklch(0.95 0.04 25); border: 1px solid oklch(0.8 0.1 25); font-size: 14px; }
+.bc-call-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 12px; border-radius: 12px; background: var(--paper); border: 1px solid var(--rule); }
+.bc-call-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.bc-call.is-live .bc-call-dot { background: oklch(0.62 0.2 25); animation: bc-call-pulse 1.2s ease-in-out infinite; }
+@keyframes bc-call-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bc-call.is-live .bc-call-dot { animation: none; } }
+.bc-call-hang { margin-left: auto; background: oklch(0.55 0.2 25); }
+.bc-call-transcript { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: 46dvh; overflow-y: auto; }
+.bc-call-line { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; max-width: 88%; }
+.bc-call-line.w-agent { align-self: flex-end; background: var(--chip); }
+.bc-call-line.w-clerk { align-self: flex-start; background: var(--paper-2); border: 1px solid var(--rule); }
+.bc-call-who { font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.bc-call-de { font-size: 15px; color: var(--ink); }
+.bc-call-tr { font-size: 14px; color: var(--text-2); font-style: italic; }
+.bc-call-tr:empty { display: none; }
+.bc-call-outcome { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; border-top: 1px solid var(--rule); }
