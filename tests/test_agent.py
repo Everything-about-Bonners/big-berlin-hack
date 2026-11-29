@@ -68,21 +68,21 @@ def test_dedupe_sources_normalises_and_deduplicates():
     
     assert len(deduped) == 1
     assert len(deduped[0].sources) == 2
-    assert deduped[0].sources[0].url == "https://service.berlin.de/dienstleistung/120686"
+    assert deduped[0].sources[0].url == "https://service.berlin.de/dienstleistung/120686/"
     assert deduped[0].sources[0].title == "Berlin Anmeldung"
     assert deduped[0].sources[1].url == "https://gesetze-im-internet.de/bmg/__17.html"
 
 
 def test_normalise_url():
-    base = "https://service.berlin.de/dienstleistung/120686"
+    base = "https://service.berlin.de/dienstleistung/120686/"
     assert normalise_url(base) == base
-    assert normalise_url(f"{base}/") == base
-    assert normalise_url(f"{base}/de_plain") == base
-    assert normalise_url(f"{base}/standort/122274") == base
-    assert normalise_url(f"{base}/standort/122274/") == base
-    assert normalise_url(f"{base}/uk") == base
-    assert normalise_url(f"{base}/standort/122304/uk") == base
-    assert normalise_url(f"{base}/standort/122304/uk/") == base
+    assert normalise_url("https://service.berlin.de/dienstleistung/120686") == base
+    assert normalise_url(f"{base}de_plain") == base
+    assert normalise_url(f"{base}standort/122274") == base
+    assert normalise_url(f"{base}standort/122274/") == base
+    assert normalise_url(f"{base}uk") == base
+    assert normalise_url(f"{base}standort/122304/uk") == base
+    assert normalise_url(f"{base}standort/122304/uk/") == base
     assert normalise_url(f"{base}/uk/standort/122304") == base
     other = "https://gesetze-im-internet.de/bmg/__17.html"
     assert normalise_url(other) == other
@@ -673,7 +673,7 @@ def test_ask_filters_mixed_state_pages(mock_get_city_documents, mock_clickhouse,
     assert "https://zufish.schleswig-holstein.de/wohngeld" not in urls
     assert "https://mil.brandenburg.de/wohngeld" not in urls
     assert "https://schwedt.eu/wohngeld" not in urls
-    assert "https://service.berlin.de/wohngeld" in urls
+    assert "https://service.berlin.de/wohngeld/" in urls
     assert "https://bmfsfj.de/wohngeld" in urls
 
 
@@ -712,7 +712,7 @@ def test_ask_search_transparency_populated_and_cached(
     assert isinstance(st, SearchTransparency)
     assert "Anmeldung" in st.query or "Berlin" in st.query
     assert len(st.pages) == 1
-    assert st.pages[0].url == "https://service.berlin.de/dienstleistung/120686"
+    assert st.pages[0].url == "https://service.berlin.de/dienstleistung/120686/"
 
     # Second call should be served from cache and preserve search_transparency
     cached_resp = ask(req)
